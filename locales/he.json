@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "בדוק עדכונים…",
   "updateAvailableNotice": "גרסה {version} זמינה.",
   "updateLastChecked": "בדיקה אחרונה: {time}",
-  "updateCheckFailedDetail": "לא ניתן להתחבר לשרת העדכונים. בדוק את חיבור הרשת שלך ונסה שוב."
+  "updateCheckFailedDetail": "לא ניתן להתחבר לשרת העדכונים. בדוק את חיבור הרשת שלך ונסה שוב.",
+  "authConnectSubtitleBuiltin": "התחבר באמצעות מספר הטלפון שלך ב-Telegram. ניתן להגדיר פרטי API מותאמים אישית בהגדרות.",
+  "settingsAdvancedTitle": "הגדרות מתקדמות (אופציונלי)",
+  "settingsAdvancedBuiltinHint": "פרטי API מובנים פעילים כברירת מחדל. השאר ריק כדי להשתמש בהם, או הזן API ID ו-API Hash משלך מ-my.telegram.org כדי לעקוף אותם.",
+  "settingsAdvancedCustomHint": "גרסה זו אינה כוללת פרטי API מובנים. הזן API ID ו-API Hash משלך מ-my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "השאר ריק לשימוש בברירת המחדל המובנית"
 }

@@ -19,7 +19,7 @@ TeleTidy is a pure-Go desktop application with no web frontend (no Node/Vite):
 - `internal/cleaner/` — Dialog/contact classification, sorting, filtering, cleanup execution, settings persistence, and `.env` loading.
 - `internal/telegram/` — `gotd/td` client wrapper, authentication flow, request pacing, and `FLOOD_WAIT` handling.
 - `internal/logstore/` — Structured `slog` file store with live streaming for the in-app log viewer.
-- `locales/` — Message catalogs (`en.json` source + 79 locales) and generated Go accessors (`catalog_gen.go`).
+- `locales/` — Message catalogs (`en.json` source + 50 locales) and generated Go accessors (`catalog_gen.go`).
 - `docs/` — Documentation website (Astro).
 
 ### Cleanup Operations by Category

@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Kyk vir opdaterings…",
   "updateAvailableNotice": "Weergawe {version} is beskikbaar.",
   "updateLastChecked": "Laas nagegaan: {time}",
-  "updateCheckFailedDetail": "Kon nie die opdateringbediener bereik nie. Gaan jou netwerkverbinding na en probeer weer."
+  "updateCheckFailedDetail": "Kon nie die opdateringbediener bereik nie. Gaan jou netwerkverbinding na en probeer weer.",
+  "authConnectSubtitleBuiltin": "Meld aan met jou Telegram-foonnommer. Pasgemaakte API-bewyse kan in Instellings opgestel word.",
+  "settingsAdvancedTitle": "Gevorderde instellings (Opsioneel)",
+  "settingsAdvancedBuiltinHint": "Ingeboude API-bewyse is by verstek aktief. Laat leeg om dit te gebruik, of voer jou eie API ID en API Hash vanaf my.telegram.org in om dit te oorheers.",
+  "settingsAdvancedCustomHint": "Hierdie bouwerk sluit nie ingeboude API-bewyse in nie. Voer jou eie API ID en API Hash vanaf my.telegram.org in.",
+  "fieldApiOptionalPlaceholder": "Laat leeg om die ingeboude verstekwaarde te gebruik"
 }

@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Sprawdź aktualizacje…",
   "updateAvailableNotice": "Dostępna jest wersja {version}.",
   "updateLastChecked": "Ostatnie sprawdzenie: {time}",
-  "updateCheckFailedDetail": "Nie udało się połączyć z serwerem aktualizacji. Sprawdź połączenie sieciowe i spróbuj ponownie."
+  "updateCheckFailedDetail": "Nie udało się połączyć z serwerem aktualizacji. Sprawdź połączenie sieciowe i spróbuj ponownie.",
+  "authConnectSubtitleBuiltin": "Zaloguj się za pomocą swojego numeru telefonu Telegram. Własne dane uwierzytelniające API można skonfigurować w Ustawieniach.",
+  "settingsAdvancedTitle": "Ustawienia zaawansowane (opcjonalne)",
+  "settingsAdvancedBuiltinHint": "Wbudowane dane uwierzytelniające API są domyślnie aktywne. Pozostaw puste, aby ich użyć, lub wprowadź własne API ID i API Hash z my.telegram.org, aby je nadpisać.",
+  "settingsAdvancedCustomHint": "Ta kompilacja nie zawiera wbudowanych danych uwierzytelniających API. Wprowadź własne API ID i API Hash z my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Pozostaw puste, aby użyć wbudowanej wartości domyślnej"
 }

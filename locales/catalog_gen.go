@@ -16,13 +16,11 @@ import (
 //go:embed *.json
 var files embed.FS
 
-// Catalog holds the messages in en, the source language, and af, am, ar,
-// az, be, bg, bn, bs, ca, ckb, cs, da, de, el, eo, es, et, eu, fa, fi, fil,
-// fr, ga, gl, gu, he, hi, hr, hu, hy, id, it, ja, ka, kk, km, kn, ko, ku,
-// ky, lt, lv, ml, mn, mr, ms, mt, my, nb, ne, nl, or, pa, pl, ps, pt-BR,
-// pt-PT, ro, ru, si, sk, sl, sq, sr, sv, sw, ta, te, tg, th, tk, tr, uk,
-// ur, uz, vi, zh-Hans and zh-Hant. It is registered with package i18n,
-// which makes its languages the app's.
+// Catalog holds the messages in en, the source language, and af, ar, be,
+// bg, bs, ca, cs, da, de, el, es, et, eu, fa, fi, fr, ga, gl, he, hr, hu,
+// hy, id, it, ja, ka, ko, lt, lv, mn, ms, nb, nl, pl, pt-BR, pt-PT, ro, ru,
+// sk, sl, sq, sr, sv, th, tr, uk, uz, vi, zh-Hans and zh-Hant. It is
+// registered with package i18n, which makes its languages the app's.
 var Catalog *i18n.Catalog
 
 func init() {

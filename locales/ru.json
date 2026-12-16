@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Проверить обновления…",
   "updateAvailableNotice": "Доступна версия {version}.",
   "updateLastChecked": "Последняя проверка: {time}",
-  "updateCheckFailedDetail": "Не удалось подключиться к серверу обновлений. Проверьте сетевое подключение и повторите попытку."
+  "updateCheckFailedDetail": "Не удалось подключиться к серверу обновлений. Проверьте сетевое подключение и повторите попытку.",
+  "authConnectSubtitleBuiltin": "Войдите с помощью номера телефона Telegram. Пользовательские учетные данные API можно настроить в Настройках.",
+  "settingsAdvancedTitle": "Расширенные настройки (необязательно)",
+  "settingsAdvancedBuiltinHint": "Встроенные учетные данные API активны по умолчанию. Оставьте поля пустыми, чтобы использовать их, или введите собственные API ID и API Hash с my.telegram.org для переопределения.",
+  "settingsAdvancedCustomHint": "Эта сборка не содержит встроенных учетных данных API. Введите собственные API ID и API Hash с my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Оставьте пустым для встроенного значения по умолчанию"
 }

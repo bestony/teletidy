@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Se etter oppdateringer…",
   "updateAvailableNotice": "Versjon {version} er tilgjengelig.",
   "updateLastChecked": "Sist kontrollert: {time}",
-  "updateCheckFailedDetail": "Kunne ikke nå oppdateringsserveren. Sjekk nettverkstilkoblingen din og prøv igjen."
+  "updateCheckFailedDetail": "Kunne ikke nå oppdateringsserveren. Sjekk nettverkstilkoblingen din og prøv igjen.",
+  "authConnectSubtitleBuiltin": "Logg inn med Telegram-telefonnummeret ditt. Egendefinert API-legitimasjon kan konfigureres i Innstillinger.",
+  "settingsAdvancedTitle": "Avanserte innstillinger (Valgfritt)",
+  "settingsAdvancedBuiltinHint": "Innebygd API-legitimasjon er aktiv som standard. La feltene stå tomme for å bruke den, eller skriv inn din egen API ID og API Hash fra my.telegram.org for å overstyre.",
+  "settingsAdvancedCustomHint": "Denne versjonen inkluderer ikke innebygd API-legitimasjon. Skriv inn din egen API ID og API Hash fra my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "La stå tom for innebygd standard"
 }

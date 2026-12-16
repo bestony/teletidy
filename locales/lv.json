@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Pārbaudīt atjauninājumus…",
   "updateAvailableNotice": "Ir pieejama versija {version}.",
   "updateLastChecked": "Pēdējo reizi pārbaudīts: {time}",
-  "updateCheckFailedDetail": "Neizdevās sazināties ar atjauninājumu serveri. Pārbaudiet tīkla savienojumu un mēģiniet vēlreiz."
+  "updateCheckFailedDetail": "Neizdevās sazināties ar atjauninājumu serveri. Pārbaudiet tīkla savienojumu un mēģiniet vēlreiz.",
+  "authConnectSubtitleBuiltin": "Pierakstieties ar savu Telegram tālruņa numuru. Pielāgotus API akreditācijas datus var konfigurēt Iestatījumos.",
+  "settingsAdvancedTitle": "Papildu iestatījumi (neobligāti)",
+  "settingsAdvancedBuiltinHint": "Iebūvētie API akreditācijas dati pēc noklusējuma ir aktīvi. Atstājiet tukšu, lai tos izmantotu, vai ievadiet savu API ID un API Hash no my.telegram.org, lai tos aizstātu.",
+  "settingsAdvancedCustomHint": "Šajā laidienā nav iekļauti iebūvēti API akreditācijas dati. Ievadiet savu API ID un API Hash no my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Atstājiet tukšu, lai izmantotu iebūvēto noklusējumu"
 }

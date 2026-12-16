@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Шинэчлэлт шалгах…",
   "updateAvailableNotice": "{version} хувилбар бэлэн байна.",
   "updateLastChecked": "Сүүлд шалгасан: {time}",
-  "updateCheckFailedDetail": "Шинэчлэлтийн сервертэй холбогдож чадсангүй. Сүлжээний холболтоо шалгаад дахин оролдоно уу."
+  "updateCheckFailedDetail": "Шинэчлэлтийн сервертэй холбогдож чадсангүй. Сүлжээний холболтоо шалгаад дахин оролдоно уу.",
+  "authConnectSubtitleBuiltin": "Telegram утасны дугаараараа нэвтэрнэ үү. Өөрийн API мэдээллийг Тохиргоо хэсгээс тохируулж болно.",
+  "settingsAdvancedTitle": "Нарийвчилсан тохиргоо (Заавал биш)",
+  "settingsAdvancedBuiltinHint": "Суурилуулсан API мэдээлэл анхдагчаар идэвхтэй байна. Түүнийг ашиглах бол хоосон орхино уу, эсвэл орлуулахын тулд my.telegram.org-оос авсан API ID болон API Hash-аа оруулна уу.",
+  "settingsAdvancedCustomHint": "Энэ хувилбарт суурилуулсан API мэдээлэл багтаагүй байна. my.telegram.org-оос авсан өөрийн API ID болон API Hash-аа оруулна уу.",
+  "fieldApiOptionalPlaceholder": "Суурилуулсан анхдагчийг ашиглах бол хоосон орхино уу"
 }

@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Kiểm tra bản cập nhật…",
   "updateAvailableNotice": "Đã có phiên bản {version}.",
   "updateLastChecked": "Lần kiểm tra cuối: {time}",
-  "updateCheckFailedDetail": "Không thể kết nối đến máy chủ cập nhật. Hãy kiểm tra kết nối mạng của bạn và thử lại."
+  "updateCheckFailedDetail": "Không thể kết nối đến máy chủ cập nhật. Hãy kiểm tra kết nối mạng của bạn và thử lại.",
+  "authConnectSubtitleBuiltin": "Đăng nhập bằng số điện thoại Telegram của bạn. Thông tin xác thực API tùy chỉnh có thể được cấu hình trong Cài đặt.",
+  "settingsAdvancedTitle": "Cài đặt nâng cao (Tùy chọn)",
+  "settingsAdvancedBuiltinHint": "Thông tin xác thực API tích hợp được bật theo mặc định. Để trống để sử dụng, hoặc nhập API ID và API Hash của riêng bạn từ my.telegram.org để ghi đè.",
+  "settingsAdvancedCustomHint": "Bản dựng này không bao gồm thông tin xác thực API tích hợp. Hãy nhập API ID và API Hash của riêng bạn từ my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Để trống để dùng mặc định tích hợp"
 }

@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Preveri posodobitve…",
   "updateAvailableNotice": "Na voljo je različica {version}.",
   "updateLastChecked": "Zadnje preverjanje: {time}",
-  "updateCheckFailedDetail": "Povezave s strežnikom za posodobitve ni bilo mogoče vzpostaviti. Preverite omrežno povezavo in poskusite znova."
+  "updateCheckFailedDetail": "Povezave s strežnikom za posodobitve ni bilo mogoče vzpostaviti. Preverite omrežno povezavo in poskusite znova.",
+  "authConnectSubtitleBuiltin": "Prijavite se s svojo telefonsko številko Telegram. Poverilnice API po meri lahko nastavite v Nastavitvah.",
+  "settingsAdvancedTitle": "Napredne nastavitve (izbirno)",
+  "settingsAdvancedBuiltinHint": "Vgrajene poverilnice API so privzeto aktivne. Pustite prazno, če jih želite uporabiti, ali vnesite svoj API ID in API Hash s strani my.telegram.org za preglasitev.",
+  "settingsAdvancedCustomHint": "Ta različica ne vključuje vgrajenih poverilnic API. Vnesite svoj API ID in API Hash s strani my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Pustite prazno za vgrajeno privzeto vrednost"
 }

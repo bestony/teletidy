@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Cerca actualitzacions…",
   "updateAvailableNotice": "La versió {version} està disponible.",
   "updateLastChecked": "Última comprovació: {time}",
-  "updateCheckFailedDetail": "No s'ha pogut connectar amb el servidor d'actualitzacions. Comproveu la connexió de xarxa i torneu-ho a provar."
+  "updateCheckFailedDetail": "No s'ha pogut connectar amb el servidor d'actualitzacions. Comproveu la connexió de xarxa i torneu-ho a provar.",
+  "authConnectSubtitleBuiltin": "Inicia la sessió amb el teu número de telèfon de Telegram. Pots configurar credencials d'API personalitzades a Configuració.",
+  "settingsAdvancedTitle": "Configuració avançada (opcional)",
+  "settingsAdvancedBuiltinHint": "Les credencials d'API integrades estan actives per defecte. Deixa-ho en blanc per utilitzar-les o introdueix el teu propi API ID i API Hash de my.telegram.org per substituir-les.",
+  "settingsAdvancedCustomHint": "Aquesta compilació no inclou credencials d'API integrades. Introdueix el teu propi API ID i API Hash de my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Deixa-ho en blanc per usar el valor integrat"
 }

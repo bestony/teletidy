@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Periksa Pembaruan…",
   "updateAvailableNotice": "Versi {version} tersedia.",
   "updateLastChecked": "Terakhir diperiksa: {time}",
-  "updateCheckFailedDetail": "Tidak dapat menghubungi server pembaruan. Periksa koneksi jaringan Anda lalu coba lagi."
+  "updateCheckFailedDetail": "Tidak dapat menghubungi server pembaruan. Periksa koneksi jaringan Anda lalu coba lagi.",
+  "authConnectSubtitleBuiltin": "Masuk dengan nomor telepon Telegram Anda. Kredensial API kustom dapat dikonfigurasi di Pengaturan.",
+  "settingsAdvancedTitle": "Pengaturan Lanjutan (Opsional)",
+  "settingsAdvancedBuiltinHint": "Kredensial API bawaan aktif secara default. Biarkan kosong untuk menggunakannya, atau masukkan API ID dan API Hash Anda sendiri dari my.telegram.org untuk menimpanya.",
+  "settingsAdvancedCustomHint": "Build ini tidak menyertakan kredensial API bawaan. Masukkan API ID dan API Hash Anda sendiri dari my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Biarkan kosong untuk menggunakan default bawaan"
 }

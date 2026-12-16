@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Sök efter uppdateringar…",
   "updateAvailableNotice": "Version {version} är tillgänglig.",
   "updateLastChecked": "Senast kontrollerad: {time}",
-  "updateCheckFailedDetail": "Det gick inte att nå uppdateringsservern. Kontrollera din nätverksanslutning och försök igen."
+  "updateCheckFailedDetail": "Det gick inte att nå uppdateringsservern. Kontrollera din nätverksanslutning och försök igen.",
+  "authConnectSubtitleBuiltin": "Logga in med ditt Telegram-telefonnummer. Anpassade API-uppgifter kan konfigureras i Inställningar.",
+  "settingsAdvancedTitle": "Avancerade inställningar (Valfritt)",
+  "settingsAdvancedBuiltinHint": "Inbyggda API-uppgifter är aktiva som standard. Lämna tomt för att använda dem, eller ange eget API ID och API Hash från my.telegram.org för att åsidosätta.",
+  "settingsAdvancedCustomHint": "Denna version innehåller inte inbyggda API-uppgifter. Ange eget API ID och API Hash från my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Lämna tomt för inbyggd standard"
 }

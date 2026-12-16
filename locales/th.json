@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "ตรวจสอบการอัปเดต…",
   "updateAvailableNotice": "มีเวอร์ชัน {version} พร้อมใช้งาน",
   "updateLastChecked": "ตรวจสอบล่าสุด: {time}",
-  "updateCheckFailedDetail": "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์อัปเดตได้ โปรดตรวจสอบการเชื่อมต่อเครือข่ายแล้วลองอีกครั้ง"
+  "updateCheckFailedDetail": "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์อัปเดตได้ โปรดตรวจสอบการเชื่อมต่อเครือข่ายแล้วลองอีกครั้ง",
+  "authConnectSubtitleBuiltin": "ลงชื่อเข้าใช้ด้วยหมายเลขโทรศัพท์ Telegram ของคุณ สามารถตั้งค่าข้อมูลรับรอง API แบบกำหนดเองได้ในการตั้งค่า",
+  "settingsAdvancedTitle": "การตั้งค่าขั้นสูง (ไม่บังคับ)",
+  "settingsAdvancedBuiltinHint": "ข้อมูลรับรอง API ในตัวเปิดใช้งานเป็นค่าเริ่มต้น เว้นว่างไว้เพื่อใช้งาน หรือกรอก API ID และ API Hash ของคุณเองจาก my.telegram.org เพื่อใช้แทน",
+  "settingsAdvancedCustomHint": "รุ่นนี้ไม่มีข้อมูลรับรอง API ในตัว กรุณากรอก API ID และ API Hash ของคุณเองจาก my.telegram.org",
+  "fieldApiOptionalPlaceholder": "เว้นว่างเพื่อใช้ค่าเริ่มต้นในตัว"
 }

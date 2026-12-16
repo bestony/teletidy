@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Semak Kemas Kini…",
   "updateAvailableNotice": "Versi {version} tersedia.",
   "updateLastChecked": "Terakhir disemak: {time}",
-  "updateCheckFailedDetail": "Tidak dapat menghubungi pelayan kemas kini. Semak sambungan rangkaian anda dan cuba lagi."
+  "updateCheckFailedDetail": "Tidak dapat menghubungi pelayan kemas kini. Semak sambungan rangkaian anda dan cuba lagi.",
+  "authConnectSubtitleBuiltin": "Log masuk dengan nombor telefon Telegram anda. Kelayakan API tersuai boleh dikonfigurasikan dalam Tetapan.",
+  "settingsAdvancedTitle": "Tetapan Lanjutan (Pilihan)",
+  "settingsAdvancedBuiltinHint": "Kelayakan API terbina dalam aktif secara lalai. Biarkan kosong untuk menggunakannya, atau masukkan API ID dan API Hash anda sendiri daripada my.telegram.org untuk menggantikannya.",
+  "settingsAdvancedCustomHint": "Binaan ini tidak menyertakan kelayakan API terbina dalam. Masukkan API ID dan API Hash anda sendiri daripada my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Biarkan kosong untuk menggunakan lalai terbina dalam"
 }

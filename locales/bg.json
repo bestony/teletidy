@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Проверка за актуализации…",
   "updateAvailableNotice": "Налична е версия {version}.",
   "updateLastChecked": "Последна проверка: {time}",
-  "updateCheckFailedDetail": "Няма връзка със сървъра за актуализации. Проверете мрежовата си връзка и опитайте отново."
+  "updateCheckFailedDetail": "Няма връзка със сървъра за актуализации. Проверете мрежовата си връзка и опитайте отново.",
+  "authConnectSubtitleBuiltin": "Влезте с вашия телефонен номер в Telegram. Персонализирани API данни могат да бъдат конфигурирани в Настройки.",
+  "settingsAdvancedTitle": "Разширени настройки (по избор)",
+  "settingsAdvancedBuiltinHint": "Вградените API данни са активни по подразбиране. Оставете празно, за да ги използвате, или въведете собствени API ID и API Hash от my.telegram.org, за да ги замените.",
+  "settingsAdvancedCustomHint": "Тази компилация не включва вградени API данни. Въведете собствени API ID и API Hash от my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Оставете празно за вградената стойност по подразбиране"
 }

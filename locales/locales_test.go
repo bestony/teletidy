@@ -10,14 +10,12 @@ import (
 
 var expectedLocales = []string{
 	"en",
-	"af", "sq", "am", "ar", "hy", "az", "eu", "be", "bn",
-	"bs", "bg", "my", "ca", "zh-Hans", "zh-Hant", "hr", "cs", "da", "nl",
-	"eo", "et", "fil", "fi", "fr", "gl", "ka", "de", "el", "gu",
-	"he", "hi", "hu", "id", "ga", "it", "ja", "kn", "kk", "km",
-	"ko", "ku", "ckb", "ky", "lv", "lt", "ms", "ml", "mt", "mr",
-	"mn", "ne", "nb", "or", "ps", "fa", "pl", "pt-BR", "pt-PT", "pa",
-	"ro", "ru", "sr", "si", "sk", "sl", "es", "sw", "sv", "tg",
-	"ta", "te", "th", "tr", "tk", "uk", "ur", "uz", "vi",
+	"af", "ar", "be", "bg", "bs", "ca", "cs", "da", "de",
+	"el", "es", "et", "eu", "fa", "fi", "fr", "ga", "gl", "he",
+	"hr", "hu", "hy", "id", "it", "ja", "ka", "ko", "lt", "lv",
+	"mn", "ms", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk",
+	"sl", "sq", "sr", "sv", "th", "tr", "uk", "uz", "vi", "zh-Hans",
+	"zh-Hant",
 }
 
 func TestCatalogContainsAllRequestedLanguages(t *testing.T) {

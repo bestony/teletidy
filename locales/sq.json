@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Kontrollo për përditësime…",
   "updateAvailableNotice": "Versioni {version} është i disponueshëm.",
   "updateLastChecked": "Kontrolli i fundit: {time}",
-  "updateCheckFailedDetail": "Nuk u arrit lidhja me serverin e përditësimeve. Kontrolloni lidhjen e rrjetit dhe provoni përsëri."
+  "updateCheckFailedDetail": "Nuk u arrit lidhja me serverin e përditësimeve. Kontrolloni lidhjen e rrjetit dhe provoni përsëri.",
+  "authConnectSubtitleBuiltin": "Hyni me numrin tuaj të telefonit në Telegram. Kredencialet e personalizuara të API mund të konfigurohen te Cilësimet.",
+  "settingsAdvancedTitle": "Cilësime të avancuara (Opsionale)",
+  "settingsAdvancedBuiltinHint": "Kredencialet e integruara të API janë aktive si parazgjedhje. Lini bosh për t'i përdorur ato, ose shkruani API ID dhe API Hash tuaj nga my.telegram.org për t'i zëvendësuar.",
+  "settingsAdvancedCustomHint": "Ky version nuk përfshin kredenciale të integruara të API. Shkruani API ID dhe API Hash tuaj nga my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Lini bosh për të përdorur parazgjedhjen e integruar"
 }

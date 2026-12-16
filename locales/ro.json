@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Verifică actualizările…",
   "updateAvailableNotice": "Versiunea {version} este disponibilă.",
   "updateLastChecked": "Ultima verificare: {time}",
-  "updateCheckFailedDetail": "Nu s-a putut contacta serverul de actualizări. Verificați conexiunea la rețea și încercați din nou."
+  "updateCheckFailedDetail": "Nu s-a putut contacta serverul de actualizări. Verificați conexiunea la rețea și încercați din nou.",
+  "authConnectSubtitleBuiltin": "Conectează-te cu numărul tău de telefon Telegram. Datele de autentificare API personalizate pot fi configurate în Setări.",
+  "settingsAdvancedTitle": "Setări avansate (Opțional)",
+  "settingsAdvancedBuiltinHint": "Datele de autentificare API integrate sunt active implicit. Lasă câmpurile goale pentru a le folosi sau introdu propriul API ID și API Hash de pe my.telegram.org pentru a le înlocui.",
+  "settingsAdvancedCustomHint": "Această versiune nu include date de autentificare API integrate. Introdu propriul API ID și API Hash de pe my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Lasă gol pentru valoarea implicită integrată"
 }

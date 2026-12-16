@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Rechercher des mises à jour…",
   "updateAvailableNotice": "La version {version} est disponible.",
   "updateLastChecked": "Dernière vérification : {time}",
-  "updateCheckFailedDetail": "Impossible de joindre le serveur de mise à jour. Vérifiez votre connexion réseau et réessayez."
+  "updateCheckFailedDetail": "Impossible de joindre le serveur de mise à jour. Vérifiez votre connexion réseau et réessayez.",
+  "authConnectSubtitleBuiltin": "Connectez-vous avec votre numéro de téléphone Telegram. Des identifiants API personnalisés peuvent être configurés dans les Paramètres.",
+  "settingsAdvancedTitle": "Paramètres avancés (Facultatif)",
+  "settingsAdvancedBuiltinHint": "Les identifiants API intégrés sont actifs par défaut. Laissez vide pour les utiliser, ou saisissez votre propre API ID et API Hash depuis my.telegram.org pour les remplacer.",
+  "settingsAdvancedCustomHint": "Cette version n'inclut pas d'identifiants API intégrés. Saisissez votre propre API ID et API Hash depuis my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Laisser vide pour utiliser la valeur intégrée"
 }

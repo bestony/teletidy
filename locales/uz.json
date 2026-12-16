@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Yangilanishlarni tekshirish…",
   "updateAvailableNotice": "{version} versiyasi mavjud.",
   "updateLastChecked": "Oxirgi tekshiruv: {time}",
-  "updateCheckFailedDetail": "Yangilanish serveriga ulanib bo'lmadi. Tarmoq ulanishingizni tekshiring va qayta urinib ko'ring."
+  "updateCheckFailedDetail": "Yangilanish serveriga ulanib bo'lmadi. Tarmoq ulanishingizni tekshiring va qayta urinib ko'ring.",
+  "authConnectSubtitleBuiltin": "Telegram telefon raqamingiz bilan kiring. Maxsus API ma'lumotlarini Sozlamalar bo'limida sozlashingiz mumkin.",
+  "settingsAdvancedTitle": "Kengaytirilgan sozlamalar (Ixtiyoriy)",
+  "settingsAdvancedBuiltinHint": "Ichki API ma'lumotlari sukut bo'yicha faol. Ulardan foydalanish uchun bo'sh qoldiring yoki almashtirish uchun my.telegram.org saytidan o'z API ID va API Hash ma'lumotlaringizni kiriting.",
+  "settingsAdvancedCustomHint": "Ushbu yig'ilmada ichki API ma'lumotlari mavjud emas. my.telegram.org saytidan o'z API ID va API Hash ma'lumotlaringizni kiriting.",
+  "fieldApiOptionalPlaceholder": "Ichki standart qiymat uchun bo'sh qoldiring"
 }

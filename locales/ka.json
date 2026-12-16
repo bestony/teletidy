@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "განახლებების შემოწმება…",
   "updateAvailableNotice": "ხელმისაწვდომია ვერსია {version}.",
   "updateLastChecked": "ბოლო შემოწმება: {time}",
-  "updateCheckFailedDetail": "განახლების სერვერთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ ქსელის კავშირი და სცადეთ ხელახლა."
+  "updateCheckFailedDetail": "განახლების სერვერთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ ქსელის კავშირი და სცადეთ ხელახლა.",
+  "authConnectSubtitleBuiltin": "შედით თქვენი Telegram-ის ტელეფონის ნომრით. მორგებული API მონაცემების კონფიგურაცია შესაძლებელია პარამეტრებში.",
+  "settingsAdvancedTitle": "დამატებითი პარამეტრები (არასავალდებულო)",
+  "settingsAdvancedBuiltinHint": "ჩაშენებული API მონაცემები ნაგულისხმევად აქტიურია. დატოვეთ ცარიელი მათ გამოსაყენებლად, ან შეიყვანეთ თქვენი API ID და API Hash საიტიდან my.telegram.org ჩასანაცვლებლად.",
+  "settingsAdvancedCustomHint": "ეს ვერსია არ შეიცავს ჩაშენებულ API მონაცემებს. შეიყვანეთ თქვენი API ID და API Hash საიტიდან my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "დატოვეთ ცარიელი ჩაშენებული ნაგულისხმევისთვის"
 }

@@ -30,7 +30,7 @@ TeleTidy is a native desktop application for macOS, Windows, and Linux that help
   - Connects directly to Telegram from your machine.
   - Credentials and session files are stored locally on your device only.
 - **Multilingual & Auto-Updates**:
-  - Available in 80 languages (follows your system language or switch anytime in **Settings**).
+  - Available in 51 languages (follows your system language or switch anytime in **Settings**).
   - Supports signed in-app updates via GitHub Releases.
 
 ## Download & Install

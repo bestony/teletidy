@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Tikrinti atnaujinimus…",
   "updateAvailableNotice": "Yra prieinama {version} versija.",
   "updateLastChecked": "Paskutinį kartą tikrinta: {time}",
-  "updateCheckFailedDetail": "Nepavyko pasiekti atnaujinimų serverio. Patikrinkite tinklo ryšį ir bandykite dar kartą."
+  "updateCheckFailedDetail": "Nepavyko pasiekti atnaujinimų serverio. Patikrinkite tinklo ryšį ir bandykite dar kartą.",
+  "authConnectSubtitleBuiltin": "Prisijunkite naudodami savo „Telegram“ telefono numerį. Pasirinktinius API prisijungimo duomenis galite sukonfigūruoti Nustatymuose.",
+  "settingsAdvancedTitle": "Išplėstiniai nustatymai (nebūtina)",
+  "settingsAdvancedBuiltinHint": "Integruoti API prisijungimo duomenys aktyvūs pagal numatytuosius nustatymus. Palikite tuščią, kad juos naudotumėte, arba įveskite savo API ID ir API Hash iš my.telegram.org, kad juos pakeistumėte.",
+  "settingsAdvancedCustomHint": "Šiame rinkinyje nėra integruotų API prisijungimo duomenų. Įveskite savo API ID ir API Hash iš my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Palikite tuščią, kad naudotumėte integruotą numatytąją reikšmę"
 }

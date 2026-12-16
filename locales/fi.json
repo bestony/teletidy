@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Tarkista päivitykset…",
   "updateAvailableNotice": "Versio {version} on saatavilla.",
   "updateLastChecked": "Viimeksi tarkistettu: {time}",
-  "updateCheckFailedDetail": "Päivityspalvelimeen ei saatu yhteyttä. Tarkista verkkoyhteytesi ja yritä uudelleen."
+  "updateCheckFailedDetail": "Päivityspalvelimeen ei saatu yhteyttä. Tarkista verkkoyhteytesi ja yritä uudelleen.",
+  "authConnectSubtitleBuiltin": "Kirjaudu sisään Telegram-puhelinnumerollasi. Mukautetut API-tunnukset voi määrittää Asetuksissa.",
+  "settingsAdvancedTitle": "Lisäasetukset (valinnainen)",
+  "settingsAdvancedBuiltinHint": "Sisäänrakennetut API-tunnukset ovat oletuksena käytössä. Jätä tyhjäksi käyttääksesi niitä tai syötä oma API ID ja API Hash osoitteesta my.telegram.org korvataksesi ne.",
+  "settingsAdvancedCustomHint": "Tämä versio ei sisällä sisäänrakennettuja API-tunnuksia. Syötä oma API ID ja API Hash osoitteesta my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Jätä tyhjäksi käyttääksesi sisäänrakennettua oletusta"
 }

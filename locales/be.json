@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Праверыць абнаўленні…",
   "updateAvailableNotice": "Даступная версія {version}.",
   "updateLastChecked": "Апошняя праверка: {time}",
-  "updateCheckFailedDetail": "Не ўдалося падключыцца да сервера абнаўленняў. Праверце падключэнне да сеткі і паспрабуйце яшчэ раз."
+  "updateCheckFailedDetail": "Не ўдалося падключыцца да сервера абнаўленняў. Праверце падключэнне да сеткі і паспрабуйце яшчэ раз.",
+  "authConnectSubtitleBuiltin": "Увайдзіце з дапамогай нумара тэлефона Telegram. Уласныя ўліковыя даныя API можна наладзіць у Наладах.",
+  "settingsAdvancedTitle": "Дадатковыя налады (неабавязкова)",
+  "settingsAdvancedBuiltinHint": "Убудаваныя ўліковыя даныя API актыўныя па змаўчанні. Пакіньце палі пустымі, каб выкарыстоўваць іх, або ўвядзіце ўласныя API ID і API Hash з my.telegram.org для перавызначэння.",
+  "settingsAdvancedCustomHint": "Гэтая зборка не ўтрымлівае ўбудаваных уліковых даных API. Увядзіце ўласныя API ID і API Hash з my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Пакіньце пустым для ўбудаванага значэння"
 }

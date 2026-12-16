@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Güncellemeleri Denetle…",
   "updateAvailableNotice": "Sürüm {version} kullanılabilir.",
   "updateLastChecked": "Son denetim: {time}",
-  "updateCheckFailedDetail": "Güncelleme sunucusuna ulaşılamadı. Ağ bağlantınızı kontrol edip tekrar deneyin."
+  "updateCheckFailedDetail": "Güncelleme sunucusuna ulaşılamadı. Ağ bağlantınızı kontrol edip tekrar deneyin.",
+  "authConnectSubtitleBuiltin": "Telegram telefon numaranızla giriş yapın. Özel API kimlik bilgileri Ayarlar'dan yapılandırılabilir.",
+  "settingsAdvancedTitle": "Gelişmiş Ayarlar (İsteğe Bağlı)",
+  "settingsAdvancedBuiltinHint": "Yerleşik API kimlik bilgileri varsayılan olarak etkindir. Bunları kullanmak için boş bırakın veya geçersiz kılmak üzere my.telegram.org adresinden kendi API ID ve API Hash bilgilerinizi girin.",
+  "settingsAdvancedCustomHint": "Bu derleme yerleşik API kimlik bilgileri içermez. my.telegram.org adresinden kendi API ID ve API Hash bilgilerinizi girin.",
+  "fieldApiOptionalPlaceholder": "Yerleşik varsayılanı kullanmak için boş bırakın"
 }

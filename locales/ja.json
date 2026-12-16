@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "アップデートを確認…",
   "updateAvailableNotice": "バージョン {version} が利用可能です。",
   "updateLastChecked": "最終確認: {time}",
-  "updateCheckFailedDetail": "アップデートサーバーに接続できませんでした。ネットワーク接続を確認してもう一度お試しください。"
+  "updateCheckFailedDetail": "アップデートサーバーに接続できませんでした。ネットワーク接続を確認してもう一度お試しください。",
+  "authConnectSubtitleBuiltin": "Telegramの電話番号でサインインしてください。カスタムAPI認証情報は設定から構成できます。",
+  "settingsAdvancedTitle": "詳細設定（任意）",
+  "settingsAdvancedBuiltinHint": "デフォルトで組み込みAPI認証情報が有効です。そのまま使う場合は空欄にし、上書きする場合は my.telegram.org で取得した独自の API ID と API Hash を入力してください。",
+  "settingsAdvancedCustomHint": "このビルドには組み込みAPI認証情報が含まれていません。my.telegram.org で取得した API ID と API Hash を入力してください。",
+  "fieldApiOptionalPlaceholder": "空欄で組み込みのデフォルトを使用"
 }

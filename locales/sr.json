@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Провери ажурирања…",
   "updateAvailableNotice": "Доступна је верзија {version}.",
   "updateLastChecked": "Последња провера: {time}",
-  "updateCheckFailedDetail": "Није могуће повезати се са сервером за ажурирања. Проверите мрежну везу и покушајте поново."
+  "updateCheckFailedDetail": "Није могуће повезати се са сервером за ажурирања. Проверите мрежну везу и покушајте поново.",
+  "authConnectSubtitleBuiltin": "Пријавите се помоћу свог Telegram броја телефона. Прилагођене API акредитиве можете подесити у Подешавањима.",
+  "settingsAdvancedTitle": "Напредна подешавања (опционо)",
+  "settingsAdvancedBuiltinHint": "Уграђени API акредитиви су подразумевано активни. Оставите празно да бисте их користили или унесите сопствени API ID и API Hash са my.telegram.org да бисте их заменили.",
+  "settingsAdvancedCustomHint": "Ова верзија не садржи уграђене API акредитиве. Унесите сопствени API ID и API Hash са my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Оставите празно за уграђену подразумевану вредност"
 }

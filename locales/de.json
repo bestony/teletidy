@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Nach Updates suchen…",
   "updateAvailableNotice": "Version {version} ist verfügbar.",
   "updateLastChecked": "Zuletzt geprüft: {time}",
-  "updateCheckFailedDetail": "Der Update-Server konnte nicht erreicht werden. Überprüfe deine Netzwerkverbindung und versuche es erneut."
+  "updateCheckFailedDetail": "Der Update-Server konnte nicht erreicht werden. Überprüfe deine Netzwerkverbindung und versuche es erneut.",
+  "authConnectSubtitleBuiltin": "Melde dich mit deiner Telegram-Telefonnummer an. Eigene API-Zugangsdaten können in den Einstellungen konfiguriert werden.",
+  "settingsAdvancedTitle": "Erweiterte Einstellungen (Optional)",
+  "settingsAdvancedBuiltinHint": "Integrierte API-Zugangsdaten sind standardmäßig aktiv. Leer lassen, um sie zu verwenden, oder eigene API ID und API Hash von my.telegram.org zum Überschreiben eingeben.",
+  "settingsAdvancedCustomHint": "Dieser Build enthält keine integrierten API-Zugangsdaten. Gib deine eigene API ID und deinen API Hash von my.telegram.org ein.",
+  "fieldApiOptionalPlaceholder": "Leer lassen für integrierten Standard"
 }

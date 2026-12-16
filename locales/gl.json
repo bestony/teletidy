@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Comprobar actualizacións…",
   "updateAvailableNotice": "A versión {version} está dispoñible.",
   "updateLastChecked": "Última comprobación: {time}",
-  "updateCheckFailedDetail": "Non se puido conectar co servidor de actualizacións. Comprobe a súa conexión de rede e ténteo de novo."
+  "updateCheckFailedDetail": "Non se puido conectar co servidor de actualizacións. Comprobe a súa conexión de rede e ténteo de novo.",
+  "authConnectSubtitleBuiltin": "Inicia sesión co teu número de teléfono de Telegram. Podes configurar credenciais de API personalizadas en Configuración.",
+  "settingsAdvancedTitle": "Configuración avanzada (Opcional)",
+  "settingsAdvancedBuiltinHint": "As credenciais de API integradas están activas por defecto. Déixao en branco para usalas ou introduce o teu propio API ID e API Hash de my.telegram.org para substituílas.",
+  "settingsAdvancedCustomHint": "Esta compilación non inclúe credenciais de API integradas. Introduce o teu propio API ID e API Hash de my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Deixa en branco para usar o valor integrado"
 }

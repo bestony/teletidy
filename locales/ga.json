@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Seiceáil do nuashonruithe…",
   "updateAvailableNotice": "Tá leagan {version} ar fáil.",
   "updateLastChecked": "Seiceáladh go deireanach: {time}",
-  "updateCheckFailedDetail": "Níorbh fhéidir teacht ar an bhfreastalaí nuashonraithe. Seiceáil do nasc líonra agus bain triail eile as."
+  "updateCheckFailedDetail": "Níorbh fhéidir teacht ar an bhfreastalaí nuashonraithe. Seiceáil do nasc líonra agus bain triail eile as.",
+  "authConnectSubtitleBuiltin": "Sínigh isteach le d'uimhir ghutháin Telegram. Is féidir dintiúir API saincheaptha a chumrú i Socruithe.",
+  "settingsAdvancedTitle": "Ardsocruithe (Roghnach)",
+  "settingsAdvancedBuiltinHint": "Tá dintiúir API ionsuite gníomhach de réir réamhshocraithe. Fág bán chun iad a úsáid, nó cuir isteach do API ID agus API Hash féin ó my.telegram.org chun iad a shárú.",
+  "settingsAdvancedCustomHint": "Ní áiríonn an tógáil seo dintiúir API ionsuite. Cuir isteach do API ID agus API Hash féin ó my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Fág bán chun an réamhshocrú ionsuite a úsáid"
 }

@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "التحقق من التحديثات…",
   "updateAvailableNotice": "الإصدار {version} متاح.",
   "updateLastChecked": "آخر تحقق: {time}",
-  "updateCheckFailedDetail": "تعذر الوصول إلى خادم التحديثات. تحقق من اتصالك بالشبكة وحاول مرة أخرى."
+  "updateCheckFailedDetail": "تعذر الوصول إلى خادم التحديثات. تحقق من اتصالك بالشبكة وحاول مرة أخرى.",
+  "authConnectSubtitleBuiltin": "سجّل الدخول باستخدام رقم هاتفك على Telegram. يمكن إعداد بيانات اعتماد API مخصصة في الإعدادات.",
+  "settingsAdvancedTitle": "إعدادات متقدمة (اختياري)",
+  "settingsAdvancedBuiltinHint": "بيانات اعتماد API المدمجة مفعّلة افتراضيًا. اترك الحقول فارغة لاستخدامها، أو أدخل API ID وAPI Hash الخاصين بك من my.telegram.org لتجاوزها.",
+  "settingsAdvancedCustomHint": "لا يتضمن هذا الإصدار بيانات اعتماد API مدمجة. أدخل API ID وAPI Hash الخاصين بك من my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "اتركه فارغًا لاستخدام الإعداد الافتراضي المدمج"
 }

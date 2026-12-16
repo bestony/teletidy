@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Frissítések keresése…",
   "updateAvailableNotice": "Elérhető a(z) {version} verzió.",
   "updateLastChecked": "Utolsó ellenőrzés: {time}",
-  "updateCheckFailedDetail": "Nem sikerült elérni a frissítési kiszolgálót. Ellenőrizze a hálózati kapcsolatot, majd próbálja újra."
+  "updateCheckFailedDetail": "Nem sikerült elérni a frissítési kiszolgálót. Ellenőrizze a hálózati kapcsolatot, majd próbálja újra.",
+  "authConnectSubtitleBuiltin": "Jelentkezz be a Telegram-telefonszámoddal. Egyéni API-hitelesítő adatok a Beállításokban adhatók meg.",
+  "settingsAdvancedTitle": "Speciális beállítások (Opcionális)",
+  "settingsAdvancedBuiltinHint": "A beépített API-hitelesítő adatok alapértelmezés szerint aktívak. Hagyd üresen a használatukhoz, vagy add meg a saját API ID és API Hash adataidat a my.telegram.org oldalról a felülíráshoz.",
+  "settingsAdvancedCustomHint": "Ez a kiadás nem tartalmaz beépített API-hitelesítő adatokat. Add meg a saját API ID és API Hash adataidat a my.telegram.org oldalról.",
+  "fieldApiOptionalPlaceholder": "Hagyd üresen a beépített alapértelmezetthez"
 }

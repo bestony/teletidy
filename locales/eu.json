@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Bilatu eguneratzeak…",
   "updateAvailableNotice": "{version} bertsioa eskuragarri dago.",
   "updateLastChecked": "Azken egiaztapena: {time}",
-  "updateCheckFailedDetail": "Ezin izan da eguneratze-zerbitzariarekin konektatu. Egiaztatu sare-konexioa eta saiatu berriro."
+  "updateCheckFailedDetail": "Ezin izan da eguneratze-zerbitzariarekin konektatu. Egiaztatu sare-konexioa eta saiatu berriro.",
+  "authConnectSubtitleBuiltin": "Hasi saioa zure Telegram telefono-zenbakiarekin. API kredentzial pertsonalizatuak Ezarpenak atalean konfigura daitezke.",
+  "settingsAdvancedTitle": "Ezarpen aurreratuak (Aukerakoa)",
+  "settingsAdvancedBuiltinHint": "Integratutako API kredentzialak lehenespenez aktibatuta daude. Utzi hutsik horiek erabiltzeko, edo sartu my.telegram.org webguneko zure API ID eta API Hash ordezkatzeko.",
+  "settingsAdvancedCustomHint": "Konpilazio honek ez ditu integratutako API kredentzialak barne hartzen. Sartu my.telegram.org webguneko zure API ID eta API Hash.",
+  "fieldApiOptionalPlaceholder": "Utzi hutsik integratutako lehenetsia erabiltzeko"
 }

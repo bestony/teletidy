@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Kontrolli uuendusi…",
   "updateAvailableNotice": "Saadaval on versioon {version}.",
   "updateLastChecked": "Viimati kontrollitud: {time}",
-  "updateCheckFailedDetail": "Uuendusserveriga ei õnnestunud ühendust luua. Kontrolli oma võrguühendust ja proovi uuesti."
+  "updateCheckFailedDetail": "Uuendusserveriga ei õnnestunud ühendust luua. Kontrolli oma võrguühendust ja proovi uuesti.",
+  "authConnectSubtitleBuiltin": "Logi sisse oma Telegrami telefoninumbriga. Kohandatud API mandaate saab seadistada jaotises Seaded.",
+  "settingsAdvancedTitle": "Täpsemad seaded (valikuline)",
+  "settingsAdvancedBuiltinHint": "Sisseehitatud API mandaadid on vaikimisi aktiivsed. Jäta tühjaks, et neid kasutada, või sisesta asendamiseks oma API ID ja API Hash lehelt my.telegram.org.",
+  "settingsAdvancedCustomHint": "See järk ei sisalda sisseehitatud API mandaate. Sisesta oma API ID ja API Hash lehelt my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Jäta tühjaks, et kasutada sisseehitatud vaikeväärtust"
 }

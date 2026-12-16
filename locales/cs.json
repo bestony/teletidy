@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Zkontrolovat aktualizace…",
   "updateAvailableNotice": "Je k dispozici verze {version}.",
   "updateLastChecked": "Poslední kontrola: {time}",
-  "updateCheckFailedDetail": "Nepodařilo se připojit k aktualizačnímu serveru. Zkontrolujte síťové připojení a zkuste to znovu."
+  "updateCheckFailedDetail": "Nepodařilo se připojit k aktualizačnímu serveru. Zkontrolujte síťové připojení a zkuste to znovu.",
+  "authConnectSubtitleBuiltin": "Přihlaste se pomocí svého telefonního čísla Telegram. Vlastní přihlašovací údaje API lze nastavit v Nastavení.",
+  "settingsAdvancedTitle": "Pokročilá nastavení (volitelné)",
+  "settingsAdvancedBuiltinHint": "Vestavěné přihlašovací údaje API jsou ve výchozím nastavení aktivní. Ponechte prázdné, pokud je chcete použít, nebo zadejte vlastní API ID a API Hash z my.telegram.org.",
+  "settingsAdvancedCustomHint": "Toto sestavení neobsahuje vestavěné přihlašovací údaje API. Zadejte vlastní API ID a API Hash z my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Ponechte prázdné pro vestavěnou výchozí hodnotu"
 }

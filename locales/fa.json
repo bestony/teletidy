@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "بررسی برای به‌روزرسانی…",
   "updateAvailableNotice": "نسخه {version} در دسترس است.",
   "updateLastChecked": "آخرین بررسی: {time}",
-  "updateCheckFailedDetail": "اتصال به سرور به‌روزرسانی امکان‌پذیر نیست. اتصال شبکه خود را بررسی کرده و دوباره تلاش کنید."
+  "updateCheckFailedDetail": "اتصال به سرور به‌روزرسانی امکان‌پذیر نیست. اتصال شبکه خود را بررسی کرده و دوباره تلاش کنید.",
+  "authConnectSubtitleBuiltin": "با شماره تلفن تلگرام خود وارد شوید. اطلاعات API سفارشی را می‌توان در تنظیمات پیکربندی کرد.",
+  "settingsAdvancedTitle": "تنظیمات پیشرفته (اختیاری)",
+  "settingsAdvancedBuiltinHint": "اطلاعات API داخلی به‌طور پیش‌فرض فعال است. برای استفاده از آن خالی بگذارید یا API ID و API Hash خود را از my.telegram.org وارد کنید تا جایگزین شود.",
+  "settingsAdvancedCustomHint": "این نسخه شامل اطلاعات API داخلی نیست. API ID و API Hash خود را از my.telegram.org وارد کنید.",
+  "fieldApiOptionalPlaceholder": "برای استفاده از پیش‌فرض داخلی خالی بگذارید"
 }

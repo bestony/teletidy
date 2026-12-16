@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Søg efter opdateringer…",
   "updateAvailableNotice": "Version {version} er tilgængelig.",
   "updateLastChecked": "Senest kontrolleret: {time}",
-  "updateCheckFailedDetail": "Kunne ikke få forbindelse til opdateringsserveren. Kontroller din netværksforbindelse og prøv igen."
+  "updateCheckFailedDetail": "Kunne ikke få forbindelse til opdateringsserveren. Kontroller din netværksforbindelse og prøv igen.",
+  "authConnectSubtitleBuiltin": "Log ind med dit Telegram-telefonnummer. Tilpassede API-legitimationsoplysninger kan konfigureres i Indstillinger.",
+  "settingsAdvancedTitle": "Avancerede indstillinger (valgfrit)",
+  "settingsAdvancedBuiltinHint": "Indbyggede API-legitimationsoplysninger er aktive som standard. Lad felterne være tomme for at bruge dem, eller indtast dit eget API ID og API Hash fra my.telegram.org for at tilsidesætte dem.",
+  "settingsAdvancedCustomHint": "Denne build indeholder ikke indbyggede API-legitimationsoplysninger. Indtast dit eget API ID og API Hash fra my.telegram.org.",
+  "fieldApiOptionalPlaceholder": "Lad være tom for indbygget standard"
 }

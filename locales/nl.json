@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Controleren op updates…",
   "updateAvailableNotice": "Versie {version} is beschikbaar.",
   "updateLastChecked": "Laatst gecontroleerd: {time}",
-  "updateCheckFailedDetail": "Kan de updateserver niet bereiken. Controleer uw netwerkverbinding en probeer het opnieuw."
+  "updateCheckFailedDetail": "Kan de updateserver niet bereiken. Controleer uw netwerkverbinding en probeer het opnieuw.",
+  "authConnectSubtitleBuiltin": "Log in met je Telegram-telefoonnummer. Aangepaste API-inloggegevens kunnen worden geconfigureerd in Instellingen.",
+  "settingsAdvancedTitle": "Geavanceerde instellingen (Optioneel)",
+  "settingsAdvancedBuiltinHint": "Ingebouwde API-inloggegevens zijn standaard actief. Laat leeg om deze te gebruiken of voer je eigen API ID en API Hash van my.telegram.org in om ze te overschrijven.",
+  "settingsAdvancedCustomHint": "Deze build bevat geen ingebouwde API-inloggegevens. Voer je eigen API ID en API Hash van my.telegram.org in.",
+  "fieldApiOptionalPlaceholder": "Laat leeg om ingebouwde standaard te gebruiken"
 }

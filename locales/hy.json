@@ -129,5 +129,10 @@
   "btnCheckForUpdates": "Ստուգել թարմացումները…",
   "updateAvailableNotice": "Հասանելի է {version} տարբերակը:",
   "updateLastChecked": "Վերջին ստուգումը՝ {time}",
-  "updateCheckFailedDetail": "Չհաջողվեց կապ հաստատել թարմացումների սերվերի հետ: Ստուգեք ցանցային կապը և փորձեք կրկին:"
+  "updateCheckFailedDetail": "Չհաջողվեց կապ հաստատել թարմացումների սերվերի հետ: Ստուգեք ցանցային կապը և փորձեք կրկին:",
+  "authConnectSubtitleBuiltin": "Մուտք գործեք ձեր Telegram հեռախոսահամարով։ Հատուկ API տվյալները կարելի է կարգավորել Կարգավորումներում։",
+  "settingsAdvancedTitle": "Լրացուցիչ կարգավորումներ (ըստ ցանկության)",
+  "settingsAdvancedBuiltinHint": "Ներկառուցված API տվյալները ակտիվ են լռելյայն։ Թողեք դատարկ՝ դրանք օգտագործելու համար, կամ մուտքագրեք ձեր API ID-ն և API Hash-ը my.telegram.org-ից՝ փոխարինելու համար։",
+  "settingsAdvancedCustomHint": "Այս տարբերակը չի ներառում ներկառուցված API տվյալներ։ Մուտքագրեք ձեր API ID-ն և API Hash-ը my.telegram.org-ից։",
+  "fieldApiOptionalPlaceholder": "Թողեք դատարկ՝ ներկառուցված լռելյայն արժեքը օգտագործելու համար"
 }
