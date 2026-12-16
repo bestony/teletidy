@@ -1,0 +1,22 @@
+# Lefthook configuration for TeleTidy.
+# Install hooks locally with: lefthook install
+
+pre-commit:
+  parallel: true
+  commands:
+    i18n-check:
+      glob: "{locales/*,mygo.json}"
+      run: go run ./scripts/check_i18n.go
+    mygo-vet:
+      glob: "{*.go,**/*.go,mygo.json}"
+      run: go tool mygo vet .
+
+pre-push:
+  parallel: true
+  commands:
+    i18n-check:
+      run: go run ./scripts/check_i18n.go
+    mygo-vet:
+      run: go tool mygo vet .
+    go-test:
+      run: CGO_ENABLED=0 go test ./...

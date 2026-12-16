@@ -80,8 +80,21 @@ After adding or updating keys in `locales/*.json`:
 # Regenerate locales/catalog_gen.go
 go tool mygo generate
 
-# Verify catalogs and generated accessors are up to date
-go tool mygo i18n check -generated .
+# Verify catalogs and generated accessors are up to date (fails on missing translations)
+go run ./scripts/check_i18n.go
+```
+
+## Git Hooks (Lefthook)
+
+This repository uses [Lefthook](https://github.com/evilmartians/lefthook) (`lefthook.yml`) to run local checks before committing and pushing:
+
+- **`pre-commit`**: Runs `go run ./scripts/check_i18n.go` when `locales/*` or `mygo.json` change, and `go tool mygo vet .` when Go files or `mygo.json` change.
+- **`pre-push`**: Runs `go run ./scripts/check_i18n.go`, `go tool mygo vet .`, and `CGO_ENABLED=0 go test ./...`.
+
+Enable hooks locally once after cloning:
+
+```bash
+lefthook install
 ```
 
 ## Release & Signed Auto-Updates
