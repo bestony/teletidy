@@ -6,7 +6,7 @@ import nimbus, {
 import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
 
 const nimbusConfig = defineNimbusConfig({
-  site: "https://teletidy-docs.floral-field-9262.workers.dev",
+  site: "https://www.teletidy.com",
   title: "TeleTidy",
   description:
     "Tidy up Telegram in seconds, not hours. Pure-Go desktop app for bulk-cleaning Telegram bots, channels, groups, restricted chats, and contacts.",

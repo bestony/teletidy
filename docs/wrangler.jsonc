@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "teletidy-docs",
+  "name": "teletidy",
+  "account_id": "24071135c3ad9d9196e7e45e33948d28",
   "compatibility_date": "2026-12-10",
   "assets": {
     "directory": "./dist",
