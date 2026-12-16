@@ -17,17 +17,18 @@ import (
 )
 
 type mockService struct {
-	mu           sync.Mutex
-	connectState telegram.AuthStatus
-	connectErr   error
-	connectGate  chan struct{}
-	lastCreds    cleaner.Credentials
-	codeState    telegram.AuthStatus
-	passState    telegram.AuthStatus
-	items        []cleaner.Item
-	fetchErr     error
-	fetchGate    chan struct{}
-	calls        []string
+	mu               sync.Mutex
+	connectState     telegram.AuthStatus
+	connectErr       error
+	connectGate      chan struct{}
+	lastCreds        cleaner.Credentials
+	codeState        telegram.AuthStatus
+	passState        telegram.AuthStatus
+	items            []cleaner.Item
+	fetchErr         error
+	fetchGate        chan struct{}
+	leaveChannelErrs map[int64]error
+	calls            []string
 }
 
 func (s *mockService) Connect(_ context.Context, creds cleaner.Credentials) (telegram.AuthStatus, error) {
@@ -76,11 +77,12 @@ func (s *mockService) DeleteContactAndHistory(_ context.Context, _ int64, _ int6
 	return nil
 }
 
-func (s *mockService) LeaveChannel(_ context.Context, _ int64, _ int64) error {
+func (s *mockService) LeaveChannel(_ context.Context, channelID int64, _ int64) error {
 	s.mu.Lock()
 	s.calls = append(s.calls, "leave_channel")
+	err := s.leaveChannelErrs[channelID]
 	s.mu.Unlock()
-	return nil
+	return err
 }
 
 func (s *mockService) LeaveLegacyChat(_ context.Context, _ int64) error {
@@ -189,6 +191,11 @@ func TestMainViewTabsSelectionAndExecution(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// Progress banner is hidden and reset after completion.
+	if tt.HasText("Completed") {
+		t.Fatalf("expected progress banner to be hidden after completion; texts=%q", tt.Texts())
+	}
+
 	// Channel items are now disabled & unchecked; Bot selections remain intact
 	afterSummary := "Current tab (Channel) selected: 0 | All tabs — Bot: 2, Channel: 0, Group: 0, Restricted: 0, Contact: 0"
 	if !tt.HasText(afterSummary) {
@@ -201,6 +208,75 @@ func TestMainViewTabsSelectionAndExecution(t *testing.T) {
 	}
 	if !tt.HasText(afterSummary) {
 		t.Fatalf("disabled channel items should stay unselected; texts=%q", tt.Texts())
+	}
+
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Errorf("untracked signal reads: %v", u)
+	}
+	if se := tt.StaticEffects(); len(se) > 0 {
+		t.Errorf("static effects: %v", se)
+	}
+}
+
+func TestExecutionWithPartialFailureResetsSelectionAndProgress(t *testing.T) {
+	svc := &mockService{
+		leaveChannelErrs: map[int64]error{
+			11: errors.New("CHANNEL_PRIVATE"),
+		},
+	}
+	model := app.NewModel(app.Options{
+		Service:      svc,
+		InitialItems: sampleItems(),
+		StartOnMain:  true,
+	})
+	tt := ui.NewTester(model.View(), 760, 720)
+
+	// Select one Bot to verify selections in other tabs are preserved.
+	if err := tt.Click("🤖 Bot1 @b1"); err != nil {
+		t.Fatal(err)
+	}
+
+	// Switch to Channel tab and select all 3 channels (ID=11 will fail).
+	if err := tt.Click("Channel (3)"); err != nil {
+		t.Fatal(err)
+	}
+	if err := tt.Click("Select All"); err != nil {
+		t.Fatal(err)
+	}
+	wantBefore := "Current tab (Channel) selected: 3 | All tabs — Bot: 1, Channel: 3, Group: 0, Restricted: 0, Contact: 0"
+	if !tt.HasText(wantBefore) {
+		t.Fatalf("expected %q before execute; texts=%q", wantBefore, tt.Texts())
+	}
+
+	if err := tt.Click("Execute"); err != nil {
+		t.Fatal(err)
+	}
+	if err := tt.Click("Confirm"); err != nil {
+		t.Fatal(err)
+	}
+
+	waitForText(t, tt, "Left channels: 2\nFailed: 1")
+
+	// Even before dismissing the Done dialog, the executed tab selection and progress card are reset.
+	if tt.HasText("Completed") {
+		t.Fatalf("expected progress banner to be hidden after completion; texts=%q", tt.Texts())
+	}
+	wantAfter := "Current tab (Channel) selected: 0 | All tabs — Bot: 1, Channel: 0, Group: 0, Restricted: 0, Contact: 0"
+	if !tt.HasText(wantAfter) {
+		t.Fatalf("expected %q after completion; texts=%q", wantAfter, tt.Texts())
+	}
+
+	if err := tt.Click("OK"); err != nil {
+		t.Fatal(err)
+	}
+
+	// Only the failed item remains enabled and selectable; succeeded items stay disabled.
+	if err := tt.Click("Select All"); err != nil {
+		t.Fatal(err)
+	}
+	wantRetrySelect := "Current tab (Channel) selected: 1 | All tabs — Bot: 1, Channel: 1, Group: 0, Restricted: 0, Contact: 0"
+	if !tt.HasText(wantRetrySelect) {
+		t.Fatalf("expected only the 1 failed channel to be re-selectable; want %q, texts=%q", wantRetrySelect, tt.Texts())
 	}
 
 	if u := tt.Untracked(); len(u) > 0 {

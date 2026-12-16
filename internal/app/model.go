@@ -621,6 +621,12 @@ func (m *Model) RequestExecute() {
 	m.confirmOpen.Set(true)
 }
 
+func (m *Model) resetProgress() {
+	m.progressVisible.Set(false)
+	m.progressRatio.Set(0.0)
+	m.progressText.Set("")
+}
+
 // ConfirmExecute starts the background cleanup for pendingRunItems.
 func (m *Model) ConfirmExecute(ctx *ui.Context) {
 	if m.isRunning.Peek() || m.isRefreshing.Peek() || len(m.pendingRunItems) == 0 {
@@ -748,10 +754,19 @@ func (m *Model) ConfirmExecute(ctx *ui.Context) {
 			joinedOneLine := strings.Join(summaryLines, ", ")
 			joinedMulti := strings.Join(summaryLines, "\n")
 			m.isRunning.Set(false)
-			m.progressText.Set(locales.ProgressCompleted(localizedTabLabel(cat), total, total, joinedOneLine))
+			for _, row := range rows {
+				row.Checked.Set(false)
+			}
+			m.lastAnchor[cat] = -1
+			m.resetProgress()
 			m.resultTitle.Set(locales.DialogDoneTitle())
 			m.resultMessage.Set(joinedMulti)
 			m.resultOpen.Set(true)
+			m.logger.Debug("cleanup_ui_state_reset",
+				"category", cat,
+				"cleared_rows", len(rows),
+				"failed", result.Failed,
+			)
 
 			if m.desktop != nil {
 				m.desktop.UpdateTaskProgress(TaskProgress{Running: false})
@@ -1062,7 +1077,7 @@ func (m *Model) LoadItems(ctx *ui.Context) {
 				return
 			}
 			m.SetItems(items)
-			m.progressVisible.Set(false)
+			m.resetProgress()
 			m.screen.Set(ScreenMain)
 		})
 	}()
@@ -1097,7 +1112,7 @@ func (m *Model) RefreshItems(ctx *ui.Context) {
 				return
 			}
 			m.SetItems(items)
-			m.progressVisible.Set(false)
+			m.resetProgress()
 			m.logger.Info("refresh_completed", "generation", gen, "item_count", len(items))
 		})
 	}()
@@ -1116,7 +1131,7 @@ func (m *Model) SignOut(ctx *ui.Context) {
 		ctx.Post(func() {
 			m.authBusy.Set(false)
 			m.SetItems(nil)
-			m.progressVisible.Set(false)
+			m.resetProgress()
 			m.authError.Set("")
 			m.screen.Set(ScreenConnect)
 		})
