@@ -1,0 +1,49 @@
+---
+title: 簡介
+description: 幾秒內整理好 Telegram，而非耗費數小時。用於批次清理 Telegram 機器人、頻道、群組、受限聊天室與聯絡人的純 Go 桌面應用程式。
+sidebar:
+  order: 0
+---
+
+**TeleTidy** 是一款純 Go 桌面應用程式，用於批次清理 Telegram 機器人、頻道、群組、受限聊天室與聯絡人。它採用 [MyGo](https://mygo.run/) 建置原生桌面介面，並透過 [gotd/td](https://github.com/gotd/td) 進行直連 MTProto 通訊——無需任何網頁前端或瀏覽器執行環境。
+
+<Aside type="note" title="預設即以安全為本">
+  TeleTidy 會自動排除您建立的頻道與超級群組，以及與非聯絡人之間的私人聊天。每次清理執行前，皆須經過確認才會向 Telegram 發送請求。
+</Aside>
+
+## 您可以做什麼
+
+<CardGrid>
+  <Card title="五大清理分頁" href="/zh-hant/guides/cleanup-tabs">
+    在專屬分頁中管理機器人、頻道、群組、受限聊天室與聯絡人，並即時顯示項目數量。
+  </Card>
+  <Card title="受限聊天室篩選" href="/zh-hant/guides/restricted-chats">
+    在退出前，可依「全部」、「全平台封禁」或「iOS 受限」篩選遭封禁或受限的頻道與群組。
+  </Card>
+  <Card title="快速批次選取" href="/zh-hant/guides/productivity-controls">
+    依加入日期排序、即時依名稱篩選，並在長清單中使用 Shift+點擊 選取連續區間。
+  </Card>
+  <Card title="直連 MTProto 用戶端">
+    直接連線至 Telegram，內建自動 `FLOOD_WAIT` 處理與暫時性 RPC 重試機制。
+  </Card>
+</CardGrid>
+
+## 快速入門
+
+<Steps>
+  <Step title="下載並安裝 TeleTidy">
+    前往 [安裝與快速入門](/zh-hant/getting-started/installation) 或 [GitHub Releases](https://github.com/bestony/teletidy/releases) 下載對應系統的安裝檔（macOS `.dmg`、Windows `.exe` / `.zip`、Linux `.deb` / `.rpm` / `.tar.gz`），安裝後開啟 TeleTidy。
+  </Step>
+  <Step title="登入 Telegram 帳號">
+    輸入手機號碼（亦可視需要填寫自己在 [my.telegram.org](https://my.telegram.org) 申請的 `API_ID` 與 `API_HASH`），填入 Telegram 驗證碼與選用的兩步驟驗證雲端密碼即可登入。登入後會自動載入您的對話與聯絡人至五大清理分頁。
+  </Step>
+  <Step title="勾選並批次清理">
+    在 **機器人**、**頻道**、**群組**、**受限** 與 **聯絡人** 分頁中依名稱篩選或依加入日期排序，勾選欲移除的項目，點擊 **執行** 確認後即可開始批次清理。
+  </Step>
+</Steps>
+
+## 後續步驟
+
+- 前往 [安裝與快速入門](/zh-hant/getting-started/installation) 下載適用於您系統的安裝檔。
+- 閱讀 [隱私與安全](/zh-hant/getting-started/privacy)，了解 TeleTidy 如何保障您的帳號隱私。
+- 閱讀 [清理分頁](/zh-hant/guides/cleanup-tabs)，查看每個分頁執行的確切 Telegram 操作。

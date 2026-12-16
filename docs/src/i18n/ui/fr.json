@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Nettoyez Telegram en quelques secondes, pas en quelques heures.",
+    "description": "Application de bureau native en pur Go construite avec MyGo et gotd/td pour nettoyer en masse les bots, chaînes, groupes, discussions restreintes et contacts Telegram.",
+    "homeLabel": "Accueil",
+    "docsLabel": "Docs",
+    "skipToContent": "Aller au contenu",
+    "languageLabel": "Langue",
+    "searchLanguagePlaceholder": "Rechercher une langue…",
+    "noLanguageMatch": "Aucune langue correspondante",
+    "prevLabel": "Précédent",
+    "nextLabel": "Suivant",
+    "feedbackLabel": "Contact et commentaires",
+    "feedbackPrompt": "Vous avez une question, un bug à signaler ou une suggestion ?",
+    "feedbackAction": "Envoyer un commentaire"
+  },
+  "sidebar": {
+    "gettingStarted": "Démarrage",
+    "guides": "Guides",
+    "reference": "Référence"
+  },
+  "landing": {
+    "badge": "Application de bureau native en pur Go · MyGo + gotd/td",
+    "heroLine1": "Nettoyez Telegram",
+    "heroLine2": "en quelques secondes, pas en quelques heures.",
+    "heroDescription": "TeleTidy est une application de bureau en pur Go permettant de nettoyer en masse les bots, chaînes, groupes, discussions restreintes et contacts Telegram directement via MTProto — avec des valeurs par défaut sûres et sans surcharge de moteur web.",
+    "ctaReadDocs": "Lire la documentation",
+    "ctaQuickstart": "Démarrage rapide",
+    "ctaApiRef": "Référence API Telegram",
+    "runFromSourceTitle": "Exécuter depuis les sources",
+    "stageEyebrow": "Espace de travail natif",
+    "stageTitle": "Triez des centaines de discussions dans une seule fenêtre native.",
+    "stageDescription": "Triez par date d'adhésion, filtrez par nom en temps réel, affinez les discussions restreintes par plateforme et sélectionnez des plages avec Shift+Click avant de lancer un nettoyage par lot confirmé.",
+    "previewHeader": "Sélectionnez les discussions/bots à supprimer",
+    "previewFilterPlaceholder": "Filtrer…",
+    "previewRefresh": "Actualiser",
+    "previewSignOut": "Se déconnecter",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Chaîne (128)",
+    "previewTabGroup": "Groupe (64)",
+    "previewTabRestricted": "Restreint (19)",
+    "previewTabContact": "Contact (31)",
+    "previewFilterLabel": "Filtre :",
+    "previewFilterAll": "Tout (19)",
+    "previewFilterAllPlatform": "Banni sur toutes les plateformes (11)",
+    "previewFilterIos": "Restreint iOS (8)",
+    "previewSortLabel": "Tri : Date d'adhésion ↑ (Plus anciens)",
+    "previewFooterStatus": "3 sur 19 visibles sélectionnés · Shift+Click pour une plage",
+    "previewSelectAll": "Tout sélectionner",
+    "previewExecute": "Exécuter (3)",
+    "tabsEyebrow": "Cinq onglets de nettoyage",
+    "tabsTitle": "Chaque entité Telegram est associée à son action MTProto exacte.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Effacez les conversations abandonnées avec des bots des deux côtés sans cliquer sur chaque discussion."
+      },
+      "channel": {
+        "name": "Chaîne",
+        "summary": "Quittez les chaînes de diffusion auxquelles vous êtes abonné tout en ignorant automatiquement celles que vous avez créées."
+      },
+      "group": {
+        "name": "Groupe",
+        "summary": "Quittez les supergroupes, gigagroupes et anciens groupes basiques depuis une seule liste unifiée."
+      },
+      "restricted": {
+        "name": "Restreint",
+        "summary": "Isolez les discussions bannies ou restreintes par plateforme et filtrez par Banni sur toutes les plateformes ou Restreint iOS."
+      },
+      "contact": {
+        "name": "Contact",
+        "summary": "Supprimez les contacts enregistrés (y compris les comptes supprimés) et effacez l'historique privé des deux côtés."
+      },
+      "productivity": {
+        "name": "Contrôles de productivité",
+        "summary": "Tri par date d'adhésion, filtre de recherche en direct, sélection de plage Shift+Click par onglet et suivi de progression en temps réel.",
+        "cta": "Explorer les contrôles →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Sécurité par défaut",
+        "title": "Conçu pour éviter toute perte de données accidentelle.",
+        "items": [
+          "Les chaînes et supergroupes dont vous êtes propriétaire (Creator == true) sont exclus automatiquement",
+          "Les discussions privées hors contacts et Messages enregistrés n'apparaissent jamais dans les onglets de nettoyage",
+          "Une boîte de confirmation résume les quantités et les actions exactes avant d'envoyer les RPC",
+          "Les lignes nettoyées se verrouillent immédiatement afin qu'aucun élément ne puisse être soumis deux fois"
+        ]
+      },
+      {
+        "label": "MTProto direct",
+        "title": "Aucun serveur proxy. Aucune lourdeur Electron.",
+        "items": [
+          "Interface de bureau native en pur Go via MyGo — aucun runtime Node ou Chromium dans l'application",
+          "Se connecte directement à Telegram via MTProto à l'aide de gotd/td",
+          "Les identifiants et teletidy.session.json restent strictement sur votre machine",
+          "Gestion automatique de FLOOD_WAIT (jusqu'à 30 s) et backoff exponentiel sur les erreurs transitoires"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Questions",
+    "faqs": [
+      {
+        "q": "Où sont stockés mes identifiants Telegram et ma session ?",
+        "a": "Tout reste en local. TeleTidy lit les variables optionnelles API_ID, API_HASH et PHONE depuis les variables d'environnement ou .env, et met en cache la session MTProto dans teletidy.session.json dans le répertoire de données utilisateur de votre OS. Cliquer sur Se déconnecter appelle auth.logOut et supprime le fichier de session local."
+      },
+      {
+        "q": "TeleTidy peut-il quitter par erreur une chaîne ou un groupe dont je suis propriétaire ?",
+        "a": "Non. Lors de la classification des dialogues, TeleTidy ignore chaque chaîne ou supergroupe où Creator vaut true, ainsi que les discussions privées avec des utilisateurs qui ne figurent pas dans vos contacts."
+      },
+      {
+        "q": "Comment fonctionne le filtre de l'onglet Restreint ?",
+        "a": "TeleTidy inspecte l'indicateur Restricted de Telegram et RestrictionReasons, puis propose les filtres Tout, Banni sur toutes les plateformes et Restreint iOS. Tout sélectionner, les compteurs et Exécuter s'appliquent strictement aux éléments filtrés actuellement visibles."
+      },
+      {
+        "q": "Comment sélectionner rapidement des dizaines d'anciennes discussions ?",
+        "a": "Triez n'importe quel onglet par Date d'adhésion ↑ (Plus anciens) ou Date d'adhésion ↓ (Plus récents), affinez avec le champ Filtrer en temps réel et utilisez Shift+Click pour basculer des plages contiguës. Les cases cochées restent intactes lors du changement de mode de tri."
+      }
+    ],
+    "bottomCtaTitle": "Nettoyez votre Telegram en deux minutes.",
+    "bottomCtaDescription": "Suivez le guide de démarrage rapide ou consultez la référence MTProto avant votre première exécution.",
+    "bottomCtaStart": "Commencer",
+    "footerDocs": "Docs",
+    "footerInstallation": "Installation",
+    "footerCleanupTabs": "Onglets de nettoyage",
+    "footerTelegramApi": "API Telegram"
+  }
+}

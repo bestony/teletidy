@@ -1,0 +1,50 @@
+---
+title: "Aŭtentigo kaj seanco"
+description: "Kiel TeleTidy ensalutas al Telegram, ŝargas akreditaĵojn, konservas vian lokan seancon kaj elsalutas."
+sidebar:
+  order: 2
+---
+
+TeleTidy aŭtentigas rekte ĉe Telegram per MTProto uzante `github.com/gotd/td`. Viaj akreditaĵoj kaj seancodosiero restas en via loka maŝino.
+
+## Ensaluta fluo
+
+<Steps>
+  <Step title="Enigu akreditaĵojn en la konekta ekrano">
+    Provizu viajn `API_ID`, `API_HASH` kaj `PHONE` (en internacia formato, kiel `+1234567890`). Se vi jam havas rajtigitan lokan seancodosieron, TeleTidy preterpasas la telefonkodan paŝon kaj tuj ŝargas viajn dialogojn.
+  </Step>
+  <Step title="Sendu la ensalutan kodon de Telegram">
+    Ĉe unua ensaluto, Telegram sendas konfirmkodon al via aktiva Telegram-aplikaĵo aŭ per SMS. Enigu la kodon en la konfirma ekrano.
+  </Step>
+  <Step title="Enigu 2FA-nuban pasvorton (se ŝaltita)">
+    Se via Telegram-konto uzas Du-paŝan Konfirmon, TeleTidy petas vian nuban pasvorton antaŭ ol rajtigi la seancon.
+  </Step>
+</Steps>
+
+## Serĉordo por akreditaĵoj
+
+Kiam TeleTidy lanĉiĝas, `cleaner.LoadCredentialsFromEnv` solvas `API_ID`, `API_HASH` kaj `PHONE` en la sekva ordo (la unua ne-malplena valoro venkas por ĉiu ŝlosilo):
+
+1. Medivariabloj de la procezo (`os.Getenv`)
+2. `.env` en la nuna labordosierujo
+3. `.env` en la uzantdatuma dosierujo de la operaciumo (`mygo.App.Path(mygo.PathUserData)`)
+
+Vi ĉiam povas redakti aŭ enigi akreditaĵojn rekte en la konekta ekrano eĉ se neniu `.env`-dosiero ekzistas.
+
+## Konservado de seanco
+
+TeleTidy konservas vian MTProto-seancon loke en `teletidy.session.json`:
+
+- **Defaŭlta loko**: `<userDataDir>/teletidy.session.json`
+- **Rezerva loko**: `<cwd>/teletidy.session.json` (kiam la uzantdatuma dosierujo de la operaciumo ne estas disponebla)
+
+## Elsaluti
+
+Klaki **Sign Out** en la ĉefa ilobreto plenumas du agojn:
+
+1. Vokas la Telegram-RPC `auth.logOut` por la aktiva seanco.
+2. Fermas la MTProto-konekton kaj forigas la lokan dosieron `teletidy.session.json`.
+
+<Aside type="caution" title="Protektu vian seancodosieron">
+  `teletidy.session.json` donas aliron al via Telegram-konto. Neniam enmetu `.env` aŭ `*.session.json`-dosierojn en versikontrolon—ambaŭ ŝablonoj estas listigitaj en `.gitignore`.
+</Aside>

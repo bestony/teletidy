@@ -1,0 +1,72 @@
+---
+title: Installazzjoni u Bidu Malajr
+description: Installa r-rekwiżiti, ħaddem TeleTidy mis-sors, jew ibni pakkett ta' app desktop nattiva b'MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy hija mibnija kompletament f'Go bl-użu ta' `github.com/egoist/mygo/ui` u `github.com/gotd/td`. Tista' tħaddimha direttament b'`go run` jew tippakkjaha bħala applikazzjoni desktop nattiva bil-MyGo CLI.
+
+## Użu avvanzat
+
+### Rekwiżiti
+
+- **Go 1.27+** (skont `go.mod`)
+- **Kredenzjali tal-API ta' Telegram** (`API_ID` u `API_HASH`) minn [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (fakultattiv, meħtieġ għal `mygo dev`, `mygo build`, u `mygo vet`)
+
+### Ħaddem mis-sors
+
+<Steps>
+  <Step title="Ikklona r-repożitorju u idħol fid-direttorju">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Fakultattiv: oħloq fajl .env">
+    Ikkopja `.env.example` għal `.env` jekk trid li TeleTidy timla l-kredenzjali tiegħek minn qabel mal-ftuħ:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Iftaħ l-applikazzjoni">
+    Ħaddem direttament b'Go:
+
+    ```bash
+    go run .
+    ```
+
+    Jew ħaddem bl-għodda tal-iżvilupp ta' MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Ibni pakkett ta' app desktop
+
+Biex tippakkja TeleTidy bħala applikazzjoni desktop indipendenti bl-użu tas-settings f'`mygo.json`:
+
+```bash
+mygo build
+```
+
+L-output tal-bini jinkiteb fid-direttorju `build/` bl-ikona tal-app inkorporata (`resources/icon.png`) u l-identifikatur tal-applikazzjoni `com.teletidy.app`.
+
+### Ivverifika l-bini
+
+Qabel ma tippakkja jew tagħmel commit tal-bidliet, ħaddem il-verifikatur statiku tal-UI u l-unit tests ta' Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

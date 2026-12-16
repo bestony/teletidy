@@ -1,0 +1,48 @@
+---
+title: Hyrje
+description: Pastro Telegram në sekonda, jo në orë. Aplikacion desktopi tërësisht në Go për pastrimin masiv të botëve, kanaleve, grupeve, bisedave të kufizuara dhe kontakteve të Telegram.
+sidebar:
+  order: 0
+---
+
+**TeleTidy** është një aplikacion desktopi tërësisht në Go që pastron në masë botët, kanalet, grupet, bisedat e kufizuara dhe kontaktet e Telegram. Ai përdor [MyGo](https://mygo.run/) për ndërfaqen native të desktopit dhe [gotd/td](https://github.com/gotd/td) për komunikim të drejtpërdrejtë MTProto—pa pasur nevojë për ndërfaqe web apo runtime shfletuesi.
+
+<Aside type="note" title="Parazgjedhje të sigurta sipas dizajnit">
+  TeleTidy përjashton automatikisht kanalet dhe supergrupet që keni krijuar vetë, si dhe bisedat private me përdorues që nuk janë në listën tuaj të kontakteve. Çdo proces pastrimi kërkon konfirmim përpara se të dërgohen kërkesat te Telegram.
+</Aside>
+
+## Çfarë mund të bëni
+
+<CardGrid>
+  <Card title="Pesë skeda pastrimi" href="/sq/guides/cleanup-tabs">
+    Menaxhoni Botët, Kanalet, Grupet, bisedat e Kufizuara dhe Kontaktet në skeda të dedikuara me numërues në kohë reale.
+  </Card>
+  <Card title="Filtra për bisedat e kufizuara" href="/sq/guides/restricted-chats">
+    Filtroni kanalet dhe grupet e bllokuara ose të kufizuara sipas Të gjitha, Ndalim në të gjitha platformat ose E kufizuar në iOS përpara se të largoheni prej tyre.
+  </Card>
+  <Card title="Zgjedhje e shpejtë masive" href="/sq/guides/productivity-controls">
+    Renditni sipas datës së anëtarësimit, filtroni sipas emrit në kohë reale dhe përdorni zgjedhjen e diapazonit me Shift+Click në lista të gjata.
+  </Card>
+  <Card title="Klient i drejtpërdrejtë MTProto">
+    Lidhuni drejtpërdrejt me Telegram me trajtim automatik të `FLOOD_WAIT` dhe riprovime të përkohshme RPC.
+  </Card>
+</CardGrid>
+
+## Fillim i shpejtë
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/sq/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Hapat e ardhshëm
+
+- Ndiqni [Instalimi & Fillim i shpejtë](/sq/getting-started/installation) për të ekzekutuar ose ndërtuar paketën e desktopit.
+- Lexoni [Skedat e Pastrimit](/sq/guides/cleanup-tabs) për të parë veprimin e saktë të Telegram që ekzekuton secila skedë.

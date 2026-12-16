@@ -1,0 +1,44 @@
+---
+title: Pestanyes de neteja
+description: Resum de les cinc pestanyes de neteja de TeleTidy, les exclusions automàtiques de seguretat i les accions exactes de Telegram que executa cada pestanya.
+sidebar:
+  order: 1
+---
+
+TeleTidy classifica els teus diàlegs i contactes de Telegram en cinc pestanyes fixes. Cada pestanya mostra un recompte d'elements en directe i executa el seu propi flux de selecció i execució.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Resum de pestanyes
+
+| Pestanya | Icona | Elements inclosos | Acció de Telegram en executar |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Converses amb bots (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Canal** | 📢 | Canals de difusió subscrits (no gigagrups, no restringits, no creats per tu) | `channels.leaveChannel` |
+| **Grup** | 👥 | Supergrups, gigagrups i grups bàsics antics (no restringits, no creats per tu) | `channels.leaveChannel` o `messages.deleteChatUser` |
+| **Restringits** | 🚫 | Canals i grups restringits o bloquejats (no creats per tu) | `channels.leaveChannel` |
+| **Contactes** | 👤 | Contactes desats de Telegram (excloent-te a tu mateix i bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Exclusions automàtiques de seguretat
+
+Per evitar la pèrdua accidental de xats que són teus o converses personals fora de la teva llista de contactes, `cleaner.ClassifyDialog` i `cleaner.ClassifyContact` apliquen aquestes exclusions abans que els elements arribin a la interfície:
+
+- **Canals i supergrups propis**: Qualsevol canal o supergrup on `Creator == true` s'omet.
+- **Xats privats fora dels contactes**: Els diàlegs directes amb usuaris que no són bots s'exclouen de les pestanyes de diàlegs. Només els usuaris de la teva llista de contactes de Telegram apareixen a la pestanya **Contactes**.
+- **Missatges desats (`Self`) i bots als Contactes**: S'ometen a la pestanya **Contactes** perquè Missatges desats no s'ofereixi mai per eliminar.
+
+<Aside type="caution" title="Eliminar bots i contactes esborra l'historial a ambdós costats">
+  Executar la neteja a la pestanya **Bot** o **Contactes** crida `messages.deleteHistory` amb `Revoke: true` i `JustClear: false`. A la pestanya **Contactes**, TeleTidy elimina primer el contacte i després esborra l'historial del xat 1 a 1 a ambdós costats.
+</Aside>
+
+## Noms d'elements i marques de temps
+
+Cada fila inclou una icona de categoria, el nom mostrat i un sufix opcional de data UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (usa `@no_username` quan no està definit)
+- **Canal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grup**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restringits**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contactes**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (els comptes eliminats es mostren com `Deleted Account (<ID>)`)
+
+Consulta [Controls de productivitat](/ca/guides/productivity-controls) per veure com TeleTidy extreu les marques de temps i ordena els elements.

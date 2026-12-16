@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Korrasta Telegram sekunditega, mitte tundidega.",
+    "description": "Puhtas Go keeles loodud natiivne töölauarakendus, mis kasutab MyGo ja gotd/td teeke Telegrami bottide, kanalite, gruppide, piiratud vestluste ja kontaktide hulgipuhastuseks.",
+    "homeLabel": "Avaleht",
+    "docsLabel": "Dokumentatsioon",
+    "skipToContent": "Liigu sisu juurde",
+    "languageLabel": "Keel",
+    "searchLanguagePlaceholder": "Otsi keelt…",
+    "noLanguageMatch": "Sobivaid keeli ei leitud",
+    "prevLabel": "Eelmine",
+    "nextLabel": "Järgmine",
+    "feedbackLabel": "Kontakt ja tagasiside",
+    "feedbackPrompt": "Kas teil on küsimus, veateade või ettepanek?",
+    "feedbackAction": "Saada tagasisidet"
+  },
+  "sidebar": {
+    "gettingStarted": "Alustamine",
+    "guides": "Juhendid",
+    "reference": "Viited"
+  },
+  "landing": {
+    "badge": "Puhtas Go keeles natiivne töölauarakendus · MyGo + gotd/td",
+    "heroLine1": "Korrasta Telegram",
+    "heroLine2": "sekunditega, mitte tundidega.",
+    "heroDescription": "TeleTidy on puhtas Go keeles loodud töölauarakendus Telegrami bottide, kanalite, gruppide, piiratud vestluste ja kontaktide hulgipuhastuseks otse üle MTProto—turvaliste vaikesätete ja ilma veebikäitusaja lisakoormuseta.",
+    "ctaReadDocs": "Loe dokumentatsiooni",
+    "ctaQuickstart": "Kiirstart",
+    "ctaApiRef": "Telegram API viide",
+    "runFromSourceTitle": "Käivita lähtekoodist",
+    "stageEyebrow": "Töölaua tööruum",
+    "stageTitle": "Sorteeri sadu vestlusi ühes natiivses aknas.",
+    "stageDescription": "Sorteeri liitumiskuupäeva järgi, filtreeri nime järgi reaalajas, kitsenda piiratud vestlusi platvormi alusel ja vali vahemikke Shift+Click abil enne kinnitatud hulgipuhastuse käivitamist.",
+    "previewHeader": "Vali eemaldatavad vestlused/botid",
+    "previewFilterPlaceholder": "Filtreeri…",
+    "previewRefresh": "Värskenda",
+    "previewSignOut": "Logi välja",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Grupp (64)",
+    "previewTabRestricted": "Piiratud (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Kõik (19)",
+    "previewFilterAllPlatform": "Kõigi platvormide keeld (11)",
+    "previewFilterIos": "iOS-is piiratud (8)",
+    "previewSortLabel": "Sorteerimine: Liitumiskuupäev ↑ (Vanimad)",
+    "previewFooterStatus": "3 / 19 nähtavast valitud · Vahemiku jaoks Shift+Click",
+    "previewSelectAll": "Vali kõik",
+    "previewExecute": "Käivita (3)",
+    "tabsEyebrow": "Viis puhastusvahekaarti",
+    "tabsTitle": "Iga Telegrami üksus suunatakse täpsele MTProto toimingule.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Kustuta hüljatud botivestlused mõlemalt poolelt ilma igat vestlust eraldi klõpsamata."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Lahku tellitud kanalitest, jättes automaatselt vahele sinu loodud kanalid."
+      },
+      "group": {
+        "name": "Grupp",
+        "summary": "Lahku supergruppidest, gigagruppidest ja vanadest baasgruppidest ühest ühtsest loendist."
+      },
+      "restricted": {
+        "name": "Piiratud",
+        "summary": "Eralda keelatud või platvormipiiranguga vestlused ja filtreeri Kõigi platvormide keelu või iOS-i piirangu järgi."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Kustuta salvestatud kontaktid (sh kustutatud kontod) ja tühjenda 1-1 vestlusajalugu mõlemalt poolelt."
+      },
+      "productivity": {
+        "name": "Tõhusustööriistad",
+        "summary": "Liitumiskuupäeva järgi sorteerimine, reaalajas otsingufilter, vahekaardipõhine Shift+Click vahemikuvalik ja reaalajas edenemise jälgimine.",
+        "cta": "Tutvu tööriistadega →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Turvalised vaikesätted",
+        "title": "Loodud juhusliku andmekao vältimiseks.",
+        "items": [
+          "Sinu omanduses olevad kanalid ja supergrupid (Creator == true) välistatakse automaatselt",
+          "Mitte-kontaktidega privaatvestlused ja Salvestatud sõnumid ei ilmu kunagi puhastusvahekaartidel",
+          "Kinnitusdialoog näitab enne RPC-de saatmist koguseid ja täpseid toiminguid",
+          "Puhastatud read lukustuvad kohe, et üksusi ei saaks kaks korda esitada"
+        ]
+      },
+      {
+        "label": "Otsene MTProto",
+        "title": "Ei mingeid puhverservereid. Ei mingit Electroni lisakoormust.",
+        "items": [
+          "Puhtas Go keeles natiivne töölauakasutajaliides MyGo kaudu — rakenduses puudub Node'i või Chromiumi käitusaeg",
+          "Ühendub otse Telegramiga üle MTProto kasutades gotd/td teeki",
+          "Mandaadid ja teletidy.session.json jäävad rangelt sinu seadmesse",
+          "Automaatne FLOOD_WAIT käsitlemine (kuni 30 s) ja eksponentsiaalne ooteaeg ajutiste vigade korral"
+        ]
+      }
+    ],
+    "faqEyebrow": "KKK",
+    "faqTitle": "Korduma kippuvad küsimused",
+    "faqs": [
+      {
+        "q": "Kus hoitakse minu Telegrami mandaate ja seanssi?",
+        "a": "Kõik jääb lokaalseks. TeleTidy loeb valikulised API_ID, API_HASH ja PHONE keskkonnamuutujatest või .env failist ning salvestab MTProto seansi faili teletidy.session.json sinu operatsioonisüsteemi kasutajaandmete kausta. Nupul Logi välja klõpsamine kutsub auth.logOut ja kustutab kohaliku seansifaili."
+      },
+      {
+        "q": "Kas TeleTidy võib kogemata lahkuda minu enda loodud kanalist või grupist?",
+        "a": "Ei. Dialoogide liigitamisel jätab TeleTidy vahele kõik kanalid ja supergrupid, kus Creator on true, samuti privaatvestlused kasutajatega, kes ei ole sinu kontaktides."
+      },
+      {
+        "q": "Kuidas töötab vahekaardi Piiratud filter?",
+        "a": "TeleTidy kontrollib Telegrami lippu Restricted ja välja RestrictionReasons ning kuvab filtrinupud Kõik, Kõigi platvormide keeld ja iOS-is piiratud. Vali kõik, loendurid ja Käivita rakenduvad rangelt parajasti nähtavatele filtreeritud üksustele."
+      },
+      {
+        "q": "Kuidas saan kiiresti valida kümneid vanu vestlusi?",
+        "a": "Sorteeri mis tahes vahekaart Liitumiskuupäev ↑ (Vanimad) või Liitumiskuupäev ↓ (Uusimad) järgi, kitsenda reaalajas filtrikastiga ja kasuta Shift+Click järjestikuste vahemike valimiseks. Märgitud olekud säilivad sorteerimisrežiimi vahetamisel."
+      }
+    ],
+    "bottomCtaTitle": "Puhasta oma Telegram kahe minutiga.",
+    "bottomCtaDescription": "Järgi kiirstardijuhendit või loe enne esimest käivitamist MTProto viidet.",
+    "bottomCtaStart": "Alusta",
+    "footerDocs": "Dokumentatsioon",
+    "footerInstallation": "Paigaldamine",
+    "footerCleanupTabs": "Puhastusvahekaardid",
+    "footerTelegramApi": "Telegram API"
+  }
+}

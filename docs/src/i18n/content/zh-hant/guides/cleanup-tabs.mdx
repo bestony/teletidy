@@ -1,0 +1,44 @@
+---
+title: 清理分頁
+description: TeleTidy 五大清理分頁概覽、自動安全排除規則，以及每個分頁執行的確切 Telegram 操作。
+sidebar:
+  order: 1
+---
+
+TeleTidy 會將您的 Telegram 對話與聯絡人分類至五個固定分頁中。每個分頁皆會顯示即時項目計數，並各自執行獨立範圍的選取與清理流程。
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## 分頁概覽
+
+| 分頁 | 圖示 | 包含項目 | 執行時的 Telegram 操作 |
+| --- | --- | --- | --- |
+| **Bot（機器人）** | 🤖 | 機器人對話（`User.Bot == true`） | `messages.deleteHistory`（`revoke=true`） |
+| **Channel（頻道）** | 📢 | 已訂閱的廣播頻道（非超大型群組、非受限、非您建立） | `channels.leaveChannel` |
+| **Group（群組）** | 👥 | 超級群組、超大型群組與舊版基本群組（非受限、非您建立） | `channels.leaveChannel` 或 `messages.deleteChatUser` |
+| **Restricted（受限）** | 🚫 | 受限或遭封禁的頻道與群組（非您建立） | `channels.leaveChannel` |
+| **Contact（聯絡人）** | 👤 | 已儲存的 Telegram 聯絡人（排除本人與機器人） | `contacts.deleteContacts` + `messages.deleteHistory`（`revoke=true`） |
+
+## 自動安全排除規則
+
+為防止意外遺失您擁有的聊天室或聯絡人清單以外的私人對話，`cleaner.ClassifyDialog` 與 `cleaner.ClassifyContact` 會在項目進入 UI 之前強制套用以下排除規則：
+
+- **您擁有的頻道與超級群組**：任何 `Creator == true` 的頻道或超級群組都會被跳過。
+- **非聯絡人私人聊天**：與非機器人使用者的直接對話不會出現在對話分頁中。只有在您的 Telegram 聯絡人清單中的使用者才會顯示於 **Contact（聯絡人）**分頁。
+- **已儲存的訊息（`Self`）與聯絡人中的機器人**：在 **Contact（聯絡人）**分頁中會被跳過，確保「已儲存的訊息」絕不會被列入刪除清單。
+
+<Aside type="caution" title="機器人與聯絡人刪除會雙向撤回歷史紀錄">
+  在 **Bot** 或 **Contact** 分頁執行清理時，會以 `Revoke: true` 與 `JustClear: false` 呼叫 `messages.deleteHistory`。在 **Contact** 分頁中，TeleTidy 會先刪除該聯絡人，接著雙向清除一對一聊天紀錄。
+</Aside>
+
+## 項目命名與時間戳記
+
+每一列皆包含類別圖示、顯示名稱與選用的 UTC 日期後綴（`YYYY-MM-DD`）：
+
+- **Bot**：`🤖 <FirstName> @<username>  (YYYY-MM-DD)`（未設定時回退顯示 `@no_username`）
+- **Channel**：`📢 <Title>  (YYYY-MM-DD)`
+- **Group**：`👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**：`🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**：`👤 <FirstName LastName> @<username>  (YYYY-MM-DD)`（已註銷帳號會顯示為 `Deleted Account (<ID>)`）
+
+請參閱[效率控制項](/zh-hant/guides/productivity-controls)，了解 TeleTidy 如何擷取時間戳記並排序項目。

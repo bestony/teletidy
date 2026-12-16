@@ -1,0 +1,88 @@
+---
+title: 安装与快速开始
+description: 下载适用于 macOS、Windows 和 Linux 的 TeleTidy 预构建安装包，或从源码使用 Go 与 MyGo 构建。
+sidebar:
+  order: 1
+---
+
+TeleTidy 完全使用 Go 语言编写，基于 `github.com/egoist/mygo/ui` 和 `github.com/gotd/td`。你可以直接从 [GitHub Releases (`bestony/teletidy`)](https://github.com/bestony/teletidy/releases) 下载对应系统的预构建安装包、使用一键安装脚本，或从源码自行运行与构建。
+
+## 下载预构建安装包
+
+下方下载按钮会自动识别你的操作系统与 CPU 架构，并直接指向 GitHub Releases 最新版本对应的软件包；你也可以手动切换到其他平台或格式。
+
+<DownloadMatrix
+  fallbackLabel="下载 TeleTidy"
+  downloadForPrefix="下载"
+  otherPlatformsLabel="选择其他平台与架构"
+  allReleasesLabel="GitHub 全部版本"
+/>
+
+<Aside type="note">
+  所有发布产物均由 `.github/workflows/release.yml` 自动构建，涵盖 **macOS**（`arm64`、`amd64` `.dmg`）、**Windows**（`amd64`、`arm64` NSIS `.exe` 安装程序与便携版 `.zip`）及 **Linux**（`amd64`、`arm64` `.deb`、`.rpm` 与 `.tar.gz`），同时附带已签名的应用内更新清单与 `SHA256SUMS`。
+</Aside>
+
+## 高级用法
+
+### 前置要求（从源码构建）
+
+- **Go 1.27+**（与 `go.mod` 保持一致）
+- **Telegram API 凭据**（`API_ID` 和 `API_HASH`），可从 [my.telegram.org](https://my.telegram.org) 获取
+- **MyGo CLI**（可选，运行 `mygo dev`、`mygo build` 和 `mygo vet` 时需要）
+
+### 从源码运行
+
+<Steps>
+  <Step title="克隆仓库并进入目录">
+    ```bash
+    git clone https://github.com/bestony/teletidy.git
+    cd teletidy
+    ```
+  </Step>
+  <Step title="可选：创建 .env 文件">
+    如果你希望 TeleTidy 启动时自动预填凭据，可以将 `.env.example` 复制为 `.env`：
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="启动应用">
+    直接使用 Go 运行：
+
+    ```bash
+    go run .
+    ```
+
+    或者使用 MyGo 开发工具运行：
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### 构建桌面应用包
+
+使用 `mygo.json` 中的配置将 TeleTidy 打包为独立桌面应用：
+
+```bash
+mygo build
+```
+
+构建产物会输出到 `build/` 目录，内嵌应用图标（`resources/icon.png`），应用标识符为 `com.teletidy.app`。
+
+### 验证构建
+
+在打包或提交更改之前，建议运行 UI 静态检查和 Go 单元测试：
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

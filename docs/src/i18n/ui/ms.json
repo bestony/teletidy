@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Kemaskan Telegram dalam beberapa saat, bukan berjam-jam.",
+    "description": "Aplikasi desktop natif Go tulen dibina dengan MyGo dan gotd/td untuk membersihkan bot, saluran, kumpulan, sembang terhad dan kenalan Telegram secara pukal.",
+    "homeLabel": "Utama",
+    "docsLabel": "Dokumentasi",
+    "skipToContent": "Langkau ke kandungan",
+    "languageLabel": "Bahasa",
+    "searchLanguagePlaceholder": "Cari bahasa…",
+    "noLanguageMatch": "Tiada bahasa sepadan",
+    "prevLabel": "Sebelumnya",
+    "nextLabel": "Seterusnya",
+    "feedbackLabel": "Hubungi & Maklum Balas",
+    "feedbackPrompt": "Ada soalan, laporan pepijat atau cadangan?",
+    "feedbackAction": "Hantar maklum balas"
+  },
+  "sidebar": {
+    "gettingStarted": "Bermula",
+    "guides": "Panduan",
+    "reference": "Rujukan"
+  },
+  "landing": {
+    "badge": "Aplikasi Desktop Natif Go Tulen · MyGo + gotd/td",
+    "heroLine1": "Kemaskan Telegram",
+    "heroLine2": "dalam beberapa saat, bukan berjam-jam.",
+    "heroDescription": "TeleTidy ialah aplikasi desktop Go tulen untuk membersihkan bot, saluran, kumpulan, sembang terhad dan kenalan Telegram secara pukal terus melalui MTProto — dengan tetapan lalai yang selamat dan tanpa beban masa jalan web.",
+    "ctaReadDocs": "Baca dokumentasi",
+    "ctaQuickstart": "Mula pantas",
+    "ctaApiRef": "Rujukan API Telegram",
+    "runFromSourceTitle": "Jalankan daripada sumber",
+    "stageEyebrow": "Ruang Kerja Desktop",
+    "stageTitle": "Tapis ratusan sembang dalam satu tetingkap natif.",
+    "stageDescription": "Isih mengikut tarikh penyertaan, tapis mengikut nama secara masa nyata, kecilkan sembang terhad mengikut platform dan gunakan Shift+Click untuk julat sebelum menjalankan pembersihan pukal yang disahkan.",
+    "previewHeader": "Pilih sembang/bot untuk dibuang",
+    "previewFilterPlaceholder": "Tapis…",
+    "previewRefresh": "Segar Semula",
+    "previewSignOut": "Log Keluar",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Saluran (128)",
+    "previewTabGroup": "Kumpulan (64)",
+    "previewTabRestricted": "Terhad (19)",
+    "previewTabContact": "Kenalan (31)",
+    "previewFilterLabel": "Tapis:",
+    "previewFilterAll": "Semua (19)",
+    "previewFilterAllPlatform": "Sekatan Semua Platform (11)",
+    "previewFilterIos": "Terhad iOS (8)",
+    "previewSortLabel": "Isih: Tarikh Sertai ↑ (Terlama)",
+    "previewFooterStatus": "3 daripada 19 kelihatan dipilih · Shift+Click untuk julat",
+    "previewSelectAll": "Pilih Semua",
+    "previewExecute": "Laksanakan (3)",
+    "tabsEyebrow": "Lima Tab Pembersihan",
+    "tabsTitle": "Setiap entiti Telegram disalurkan kepada tindakan MTProto yang tepat.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Padam perbualan bot yang terbiar pada kedua-dua pihak tanpa perlu mengklik setiap sembang."
+      },
+      "channel": {
+        "name": "Saluran",
+        "summary": "Tinggalkan saluran siaran yang dilanggan sambil melangkau saluran yang anda cipta secara automatik."
+      },
+      "group": {
+        "name": "Kumpulan",
+        "summary": "Keluar daripada kumpulan super, kumpulan giga dan kumpulan asas legasi dari satu senarai bersepadu."
+      },
+      "restricted": {
+        "name": "Terhad",
+        "summary": "Asingkan sembang yang disekat atau dihadkan platform dan tapis mengikut Sekatan Semua Platform atau Terhad iOS."
+      },
+      "contact": {
+        "name": "Kenalan",
+        "summary": "Padam kenalan yang disimpan (termasuk Deleted Accounts) dan kosongkan sejarah 1-lawan-1 pada kedua-dua pihak."
+      },
+      "productivity": {
+        "name": "Kawalan Produktiviti",
+        "summary": "Pengisihan tarikh penyertaan, penapis carian langsung, pemilihan julat Shift+Click mengikut tab dan penjejakan kemajuan langsung.",
+        "cta": "Terokai kawalan →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Tetapan lalai selamat",
+        "title": "Dibina untuk mengelakkan kehilangan data secara tidak sengaja.",
+        "items": [
+          "Saluran dan kumpulan super milik anda (Creator == true) dikecualikan secara automatik",
+          "Sembang peribadi bukan kenalan dan Saved Messages tidak pernah muncul dalam tab pembersihan",
+          "Dialog pengesahan meringkaskan bilangan dan tindakan tepat sebelum menghantar RPC",
+          "Baris yang telah dibersihkan dikunci serta-merta supaya item tidak dapat dihantar dua kali"
+        ]
+      },
+      {
+        "label": "MTProto Langsung",
+        "title": "Tiada pelayan proksi. Tiada beban Electron.",
+        "items": [
+          "UI desktop natif Go tulen melalui MyGo — tiada masa jalan Node atau Chromium dalam aplikasi",
+          "Bersambung terus ke Telegram melalui MTProto menggunakan gotd/td",
+          "Bukti kelayakan dan teletidy.session.json kekal sepenuhnya pada mesin anda",
+          "Pengendalian FLOOD_WAIT automatik (sehingga 30s) dan undur eksponen bagi ralat sementara"
+        ]
+      }
+    ],
+    "faqEyebrow": "Soalan Lazim",
+    "faqTitle": "Soalan",
+    "faqs": [
+      {
+        "q": "Di manakah bukti kelayakan dan sesi Telegram saya disimpan?",
+        "a": "Semuanya kekal setempat. TeleTidy membaca API_ID, API_HASH dan PHONE pilihan daripada pemboleh ubah persekitaran atau .env, dan menyimpan cache sesi MTProto dalam teletidy.session.json di dalam direktori data pengguna OS anda. Mengklik Sign Out memanggil auth.logOut dan memadam fail sesi setempat."
+      },
+      {
+        "q": "Bolehkah TeleTidy secara tidak sengaja meninggalkan saluran atau kumpulan milik saya?",
+        "a": "Tidak. Semasa pengelasan dialog, TeleTidy melangkau setiap saluran atau kumpulan super yang mempunyai Creator bernilai true, serta sembang peribadi dengan pengguna yang tiada dalam senarai kenalan anda."
+      },
+      {
+        "q": "Bagaimanakah penapis tab Terhad berfungsi?",
+        "a": "TeleTidy memeriksa bendera Restricted dan RestrictionReasons Telegram, kemudian memaparkan pil penapis All, All-Platform Ban dan iOS Restricted. Select All, bilangan dan Execute hanya terpakai kepada item ditapis yang sedang kelihatan."
+      },
+      {
+        "q": "Bagaimanakah cara memilih puluhan sembang lama dengan cepat?",
+        "a": "Isih mana-mana tab mengikut Join Date ↑ (Oldest) atau Join Date ↓ (Newest), kecilkan dengan kotak Filter masa nyata dan gunakan Shift+Click untuk menogol julat bersebelahan. Keadaan bertanda kekal utuh apabila menukar mod isihan."
+      }
+    ],
+    "bottomCtaTitle": "Bersihkan Telegram anda dalam dua minit.",
+    "bottomCtaDescription": "Ikuti panduan mula pantas atau baca rujukan MTProto sebelum larian pertama anda.",
+    "bottomCtaStart": "Mulakan",
+    "footerDocs": "Dokumentasi",
+    "footerInstallation": "Pemasangan",
+    "footerCleanupTabs": "Tab Pembersihan",
+    "footerTelegramApi": "API Telegram"
+  }
+}

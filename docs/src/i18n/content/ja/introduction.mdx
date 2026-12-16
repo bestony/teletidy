@@ -1,0 +1,48 @@
+---
+title: はじめに
+description: Telegram の整理を数時間ではなく数秒で。Telegram のボット、チャンネル、グループ、制限されたチャット、連絡先を一括整理する純 Go 製デスクトップアプリ。
+sidebar:
+  order: 0
+---
+
+**TeleTidy** は、Telegram のボット、チャンネル、グループ、制限されたチャット、連絡先を一括整理できる純 Go 製デスクトップアプリケーションです。ネイティブデスクトップ UI に [MyGo](https://mygo.run/)、ダイレクト MTProto 通信に [gotd/td](https://github.com/gotd/td) を採用しており、Web フロントエンドやブラウザランタイムを必要としません。
+
+<Aside type="note" title="安全なデフォルト設計">
+  TeleTidy は、自分が作成したチャンネルやスーパーグループ、および連絡先に含まれないユーザーとの個人チャットを自動的に除外します。すべての整理処理は Telegram へリクエストを送信する前に確認を求めます。
+</Aside>
+
+## 主な機能
+
+<CardGrid>
+  <Card title="5 つの整理タブ" href="/ja/guides/cleanup-tabs">
+    ボット、チャンネル、グループ、制限済みチャット、連絡先を専用タブで管理し、件数をリアルタイムに表示します。
+  </Card>
+  <Card title="制限チャットフィルタ" href="/ja/guides/restricted-chats">
+    BAN や制限を受けたチャンネル・グループを「すべて」「全プラットフォーム停止」「iOS 制限」で絞り込んでから退出できます。
+  </Card>
+  <Card title="高速な一括選択" href="/ja/guides/productivity-controls">
+    参加日時での並び替え、リアルタイム名前フィルタ、長いリストでの Shift+Click 範囲選択に対応しています。
+  </Card>
+  <Card title="ダイレクト MTProto クライアント">
+    自動 `FLOOD_WAIT` 待機と一時 RPC エラーのリトライを備え、Telegram へ直接接続します。
+  </Card>
+</CardGrid>
+
+## クイックスタート
+
+<Steps>
+  <Step title="TeleTidy をダウンロードしてインストール">
+    [インストールとクイックスタート](/ja/getting-started/installation) または [GitHub Releases](https://github.com/bestony/teletidy/releases) からお使いの OS 向けインストーラー（macOS `.dmg`、Windows `.exe` / `.zip`、Linux `.deb` / `.rpm` / `.tar.gz`）をダウンロードし、インストールして TeleTidy を起動します。
+  </Step>
+  <Step title="Telegram アカウントでサインイン">
+    電話番号（任意で [my.telegram.org](https://my.telegram.org) で取得したご自身の `API_ID` と `API_HASH`）を入力し、Telegram 確認コードと（有効な場合は）2 段階認証クラウドパスワードでサインインします。会話と連絡先が 5 つの整理タブに読み込まれます。
+  </Step>
+  <Step title="項目を選択して一括整理を実行">
+    **ボット**、**チャンネル**、**グループ**、**制限済み**、**連絡先** の各タブで名前フィルタや参加日時ソートを使って項目を選択し、**実行** をクリックして確認後に一括整理を開始します。
+  </Step>
+</Steps>
+
+## 次のステップ
+
+- デスクトップバンドルの実行やビルド方法については [インストールとクイックスタート](/ja/getting-started/installation) を参照してください。
+- 各タブが実行する具体的な Telegram 操作については [整理タブ](/ja/guides/cleanup-tabs) を確認してください。

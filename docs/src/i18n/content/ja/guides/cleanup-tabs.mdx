@@ -1,0 +1,44 @@
+---
+title: 整理タブ
+description: TeleTidy の 5 つの整理タブの概要、自動安全除外ルール、各タブが実行する具体的な Telegram アクション。
+sidebar:
+  order: 1
+---
+
+TeleTidy は Telegram のダイアログと連絡先を 5 つの固定タブに分類します。各タブはリアルタイムの件数を表示し、タブごとに独立した選択および実行ワークフローを持ちます。
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## タブ一覧
+
+| タブ | アイコン | 対象アイテム | 実行時の Telegram アクション |
+| --- | --- | --- | --- |
+| **ボット** | 🤖 | ボットとの会話（`User.Bot == true`） | `messages.deleteHistory`（`revoke=true`） |
+| **チャンネル** | 📢 | 購読中のブロードキャストチャンネル（ギガグループ・制限済み・自分作成を除く） | `channels.leaveChannel` |
+| **グループ** | 👥 | スーパーグループ、ギガグループ、従来の基本グループ（制限済み・自分作成を除く） | `channels.leaveChannel` または `messages.deleteChatUser` |
+| **制限済み** | 🚫 | 制限または BAN されたチャンネル・グループ（自分作成を除く） | `channels.leaveChannel` |
+| **連絡先** | 👤 | 保存済み Telegram 連絡先（自分自身とボットを除く） | `contacts.deleteContacts` + `messages.deleteHistory`（`revoke=true`） |
+
+## 自動安全除外
+
+自分が所有するチャットや連絡先外の個人会話を誤って失わないように、`cleaner.ClassifyDialog` と `cleaner.ClassifyContact` はアイテムが UI に渡される前に以下の除外ルールを適用します。
+
+- **自分が所有するチャンネル・スーパーグループ**: `Creator == true` のチャンネルおよびスーパーグループはすべてスキップされます。
+- **連絡先以外の個人チャット**: ボット以外のユーザーとの直接ダイアログはダイアログ系タブから除外されます。Telegram の連絡先に登録されているユーザーのみが **連絡先** タブに表示されます。
+- **Saved Messages（`Self`）および連絡先内のボット**: **連絡先** タブではスキップされるため、Saved Messages が削除対象として提示されることはありません。
+
+<Aside type="caution" title="ボットと連絡先の削除は双方の履歴を消去します">
+  **ボット** または **連絡先** タブで整理を実行すると、`Revoke: true` および `JustClear: false` で `messages.deleteHistory` が呼び出されます。**連絡先** タブでは、TeleTidy はまず連絡先を削除し、その後に 1 対 1 のチャット履歴を双方から完全に消去します。
+</Aside>
+
+## アイテム表記とタイムスタンプ
+
+各行にはカテゴリアイコン、表示名、および任意の UTC 日付サフィックス（`YYYY-MM-DD`）が表示されます。
+
+- **ボット**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)`（未設定時は `@no_username`）
+- **チャンネル**: `📢 <Title>  (YYYY-MM-DD)`
+- **グループ**: `👥 <Title>  (YYYY-MM-DD)`
+- **制限済み**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **連絡先**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)`（削除済みアカウントは `Deleted Account (<ID>)` と表示）
+
+TeleTidy がタイムスタンプを抽出し並び替える仕組みについては [効率化コントロール](/ja/guides/productivity-controls) を参照してください。

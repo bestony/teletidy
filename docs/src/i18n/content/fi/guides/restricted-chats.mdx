@@ -1,0 +1,46 @@
+---
+title: Rajoitetut keskustelut
+description: Tunnista, suodata ja poistu Telegramin estämistä tai alustarajoittamista kanavista ja ryhmistä.
+sidebar:
+  order: 2
+---
+
+Kanavat ja ryhmät, jotka Telegram on rajoittanut tai estänyt, jäävät usein jumiin keskusteluluetteloosi. TeleTidy eristää ne **Rajoitetut**-välilehteen, jotta voit tarkistaa rajoituksen syyn ja poistua niistä kerralla.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Miten rajoitetut keskustelut tunnistetaan
+
+Keskusteluja ladattaessa TeleTidy tarkistaa jokaisesta muun omistamasta kanavasta ja superryhmästä seuraavat:
+
+- `Channel.Restricted == true`
+- Ei-tyhjät `Channel.RestrictionReasons`-merkinnät (joissa kussakin on `Platform`, `Reason` ja `Text`)
+
+Rajoitetut kohteet luokitellaan **Rajoitetut**-välilehteen (`CategoryRestricted`) ennen normaalia kanava-/ryhmäluokittelua, jotta ne eivät näy kahteen kertaan **Kanava**- tai **Ryhmä**-välilehdillä.
+
+## Alustasuodatinpainikkeet
+
+Kun **Rajoitetut**-välilehti on aktiivinen, välilehtipalkin alle ilmestyy suodatinrivi, jossa on reaaliaikaiset laskurit jokaiselle suodattimelle:
+
+| Suodatinpainike | Osumat |
+| --- | --- |
+| **Kaikki** | Jokainen välilehden rajoitettu kanava tai ryhmä |
+| **Kaikkien alustojen esto** | Kohteet, joiden normalisoituihin rajoitusalueisiin sisältyy `all` (mukaan lukien käyttöehtoestot) |
+| **iOS-rajoitettu** | Kohteet, joiden normalisoituihin rajoitusalueisiin sisältyy `ios` (normalisoitu arvoista `ios` tai `appstore`) |
+
+<Aside type="important" title="Valinta ja suoritus noudattavat aktiivista suodatinta">
+  **Rajoitetut**-välilehdellä **Valitse kaikki**, **Poista valinnat**, valittujen lukumäärät ja **Suorita** koskevat tiukasti vain parhaillaan näkyviä suodatettuja kohteita. Suodatinpainikkeiden vaihtaminen ei aiheuta piilotettujen kohteiden vahingossa poistamista.
+</Aside>
+
+## Aluetunnisteet
+
+Jokainen rajoitettu rivi näyttää hakasulkeissa normalisoidun tunnisteen, jonka muodostaa `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Rajoituksen syy on `terms` tai rajoitusteksti mainitsee `terms of service`.
+- `All-Platform` — Alusta on `all`, tai kanava on merkitty tilaan `Restricted` ilman alustakohtaisia syitä.
+- `iOS` — Alusta on `ios` tai `appstore`.
+- Muut alustatunnisteet (kuten `android`) järjestetään aakkosjärjestykseen ja liitetään tunnisteluettelon loppuun.
+
+## Siivoustoiminto
+
+Siivouksen suorittaminen valituille rajoitetuille keskusteluille kutsuu `channels.leaveChannel`-metodia jokaiselle näkyvälle valitulle kohteelle.

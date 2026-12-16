@@ -1,0 +1,60 @@
+---
+title: Samaradorlik vositalari
+description: "Qo‘shilgan sana bo‘yicha saralang, real vaqtda filtrlang, Shift+Click bilan oraliq tanlang va ommaviy tozalash jarayonini kuzating."
+sidebar:
+  order: 3
+---
+
+TeleTidy desktop darajasidagi ro‘yxat boshqaruv vositalarini taqdim etadi, shunda tanlovlaringizni yo‘qotmasdan yuzlab Telegram dialoglarini tezda saralay olasiz.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Saralash
+
+Uchta rejim o‘rtasida almashish uchun asosiy oynaning yuqorisidagi **Sort** segmentli boshqaruv elementidan foydalaning:
+
+- **Default**: Telegram’ning asl dialog/kontakt tartibini saqlaydi.
+- **Join Date ↑ (Oldest)**: eng eski elementlarni birinchi qo‘yadi.
+- **Join Date ↓ (Newest)**: eng yangi elementlarni birinchi qo‘yadi.
+
+Saralash rejimini almashtirish har bir elementning belgilangan holatini saqlab qoladi. Vaqt belgisi mavjud bo‘lmagan elementlar doimo ro‘yxat oxiriga joylashtiriladi.
+
+### Element turi bo‘yicha vaqt belgisi manbasi
+
+`cleaner.ExtractSortTimestamp` har bir obyekt uchun mavjud eng mos UTC vaqt belgisini tanlaydi:
+
+| Obyekt turi | Vaqt belgisi manbasi |
+| --- | --- |
+| Kanal / Superguruh / Cheklangan | `channel.Date` (Telegram xabar bergan qo‘shilish sanasi) |
+| Eski oddiy guruh (`Chat`) | `chat.Date` (guruh yaratilgan sana) |
+| Bot (`User`) | `dialog.Date` (oxirgi xabar vaqt belgisi) |
+| Kontakt | Agar dialog mavjud bo‘lsa, mos yakkama-yakka dialogning oxirgi xabar vaqt belgisi |
+
+## Real vaqtda nom filtri
+
+Faol yorliqdagi ko‘rinadigan qatorlarni elementning ko‘rsatiladigan nomidagi registrga sezgir bo‘lmagan qism-satr mosligi bo‘yicha toraytirish uchun sarlavhadagi **Filter…** qidiruv maydoniga yozing.
+
+## Shift+Click oraliq tanlash
+
+Tanlash tayanchini belgilash uchun istalgan qator belgilash katagiga bosing, so‘ngra tayanch va maqsad qator orasidagi butun uzluksiz oraliqni maqsad holatiga o‘tkazish uchun shu yorliqdagi boshqa qatorga **Shift+Click** qiling.
+
+- Har bir yorliq o‘zining mustaqil tayanchini saqlaydi.
+- Qulflangan qatorlar (joriy sessiyada allaqachon tozalangan elementlar) avtomatik ravishda o‘tkazib yuboriladi.
+- Saralash rejimini yoki qidiruv so‘rovini o‘zgartirish Shift+Click tayanchlarini qayta tiklaydi, shuning uchun oraliq tanlash har doim ekranda ko‘rinayotgan tartibga mos keladi.
+
+## Chegaralangan amallar va tasdiqlash
+
+Pastki amallar paneli qat’iy ravishda **joriy faol yorliqda** ishlaydi (**Restricted** yorlig‘ida esa joriy faol platforma filtrida):
+
+- **Select All**: joriy ko‘rinishdagi barcha ko‘rinadigan, qulflanmagan elementlarni belgilaydi.
+- **Unselect All**: joriy ko‘rinishdagi barcha ko‘rinadigan, qulflanmagan elementlardan belgini olib tashlaydi.
+- **Execute**: nechta element o‘chirilishi va qaysi amal bajarilishini umumlashtiruvchi tasdiqlash oynasini ochadi.
+
+## Jonli jarayon va yakuniy xulosa
+
+Bajarilish vaqtida:
+
+- Bir vaqtda holat o‘zgarishining oldini olish uchun sarlavha, saralash paneli va filtr panelidagi boshqaruv elementlari qulflanadi.
+- Telegram RPC so‘rovlari tugallangan sari jarayon satri elementma-element yangilanadi.
+- Muvaffaqiyatli tozalangan qatorlar o‘chirilgan deb belgilanadi, shunda **Refresh** bosilgunga qadar ularni tasodifan qayta yuborib bo‘lmaydi.
+- Agar alohida elementda xato yuz bersa, TeleTidy xatoni jurnalga yozadi va qolgan tanlangan elementlarni qayta ishlashda davom etadi, so‘ngra har bir toifa bo‘yicha sonlar va xatolar bilan yakuniy xulosani ko‘rsatadi.

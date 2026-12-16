@@ -1,0 +1,46 @@
+---
+title: Limigitaj babilejoj
+description: "Identigu, filtru kaj forlasu malpermesitajn aŭ platforme limigitajn Telegram-kanalojn kaj grupojn."
+sidebar:
+  order: 2
+---
+
+Kanaloj kaj grupoj kiujn Telegram limigis aŭ malpermesis ofte restas blokitaj en via dialoglisto. TeleTidy izolas ilin en la langeton **Restricted**, por ke vi povu inspekti kial ili estis limigitaj kaj forlasi ilin amase.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Kiel limigitaj babilejoj estas detektataj
+
+Dum ŝargado de dialogoj, TeleTidy kontrolas ĉiun ne-propran kanalon aŭ supergrupon por:
+
+- `Channel.Restricted == true`
+- Ne-malplenaj eniroj en `Channel.RestrictionReasons` (ĉiu enhavanta `Platform`, `Reason` kaj `Text`)
+
+Limigitaj eroj estas klasifikitaj en la langeton **Restricted** (`CategoryRestricted`) antaŭ normala kanala/grupa klasifikado, do ili ne duobliĝas en la langetoj **Channel** aŭ **Group**.
+
+## Platformaj filtrilaj butonoj
+
+Kiam la langeto **Restricted** estas aktiva, filtrilstrio aperas sub la langetobreto kun vivaj nombroj por ĉiu filtrilo:
+
+| Filtrila butono | Kongruas kun |
+| --- | --- |
+| **All** | Ĉiu limigita kanalo aŭ grupo en la langeto |
+| **All-Platform Ban** | Eroj kies normaligitaj limigaj kampoj inkluzivas `all` (inkluzive de malpermesoj pro Uzokondiĉoj) |
+| **iOS Restricted** | Eroj kies normaligitaj limigaj kampoj inkluzivas `ios` (normaligita el `ios` aŭ `appstore`) |
+
+<Aside type="important" title="Elekto kaj plenumo sekvas la aktivan filtrilon">
+  En la langeto **Restricted**, **Select All**, **Unselect All**, elektitaj nombroj kaj **Execute** strikte aplikiĝas al la nun videblaj filtritaj eroj. Ŝanĝi filtrilajn butonojn ne kaŭzas ke kaŝitaj eroj estu forlasitaj neintence.
+</Aside>
+
+## Kampaj etikedoj
+
+Ĉiu limigita vico montras normaligitan etikedon en kvadrataj krampoj, generitan de `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Limiga kialo estas `terms` aŭ la limiga teksto mencias `terms of service`.
+- `All-Platform` — Platformo estas `all`, aŭ la kanalo estas markita kiel `Restricted` sen specifaj platformaj kialoj.
+- `iOS` — Platformo estas `ios` aŭ `appstore`.
+- Aliaj platformaj identigiloj (kiel `android`) estas ordigitaj alfabete kaj aldonitaj al la etikedlisto.
+
+## Puriga ago
+
+Plenumi purigon sur elektitaj limigitaj babilejoj vokas `channels.leaveChannel` por ĉiu videbla elektita ero.

@@ -1,0 +1,60 @@
+---
+title: Produktivitätsfunktionen
+description: Nach Beitrittsdatum sortieren, in Echtzeit filtern, Bereiche per Shift+Klick auswählen und den Fortschritt der Massenbereinigung verfolgen.
+sidebar:
+  order: 3
+---
+
+TeleTidy bietet Desktop-Listenfunktionen, mit denen Sie Hunderte Telegram-Dialoge schnell sichten können, ohne den Überblick über Ihre Auswahl zu verlieren.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sortierung
+
+Nutzen Sie das segmentierte Steuerelement **Sortieren** oben in der Hauptansicht, um zwischen drei Modi zu wechseln:
+
+- **Standard**: Behält die ursprüngliche Dialog-/Kontaktreihenfolge von Telegram bei.
+- **Beitrittsdatum ↑ (Älteste)**: Sortiert die ältesten Einträge zuerst.
+- **Beitrittsdatum ↓ (Neueste)**: Sortiert die neuesten Einträge zuerst.
+
+Beim Wechsel des Sortiermodus bleibt der Auswahlstatus jedes Eintrags erhalten. Einträge ohne verfügbaren Zeitstempel werden immer am Ende der Liste platziert.
+
+### Zeitstempelquelle nach Entitätstyp
+
+`cleaner.ExtractSortTimestamp` wählt den besten verfügbaren UTC-Zeitstempel für jede Entität aus:
+
+| Entitätstyp | Zeitstempelquelle |
+| --- | --- |
+| Kanal / Supergruppe / Eingeschränkt | `channel.Date` (von Telegram gemeldetes Beitrittsdatum) |
+| Ältere Basisgruppe (`Chat`) | `chat.Date` (Erstellungsdatum der Gruppe) |
+| Bot (`User`) | `dialog.Date` (Zeitstempel der letzten Nachricht) |
+| Kontakt | Zeitstempel der letzten Nachricht des passenden 1-zu-1-Dialogs, sofern ein Dialog existiert |
+
+## Echtzeit-Namensfilter
+
+Tippen Sie in das Suchfeld **Filtern…** in der Kopfzeile, um die sichtbaren Zeilen im aktiven Tab per Groß-/Kleinschreibung-unabhängiger Teilstring-Suche nach dem Anzeigenamen einzugrenzen.
+
+## Shift+Klick-Bereichsauswahl
+
+Klicken Sie auf das Kontrollkästchen einer beliebigen Zeile, um den Auswahlanker zu setzen, und führen Sie dann **Shift+Klick** auf eine andere Zeile im selben Tab aus, um den gesamten zusammenhängenden Bereich zwischen Anker und Zielzeile auf den Zielzustand umzuschalten.
+
+- Jeder Tab verwaltet seinen eigenen unabhängigen Anker.
+- Deaktivierte Zeilen (Einträge, die in der aktuellen Sitzung bereits bereinigt wurden) werden automatisch übersprungen.
+- Das Ändern des Sortiermodus oder der Suchanfrage setzt die Shift+Klick-Anker zurück, damit Bereichsauswahlen immer zur sichtbaren Reihenfolge passen.
+
+## Tab-bezogene Aktionen und Bestätigung
+
+Die untere Aktionsleiste wirkt ausschließlich auf den **aktuell aktiven Tab** (und im Tab **Eingeschränkt** auf den aktuell aktiven Plattformfilter):
+
+- **Alle auswählen**: Markiert alle sichtbaren, nicht deaktivierten Einträge in der aktuellen Ansicht.
+- **Auswahl aufheben**: Hebt die Auswahl aller sichtbaren, nicht deaktivierten Einträge in der aktuellen Ansicht auf.
+- **Ausführen**: Öffnet einen Bestätigungsdialog, der zusammenfasst, wie viele Einträge entfernt werden und welche Aktion ausgeführt wird.
+
+## Live-Fortschritt und Abschlusszusammenfassung
+
+Während der Ausführung:
+
+- Steuerelemente in der Kopfzeile, Sortierleiste und Filterleiste werden gesperrt, um gleichzeitige Zustandsänderungen zu verhindern.
+- Eine Fortschrittsleiste aktualisiert sich Eintrag für Eintrag, sobald Telegram-RPCs abgeschlossen sind.
+- Erfolgreich bereinigte Zeilen werden als deaktiviert markiert, damit sie nicht versehentlich erneut übermittelt werden können, bevor Sie auf **Aktualisieren** klicken.
+- Schlägt ein einzelner Eintrag fehl, protokolliert TeleTidy den Fehler, verarbeitet die übrigen ausgewählten Einträge weiter und zeigt anschließend eine Abschlusszusammenfassung mit Zählern für jede Kategorie sowie eventuellen Fehlern an.

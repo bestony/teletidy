@@ -1,0 +1,60 @@
+---
+title: Kontrollet e Produktivitetit
+description: Renditni sipas datës së anëtarësimit, filtroni në kohë reale, zgjidhni diapazone me Shift+Click dhe monitoroni progresin e pastrimit masiv.
+sidebar:
+  order: 3
+---
+
+TeleTidy ofron kontrolle listash të nivelit desktop në mënyrë që të menaxhoni shpejt qindra dialogë të Telegram pa humbur gjurmën e zgjedhjeve.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Renditja
+
+Përdorni kontrollin e segmentuar **Rendit** në krye të pamjes kryesore për të kaluar ndërmjet tre mënyrave:
+
+- **Parazgjedhur**: Ruan rendin origjinal të dialogëve/kontakteve nga Telegram.
+- **Data e anëtarësimit ↑ (Më të vjetrat)**: Rendit fillimisht elementet më të vjetra.
+- **Data e anëtarësimit ↓ (Më të rejat)**: Rendit fillimisht elementet më të reja.
+
+Ndërrimi i mënyrave të renditjes ruan gjendjen e zgjedhur të secilit element. Elementet që nuk kanë vulë kohore të disponueshme vendosen gjithmonë në fund të listës.
+
+### Burimi i vulës kohore sipas llojit të elementit
+
+`cleaner.ExtractSortTimestamp` zgjedh vulën kohore më të mirë UTC të disponueshme për secilin entitet:
+
+| Lloji i entitetit | Burimi i vulës kohore |
+| --- | --- |
+| Kanal / Supergrup / Të kufizuara | `channel.Date` (data e anëtarësimit e raportuar nga Telegram) |
+| Grup bazë i vjetër (`Chat`) | `chat.Date` (data e krijimit të grupit) |
+| Bot (`User`) | `dialog.Date` (vula kohore e mesazhit të fundit) |
+| Kontakt | Vula kohore e mesazhit të fundit të dialogut 1-me-1 përkatës, nëse ekziston një dialog |
+
+## Filtri i emrit në kohë reale
+
+Shkruani në kutinë e kërkimit **Filtro…** në kokë për të ngushtuar rreshtat e dukshëm në skedën aktive sipas përputhjes së nënvargut pa ndjeshmëri ndaj shkronjave të mëdha/vogla ndaj emrit të shfaqur të elementit.
+
+## Zgjedhja e diapazonit me Shift+Click
+
+Klikoni kutinë e zgjedhjes së çdo rreshti për të vendosur spirancën e zgjedhjes, pastaj bëni **Shift+Click** në një rresht tjetër në të njëjtën skedë për të ndryshuar të gjithë diapazonin e vazhdueshëm ndërmjet spirancës dhe rreshtit të synuar në mënyrë që të përputhet me gjendjen e synuar.
+
+- Secila skedë mban spirancën e saj të pavarur.
+- Rreshtat e çaktivizuar (elementet e pastruara tashmë gjatë sesionit aktual) anashkalohen automatikisht.
+- Ndryshimi i mënyrës së renditjes ose i tekstit të kërkimit rivendos spirancat Shift+Click në mënyrë që zgjedhjet e diapazonit të përputhen gjithmonë me atë që shihni.
+
+## Veprimet e izoluara dhe konfirmimi
+
+Shiriti i poshtëm i veprimeve funksionon rreptësisht në **skedën aktualisht aktive** (dhe, në skedën **Të kufizuara**, në filtrin aktualisht aktiv të platformës):
+
+- **Zgjidh të gjitha**: Zgjedh të gjitha elementet e dukshme, të paçaktivizuara në pamjen aktuale.
+- **Çzgjidh të gjitha**: Çzgjedh të gjitha elementet e dukshme, të paçaktivizuara në pamjen aktuale.
+- **Ekzekuto**: Hap një dialog konfirmimi që përmbledh sa elemente do të hiqen dhe çfarë veprimi do të ndërmerret.
+
+## Progresi në kohë reale dhe përmbledhja e përfundimit
+
+Gjatë ekzekutimit:
+
+- Kontrollet në kokë, shiritin e renditjes dhe shiritin e filtrit bllokohen për të parandaluar ndryshime të njëkohshme të gjendjes.
+- Një shirit progresi përditësohet element pas elementi ndërsa RPC-të e Telegram përfundojnë.
+- Rreshtat e pastruar me sukses shënohen si të çaktivizuar në mënyrë që të mos ridërgohen aksidentalisht përpara se të klikoni **Rifresko**.
+- Nëse një element individual dështon, TeleTidy regjistron gabimin dhe vazhdon përpunimin e elementeve të mbetura të zgjedhura, pastaj shfaq një përmbledhje të përfundimit me numrat për secilën kategori dhe çdo dështim.

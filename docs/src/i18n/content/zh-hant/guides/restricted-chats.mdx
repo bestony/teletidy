@@ -1,0 +1,46 @@
+---
+title: 受限聊天室
+description: 識別、篩選並退出遭封禁或受平台限制的 Telegram 頻道與群組。
+sidebar:
+  order: 2
+---
+
+遭 Telegram 限制或封禁的頻道與群組常會滯留在您的對話清單中。TeleTidy 會將它們隔離至 **Restricted（受限）**分頁，讓您可以檢視受限原因並批次退出。
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## 受限聊天室的偵測方式
+
+在載入對話期間，TeleTidy 會針對每個非您擁有的頻道或超級群組檢查以下條件：
+
+- `Channel.Restricted == true`
+- 非空的 `Channel.RestrictionReasons` 項目（每筆包含 `Platform`、`Reason` 與 `Text`）
+
+受限項目會在一般頻道/群組分類之前被歸類至 **Restricted** 分頁（`CategoryRestricted`），因此不會重複出現在 **Channel** 或 **Group** 分頁中。
+
+## 平台篩選標籤
+
+當 **Restricted** 分頁處於啟用狀態時，分頁列下方會顯示篩選列與各篩選條件的即時項目計數：
+
+| 篩選標籤 | 符合條件 |
+| --- | --- |
+| **All（全部）** | 分頁中所有受限的頻道或群組 |
+| **All-Platform Ban（全平台封禁）** | 標準化限制範圍包含 `all` 的項目（包含違反服務條款的封禁） |
+| **iOS Restricted（iOS 受限）** | 標準化限制範圍包含 `ios` 的項目（由 `ios` 或 `appstore` 標準化而來） |
+
+<Aside type="important" title="選取與執行嚴格跟隨目前篩選條件">
+  在 **Restricted** 分頁中，**全選（Select All）**、**取消全選（Unselect All）**、已選取計數與**執行（Execute）**皆嚴格套用於目前可見的已篩選項目。切換篩選標籤不會導致隱藏項目被意外退出。
+</Aside>
+
+## 範圍標籤
+
+每個受限列都會在方括號中顯示由 `cleaner.ExtractRestrictionInfo` 產生的標準化標籤：
+
+- `All-Platform · ToS` — 限制原因為 `terms` 或限制說明文字提及 `terms of service`。
+- `All-Platform` — 平台為 `all`，或頻道標記為 `Restricted` 但未附帶特定平台原因。
+- `iOS` — 平台為 `ios` 或 `appstore`。
+- 其他平台識別碼（例如 `android`）會依字母順序排序並附加至標籤清單中。
+
+## 清理操作
+
+對已選取的受限聊天室執行清理時，會針對每個可見的已選取項目呼叫 `channels.leaveChannel`。

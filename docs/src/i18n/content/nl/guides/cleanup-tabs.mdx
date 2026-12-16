@@ -1,0 +1,44 @@
+---
+title: Opruimtabbladen
+description: "Overzicht van de vijf opruimtabbladen van TeleTidy, automatische veiligheidsuitsluitingen en de exacte Telegram-acties per tabblad."
+sidebar:
+  order: 1
+---
+
+TeleTidy verdeelt je Telegram-dialogen en contacten in vijf vaste tabbladen. Elk tabblad toont het actuele aantal items en heeft een eigen, afgebakende selectie- en uitvoeringsworkflow.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Overzicht van tabbladen
+
+| Tabblad | Icoon | Inbegrepen items | Telegram-actie bij Uitvoeren |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Botgesprekken (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Geabonneerde uitzendkanalen (geen gigagroep, niet beperkt, niet door jou aangemaakt) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergroepen, gigagroepen en oude basisgroepen (niet beperkt, niet door jou aangemaakt) | `channels.leaveChannel` of `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Beperkte of geblokkeerde kanalen en groepen (niet door jou aangemaakt) | `channels.leaveChannel` |
+| **Contact** | 👤 | Opgeslagen Telegram-contacten (exclusief jezelf en bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatische veiligheidsuitsluitingen
+
+Om te voorkomen dat je per ongeluk eigen chats of persoonlijke gesprekken buiten je contactenlijst verliest, passen `cleaner.ClassifyDialog` en `cleaner.ClassifyContact` deze uitsluitingen toe voordat items de UI bereiken:
+
+- **Eigen kanalen en supergroepen**: Elk kanaal en elke supergroep waarbij `Creator == true` wordt overgeslagen.
+- **Privéchats met niet-contacten**: Directe dialogen met niet-botgebruikers worden uitgesloten van dialoogtabbladen. Alleen gebruikers in je Telegram-contactenlijst verschijnen onder het tabblad **Contact**.
+- **Opgeslagen berichten (`Self`) en bots in Contacten**: Overgeslagen op het tabblad **Contact** zodat Opgeslagen berichten nooit ter verwijdering wordt aangeboden.
+
+<Aside type="caution" title="Verwijderen van bots en contacten wist geschiedenis aan beide kanten">
+  Het uitvoeren van opruiming op het tabblad **Bot** of **Contact** roept `messages.deleteHistory` aan met `Revoke: true` en `JustClear: false`. Op het tabblad **Contact** verwijdert TeleTidy eerst het contact en wist daarna de 1-op-1-chatgeschiedenis aan beide kanten.
+</Aside>
+
+## Naamgeving en tijdstempels van items
+
+Elke rij bevat een categorie-icoon, weergavenaam en een optioneel UTC-datumsuffix (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (valt terug op `@no_username` indien niet ingesteld)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (verwijderde accounts worden weergegeven als `Deleted Account (<ID>)`)
+
+Zie [Productiviteitsfuncties](/nl/guides/productivity-controls) voor hoe TeleTidy tijdstempels extraheert en items sorteert.

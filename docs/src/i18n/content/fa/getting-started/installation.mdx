@@ -1,0 +1,72 @@
+---
+title: "نصب و شروع سریع"
+description: "پیش‌نیازها را نصب کنید، TeleTidy را از کد منبع اجرا کنید یا بسته برنامه دسکتاپ بومی را با MyGo بسازید."
+sidebar:
+  order: 1
+---
+
+TeleTidy به‌طور کامل در Go با استفاده از `github.com/egoist/mygo/ui` و `github.com/gotd/td` ساخته شده است. می‌توانید آن را مستقیماً با `go run` اجرا کنید یا با MyGo CLI به‌عنوان یک برنامه دسکتاپ بومی بسته‌بندی نمایید.
+
+## استفاده پیشرفته
+
+### پیش‌نیازها
+
+- **Go 1.27+** (مطابق با `go.mod`)
+- **اطلاعات احراز هویت Telegram API** (`API_ID` و `API_HASH`) از [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (اختیاری، برای `mygo dev`، `mygo build` و `mygo vet` لازم است)
+
+### اجرا از کد منبع
+
+<Steps>
+  <Step title="مخزن را کلون کنید و وارد پوشه شوید">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="اختیاری: ایجاد فایل .env">
+    اگر می‌خواهید TeleTidy هنگام شروع کار اطلاعات احراز هویت شما را به‌طور خودکار پر کند، `.env.example` را در `.env` کپی کنید:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="اجرای برنامه">
+    اجرای مستقیم با Go:
+
+    ```bash
+    go run .
+    ```
+
+    یا اجرا با ابزار توسعه MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### ساخت بسته برنامه دسکتاپ
+
+برای بسته‌بندی TeleTidy به‌عنوان یک برنامه دسکتاپ مستقل با استفاده از تنظیمات `mygo.json`:
+
+```bash
+mygo build
+```
+
+خروجی ساخت همراه با آیکون تعبیه‌شده برنامه (`resources/icon.png`) و شناسه برنامه `com.teletidy.app` در پوشه `build/` نوشته می‌شود.
+
+### بررسی صحت ساخت
+
+پیش از بسته‌بندی یا ثبت تغییرات، بررسی‌کننده ایستای رابط کاربری و آزمون‌های واحد Go را اجرا کنید:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

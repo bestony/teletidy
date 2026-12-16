@@ -1,0 +1,44 @@
+---
+title: ផ្ទាំងសម្អាត
+description: ទិដ្ឋភាពទូទៅនៃផ្ទាំងសម្អាតទាំងប្រាំរបស់ TeleTidy ការដកចេញដើម្បីសុវត្ថិភាពដោយស្វ័យប្រវត្តិ និងសកម្មភាព Telegram ពិតប្រាកដដែលផ្ទាំងនីមួយៗអនុវត្ត។
+sidebar:
+  order: 1
+---
+
+TeleTidy ចាត់ថ្នាក់ការជជែក និងទំនាក់ទំនង Telegram របស់អ្នកជាផ្ទាំងថេរចំនួនប្រាំ។ ផ្ទាំងនីមួយៗបង្ហាញចំនួនធាតុផ្ទាល់ និងដំណើរការលំហូរការងារជ្រើសរើស និងអនុវត្តដោយឡែករបស់វា។
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## ទិដ្ឋភាពទូទៅនៃផ្ទាំង
+
+| ផ្ទាំង | រូបតំណាង | ធាតុដែលរួមបញ្ចូល | សកម្មភាព Telegram ពេលអនុវត្ត |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | ការសន្ទនា Bot (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Broadcast channel ដែលបានតាមដាន (មិនមែន gigagroup មិនត្រូវបានរឹតត្បិត មិនមែនបង្កើតដោយអ្នក) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergroup, gigagroup និងក្រុមមូលដ្ឋានចាស់ៗ (មិនត្រូវបានរឹតត្បិត មិនមែនបង្កើតដោយអ្នក) | `channels.leaveChannel` ឬ `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Channel និងក្រុមដែលត្រូវបានរឹតត្បិត ឬហាមឃាត់ (មិនមែនបង្កើតដោយអ្នក) | `channels.leaveChannel` |
+| **Contact** | 👤 | ទំនាក់ទំនង Telegram ដែលបានរក្សាទុក (មិនរាប់បញ្ចូលខ្លួនឯង និង bot) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## ការដកចេញដើម្បីសុវត្ថិភាពដោយស្វ័យប្រវត្តិ
+
+ដើម្បីការពារការបាត់បង់ដោយចៃដន្យនូវការជជែកដែលអ្នកជាម្ចាស់ ឬការសន្ទនាផ្ទាល់ខ្លួនក្រៅបញ្ជីទំនាក់ទំនងរបស់អ្នក `cleaner.ClassifyDialog` និង `cleaner.ClassifyContact` អនុវត្តការដកចេញទាំងនេះមុនពេលធាតុបង្ហាញដល់ UI៖
+
+- **Channel និង supergroup ដែលអ្នកជាម្ចាស់**៖ រាល់ channel ឬ supergroup ដែល `Creator == true` ត្រូវបានរំលង។
+- **ការជជែកឯកជនជាមួយអ្នកមិនមែនទំនាក់ទំនង**៖ ការជជែកផ្ទាល់ជាមួយអ្នកប្រើប្រាស់មិនមែន bot ត្រូវបានដកចេញពីផ្ទាំងការជជែក។ មានតែអ្នកប្រើប្រាស់ក្នុងបញ្ជីទំនាក់ទំនង Telegram របស់អ្នកប៉ុណ្ណោះដែលបង្ហាញនៅក្រោមផ្ទាំង **Contact**។
+- **Saved Messages (`Self`) និង bot ក្នុងទំនាក់ទំនង**៖ ត្រូវបានរំលងនៅក្នុងផ្ទាំង **Contact** ដើម្បីកុំឱ្យ Saved Messages ត្រូវបានស្នើឱ្យលុបឡើយ។
+
+<Aside type="caution" title="ការលុប Bot និង Contact លុបប្រវត្តិទាំងសងខាង">
+  ការអនុវត្តការសម្អាតនៅក្នុងផ្ទាំង **Bot** ឬ **Contact** នឹងហៅ `messages.deleteHistory` ជាមួយ `Revoke: true` និង `JustClear: false`។ នៅក្នុងផ្ទាំង **Contact** TeleTidy លុបទំនាក់ទំនងជាមុន រួចលុបប្រវត្តិជជែក 1-ទល់-1 ទាំងសងខាង។
+</Aside>
+
+## ការដាក់ឈ្មោះធាតុ និងត្រាពេលវេលា
+
+ជួរនីមួយៗរួមមានរូបតំណាងប្រភេទ ឈ្មោះបង្ហាញ និងបច្ច័យកាលបរិច្ឆេទ UTC ជាជម្រើស (`YYYY-MM-DD`)៖
+
+- **Bot**៖ `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (ប្រើ `@no_username` ពេលគ្មានឈ្មោះអ្នកប្រើប្រាស់)
+- **Channel**៖ `📢 <Title>  (YYYY-MM-DD)`
+- **Group**៖ `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**៖ `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**៖ `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (គណនីដែលបានលុបបង្ហាញជា `Deleted Account (<ID>)`)
+
+សូមមើល [ឧបករណ៍បង្កើនផលិតភាព](/km/guides/productivity-controls) សម្រាប់របៀបដែល TeleTidy ស្រង់ត្រាពេលវេលា និងតម្រៀបធាតុ។

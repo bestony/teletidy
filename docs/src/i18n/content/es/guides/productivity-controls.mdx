@@ -1,0 +1,60 @@
+---
+title: Controles de productividad
+description: Ordena por fecha de ingreso, filtra en tiempo real, selecciona rangos con Shift+Clic y supervisa el progreso de la limpieza en lote.
+sidebar:
+  order: 3
+---
+
+TeleTidy ofrece controles de lista de nivel de escritorio para que puedas clasificar cientos de diálogos de Telegram rápidamente sin perder el control de tus selecciones.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Ordenación
+
+Usa el control segmentado **Orden** en la parte superior de la vista principal para cambiar entre tres modos:
+
+- **Predeterminado**: Conserva el orden original de diálogos y contactos de Telegram.
+- **Fecha de ingreso ↑ (Más antiguos)**: Ordena primero los elementos más antiguos.
+- **Fecha de ingreso ↓ (Más recientes)**: Ordena primero los elementos más recientes.
+
+Al cambiar el modo de ordenación se conserva el estado marcado de cada elemento. Los elementos sin marca de tiempo disponible siempre se colocan al final de la lista.
+
+### Origen de la marca de tiempo por tipo de elemento
+
+`cleaner.ExtractSortTimestamp` selecciona la mejor marca de tiempo UTC disponible para cada entidad:
+
+| Tipo de entidad | Origen de la marca de tiempo |
+| --- | --- |
+| Canal / Supergrupo / Restringido | `channel.Date` (fecha de ingreso informada por Telegram) |
+| Grupo básico heredado (`Chat`) | `chat.Date` (fecha de creación del grupo) |
+| Bot (`User`) | `dialog.Date` (marca de tiempo del último mensaje) |
+| Contacto | Marca de tiempo del último mensaje del diálogo 1 a 1 correspondiente, si existe un diálogo |
+
+## Filtro por nombre en tiempo real
+
+Escribe en el cuadro de búsqueda **Filtrar…** en la cabecera para acotar las filas visibles de la pestaña activa mediante coincidencia de subcadena sin distinción entre mayúsculas y minúsculas sobre el nombre mostrado del elemento.
+
+## Selección de rango con Shift+Clic
+
+Haz clic en la casilla de cualquier fila para fijar el ancla de selección y luego haz **Shift+Clic** en otra fila de la misma pestaña para alternar todo el rango contiguo entre el ancla y la fila destino para que coincida con el estado destino.
+
+- Cada pestaña mantiene su propia ancla independiente.
+- Las filas deshabilitadas (elementos ya limpiados durante la sesión actual) se omiten automáticamente.
+- Cambiar el modo de ordenación o la consulta de búsqueda restablece las anclas de Shift+Clic para que las selecciones por rango siempre coincidan con lo que ves.
+
+## Acciones acotadas y confirmación
+
+La barra de acciones inferior opera estrictamente sobre la **pestaña activa actual** (y, en la pestaña **Restringido**, sobre el filtro de plataforma activo actual):
+
+- **Seleccionar todo**: Marca todos los elementos visibles y no deshabilitados de la vista actual.
+- **Deseleccionar todo**: Desmarca todos los elementos visibles y no deshabilitados de la vista actual.
+- **Ejecutar**: Abre un diálogo de confirmación que resume cuántos elementos se eliminarán y qué acción se ejecutará.
+
+## Progreso en vivo y resumen final
+
+Durante la ejecución:
+
+- Los controles de la cabecera, la barra de ordenación y la barra de filtros se bloquean para evitar mutaciones de estado concurrentes.
+- Una barra de progreso se actualiza elemento por elemento a medida que se completan las RPC de Telegram.
+- Las filas limpiadas correctamente se marcan como deshabilitadas para que no puedan reenviarse por accidente antes de hacer clic en **Actualizar**.
+- Si falla un elemento individual, TeleTidy registra el error y continúa procesando los elementos seleccionados restantes, mostrando luego un resumen final con los recuentos por categoría y los posibles fallos.

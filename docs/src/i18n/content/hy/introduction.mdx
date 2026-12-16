@@ -1,0 +1,48 @@
+---
+title: Ներածություն
+description: Կարգի բերեք Telegram-ը վայրկյանների, ոչ թե ժամերի ընթացքում։ Մաքուր Go դեսկթոփ հավելված Telegram բոտերի, ալիքների, խմբերի, սահմանափակված չաթերի և կոնտակտների զանգվածային մաքրման համար։
+sidebar:
+  order: 0
+---
+
+**TeleTidy**-ն մաքուր Go դեսկթոփ հավելված է, որը զանգվածաբար մաքրում է Telegram բոտերը, ալիքները, խմբերը, սահմանափակված չաթերը և կոնտակտները։ Այն օգտագործում է [MyGo](https://mygo.run/)՝ բնիկ դեսկթոփ UI-ի համար, և [gotd/td](https://github.com/gotd/td)՝ ուղիղ MTProto հաղորդակցության համար՝ առանց վեբ ինտերֆեյսի կամ բրաուզերի runtime-ի անհրաժեշտության։
+
+<Aside type="note" title="Անվտանգ լռելյայն կարգավորումներ՝ ըստ նախագծման">
+  TeleTidy-ն ավտոմատ կերպով բացառում է ձեր ստեղծած ալիքներն ու սուպերխմբերը, ինչպես նաև անձնական չաթերը այն օգտատերերի հետ, ովքեր ձեր կոնտակտների ցանկում չեն։ Յուրաքանչյուր մաքրման գործարկում պահանջում է հաստատում՝ նախքան Telegram-ին հարցումներ ուղարկելը։
+</Aside>
+
+## Ինչ կարող եք անել
+
+<CardGrid>
+  <Card title="Հինգ մաքրման ներդիր" href="/hy/guides/cleanup-tabs">
+    Կառավարեք Բոտերը, Ալիքները, Խմբերը, Սահմանափակված չաթերը և Կոնտակտները առանձին ներդիրներում՝ իրական ժամանակի քանակներով։
+  </Card>
+  <Card title="Սահմանափակված չաթերի զտիչներ" href="/hy/guides/restricted-chats">
+    Զտեք արգելափակված կամ սահմանափակված ալիքներն ու խմբերը ըստ Բոլորը, Արգելափակված բոլոր հարթակներում կամ Սահմանափակված iOS-ում՝ նախքան դրանք լքելը։
+  </Card>
+  <Card title="Արագ զանգվածային ընտրություն" href="/hy/guides/productivity-controls">
+    Տեսակավորեք միանալու ամսաթվով, զտեք անունով իրական ժամանակում և օգտագործեք Shift+Click միջակայքի ընտրությունը երկար ցանկերում։
+  </Card>
+  <Card title="Ուղիղ MTProto հաճախորդ">
+    Միացեք անմիջապես Telegram-ին՝ `FLOOD_WAIT`-ի ավտոմատ մշակմամբ և ժամանակավոր RPC կրկնափորձերով։
+  </Card>
+</CardGrid>
+
+## Արագ մեկնարկ
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/hy/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Հաջորդ քայլերը
+
+- Հետևեք [Տեղադրում և Արագ մեկնարկ](/hy/getting-started/installation) ուղեցույցին՝ դեսկթոփ փաթեթը գործարկելու կամ կառուցելու համար։
+- Կարդացեք [Մաքրման ներդիրներ](/hy/guides/cleanup-tabs) բաժինը՝ տեսնելու յուրաքանչյուր ներդիրի կատարած ճշգրիտ Telegram գործողությունը։

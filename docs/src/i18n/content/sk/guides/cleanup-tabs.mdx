@@ -1,0 +1,44 @@
+---
+title: Karty čistenia
+description: Prehľad piatich kariet čistenia v TeleTidy, automatických bezpečnostných vylúčení a presných akcií Telegramu, ktoré každá karta vykonáva.
+sidebar:
+  order: 1
+---
+
+TeleTidy rozdeľuje vaše dialógy a kontakty z Telegramu do piatich pevných kariet. Každá karta zobrazuje aktuálny počet položiek a spúšťa vlastný nezávislý pracovný postup výberu a vykonávania.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Prehľad kariet
+
+| Karta | Ikona | Zahrnuté položky | Akcia Telegramu pri vykonaní |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Konverzácie s botmi (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanál** | 📢 | Odoberané vysielacie kanály (nie gigaskupiny, nie obmedzené, nevytvorené vami) | `channels.leaveChannel` |
+| **Skupina** | 👥 | Superskupiny, gigaskupiny a staršie základné skupiny (nie obmedzené, nevytvorené vami) | `channels.leaveChannel` alebo `messages.deleteChatUser` |
+| **Obmedzené** | 🚫 | Obmedzené alebo zakázané kanály a skupiny (nevytvorené vami) | `channels.leaveChannel` |
+| **Kontakt** | 👤 | Uložené kontakty Telegramu (okrem seba samého a botov) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatické bezpečnostné vylúčenia
+
+Aby sa zabránilo náhodnej strate četov, ktoré vlastníte, alebo osobných konverzácií mimo vášho zoznamu kontaktov, `cleaner.ClassifyDialog` a `cleaner.ClassifyContact` uplatňujú tieto vylúčenia ešte predtým, než sa položky dostanú do UI:
+
+- **Vami vlastnené kanály a superskupiny**: Každý kanál alebo superskupina s `Creator == true` sa preskočí.
+- **Súkromné čety mimo kontaktov**: Priame dialógy s používateľmi, ktorí nie sú botmi, sú vylúčené z kariet dialógov. Na karte **Kontakt** sa zobrazujú iba používatelia z vášho zoznamu kontaktov Telegramu.
+- **Uložené správy (`Self`) a boty v kontaktoch**: Na karte **Kontakt** sú preskočené, aby sa Uložené správy nikdy neponúkli na odstránenie.
+
+<Aside type="caution" title="Odstránenie botov a kontaktov vymaže históriu na oboch stranách">
+  Spustenie čistenia na karte **Bot** alebo **Kontakt** volá `messages.deleteHistory` s `Revoke: true` a `JustClear: false`. Na karte **Kontakt** TeleTidy najprv odstráni kontakt a potom vymaže históriu četu 1-na-1 na oboch stranách.
+</Aside>
+
+## Pomenovanie položiek a časové značky
+
+Každý riadok obsahuje ikonu kategórie, zobrazovaný názov a voliteľnú príponu dátumu v UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (ak nie je nastavené používateľské meno, použije sa `@no_username`)
+- **Kanál**: `📢 <Title>  (YYYY-MM-DD)`
+- **Skupina**: `👥 <Title>  (YYYY-MM-DD)`
+- **Obmedzené**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Kontakt**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (odstránené účty sa zobrazujú ako `Deleted Account (<ID>)`)
+
+Pozrite si [Nástroje produktivity](/sk/guides/productivity-controls), kde sa dozviete, ako TeleTidy získava časové značky a zoraďuje položky.

@@ -1,0 +1,72 @@
+---
+title: Instalación e inicio rápido
+description: Instala os requisitos previos, executa TeleTidy desde o código fonte ou compila un paquete nativo de aplicación de escritorio con MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy está construído integramente en Go empregando `github.com/egoist/mygo/ui` e `github.com/gotd/td`. Podes executalo directamente con `go run` ou empaquetalo como aplicación de escritorio nativa coa CLI de MyGo.
+
+## Uso avanzado
+
+### Requisitos previos
+
+- **Go 1.27+** (coincidindo con `go.mod`)
+- **Credenciais da API de Telegram** (`API_ID` e `API_HASH`) obtidas en [my.telegram.org](https://my.telegram.org)
+- **CLI de MyGo** (opcional, necesaria para `mygo dev`, `mygo build` e `mygo vet`)
+
+### Executar desde o código fonte
+
+<Steps>
+  <Step title="Clonar o repositorio e entrar no directorio">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opcional: crear un ficheiro .env">
+    Copia `.env.example` a `.env` se queres que TeleTidy cubra previamente as túas credenciais ao iniciar:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Iniciar a aplicación">
+    Executa directamente con Go:
+
+    ```bash
+    go run .
+    ```
+
+    Ou executa coa ferramenta de desenvolvemento de MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Compilar un paquete de aplicación de escritorio
+
+Para empaquetar TeleTidy como aplicación de escritorio independente empregando a configuración de `mygo.json`:
+
+```bash
+mygo build
+```
+
+A saída da compilación escríbese no directorio `build/` coa icona integrada (`resources/icon.png`) e o identificador de aplicación `com.teletidy.app`.
+
+### Verificar a compilación
+
+Antes de empaquetar ou facer commit de cambios, executa o comprobador estático da interface e as probas unitarias de Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

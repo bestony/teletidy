@@ -1,0 +1,60 @@
+---
+title: Productiviteitsfuncties
+description: "Sorteer op aanmelddatum, filter realtime, selecteer reeksen met Shift+Click en volg de voortgang van bulkopruimingen."
+sidebar:
+  order: 3
+---
+
+TeleTidy biedt desktopwaardige lijstbediening zodat je snel honderden Telegram-dialogen kunt beoordelen zonder het overzicht over je selecties te verliezen.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sorteren
+
+Gebruik de gesegmenteerde **Sort**-knop bovenaan de hoofdweergave om te wisselen tussen drie modi:
+
+- **Default**: Behoudt de oorspronkelijke dialoog-/contactvolgorde van Telegram.
+- **Join Date ↑ (Oldest)**: Sorteert oudste items eerst.
+- **Join Date ↓ (Newest)**: Sorteert nieuwste items eerst.
+
+Bij het wisselen van sorteermodus blijft de aangevinkte status van elk item behouden. Items zonder beschikbare tijdstempel worden altijd onderaan de lijst geplaatst.
+
+### Tijdstempelbron per itemtype
+
+`cleaner.ExtractSortTimestamp` kiest de best beschikbare UTC-tijdstempel voor elke entiteit:
+
+| Entiteittype | Tijdstempelbron |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (aanmelddatum zoals gerapporteerd door Telegram) |
+| Oude basisgroep (`Chat`) | `chat.Date` (aanmaakdatum van de groep) |
+| Bot (`User`) | `dialog.Date` (tijdstempel van laatste bericht) |
+| Contact | Tijdstempel van laatste bericht uit de bijbehorende 1-op-1-dialoog, indien aanwezig |
+
+## Realtime naamfilter
+
+Typ in het zoekveld **Filter…** in de koptekst om de zichtbare rijen in het actieve tabblad te verfijnen via een hoofdletterongevoelige substring-match op de weergavenaam van het item.
+
+## Reeksselectie met Shift+Click
+
+Klik op het selectievakje van een rij om het selectieanker in te stellen en gebruik daarna **Shift+Click** op een andere rij in hetzelfde tabblad om de hele aaneengesloten reeks tussen het anker en de doelrij om te schakelen naar de status van de doelrij.
+
+- Elk tabblad houdt een eigen onafhankelijk anker bij.
+- Uitgeschakelde rijen (items die tijdens de huidige sessie al zijn opgeruimd) worden automatisch overgeslagen.
+- Het wijzigen van de sorteermodus of zoekopdracht reset de Shift+Click-ankers, zodat reeksselecties altijd overeenkomen met wat je ziet.
+
+## Afgebakende acties en bevestiging
+
+De onderste actiebalk werkt strikt op het **momenteel actieve tabblad** (en op het tabblad **Restricted** op het momenteel actieve platformfilter):
+
+- **Select All**: Vinkt alle zichtbare, niet-uitgeschakelde items in de huidige weergave aan.
+- **Unselect All**: Vinkt alle zichtbare, niet-uitgeschakelde items in de huidige weergave uit.
+- **Execute**: Opent een bevestigingsvenster met een overzicht van hoeveel items worden verwijderd en welke actie wordt uitgevoerd.
+
+## Live voortgang en voltooiingsoverzicht
+
+Tijdens de uitvoering:
+
+- Bedieningselementen in de koptekst, sorteerbalk en filterbalk worden vergrendeld om gelijktijdige statuswijzigingen te voorkomen.
+- Een voortgangsbalk wordt item voor item bijgewerkt naarmate Telegram-RPC's worden voltooid.
+- Succesvol opgeruimde rijen worden uitgeschakeld zodat ze niet per ongeluk opnieuw kunnen worden verstuurd voordat je op **Refresh** klikt.
+- Als een afzonderlijk item mislukt, logt TeleTidy de fout, gaat verder met de overige geselecteerde items en toont daarna een voltooiingsoverzicht met aantallen per categorie en eventuele fouten.

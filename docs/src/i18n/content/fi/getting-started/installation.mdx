@@ -1,0 +1,72 @@
+---
+title: Asennus ja pika-aloitus
+description: Asenna esivaatimukset, suorita TeleTidy lähdekoodista tai rakenna natiivi työpöytäsovelluspaketti MyGo:lla.
+sidebar:
+  order: 1
+---
+
+TeleTidy on rakennettu kokonaan Go-kielellä käyttäen paketteja `github.com/egoist/mygo/ui` ja `github.com/gotd/td`. Voit suorittaa sen suoraan `go run` -komennolla tai paketoida sen natiiviksi työpöytäsovellukseksi MyGo CLI:llä.
+
+## Edistynyt käyttö
+
+### Esivaatimukset
+
+- **Go 1.27+** (vastaten tiedostoa `go.mod`)
+- **Telegram API -tunnukset** (`API_ID` ja `API_HASH`) osoitteesta [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (valinnainen, tarvitaan komennoille `mygo dev`, `mygo build` ja `mygo vet`)
+
+### Suorita lähdekoodista
+
+<Steps>
+  <Step title="Kloonaa arkisto ja siirry hakemistoon">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Valinnainen: luo .env-tiedosto">
+    Kopioi `.env.example` tiedostoksi `.env`, jos haluat TeleTidyn esitäyttävän tunnuksesi käynnistyksessä:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Käynnistä sovellus">
+    Suorita suoraan Go:lla:
+
+    ```bash
+    go run .
+    ```
+
+    Tai suorita MyGo-kehitystyökalulla:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Rakenna työpöytäsovelluspaketti
+
+Paketoit TeleTidyn itsenäiseksi työpöytäsovellukseksi `mygo.json`-tiedoston asetuksilla komennolla:
+
+```bash
+mygo build
+```
+
+Käännöstulos kirjoitetaan `build/`-hakemistoon upotetun sovelluskuvakkeen (`resources/icon.png`) ja sovellustunnisteen `com.teletidy.app` kanssa.
+
+### Varmista käännös
+
+Ennen paketointia tai muutosten commitoimista aja käyttöliittymän staattinen tarkistus ja Go-yksikkötestit:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

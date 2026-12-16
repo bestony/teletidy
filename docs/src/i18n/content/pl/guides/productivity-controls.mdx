@@ -1,0 +1,60 @@
+---
+title: Narzędzia produktywności
+description: Sortuj według daty dołączenia, filtruj w czasie rzeczywistym, zaznaczaj zakresy za pomocą Shift+Klik i monitoruj postęp czyszczenia wsadowego.
+sidebar:
+  order: 3
+---
+
+TeleTidy zapewnia desktopowe kontrolki list, dzięki którym możesz szybko przejrzeć setki dialogów na Telegramie bez utraty zaznaczeń.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sortowanie
+
+Użyj przełącznika segmentowego **Sortuj** u góry głównego widoku, aby przełączać między trzema trybami:
+
+- **Domyślne**: Zachowuje oryginalną kolejność dialogów/kontaktów z Telegrama.
+- **Data dołączenia ↑ (Najstarsze)**: Sortuje najstarsze elementy jako pierwsze.
+- **Data dołączenia ↓ (Najnowsze)**: Sortuje najnowsze elementy jako pierwsze.
+
+Zmiana trybu sortowania zachowuje stan zaznaczenia każdego elementu. Elementy bez dostępnego znacznika czasu są zawsze umieszczane na końcu listy.
+
+### Źródło znacznika czasu według typu elementu
+
+Funkcja `cleaner.ExtractSortTimestamp` wybiera najlepszy dostępny znacznik czasu UTC dla każdego obiektu:
+
+| Typ obiektu | Źródło znacznika czasu |
+| --- | --- |
+| Kanał / Supergrupa / Ograniczone | `channel.Date` (data dołączenia raportowana przez Telegram) |
+| Starsza grupa podstawowa (`Chat`) | `chat.Date` (data utworzenia grupy) |
+| Bot (`User`) | `dialog.Date` (znacznik czasu ostatniej wiadomości) |
+| Kontakt | Znacznik czasu ostatniej wiadomości z odpowiadającego dialogu 1-na-1, jeśli taki dialog istnieje |
+
+## Filtrowanie po nazwie w czasie rzeczywistym
+
+Wpisz frazę w pole wyszukiwania **Filtruj…** w nagłówku, aby zawęzić widoczne wiersze w aktywnej karcie za pomocą dopasowania podciągu bez rozróżniania wielkości liter względem nazwy wyświetlanej elementu.
+
+## Zaznaczanie zakresu za pomocą Shift+Klik
+
+Kliknij pole wyboru dowolnego wiersza, aby ustawić punkt zakotwiczenia zaznaczenia, a następnie użyj **Shift+Klik** na innym wierszu w tej samej karcie, aby ustawić stan całego ciągłego zakresu między punktem zakotwiczenia a wierszem docelowym na zgodny ze stanem docelowym.
+
+- Każda karta utrzymuje własny niezależny punkt zakotwiczenia.
+- Wyłączone wiersze (elementy już wyczyszczone w bieżącej sesji) są automatycznie pomijane.
+- Zmiana trybu sortowania lub zapytania wyszukiwania resetuje punkty zakotwiczenia Shift+Klik, dzięki czemu zaznaczanie zakresu zawsze odpowiada aktualnemu widokowi.
+
+## Akcje kontekstowe i potwierdzenie
+
+Dolny pasek akcji działa wyłącznie na **aktualnie aktywnej karcie** (a w karcie **Ograniczone** dodatkowo w obrębie aktywnego filtra platformowego):
+
+- **Zaznacz wszystko**: Zaznacza wszystkie widoczne, niewyłączone elementy w bieżącym widoku.
+- **Odznacz wszystko**: Odznacza wszystkie widoczne, niewyłączone elementy w bieżącym widoku.
+- **Wykonaj**: Otwiera okno potwierdzenia podsumowujące liczbę elementów do usunięcia oraz dokładną akcję, która zostanie wykonana.
+
+## Postęp na żywo i podsumowanie zakończenia
+
+Podczas wykonywania operacji:
+
+- Kontrolki w nagłówku, pasku sortowania i pasku filtrowania zostają zablokowane, aby zapobiec równoczesnym zmianom stanu.
+- Pasek postępu aktualizuje się element po elemencie w miarę kończenia wywołań RPC Telegrama.
+- Pomyślnie wyczyszczone wiersze są oznaczane jako wyłączone, dzięki czemu nie można ich przypadkowo wysłać ponownie przed kliknięciem **Odśwież**.
+- Jeśli pojedynczy element zakończy się błędem, TeleTidy zapisuje błąd w logu i kontynuuje przetwarzanie pozostałych zaznaczonych elementów, a następnie wyświetla podsumowanie z liczbą operacji dla każdej kategorii i ewentualnymi błędami.

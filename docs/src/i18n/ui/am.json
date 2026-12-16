@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Telegram ን በሰከንዶች ውስጥ ያጽዱ፣ በሰዓታት ሳይሆን።",
+    "description": "የTelegram ቦቶችን፣ ቻናሎችን፣ ቡድኖችን፣ የተገደቡ ውይይቶችን እና እውቂያዎችን በጅምላ ለማጽዳት በMyGo እና gotd/td የተገነባ ንጹህ-Go ዴስክቶፕ መተግበሪያ።",
+    "homeLabel": "መነሻ",
+    "docsLabel": "ሰነዶች",
+    "skipToContent": "ወደ ይዘት ዝለል",
+    "languageLabel": "ቋንቋ",
+    "searchLanguagePlaceholder": "ቋንቋ ይፈልጉ…",
+    "noLanguageMatch": "ምንም የሚዛመድ ቋንቋ የለም",
+    "prevLabel": "ቀዳሚ",
+    "nextLabel": "ቀጣይ",
+    "feedbackLabel": "ያግኙን እና አስተያየት",
+    "feedbackPrompt": "ጥያቄ፣ የስህተት ሪፖርት ወይም አስተያየት አለዎት?",
+    "feedbackAction": "አስተያየት ይላኩ"
+  },
+  "sidebar": {
+    "gettingStarted": "መጀመሪያ",
+    "guides": "መመሪያዎች",
+    "reference": "ማጣቀሻ"
+  },
+  "landing": {
+    "badge": "ንጹህ-Go ዴስክቶፕ መተግበሪያ · MyGo + gotd/td",
+    "heroLine1": "Telegram ን ያጽዱ",
+    "heroLine2": "በሰከንዶች ውስጥ፣ በሰዓታት ሳይሆን።",
+    "heroDescription": "TeleTidy የTelegram ቦቶችን፣ ቻናሎችን፣ ቡድኖችን፣ የተገደቡ ውይይቶችን እና እውቂያዎችን በቀጥታ በMTProto በኩል በጅምላ ለማጽዳት የተሰራ ንጹህ-Go ዴስክቶፕ መተግበሪያ ነው—ደህንነቱ የተጠበቀ ነባሪ ቅንብሮች እና ዜሮ የድር runtime ሸክም ያለው።",
+    "ctaReadDocs": "ሰነዶቹን ያንብቡ",
+    "ctaQuickstart": "ፈጣን ጅምር",
+    "ctaApiRef": "የTelegram API ማጣቀሻ",
+    "runFromSourceTitle": "ከምንጭ ኮድ ያሂዱ",
+    "stageEyebrow": "የዴስክቶፕ የስራ ቦታ",
+    "stageTitle": "በመቶዎች የሚቆጠሩ ውይይቶችን በአንድ መስኮት ውስጥ ያደራጁ።",
+    "stageDescription": "የተረጋገጠ የጅምላ ጽዳት ከማካሄድዎ በፊት በመቀላቀያ ቀን ይደርድሩ፣ በስም በቅጽበት ያጣሩ፣ የተገደቡ ውይይቶችን በመድረክ ይለዩ እና በShift+Click ክልሎችን ይምረጡ።",
+    "previewHeader": "ለማስወገድ ውይይቶችን/ቦቶችን ይምረጡ",
+    "previewFilterPlaceholder": "አጣራ…",
+    "previewRefresh": "አድስ",
+    "previewSignOut": "ውጣ",
+    "previewTabBot": "ቦት (42)",
+    "previewTabChannel": "ቻናል (128)",
+    "previewTabGroup": "ቡድን (64)",
+    "previewTabRestricted": "የተገደበ (19)",
+    "previewTabContact": "እውቂያ (31)",
+    "previewFilterLabel": "ማጣሪያ:",
+    "previewFilterAll": "ሁሉም (19)",
+    "previewFilterAllPlatform": "በሁሉም መድረኮች የታገደ (11)",
+    "previewFilterIos": "በiOS የተገደበ (8)",
+    "previewSortLabel": "ደርድር: የመቀላቀያ ቀን ↑ (በጣም የቆየ)",
+    "previewFooterStatus": "ከ19 የሚታዩ 3 ተመርጠዋል · ለክልል Shift+Click ይጠቀሙ",
+    "previewSelectAll": "ሁሉንም ምረጥ",
+    "previewExecute": "አስፈጽም (3)",
+    "tabsEyebrow": "አምስት የጽዳት ትሮች",
+    "tabsTitle": "እያንዳንዱ የTelegram አካል ወደ ትክክለኛው የMTProto እርምጃ ይመራል።",
+    "tabs": {
+      "bot": {
+        "name": "ቦት",
+        "summary": "እያንዳንዱን ውይይት ሳይነኩ የተተዉ የቦት ውይይቶችን በሁለቱም ወገን ያጥፉ።"
+      },
+      "channel": {
+        "name": "ቻናል",
+        "summary": "የፈጠሯቸውን ቻናሎች በራስ-ሰር እየዘለሉ የተመዘገቡባቸውን የስርጭት ቻናሎች ይልቀቁ።"
+      },
+      "group": {
+        "name": "ቡድን",
+        "summary": "ከአንድ የተዋሃደ ዝርዝር ውስጥ ከሱፐርግሩፖች፣ ጊጋግሩፖች እና ከድሮ መሰረታዊ ቡድኖች ይውጡ።"
+      },
+      "restricted": {
+        "name": "የተገደበ",
+        "summary": "የታገዱ ወይም በመድረክ የተገደቡ ውይይቶችን ይለዩ እና በሁሉም መድረኮች የታገደ ወይም በiOS የተገደበ ብለው ያጣሩ።"
+      },
+      "contact": {
+        "name": "እውቂያ",
+        "summary": "የተቀመጡ እውቂያዎችን (የተሰረዙ መለያዎችን ጨምሮ) ይሰርዙ እና የ1-ለ-1 ታሪክን በሁለቱም ወገን ያጽዱ።"
+      },
+      "productivity": {
+        "name": "የምርታማነት መቆጣጠሪያዎች",
+        "summary": "በመቀላቀያ ቀን መደርደር፣ ቀጥታ የፍለጋ ማጣሪያ፣ ለእያንዳንዱ ትር የShift+Click ክልል ምርጫ እና ቀጥታ የሂደት ክትትል።",
+        "cta": "መቆጣጠሪያዎችን ይመልከቱ →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "ደህንነቱ የተጠበቀ ነባሪዎች",
+        "title": "ድንገተኛ የውሂብ መጥፋትን ለመከላከል የተገነባ።",
+        "items": [
+          "የእርስዎ የሆኑ ቻናሎች እና ሱፐርግሩፖች (Creator == true) በራስ-ሰር ይገለላሉ",
+          "እውቂያ ያልሆኑ የግል ውይይቶች እና የተቀመጡ መልዕክቶች በጽዳት ትሮች ውስጥ በጭራሽ አይታዩም",
+          "የማረጋገጫ መስኮቱ RPCዎችን ከመላኩ በፊት ብዛቶችን እና ትክክለኛ እርምጃዎችን ያጠቃልላል",
+          "የጸዱ ረድፎች እቃዎች ሁለት ጊዜ እንዳይላኩ ወዲያውኑ ይቆለፋሉ"
+        ]
+      },
+      {
+        "label": "ቀጥታ MTProto",
+        "title": "ምንም ፕሮክሲ ሰርቨሮች የሉም። ምንም የElectron ክብደት የለም።",
+        "items": [
+          "ንጹህ-Go ዴስክቶፕ UI በMyGo በኩል — በመተግበሪያው ውስጥ ዜሮ Node ወይም Chromium runtime",
+          "gotd/td ን በመጠቀም በቀጥታ በMTProto ወደ Telegram ይገናኛል",
+          "መረጃዎች እና teletidy.session.json በጥብቅ በኮምፒውተርዎ ላይ ይቀመጣሉ",
+          "ራስ-ሰር FLOOD_WAIT አያያዝ (እስከ 30 ሰከንድ) እና ለጊዜያዊ ስህተቶች ኤክስፖኔንሻል ባክኦፍ"
+        ]
+      }
+    ],
+    "faqEyebrow": "ተደጋጋሚ ጥያቄዎች",
+    "faqTitle": "ጥያቄዎች",
+    "faqs": [
+      {
+        "q": "የTelegram መረጃዎቼ እና ክፍለ ጊዜዬ (session) የት ነው የሚቀመጡት?",
+        "a": "ሁሉም ነገር በአካባቢዎ ይቀመጣል። TeleTidy አማራጭ የሆኑ API_ID፣ API_HASH እና PHONE ን ከአካባቢ ተለዋዋጮች ወይም ከ.env ያነባል፣ እና የMTProto ክፍለ ጊዜውን በስርዓተ ክወናዎ የተጠቃሚ ውሂብ አቃፊ ውስጥ በteletidy.session.json ውስጥ ያስቀምጣል። ውጣን ጠቅ ማድረግ auth.logOut ን ይጠራል እና የአካባቢውን የክፍለ ጊዜ ፋይል ይሰርዛል።"
+      },
+      {
+        "q": "TeleTidy በስህተት የእኔን ቻናል ወይም ቡድን ሊለቅ ይችላል?",
+        "a": "አይ። በውይይት ምደባ ወቅት TeleTidy Creator እውነት የሆነበትን እያንዳንዱን ቻናል ወይም ሱፐርግሩፕ፣ እንዲሁም በእውቂያዎችዎ ውስጥ ከሌሉ ተጠቃሚዎች ጋር ያሉ የግል ውይይቶችን ይዘላል።"
+      },
+      {
+        "q": "የተገደበ ትር ማጣሪያ እንዴት ይሰራል?",
+        "a": "TeleTidy የTelegram ን Restricted ባንዲራ እና RestrictionReasons ይመረምራል፣ ከዚያም ሁሉም፣ በሁሉም መድረኮች የታገደ እና በiOS የተገደበ ማጣሪያዎችን ያሳያል። ሁሉንም ምረጥ፣ ብዛቶች እና አስፈጽም በጥብቅ አሁን በሚታዩት የተጣሩ እቃዎች ላይ ብቻ ይተገበራሉ።"
+      },
+      {
+        "q": "በደርዘን የሚቆጠሩ የቆዩ ውይይቶችን በፍጥነት እንዴት መምረጥ እችላለሁ?",
+        "a": "ማንኛውንም ትር በየመቀላቀያ ቀን ↑ (በጣም የቆየ) ወይም የመቀላቀያ ቀን ↓ (በጣም አዲስ) ይደርድሩ፣ በቅጽበት ማጣሪያ ሳጥን ያጥብቡ እና ተከታታይ ክልሎችን ለመቀየር Shift+Click ይጠቀሙ። የመደርደር ሁነታዎችን ሲቀይሩ የተመረጡ ሁኔታዎች ሳይለወጡ ይቆያሉ።"
+      }
+    ],
+    "bottomCtaTitle": "Telegram ዎን በሁለት ደቂቃ ውስጥ ያጽዱ።",
+    "bottomCtaDescription": "ከመጀመሪያው ሙከራዎ በፊት የፈጣን ጅምር መመሪያውን ይከተሉ ወይም የMTProto ማጣቀሻውን ያንብቡ።",
+    "bottomCtaStart": "ይጀምሩ",
+    "footerDocs": "ሰነዶች",
+    "footerInstallation": "መጫኛ",
+    "footerCleanupTabs": "የጽዳት ትሮች",
+    "footerTelegramApi": "Telegram API"
+  }
+}

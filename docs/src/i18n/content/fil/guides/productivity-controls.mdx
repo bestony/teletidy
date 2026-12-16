@@ -1,0 +1,60 @@
+---
+title: Mga Kontrol sa Produktibidad
+description: "I-sort ayon sa petsa ng pagsali, i-filter nang real time, pumili ng mga saklaw gamit ang Shift+Click, at subaybayan ang progreso ng maramihang paglilinis."
+sidebar:
+  order: 3
+---
+
+Nagbibigay ang TeleTidy ng mga kontrol sa listahan na pang-desktop upang mabilis mong masuri ang daan-daang dialog sa Telegram nang hindi nawawala ang iyong mga napili.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Pag-sort
+
+Gamitin ang segmented na kontrol na **Sort** sa itaas ng pangunahing view upang magpalit sa tatlong mode:
+
+- **Default**: Pinapanatili ang orihinal na ayos ng dialog/contact ng Telegram.
+- **Join Date ↑ (Oldest)**: Inuuna ang pinakalumang mga item.
+- **Join Date ↓ (Newest)**: Inuuna ang pinakabagong mga item.
+
+Pinapanatili ng pagpapalit ng sort mode ang naka-check na estado ng bawat item. Ang mga item na walang magagamit na timestamp ay palaging inilalagay sa dulo ng listahan.
+
+### Pinagmulan ng timestamp ayon sa uri ng item
+
+Pinipili ng `cleaner.ExtractSortTimestamp` ang pinakamahusay na magagamit na UTC timestamp para sa bawat entity:
+
+| Uri ng entity | Pinagmulan ng timestamp |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (petsa ng pagsali na iniulat ng Telegram) |
+| Lumang basic group (`Chat`) | `chat.Date` (petsa ng paggawa ng group) |
+| Bot (`User`) | `dialog.Date` (timestamp ng huling mensahe) |
+| Contact | Timestamp ng huling mensahe ng katugmang 1-on-1 dialog, kung mayroong dialog |
+
+## Real-time na filter ng pangalan
+
+Mag-type sa search box na **Filter…** sa header upang paliitin ang mga nakikitang hilera sa aktibong tab gamit ang case-insensitive na substring match laban sa display name ng item.
+
+## Pagpili ng saklaw gamit ang Shift+Click
+
+I-click ang checkbox ng alinmang hilera upang itakda ang anchor ng pagpili, pagkatapos ay mag-**Shift+Click** sa isa pang hilera sa parehong tab upang i-toggle ang buong magkakasunod na saklaw sa pagitan ng anchor at target na hilera upang tumugma sa estado ng target.
+
+- Bawat tab ay nagpapanatili ng sarili nitong hiwalay na anchor.
+- Awtomatikong nilalaktawan ang mga naka-disable na hilera (mga item na nalinis na sa kasalukuyang session).
+- Ang pagpapalit ng sort mode o search query ay nagre-reset sa mga Shift+Click anchor upang palaging tumugma ang mga napiling saklaw sa nakikita mo.
+
+## Mga aksyong nakasaklaw at kumpirmasyon
+
+Ang ibabang action bar ay gumagana nang mahigpit sa **kasalukuyang aktibong tab** (at, sa tab na **Restricted**, sa kasalukuyang aktibong platform filter):
+
+- **Select All**: Chine-check ang lahat ng nakikita at hindi naka-disable na item sa kasalukuyang view.
+- **Unselect All**: Inaalis ang check sa lahat ng nakikita at hindi naka-disable na item sa kasalukuyang view.
+- **Execute**: Nagbubukas ng dialog ng kumpirmasyon na nagbubuod kung ilang item ang tatanggalin at anong aksyon ang gagawin.
+
+## Live na progreso at buod ng pagkumpleto
+
+Habang isinasagawa:
+
+- Naka-lock ang mga kontrol sa header, sort bar, at filter bar upang maiwasan ang sabay-sabay na pagbabago ng estado.
+- Nag-a-update ang progress bar bawat item habang natatapos ang mga Telegram RPC.
+- Ang mga matagumpay na nalinis na hilera ay minamarkahang naka-disable upang hindi aksidenteng maisumite muli bago ka mag-click sa **Refresh**.
+- Kung mabigo ang isang indibidwal na item, nilo-log ng TeleTidy ang error at nagpapatuloy sa pagproseso ng natitirang napiling item, pagkatapos ay nagpapakita ng buod ng pagkumpleto na may bilang para sa bawat kategorya at anumang pagkabigo.

@@ -1,0 +1,46 @@
+---
+title: 受限对话
+description: 识别、筛选并批量退出被封禁或受平台限制的 Telegram 频道和群组。
+sidebar:
+  order: 2
+---
+
+被 Telegram 限制或封禁的频道和群组经常会残留在你的对话列表中。TeleTidy 会将它们单独归类到 **Restricted** 标签页，方便你查看受限原因并批量退出。
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## 受限对话的检测方式
+
+在加载对话时，TeleTidy 会检查每个非你创建的频道或超级群组是否满足以下任一条件：
+
+- `Channel.Restricted == true`
+- `Channel.RestrictionReasons` 非空（每条记录包含 `Platform`、`Reason` 和 `Text`）
+
+受限项目会在常规频道/群组分类之前优先归入 **Restricted** 标签页（`CategoryRestricted`），因此不会在 **Channel** 或 **Group** 标签页中重复出现。
+
+## 平台筛选标签
+
+切换到 **Restricted** 标签页时，标签栏下方会显示筛选条，并实时展示每个筛选条件对应的数量：
+
+| 筛选标签 | 匹配范围 |
+| --- | --- |
+| **All** | 该标签页中所有受限的频道或群组 |
+| **All-Platform Ban** | 归一化后的受限范围包含 `all` 的项目（包括违反服务条款封禁） |
+| **iOS Restricted** | 归一化后的受限范围包含 `ios` 的项目（由 `ios` 或 `appstore` 归一化得到） |
+
+<Aside type="important" title="选择与执行仅作用于当前筛选结果">
+  在 **Restricted** 标签页中，**Select All**、**Unselect All**、已选计数以及 **Execute** 严格作用于当前可见的筛选结果。切换筛选标签不会导致隐藏项目被意外退出。
+</Aside>
+
+## 范围标签
+
+每个受限行都会在方括号中显示由 `cleaner.ExtractRestrictionInfo` 生成的归一化标签：
+
+- `All-Platform · ToS` — 受限原因为 `terms` 或受限说明文本提及 `terms of service`。
+- `All-Platform` — 平台为 `all`，或频道标记了 `Restricted` 但没有具体平台原因。
+- `iOS` — 平台为 `ios` 或 `appstore`。
+- 其他平台标识（例如 `android`）会按字母顺序排序并追加到标签列表中。
+
+## 清理操作
+
+对选中的受限对话执行清理时，TeleTidy 会为每个当前可见且已选中的项目调用 `channels.leaveChannel`。

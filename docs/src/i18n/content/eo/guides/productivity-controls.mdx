@@ -1,0 +1,60 @@
+---
+title: Produktivecaj kontroliloj
+description: "Ordigu laŭ aliĝdato, filtru en reala tempo, elektu intervalojn per Shift+Click kaj monitoru la progreson de amaspurigo."
+sidebar:
+  order: 3
+---
+
+TeleTidy provizas labortablajn listkontrolilojn por ke vi povu rapide tribi centojn da Telegram-dialogoj sen perdi spuron de viaj elektoj.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Ordigo
+
+Uzu la segmentitan kontrolilon **Sort** supre de la ĉefa vido por ŝalti inter tri reĝimoj:
+
+- **Default**: Konservas la originalan dialogan/kontaktan ordon de Telegram.
+- **Join Date ↑ (Oldest)**: Ordigas plej malnovajn erojn unue.
+- **Join Date ↓ (Newest)**: Ordigas plej novajn erojn unue.
+
+Ŝanĝi ordigreĝimon konservas la markitan staton de ĉiu ero. Eroj sen disponebla tempomarko ĉiam aperas ĉe la fino de la listo.
+
+### Fontoj de tempomarko laŭ erotipo
+
+`cleaner.ExtractSortTimestamp` elektas la plej bonan disponeblan UTC-tempomarkon por ĉiu entito:
+
+| Entitotipo | Fonto de tempomarko |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (aliĝdato raportita de Telegram) |
+| Malnova baza grupo (`Chat`) | `chat.Date` (kreadato de la grupo) |
+| Bot (`User`) | `dialog.Date` (tempomarko de la lasta mesaĝo) |
+| Contact | Tempomarko de la lasta mesaĝo el la kongrua 1-al-1 dialogo, se dialogo ekzistas |
+
+## Realtempa nomfiltrilo
+
+Tajpu en la serĉkeston **Filter…** en la kapo por malvastigi la videblajn vicojn en la aktiva langeto per usklec-nesentema subĉena kongruo kontraŭ la montra nomo de la ero.
+
+## Intervalelekto per Shift+Click
+
+Klaku la markobutonon de ajna vico por agordi la elektankron, poste uzu **Shift+Click** sur alia vico en la sama langeto por ŝalti la tutan apudan intervalon inter la ankro kaj la cela vico al la cela stato.
+
+- Ĉiu langeto konservas sian propran sendependan ankron.
+- Malŝaltitaj vicoj (eroj jam purigitaj dum la nuna seanco) estas aŭtomate preterpasataj.
+- Ŝanĝi la ordigreĝimon aŭ serĉmendon rekomencigas la Shift+Click-ankrojn por ke intervalelektoj ĉiam kongruu kun tio, kion vi vidas.
+
+## Limigitaj agoj kaj konfirmo
+
+La malsupra agobreto funkcias strikte sur la **nun aktiva langeto** (kaj, en la langeto **Restricted**, sur la nun aktiva platformfiltrilo):
+
+- **Select All**: Markas ĉiujn videblajn, ne-malŝaltitajn erojn en la nuna vido.
+- **Unselect All**: Malmarkas ĉiujn videblajn, ne-malŝaltitajn erojn en la nuna vido.
+- **Execute**: Malfermas konfirman dialogon resumantan kiom da eroj estos forigitaj kaj kiu ago estos plenumita.
+
+## Viva progreso kaj kompletiga resumo
+
+Dum plenumo:
+
+- Kontroliloj en la kapo, ordigobreto kaj filtrilobreto ŝlosiĝas por malhelpi samtempajn statoŝanĝojn.
+- Progresbreto ĝisdatiĝas ero post ero dum Telegram-RPC-oj kompletiĝas.
+- Sukcese purigitaj vicoj estas markitaj kiel malŝaltitaj por ke ili ne povu esti akcidente resenditaj antaŭ ol vi klakas **Refresh**.
+- Se individua ero malsukcesas, TeleTidy protokolas la eraron kaj daŭrigas pritrakti la ceterajn elektitajn erojn, poste montras kompletigan resumon kun nombroj por ĉiu kategorio kaj eventualaj malsukcesoj.

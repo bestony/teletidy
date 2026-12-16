@@ -1,0 +1,46 @@
+---
+title: Piiratud vestlused
+description: "Tuvasta, filtreeri ja lahku keelatud või platvormipiiranguga Telegrami kanalitest ja gruppidest."
+sidebar:
+  order: 2
+---
+
+Kanalid ja grupid, mille Telegram on piiranud või keelanud, jäävad sageli sinu dialoogiloendisse kinni. TeleTidy eraldab need vahekaardile **Restricted**, et saaksid vaadata piirangu põhjust ja neist hulgi lahkuda.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Kuidas piiratud vestlusi tuvastatakse
+
+Dialoogide laadimisel kontrollib TeleTidy igal mitte-omal kanalil või supergrupil järgmist:
+
+- `Channel.Restricted == true`
+- Mittetühjad kirjed väljal `Channel.RestrictionReasons` (igaüks sisaldab välju `Platform`, `Reason` ja `Text`)
+
+Piiratud üksused liigitatakse vahekaardile **Restricted** (`CategoryRestricted`) enne tavapärast kanali/grupi liigitamist, nii et need ei dubleeru vahekaartidel **Channel** ega **Group**.
+
+## Platvormi filtrinupud
+
+Kui vahekaart **Restricted** on aktiivne, ilmub vahekaardiriba alla filtririba koos reaalajas loenduritega iga filtri kohta:
+
+| Filtrinupp | Vastab |
+| --- | --- |
+| **All** | Kõik piiratud kanalid ja grupid sellel vahekaardil |
+| **All-Platform Ban** | Üksused, mille normaliseeritud piiranguulatused sisaldavad `all` (sh teenusetingimuste rikkumise keelud) |
+| **iOS Restricted** | Üksused, mille normaliseeritud piiranguulatused sisaldavad `ios` (normaliseeritud väärtustest `ios` või `appstore`) |
+
+<Aside type="important" title="Valik ja käivitamine järgivad aktiivset filtrit">
+  Vahekaardil **Restricted** rakenduvad **Select All**, **Unselect All**, valitud üksuste loendurid ja **Execute** rangelt parajasti nähtavatele filtreeritud üksustele. Filtrinuppude vahetamine ei põhjusta peidetud üksustest kogemata lahkumist.
+</Aside>
+
+## Ulatuse sildid
+
+Iga piiratud rida kuvab nurksulgudes normaliseeritud sildi, mille genereerib `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Piirangu põhjus on `terms` või piirangu tekst mainib `terms of service`.
+- `All-Platform` — Platvorm on `all` või kanal on märgitud kui `Restricted` ilma konkreetsete platvormipõhjusteta.
+- `iOS` — Platvorm on `ios` või `appstore`.
+- Muud platvormi identifikaatorid (nt `android`) sorteeritakse tähestikulises järjekorras ja lisatakse siltide loendisse.
+
+## Puhastustoiming
+
+Puhastuse käivitamine valitud piiratud vestlustel kutsub iga nähtava valitud üksuse jaoks `channels.leaveChannel`.

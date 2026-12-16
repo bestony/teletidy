@@ -1,0 +1,36 @@
+---
+title: プライバシーとセキュリティ
+description: オープンソース、カスタム API ID / API Hash 対応、クライアント側テレメトリゼロによって TeleTidy がプライバシーを守る仕組み。
+sidebar:
+  order: 3
+---
+
+TeleTidy はすべてお使いのコンピューター上でローカル動作し、MTProto で Telegram 公式サーバーへ直接接続します。端末と Telegram の間に TeleTidy の中継サーバーは存在しません。
+
+## 1. オープンソース
+
+TeleTidy の全ソースコードは [github.com/bestony/teletidy](https://github.com/bestony/teletidy) で公開されています。
+
+- **最小限の直接依存**: 純 Go で書かれており、`go.mod` の直接依存はネイティブ UI の `github.com/egoist/mygo` と Telegram MTProto の `github.com/gotd/td` の 2 つだけです。
+- **完全な監査可能性**: サインイン前に認証情報の読み込み、会話の分類、呼び出される Telegram RPC をすべて確認できます。
+- **ソースからビルド可能**: ビルド済みバイナリの代わりにソースから自分でコンパイルできます（[インストールとクイックスタート](/ja/getting-started/installation) を参照）。
+
+## 2. カスタム API ID と API Hash に対応
+
+[my.telegram.org](https://my.telegram.org) で取得したご自身の `API_ID` と `API_HASH` を使用できます。
+
+- **自由に指定可能**: 接続画面での直接入力、環境変数、またはローカルの `.env` ファイルから指定できます。
+- **ローカル保存のみのセッション**: MTProto セッション（`teletidy.session.json`）はローカルディスクにのみ保存され、Telegram 公式サーバー以外へ送信されません。
+- **安全なサインアウト**: **サインアウト** をクリックすると Telegram の `auth.logOut` RPC を呼び出し、ローカルの `teletidy.session.json` を削除します（詳細は [認証とセッション](/ja/getting-started/authentication)）。
+
+## 3. クライアント側統計・テレメトリなし
+
+TeleTidy デスクトップアプリには**分析 SDK、利用統計、トラッキングコードは一切含まれていません**。
+
+- **トラッキング SDK なし**: Google Analytics、Mixpanel、Sentry などの外部テレメトリを一切組み込んでいません。
+- **利用データの送信なし**: 電話番号、会話一覧、連絡先、検索条件、整理操作は外部サーバーへ送信されません。
+- **診断ログもローカルのみ**: ログはローカルに保存され、内蔵ログビューアでのみ確認でき、自動アップロードされません。
+
+<Aside type="note" title="リリースを自分で検証">
+  [GitHub Releases](https://github.com/bestony/teletidy/releases) の公式インストーラーは `.github/workflows/release.yml` によって透明にビルドされ、`SHA256SUMS` とともに公開されています。
+</Aside>

@@ -1,0 +1,36 @@
+---
+title: 隱私與安全
+description: 了解 TeleTidy 如何透過程式碼開源、支援自訂 API ID 與 API Hash 以及用戶端零統計來保障您的 Telegram 帳號與隱私安全。
+sidebar:
+  order: 3
+---
+
+TeleTidy 完全執行於您的本機電腦，並透過 MTProto 直接與 Telegram 官方伺服器通訊。您的裝置與 Telegram 之間沒有任何 TeleTidy 中繼後端，所有帳號資料始終由您掌控。
+
+## 1. 程式碼開源
+
+TeleTidy 的完整原始碼均公開託管於 [github.com/bestony/teletidy](https://github.com/bestony/teletidy)。
+
+- **極簡直接相依**：桌面用戶端以純 Go 撰寫，`go.mod` 僅有兩個直接模組相依——用於原生介面的 `github.com/egoist/mygo` 與用於 Telegram MTProto 通訊的 `github.com/gotd/td`。
+- **全程可稽核**：您可在登入前自行檢視憑證載入方式、聊天室分類邏輯，以及每次清理所呼叫的確切 Telegram RPC。
+- **支援自行建置**：若您不希望執行預先建置的安裝檔，可直接從原始碼自行編譯執行，詳見 [安裝與快速入門](/zh-hant/getting-started/installation)。
+
+## 2. 支援自訂 API ID 與 API Hash
+
+TeleTidy 支援您使用自己在 [my.telegram.org](https://my.telegram.org) 申請的專屬 Telegram 開發者憑證（`API_ID` 與 `API_HASH`）。
+
+- **自主設定**：您可直接在連線畫面輸入自己的 `API_ID` 與 `API_HASH`，或透過環境變數與本機 `.env` 檔案載入。
+- **工作階段僅存本機**：MTProto 工作階段檔案（`teletidy.session.json`）僅儲存於本機磁碟，並僅用於直連 Telegram 官方伺服器，不會經過任何第三方中繼。
+- **完整登出清理**：點擊 **登出** 會呼叫 Telegram 的 `auth.logOut` RPC 並刪除本機的 `teletidy.session.json` 檔案。詳見 [身份驗證與工作階段](/zh-hant/getting-started/authentication)。
+
+## 3. 用戶端無統計
+
+TeleTidy 桌面用戶端**不含任何統計分析、遙測回傳或使用者追蹤程式碼**。
+
+- **無統計 SDK**：用戶端未整合 Google Analytics、Mixpanel、Sentry 或任何遙測收集元件。
+- **不上傳任何使用資料**：您的手機號碼、對話清單、聯絡人、篩選關鍵字與清理操作，皆不會傳送至任何外部統計或日誌伺服器。
+- **診斷日誌僅留本機**：執行日誌僅儲存於本機，並可透過內建日誌檢視器查閱，不會自動上傳。
+
+<Aside type="note" title="自行驗證每次發布">
+  [GitHub Releases](https://github.com/bestony/teletidy/releases) 上的官方安裝檔皆由 `.github/workflows/release.yml` 公開建置，並隨附 `SHA256SUMS` 雜湊清單，您可在執行前自行核對檔案完整性。
+</Aside>

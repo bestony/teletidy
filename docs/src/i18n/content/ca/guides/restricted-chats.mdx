@@ -1,0 +1,46 @@
+---
+title: Xats restringits
+description: Identifica, filtra i surt de canals i grups de Telegram bloquejats o restringits per plataforma.
+sidebar:
+  order: 2
+---
+
+Els canals i grups que Telegram ha restringit o bloquejat sovint queden encallats a la teva llista de diàlegs. TeleTidy els aïlla a la pestanya **Restringits** perquè puguis inspeccionar per què s'han restringit i sortir-ne en bloc.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Com es detecten els xats restringits
+
+Durant la càrrega de diàlegs, TeleTidy comprova cada canal o supergrup que no sigui de la teva propietat per detectar:
+
+- `Channel.Restricted == true`
+- Entrades no buides a `Channel.RestrictionReasons` (cadascuna conté `Platform`, `Reason` i `Text`)
+
+Els elements restringits es classifiquen a la pestanya **Restringits** (`CategoryRestricted`) abans de la classificació normal de canals/grups, de manera que no es dupliquen a les pestanyes **Canal** o **Grup**.
+
+## Botons de filtre per plataforma
+
+Quan la pestanya **Restringits** està activa, apareix una barra de filtres sota la barra de pestanyes amb recomptes en directe per a cada filtre:
+
+| Botó de filtre | Coincidències |
+| --- | --- |
+| **Tots** | Tots els canals o grups restringits de la pestanya |
+| **Bloqueig a totes les plataformes** | Elements amb àmbits de restricció normalitzats que inclouen `all` (inclosos els bloquejos per Condicions del servei) |
+| **Restringit a iOS** | Elements amb àmbits de restricció normalitzats que inclouen `ios` (normalitzat des d'`ios` o `appstore`) |
+
+<Aside type="important" title="La selecció i l'execució segueixen el filtre actiu">
+  A la pestanya **Restringits**, **Selecciona-ho tot**, **Desselecciona-ho tot**, els recomptes seleccionats i **Executa** s'apliquen estrictament als elements filtrats visibles en aquell moment. Canviar de botó de filtre no farà que se surti involuntàriament d'elements ocults.
+</Aside>
+
+## Etiquetes d'àmbit
+
+Cada fila restringida mostra una etiqueta normalitzada entre claudàtors, generada per `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — El motiu de la restricció és `terms` o el text de restricció esmenta `terms of service`.
+- `All-Platform` — La plataforma és `all` o el canal està marcat com a `Restricted` sense motius de plataforma específics.
+- `iOS` — La plataforma és `ios` o `appstore`.
+- Altres identificadors de plataforma (com `android`) s'ordenen alfabèticament i s'afegeixen a la llista d'etiquetes.
+
+## Acció de neteja
+
+Executar la neteja sobre xats restringits seleccionats crida `channels.leaveChannel` per a cada element seleccionat visible.

@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Upracte si Telegram za sekundy, nie za hodiny.",
+    "description": "Natívna desktopová aplikácia v čistom Go vytvorená s MyGo a gotd/td na hromadné čistenie botov, kanálov, skupín, obmedzených četov a kontaktov na Telegrame.",
+    "homeLabel": "Domov",
+    "docsLabel": "Dokumentácia",
+    "skipToContent": "Preskočiť na obsah",
+    "languageLabel": "Jazyk",
+    "searchLanguagePlaceholder": "Hľadať jazyk…",
+    "noLanguageMatch": "Žiadne zodpovedajúce jazyky",
+    "prevLabel": "Predchádzajúca",
+    "nextLabel": "Ďalšia",
+    "feedbackLabel": "Kontakt a spätná väzba",
+    "feedbackPrompt": "Máte otázku, hlásenie chyby alebo návrh?",
+    "feedbackAction": "Odoslať spätnú väzbu"
+  },
+  "sidebar": {
+    "gettingStarted": "Začíname",
+    "guides": "Príručky",
+    "reference": "Referencia"
+  },
+  "landing": {
+    "badge": "Natívna desktopová aplikácia v čistom Go · MyGo + gotd/td",
+    "heroLine1": "Upracte si Telegram",
+    "heroLine2": "za sekundy, nie za hodiny.",
+    "heroDescription": "TeleTidy je desktopová aplikácia v čistom Go na hromadné čistenie botov, kanálov, skupín, obmedzených četov a kontaktov na Telegrame priamo cez MTProto — s bezpečnými predvolenými nastaveniami a nulovou réžiou webového runtime.",
+    "ctaReadDocs": "Čítať dokumentáciu",
+    "ctaQuickstart": "Rýchly štart",
+    "ctaApiRef": "Referencia Telegram API",
+    "runFromSourceTitle": "Spustenie zo zdrojového kódu",
+    "stageEyebrow": "Desktopové pracovisko",
+    "stageTitle": "Roztrieďte stovky četov v jednom natívnom okne.",
+    "stageDescription": "Zoraďte podľa dátumu pripojenia, filtrujte podľa názvu v reálnom čase, zúžte obmedzené čety podľa platformy a vyberajte rozsahy pomocou Shift+Click pred spustením potvrdeného dávkového čistenia.",
+    "previewHeader": "Vyberte čety/boty na odstránenie",
+    "previewFilterPlaceholder": "Filter…",
+    "previewRefresh": "Obnoviť",
+    "previewSignOut": "Odhlásiť sa",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanál (128)",
+    "previewTabGroup": "Skupina (64)",
+    "previewTabRestricted": "Obmedzené (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Všetky (19)",
+    "previewFilterAllPlatform": "Zákaz na všetkých platformách (11)",
+    "previewFilterIos": "Obmedzené na iOS (8)",
+    "previewSortLabel": "Zoradenie: Dátum pripojenia ↑ (Najstaršie)",
+    "previewFooterStatus": "Vybrané 3 z 19 viditeľných · Shift+Click pre rozsah",
+    "previewSelectAll": "Vybrať všetko",
+    "previewExecute": "Vykonať (3)",
+    "tabsEyebrow": "Päť kariet čistenia",
+    "tabsTitle": "Každá entita Telegramu je smerovaná na presnú akciu MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Vymažte opustené konverzácie s botmi na oboch stranách bez manuálneho klikania na každý čet."
+      },
+      "channel": {
+        "name": "Kanál",
+        "summary": "Opustite odoberané vysielacie kanály a automaticky preskočte kanály, ktoré ste vytvorili vy."
+      },
+      "group": {
+        "name": "Skupina",
+        "summary": "Opustite superskupiny, gigaskupiny aj staršie základné skupiny z jedného jednotného zoznamu."
+      },
+      "restricted": {
+        "name": "Obmedzené",
+        "summary": "Izolujte zakázané alebo platformovo obmedzené čety a filtrujte ich podľa «Zákaz na všetkých platformách» alebo «Obmedzené na iOS»."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Odstráňte uložené kontakty (vrátane odstránených účtov) a vymažte históriu 1-na-1 na oboch stranách."
+      },
+      "productivity": {
+        "name": "Nástroje produktivity",
+        "summary": "Zoradenie podľa dátumu pripojenia, živý vyhľadávací filter, výber rozsahu Shift+Click na každej karte a sledovanie priebehu v reálnom čase.",
+        "cta": "Preskúmať ovládanie →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Bezpečné predvoľby",
+        "title": "Navrhnuté tak, aby zabránili náhodnej strate údajov.",
+        "items": [
+          "Vami vlastnené kanály a superskupiny (Creator == true) sú automaticky vylúčené",
+          "Súkromné čety s ľuďmi mimo kontaktov a Uložené správy sa nikdy nezobrazujú v kartách čistenia",
+          "Potvrdzovacie okno zhrnie počty a presné akcie pred odoslaním RPC",
+          "Vyčistené riadky sa okamžite uzamknú, aby položky nebolo možné odoslať dvakrát"
+        ]
+      },
+      {
+        "label": "Priamy MTProto",
+        "title": "Žiadne proxy servery. Žiadny balast Electronu.",
+        "items": [
+          "Natívne desktopové UI v čistom Go cez MyGo — žiadny runtime Node ani Chromium v aplikácii",
+          "Pripája sa priamo k Telegramu cez MTProto pomocou gotd/td",
+          "Prihlasovacie údaje a teletidy.session.json zostávajú výhradne na vašom počítači",
+          "Automatické spracovanie FLOOD_WAIT (do 30 s) a exponenciálne odkladanie pri dočasných chybách"
+        ]
+      }
+    ],
+    "faqEyebrow": "Časté otázky",
+    "faqTitle": "Otázky",
+    "faqs": [
+      {
+        "q": "Kde sú uložené moje prihlasovacie údaje a relácia Telegramu?",
+        "a": "Všetko zostáva lokálne. TeleTidy číta voliteľné API_ID, API_HASH a PHONE z premenných prostredia alebo súboru .env a ukladá reláciu MTProto do vyrovnávacej pamäte v súbore teletidy.session.json v priečinku používateľských údajov OS. Kliknutie na Odhlásiť sa zavolá auth.logOut a odstráni lokálny súbor relácie."
+      },
+      {
+        "q": "Môže TeleTidy omylom opustiť kanál alebo skupinu, ktorú vlastním?",
+        "a": "Nie. Počas klasifikácie dialógov TeleTidy preskočí každý kanál alebo superskupinu, kde je Creator == true, ako aj súkromné čety s používateľmi, ktorí nie sú vo vašich kontaktoch."
+      },
+      {
+        "q": "Ako funguje filter na karte Obmedzené?",
+        "a": "TeleTidy skontroluje príznak Restricted a pole RestrictionReasons z Telegramu a zobrazí tlačidlá filtra Všetky, Zákaz na všetkých platformách a Obmedzené na iOS. Vybrať všetko, počty a Vykonať sa vzťahujú výhradne na aktuálne viditeľné filtrované položky."
+      },
+      {
+        "q": "Ako rýchlo vybrať desiatky starých četov?",
+        "a": "Zoraďte ľubovoľnú kartu podľa Dátum pripojenia ↑ (Najstaršie) alebo Dátum pripojenia ↓ (Najnovšie), zúžte výber poľom Filter… v reálnom čase a použite Shift+Click na prepínanie súvislých rozsahov. Zaškrtnuté stavy zostanú zachované aj pri prepnutí režimu zoradenia."
+      }
+    ],
+    "bottomCtaTitle": "Vyčistite si Telegram za dve minúty.",
+    "bottomCtaDescription": "Postupujte podľa príručky rýchleho štartu alebo si pred prvým spustením prečítajte referenciu MTProto.",
+    "bottomCtaStart": "Začať",
+    "footerDocs": "Dokumentácia",
+    "footerInstallation": "Inštalácia",
+    "footerCleanupTabs": "Karty čistenia",
+    "footerTelegramApi": "Telegram API"
+  }
+}

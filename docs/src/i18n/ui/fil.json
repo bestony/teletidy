@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Ayusin ang Telegram sa ilang segundo, hindi oras.",
+    "description": "Isang pure-Go native desktop app na binuo gamit ang MyGo at gotd/td para sa maramihang paglilinis ng mga Telegram bot, channel, group, restricted chat, at contact.",
+    "homeLabel": "Home",
+    "docsLabel": "Mga Dokumento",
+    "skipToContent": "Lumaktaw sa nilalaman",
+    "languageLabel": "Wika",
+    "searchLanguagePlaceholder": "Maghanap ng wika…",
+    "noLanguageMatch": "Walang tugmang wika",
+    "prevLabel": "Nakaraan",
+    "nextLabel": "Susunod",
+    "feedbackLabel": "Makipag-ugnayan at Feedback",
+    "feedbackPrompt": "May tanong, ulat ng bug, o mungkahi?",
+    "feedbackAction": "Magpadala ng feedback"
+  },
+  "sidebar": {
+    "gettingStarted": "Pagsisimula",
+    "guides": "Mga Gabay",
+    "reference": "Sanggunian"
+  },
+  "landing": {
+    "badge": "Pure-Go Native Desktop App · MyGo + gotd/td",
+    "heroLine1": "Ayusin ang Telegram",
+    "heroLine2": "sa ilang segundo, hindi oras.",
+    "heroDescription": "Ang TeleTidy ay isang pure-Go desktop application para sa maramihang paglilinis ng mga Telegram bot, channel, group, restricted chat, at contact nang direkta sa MTProto—may ligtas na mga default at walang dagdag na bigat ng web runtime.",
+    "ctaReadDocs": "Basahin ang mga dokumento",
+    "ctaQuickstart": "Mabilisang simula",
+    "ctaApiRef": "Sanggunian ng Telegram API",
+    "runFromSourceTitle": "Patakbuhin mula sa source",
+    "stageEyebrow": "Desktop Workspace",
+    "stageTitle": "Suriin ang daan-daang chat sa isang native na window.",
+    "stageDescription": "I-sort ayon sa petsa ng pagsali, i-filter ayon sa pangalan nang real time, paliitin ang mga restricted chat ayon sa platform, at gumamit ng Shift+Click sa mga saklaw bago magpatakbo ng kumpirmadong maramihang paglilinis.",
+    "previewHeader": "Pumili ng mga chat/bot na tatanggalin",
+    "previewFilterPlaceholder": "I-filter…",
+    "previewRefresh": "I-refresh",
+    "previewSignOut": "Mag-sign Out",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Channel (128)",
+    "previewTabGroup": "Group (64)",
+    "previewTabRestricted": "Restricted (19)",
+    "previewTabContact": "Contact (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Lahat (19)",
+    "previewFilterAllPlatform": "Ban sa Lahat ng Platform (11)",
+    "previewFilterIos": "Restricted sa iOS (8)",
+    "previewSortLabel": "Sort: Petsa ng Pagsali ↑ (Pinakaluma)",
+    "previewFooterStatus": "3 sa 19 na nakikita ang napili · Shift+Click para sa saklaw",
+    "previewSelectAll": "Piliin Lahat",
+    "previewExecute": "Isagawa (3)",
+    "tabsEyebrow": "Limang Tab ng Paglilinis",
+    "tabsTitle": "Bawat entity sa Telegram ay nakaruta sa eksaktong aksyon ng MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Burahin ang mga napabayaang usapan sa bot sa magkabilang panig nang hindi isa-isang kini-click ang bawat chat."
+      },
+      "channel": {
+        "name": "Channel",
+        "summary": "Umalis sa mga naka-subscribe na broadcast channel habang awtomatikong nilalaktawan ang mga channel na ikaw ang gumawa."
+      },
+      "group": {
+        "name": "Group",
+        "summary": "Umalis sa mga supergroup, gigagroup, at lumang basic group mula sa iisang listahan."
+      },
+      "restricted": {
+        "name": "Restricted",
+        "summary": "Ihiwalay ang mga na-ban o may restriksyon sa platform na chat at i-filter ayon sa Ban sa Lahat ng Platform o Restricted sa iOS."
+      },
+      "contact": {
+        "name": "Contact",
+        "summary": "Tanggalin ang mga naka-save na contact (kasama ang mga Deleted Account) at burahin ang 1-on-1 history sa magkabilang panig."
+      },
+      "productivity": {
+        "name": "Mga Kontrol sa Produktibidad",
+        "summary": "Pag-sort ayon sa petsa ng pagsali, live search filter, Shift+Click range selection bawat tab, at live na pagsubaybay sa progreso.",
+        "cta": "Tuklasin ang mga kontrol →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Mga ligtas na default",
+        "title": "Dinisenyo upang maiwasan ang aksidenteng pagkawala ng data.",
+        "items": [
+          "Awtomatikong hindi kasama ang mga channel at supergroup na pagmamay-ari mo (Creator == true)",
+          "Ang mga pribadong chat sa hindi contact at Saved Messages ay hindi kailanman lumalabas sa mga tab ng paglilinis",
+          "Ipinapakita ng dialog ng kumpirmasyon ang bilang at eksaktong aksyon bago magpadala ng mga RPC",
+          "Agad na naka-lock ang mga nalinis na hilera upang hindi maipadala nang dalawang beses ang mga item"
+        ]
+      },
+      {
+        "label": "Direktang MTProto",
+        "title": "Walang proxy server. Walang bigat ng Electron.",
+        "items": [
+          "Pure-Go native desktop UI gamit ang MyGo — walang Node o Chromium runtime sa app",
+          "Direktang kumokonekta sa Telegram sa pamamagitan ng MTProto gamit ang gotd/td",
+          "Ang mga kredensyal at teletidy.session.json ay nananatili lamang sa iyong makina",
+          "Awtomatikong paghawak sa FLOOD_WAIT (hanggang 30s) at exponential backoff sa mga pansamantalang error"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Mga Tanong",
+    "faqs": [
+      {
+        "q": "Saan naka-store ang aking mga kredensyal at session sa Telegram?",
+        "a": "Lahat ay nananatiling lokal. Binabasa ng TeleTidy ang opsyonal na API_ID, API_HASH, at PHONE mula sa mga environment variable o .env, at iniimbak ang MTProto session sa teletidy.session.json sa loob ng user data directory ng iyong OS. Ang pag-click sa Mag-sign Out ay tumatawag sa auth.logOut at nagbubura sa lokal na session file."
+      },
+      {
+        "q": "Maaari bang aksidenteng umalis ang TeleTidy sa channel o group na pagmamay-ari ko?",
+        "a": "Hindi. Habang inuuri ang mga dialog, nilalaktawan ng TeleTidy ang bawat channel o supergroup kung saan ang Creator ay true, pati na rin ang mga pribadong chat sa mga user na wala sa iyong mga contact."
+      },
+      {
+        "q": "Paano gumagana ang filter sa tab na Restricted?",
+        "a": "Sinusuri ng TeleTidy ang Restricted flag at RestrictionReasons ng Telegram, pagkatapos ay ipinapakita ang mga filter pill na Lahat, Ban sa Lahat ng Platform, at Restricted sa iOS. Ang Piliin Lahat, mga bilang, at Isagawa ay mahigpit na inilalapat lamang sa kasalukuyang nakikitang naka-filter na mga item."
+      },
+      {
+        "q": "Paano ako mabilis na makakapili ng dose-dosenang lumang chat?",
+        "a": "I-sort ang alinmang tab ayon sa Petsa ng Pagsali ↑ (Pinakaluma) o Petsa ng Pagsali ↓ (Pinakabago), paliitin gamit ang real-time na Filter box, at gumamit ng Shift+Click upang i-toggle ang magkakasunod na saklaw. Nananatili ang mga naka-check na estado kapag nagpapalit ng paraan ng pag-sort."
+      }
+    ],
+    "bottomCtaTitle": "Linisin ang iyong Telegram sa loob ng dalawang minuto.",
+    "bottomCtaDescription": "Sundin ang gabay sa mabilisang simula o basahin ang sanggunian ng MTProto bago ang iyong unang pagpapatakbo.",
+    "bottomCtaStart": "Magsimula",
+    "footerDocs": "Mga Dokumento",
+    "footerInstallation": "Pag-install",
+    "footerCleanupTabs": "Mga Tab ng Paglilinis",
+    "footerTelegramApi": "Telegram API"
+  }
+}

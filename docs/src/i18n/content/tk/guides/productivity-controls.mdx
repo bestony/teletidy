@@ -1,0 +1,60 @@
+---
+title: Öndürijilik Dolandyryşlary
+description: "Goşulan senesi boýunça tertipläň, hakyky wagtda süzüň, Shift+Click bilen aralyk saýlaň we köpçülikleýin arassalaýyş ösüşini yzarlaň."
+sidebar:
+  order: 3
+---
+
+TeleTidy saýlawlaryňyzy ýitirmezden ýüzlerçe Telegram dialogyny çalt saýgaryp bilmegiňiz üçin iş stoly derejesindäki sanaw dolandyryşlaryny hödürleýär.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Tertiplemek
+
+Üç tertibiň arasynda geçmek üçin esasy görnüşiň ýokarsyndaky **Sort** bölekli dolandyryşyny ulanyň:
+
+- **Default**: Telegram-yň asyl dialog/kontakt tertibini saklaýar.
+- **Join Date ↑ (Oldest)**: Iň köne elementleri öňde tertipleýär.
+- **Join Date ↓ (Newest)**: Iň täze elementleri öňde tertipleýär.
+
+Tertipleme tertiplerini çalyşmak her elementiň bellenen ýagdaýyny saklaýar. Elýeterli wagt belligi bolmadyk elementler hemişe sanawyň ahyrynda ýerleşdirilýär.
+
+### Element görnüşine görä wagt belliginiň çeşmesi
+
+`cleaner.ExtractSortTimestamp` her obýekt üçin elýeterli iň gowy UTC wagt belligini saýlaýar:
+
+| Obýekt görnüşi | Wagt belliginiň çeşmesi |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (Telegram tarapyndan habar berlen goşulan sene) |
+| Köne ýönekeý topar (`Chat`) | `chat.Date` (toparyň döredilen senesi) |
+| Bot (`User`) | `dialog.Date` (soňky habaryň wagt belligi) |
+| Contact | Dialog bar bolsa, gabat gelýän 1-e-1 dialogyň soňky habarynyň wagt belligi |
+
+## Hakyky wagtly at süzgüji
+
+Işjeň goýmada görünýän setirleri elementiň görkezilýän ady boýunça uly-kiçi harpa duýgur däl bölek gabat gelmesi bilen daraltmak üçin sözbaşydaky **Filter…** gözleg gutusyna ýazyň.
+
+## Shift+Click aralyk saýlawy
+
+Saýlaw labyryny bellemek üçin islendik setiriň bellik gutusyna basyň, soňra labyr bilen maksat setiriň arasyndaky tutuş yzygiderli aralygy maksat ýagdaýyna gabat getirmek üçin şol goýmadaky başga bir setire **Shift+Click** ediň.
+
+- Her goýma öz garaşsyz labyryny saklaýar.
+- Öçürilen setirler (häzirki sessiýada eýýäm arassalanan elementler) awtomatiki geçirilýär.
+- Tertipleme tertibini ýa-da gözleg talabyny üýtgetmek Shift+Click labyrlaryny täzeleýär, şonuň üçin aralyk saýlawlary hemişe görýän sanawyňyza gabat gelýär.
+
+## Çäkli hereketler we tassyklama
+
+Aşaky hereket zolagy diňe **häzirki wagtda işjeň goýma** (we **Restricted** goýmasynda häzirki wagtda işjeň platforma süzgüji) boýunça işleýär:
+
+- **Select All**: Häzirki görnüşde görünýän, öçürilmedik ähli elementleri belleýär.
+- **Unselect All**: Häzirki görnüşde görünýän, öçürilmedik ähli elementleriň belligini aýyrýar.
+- **Execute**: Näçe elementiň pozuljakdygyny we haýsy hereketiň ýerine ýetiriljekdigini jemleýän tassyklama penjiresini açýar.
+
+## Janly ösüş we tamamlama jemlemesi
+
+Ýerine ýetirilýän wagtynda:
+
+- Bir wagtda ýagdaý üýtgeşmeleriniň öňüni almak üçin sözbaşydaky, tertipleme zolagyndaky we süzgüç zolagyndaky dolandyryşlar gulplanýar.
+- Telegram RPC-leri tamamlandygyça ösüş zolagy element boýunça täzelenýär.
+- Üstünlikli arassalanan setirler **Refresh** düwmesine basmazdan öň tötänleýin gaýtadan iberilmezligi üçin öçürilen hökmünde bellenýär.
+- Aýry bir element şowsuz bolsa, TeleTidy ýalňyşlygy žurnala ýazýar, galan saýlanan elementleri işlemegini dowam etdirýär we soňra her kategoriýa üçin sanlary hem-de şowsuzlyklary görkezýän tamamlama jemlemesini görkezýär.

@@ -1,0 +1,72 @@
+---
+title: Telepítés és gyors kezdés
+description: "Telepítsd az előfeltételeket, futtasd a TeleTidy alkalmazást forrásból, vagy készíts natív asztali alkalmazáscsomagot a MyGo segítségével."
+sidebar:
+  order: 1
+---
+
+A TeleTidy teljes egészében Go nyelven készült a `github.com/egoist/mygo/ui` és a `github.com/gotd/td` csomagokkal. Futtathatod közvetlenül a `go run` paranccsal, vagy natív asztali alkalmazássá csomagolhatod a MyGo CLI használatával.
+
+## Haladó használat
+
+### Előfeltételek
+
+- **Go 1.27+** (a `go.mod` fájlnak megfelelően)
+- **Telegram API hitelesítő adatok** (`API_ID` és `API_HASH` a [my.telegram.org](https://my.telegram.org) oldalról)
+- **MyGo CLI** (opcionális, a `mygo dev`, `mygo build` és `mygo vet` parancsokhoz szükséges)
+
+### Futtatás forrásból
+
+<Steps>
+  <Step title="Klónozd a tárolót és lépj be a könyvtárba">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opcionális: .env fájl létrehozása">
+    Másold át a `.env.example` fájlt `.env` névre, ha szeretnéd, hogy a TeleTidy indításkor előre kitöltse a hitelesítő adataidat:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Alkalmazás elindítása">
+    Futtatás közvetlenül Go segítségével:
+
+    ```bash
+    go run .
+    ```
+
+    Vagy a MyGo fejlesztői eszközzel:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Asztali alkalmazáscsomag készítése
+
+A TeleTidy önálló asztali alkalmazássá csomagolásához a `mygo.json` beállításaival:
+
+```bash
+mygo build
+```
+
+A build kimenete a `build/` könyvtárba kerül a beágyazott alkalmazásikonnal (`resources/icon.png`) és a `com.teletidy.app` alkalmazásazonosítóval.
+
+### A build ellenőrzése
+
+Csomagolás vagy változtatások commitolása előtt futtasd a UI statikus ellenőrzőt és a Go egységteszteket:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

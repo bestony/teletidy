@@ -1,0 +1,60 @@
+---
+title: Produktivitetskontroller
+description: Sortera efter anslutningsdatum, filtrera i realtid, markera intervall med Shift+Klick och följ förloppet för massrensning.
+sidebar:
+  order: 3
+---
+
+TeleTidy erbjuder listkontroller på skrivbordsnivå så att du snabbt kan gå igenom hundratals Telegram-dialoger utan att tappa överblicken över dina markeringar.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sortering
+
+Använd den segmenterade kontrollen **Sortera** högst upp i huvudvyn för att växla mellan tre lägen:
+
+- **Standard**: Bevarar Telegrams ursprungliga ordning för dialoger och kontakter.
+- **Anslutningsdatum ↑ (Äldst)**: Sorterar de äldsta objekten först.
+- **Anslutningsdatum ↓ (Nyast)**: Sorterar de nyaste objekten först.
+
+När du byter sorteringsläge bevaras markeringsstatusen för varje objekt. Objekt utan tillgänglig tidsstämpel placeras alltid sist i listan.
+
+### Tidsstämpelkälla per objekttyp
+
+`cleaner.ExtractSortTimestamp` väljer den bästa tillgängliga UTC-tidsstämpeln för varje entitet:
+
+| Entitetstyp | Tidsstämpelkälla |
+| --- | --- |
+| Kanal / Supergrupp / Begränsad | `channel.Date` (anslutningsdatum rapporterat av Telegram) |
+| Äldre basgrupp (`Chat`) | `chat.Date` (gruppens skapandedatum) |
+| Bot (`User`) | `dialog.Date` (tidsstämpel för senaste meddelandet) |
+| Kontakt | Tidsstämpel för senaste meddelandet i motsvarande 1-till-1-dialog, om en dialog finns |
+
+## Namnfilter i realtid
+
+Skriv i sökfältet **Filtrera…** i sidhuvudet för att begränsa synliga rader i den aktiva fliken med skiftlägesokänslig delsträngsmatchning mot objektets visningsnamn.
+
+## Intervallmarkering med Shift+Klick
+
+Klicka på kryssrutan för valfri rad för att sätta markeringsankaret och använd sedan **Shift+Klick** på en annan rad i samma flik för att växla hela det sammanhängande intervallet mellan ankaret och målraden till målradens tillstånd.
+
+- Varje flik har sitt eget oberoende ankare.
+- Inaktiverade rader (objekt som redan rensats under den aktuella sessionen) hoppas över automatiskt.
+- När du ändrar sorteringsläge eller sökfråga återställs Shift+Klick-ankaren så att intervallmarkeringar alltid stämmer överens med det du ser.
+
+## Avgränsade åtgärder och bekräftelse
+
+Den nedre åtgärdsraden verkar strikt på den **för närvarande aktiva fliken** (och i fliken **Begränsad** på det för närvarande aktiva plattformsfiltret):
+
+- **Markera alla**: Markerar alla synliga, ej inaktiverade objekt i den aktuella vyn.
+- **Avmarkera alla**: Avmarkerar alla synliga, ej inaktiverade objekt i den aktuella vyn.
+- **Kör**: Öppnar en bekräftelsedialog som sammanfattar hur många objekt som kommer att tas bort och vilken åtgärd som utförs.
+
+## Förlopp i realtid och slutsammanfattning
+
+Under körningen:
+
+- Kontroller i sidhuvudet, sorteringsfältet och filterfältet låses för att förhindra samtidiga tillståndsändringar.
+- En förloppsindikator uppdateras objekt för objekt allteftersom Telegram-RPC:er slutförs.
+- Rader som rensats utan fel markeras som inaktiverade så att de inte kan skickas in igen av misstag innan du klickar på **Uppdatera**.
+- Om ett enskilt objekt misslyckas loggar TeleTidy felet och fortsätter bearbeta återstående markerade objekt, och visar därefter en slutsammanfattning med antal per kategori samt eventuella fel.

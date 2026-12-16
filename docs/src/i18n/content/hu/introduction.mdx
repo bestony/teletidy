@@ -1,0 +1,48 @@
+---
+title: Bevezetés
+description: "Rendszerezd a Telegramot másodpercek, nem órák alatt. Tisztán Go asztali alkalmazás Telegram botok, csatornák, csoportok, korlátozott csevegések és névjegyek tömeges takarításához."
+sidebar:
+  order: 0
+---
+
+A **TeleTidy** egy tisztán Go nyelven írt asztali alkalmazás, amely tömegesen takarítja a Telegram botokat, csatornákat, csoportokat, korlátozott csevegéseket és névjegyeket. Natív asztali felhasználói felületéhez a [MyGo](https://mygo.run/) keretrendszert, a közvetlen MTProto kommunikációhoz pedig a [gotd/td](https://github.com/gotd/td) könyvtárat használja — webes frontend és böngészőmotor nélkül.
+
+<Aside type="note" title="Eleve biztonságos alapértelmezések">
+  A TeleTidy automatikusan kizárja az általad létrehozott csatornákat és szupercsoportokat, valamint azokat a privát csevegéseket, amelyek partnere nem szerepel a névjegyzékedben. Minden takarítási futtatás megerősítést igényel, mielőtt kéréseket küldene a Telegramnak.
+</Aside>
+
+## Mire képes
+
+<CardGrid>
+  <Card title="Öt takarítási lap" href="/hu/guides/cleanup-tabs">
+    Kezeld a Botokat, Csatornákat, Csoportokat, Korlátozott csevegéseket és Névjegyeket külön lapokon, élő elemszámlálóval.
+  </Card>
+  <Card title="Korlátozott csevegések szűrése" href="/hu/guides/restricted-chats">
+    Szűrd a tiltott vagy korlátozott csatornákat és csoportokat Összes, Összes platformon tiltva vagy iOS korlátozott szerint kilépés előtt.
+  </Card>
+  <Card title="Gyors tömeges kijelölés" href="/hu/guides/productivity-controls">
+    Rendezz csatlakozási dátum szerint, szűrj névre valós időben, és használj Shift+Click tartománykijelölést hosszú listákon.
+  </Card>
+  <Card title="Közvetlen MTProto kliens">
+    Csatlakozz közvetlenül a Telegramhoz automatikus `FLOOD_WAIT` kezeléssel és átmeneti RPC újrapróbálkozással.
+  </Card>
+</CardGrid>
+
+## Gyors kezdés
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/hu/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Következő lépések
+
+- Kövesd a [Telepítés és gyors kezdés](/hu/getting-started/installation) útmutatót az alkalmazás futtatásához vagy asztali csomag készítéséhez.
+- Olvasd el a [Takarítási lapok](/hu/guides/cleanup-tabs) oldalt, hogy lásd, pontosan milyen Telegram műveletet hajt végre az egyes lapok.

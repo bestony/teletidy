@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from "astro";
+import LandingPage from "@/components/LandingPage.astro";
+import { NON_DEFAULT_LOCALES } from "@/i18n/locales";
+
+export const getStaticPaths = (() =>
+  NON_DEFAULT_LOCALES.map((loc) => ({
+    params: { locale: loc.code },
+    props: { locale: loc.code },
+  }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props;
+---
+
+<LandingPage locale={locale} />

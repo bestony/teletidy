@@ -1,0 +1,50 @@
+---
+title: Todennus ja istunto
+description: Miten TeleTidy kirjautuu Telegramiin, lataa tunnukset, tallentaa paikallisen istunnon välimuistiin ja kirjautuu ulos.
+sidebar:
+  order: 2
+---
+
+TeleTidy todentautuu suoraan Telegramiin MTProto-protokollalla käyttäen kirjastoa `github.com/gotd/td`. Tunnuksesi ja istuntotiedostosi pysyvät paikallisella koneellasi.
+
+## Kirjautumisprosessi
+
+<Steps>
+  <Step title="Syötä tunnukset Yhdistä-näkymässä">
+    Anna `API_ID`, `API_HASH` ja `PHONE` (kansainvälisessä muodossa, kuten `+1234567890`). Jos sinulla on jo valtuutettu paikallinen istuntotiedosto, TeleTidy ohittaa puhelinkoodivaiheen ja lataa keskustelusi välittömästi.
+  </Step>
+  <Step title="Syötä Telegram-kirjautumiskoodi">
+    Ensimmäisellä kirjautumiskerralla Telegram lähettää vahvistuskoodin aktiiviseen Telegram-sovellukseesi tai tekstiviestillä. Syötä koodi vahvistusnäkymään.
+  </Step>
+  <Step title="Syötä 2FA-pilvisalasana (jos käytössä)">
+    Jos Telegram-tililläsi on käytössä kaksivaiheinen vahvistus, TeleTidy pyytää pilvisalasanasi ennen istunnon valtuuttamista.
+  </Step>
+</Steps>
+
+## Tunnusten hakujärjestys
+
+Kun TeleTidy käynnistyy, `cleaner.LoadCredentialsFromEnv` selvittää `API_ID`-, `API_HASH`- ja `PHONE`-arvot seuraavassa järjestyksessä (ensimmäinen ei-tyhjä arvo avainta kohden voittaa):
+
+1. Prosessin ympäristömuuttujat (`os.Getenv`)
+2. `.env` nykyisessä työhakemistossa
+3. `.env` käyttöjärjestelmän käyttäjätietohakemistossa (`mygo.App.Path(mygo.PathUserData)`)
+
+Voit aina muokata tai syöttää tunnuksia suoraan Yhdistä-näkymässä, vaikka `.env`-tiedostoa ei olisi olemassa.
+
+## Istunnon tallennus
+
+TeleTidy tallentaa MTProto-istuntosi paikallisesti tiedostoon `teletidy.session.json`:
+
+- **Oletussijainti**: `<userDataDir>/teletidy.session.json`
+- **Varasijainti**: `<cwd>/teletidy.session.json` (kun käyttöjärjestelmän käyttäjätietohakemisto ei ole käytettävissä)
+
+## Uloskirjautuminen
+
+Päätyökalupalkin **Kirjaudu ulos** -painikkeen napsauttaminen suorittaa kaksi toimintoa:
+
+1. Kutsuu Telegramin `auth.logOut`-RPC-metodia aktiivisessa istunnossa.
+2. Sulkee MTProto-yhteyden ja poistaa paikallisen `teletidy.session.json`-tiedoston.
+
+<Aside type="caution" title="Suojaa istuntotiedostosi">
+  `teletidy.session.json` antaa pääsyn Telegram-tilillesi. Älä koskaan commitoi `.env`- tai `*.session.json`-tiedostoja versionhallintaan — molemmat mallit on lueteltu `.gitignore`-tiedostossa.
+</Aside>

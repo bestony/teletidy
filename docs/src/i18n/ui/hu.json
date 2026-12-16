@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Rendszerezd a Telegramot másodpercek alatt, nem órák alatt.",
+    "description": "Tisztán Go nyelven, MyGo és gotd/td alapokon írt natív asztali alkalmazás Telegram botok, csatornák, csoportok, korlátozott csevegések és névjegyek tömeges takarításához.",
+    "homeLabel": "Kezdőlap",
+    "docsLabel": "Dokumentáció",
+    "skipToContent": "Ugrás a tartalomhoz",
+    "languageLabel": "Nyelv",
+    "searchLanguagePlaceholder": "Nyelv keresése…",
+    "noLanguageMatch": "Nincs megfelelő nyelv",
+    "prevLabel": "Előző",
+    "nextLabel": "Következő",
+    "feedbackLabel": "Kapcsolat és visszajelzés",
+    "feedbackPrompt": "Kérdése, hibajelentése vagy javaslata van?",
+    "feedbackAction": "Visszajelzés küldése"
+  },
+  "sidebar": {
+    "gettingStarted": "Első lépések",
+    "guides": "Útmutatók",
+    "reference": "Referencia"
+  },
+  "landing": {
+    "badge": "Tisztán Go natív asztali alkalmazás · MyGo + gotd/td",
+    "heroLine1": "Rendszerezd a Telegramot",
+    "heroLine2": "másodpercek, nem órák alatt.",
+    "heroDescription": "A TeleTidy egy tisztán Go alapú asztali alkalmazás Telegram botok, csatornák, csoportok, korlátozott csevegések és névjegyek tömeges tisztításához közvetlenül MTProto felett — biztonságos alapértelmezésekkel és webes futtatókörnyezet nélkül.",
+    "ctaReadDocs": "Dokumentáció megnyitása",
+    "ctaQuickstart": "Gyors kezdés",
+    "ctaApiRef": "Telegram API referencia",
+    "runFromSourceTitle": "Futtatás forrásból",
+    "stageEyebrow": "Asztali munkaterület",
+    "stageTitle": "Rendszerezz több száz csevegést egyetlen natív ablakban.",
+    "stageDescription": "Rendezz csatlakozási dátum szerint, szűrj névre valós időben, szűkítsd a korlátozott csevegéseket platform szerint, és jelölj ki tartományokat Shift+Click használatával a megerősített tömeges takarítás előtt.",
+    "previewHeader": "Válaszd ki az eltávolítandó csevegéseket/botokat",
+    "previewFilterPlaceholder": "Szűrés…",
+    "previewRefresh": "Frissítés",
+    "previewSignOut": "Kijelentkezés",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Csatorna (128)",
+    "previewTabGroup": "Csoport (64)",
+    "previewTabRestricted": "Korlátozott (19)",
+    "previewTabContact": "Névjegy (31)",
+    "previewFilterLabel": "Szűrő:",
+    "previewFilterAll": "Összes (19)",
+    "previewFilterAllPlatform": "Összes platformon tiltva (11)",
+    "previewFilterIos": "iOS korlátozott (8)",
+    "previewSortLabel": "Rendezés: Csatlakozás ↑ (Legrégebbi)",
+    "previewFooterStatus": "3 / 19 látható elem kijelölve · Shift+Click tartományhoz",
+    "previewSelectAll": "Összes kijelölése",
+    "previewExecute": "Végrehajtás (3)",
+    "tabsEyebrow": "Öt takarítási lap",
+    "tabsTitle": "Minden Telegram elem a pontos MTProto művelethez irányítva.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Töröld az elhagyott bot-beszélgetéseket mindkét oldalon anélkül, hogy egyenként végigkattintanád őket."
+      },
+      "channel": {
+        "name": "Csatorna",
+        "summary": "Lépj ki a feliratkozott csatornákból, miközben az általad létrehozottakat automatikusan kihagyja."
+      },
+      "group": {
+        "name": "Csoport",
+        "summary": "Lépj ki szupercsoportokból, gigacsoportokból és régi alapcsoportokból egyetlen egységes listából."
+      },
+      "restricted": {
+        "name": "Korlátozott",
+        "summary": "Különítsd el a tiltott vagy platformon korlátozott csevegéseket, és szűrj Összes platformon tiltva vagy iOS korlátozott szerint."
+      },
+      "contact": {
+        "name": "Névjegy",
+        "summary": "Töröld a mentett névjegyeket (beleértve a törölt fiókokat) és töröld a kétoldali privát előzményeket."
+      },
+      "productivity": {
+        "name": "Hatékonysági vezérlők",
+        "summary": "Csatlakozási dátum szerinti rendezés, élő keresőszűrő, laponkénti Shift+Click tartománykijelölés és élő folyamatjelző.",
+        "cta": "Vezérlők megismerése →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Biztonságos alapértelmezések",
+        "title": "A véletlen adatvesztés elkerülésére tervezve.",
+        "items": [
+          "A saját tulajdonú csatornák és szupercsoportok (Creator == true) automatikusan kimaradnak",
+          "Nem névjegyként mentett privát csevegések és a Saved Messages soha nem jelennek meg a takarítási lapokon",
+          "A megerősítő ablak összesíti a darabszámokat és a pontos műveleteket az RPC-k elküldése előtt",
+          "A megtisztított sorok azonnal zárolódnak, így egy elem sem küldhető el kétszer"
+        ]
+      },
+      {
+        "label": "Közvetlen MTProto",
+        "title": "Nincs proxy szerver. Nincs Electron túlterhelés.",
+        "items": [
+          "Tisztán Go natív asztali UI MyGo segítségével — nincs Node vagy Chromium futtatókörnyezet",
+          "Közvetlenül csatlakozik a Telegramhoz MTProto felett a gotd/td használatával",
+          "A hitelesítő adatok és a teletidy.session.json kizárólag a saját gépeden maradnak",
+          "Automatikus FLOOD_WAIT kezelés (30 másodpercig) és exponenciális visszalépés átmeneti hibáknál"
+        ]
+      }
+    ],
+    "faqEyebrow": "GYIK",
+    "faqTitle": "Kérdések",
+    "faqs": [
+      {
+        "q": "Hol tárolódnak a Telegram hitelesítő adataim és a munkamenet?",
+        "a": "Minden helyben marad. A TeleTidy opcionálisan beolvassa az API_ID, API_HASH és PHONE értékeket környezeti változókból vagy .env fájlból, az MTProto munkamenetet pedig az operációs rendszer felhasználói adatkönyvtárában lévő teletidy.session.json fájlban tárolja. A Kijelentkezés gomb meghívja az auth.logOut műveletet és törli a helyi munkamenetfájlt."
+      },
+      {
+        "q": "Előfordulhat, hogy a TeleTidy véletlenül kilép egy saját csatornámból vagy csoportomból?",
+        "a": "Nem. A párbeszédek besorolása során a TeleTidy kihagy minden olyan csatornát és szupercsoportot, ahol a Creator értéke true, valamint a névjegyzékben nem szereplő felhasználókkal folytatott privát csevegéseket."
+      },
+      {
+        "q": "Hogyan működik a Korlátozott lap szűrője?",
+        "a": "A TeleTidy megvizsgálja a Telegram Restricted jelzőjét és a RestrictionReasons listát, majd megjeleníti az Összes, Összes platformon tiltva és iOS korlátozott szűrőgombokat. Az Összes kijelölése, a darabszámok és a Végrehajtás szigorúan csak az éppen látható, szűrt elemekre vonatkoznak."
+      },
+      {
+        "q": "Hogyan jelölhetek ki gyorsan több tucat régi csevegést?",
+        "a": "Rendezz bármely lapot Csatlakozás ↑ (Legrégebbi) vagy Csatlakozás ↓ (Legújabb) szerint, szűkíts a valós idejű Szűrés mezővel, majd használj Shift+Click kombinációt egybefüggő tartományok kijelöléséhez. A kijelölések a rendezési mód váltásakor is megmaradnak."
+      }
+    ],
+    "bottomCtaTitle": "Tisztítsd meg a Telegramodat két perc alatt.",
+    "bottomCtaDescription": "Kövesd a gyors kezdés útmutatót, vagy olvasd el az MTProto referenciát az első futtatás előtt.",
+    "bottomCtaStart": "Kezdjük el",
+    "footerDocs": "Dokumentáció",
+    "footerInstallation": "Telepítés",
+    "footerCleanupTabs": "Takarítási lapok",
+    "footerTelegramApi": "Telegram API"
+  }
+}

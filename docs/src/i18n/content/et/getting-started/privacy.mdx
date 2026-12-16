@@ -1,0 +1,36 @@
+---
+title: Privaatsus ja turvalisus
+description: How TeleTidy protects your Telegram account and privacy with open-source code, custom API ID and API Hash support, and zero client-side analytics.
+sidebar:
+  order: 3
+---
+
+TeleTidy runs entirely on your own computer and connects directly to Telegram over MTProto. There is no TeleTidy backend server between your device and Telegram, and your account data stays under your control.
+
+## 1. Open-source code
+
+TeleTidy's full source code is publicly available at [github.com/bestony/teletidy](https://github.com/bestony/teletidy).
+
+- **Minimal direct dependencies**: The desktop application is written in pure Go with only two direct module dependencies in `go.mod`: `github.com/egoist/mygo` for the native UI and `github.com/gotd/td` for Telegram MTProto.
+- **Fully auditable**: You can inspect how credentials are loaded, how dialogs are classified, and which Telegram RPCs are called before signing in.
+- **Self-buildable**: If you prefer not to run prebuilt binaries, you can compile TeleTidy directly from source—see [Installation & Quickstart](/et/getting-started/installation).
+
+## 2. Custom API ID and API Hash
+
+TeleTidy lets you use your own Telegram developer credentials (`API_ID` and `API_HASH`) obtained from [my.telegram.org](https://my.telegram.org).
+
+- **Direct ownership**: You can enter your own `API_ID` and `API_HASH` on the Connect screen, pass them through environment variables, or store them in a local `.env` file.
+- **Local-only session**: Your MTProto session (`teletidy.session.json`) is stored locally on disk and sent only to Telegram's official servers—never to any third-party relay.
+- **Clean sign-out**: Clicking **Sign Out** calls Telegram's `auth.logOut` RPC and deletes the local `teletidy.session.json` file. See [Authentication & Session](/et/getting-started/authentication) for details.
+
+## 3. Zero client-side analytics
+
+The TeleTidy desktop client contains **no analytics, no telemetry, and no user tracking**.
+
+- **No tracking SDKs**: TeleTidy does not bundle Google Analytics, Mixpanel, Sentry, or any telemetry collector.
+- **No usage reporting**: Your phone number, dialog lists, contacts, filter queries, and cleanup actions are never sent to any external analytics or logging server.
+- **Local diagnostics**: Session logs are stored locally and viewed inside the built-in log viewer; they are never uploaded automatically.
+
+<Aside type="note" title="Verify every release">
+  Official installers on [GitHub Releases](https://github.com/bestony/teletidy/releases) are built transparently via `.github/workflows/release.yml` and published alongside `SHA256SUMS` so you can verify file integrity before running them.
+</Aside>

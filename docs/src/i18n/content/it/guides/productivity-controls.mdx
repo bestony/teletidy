@@ -1,0 +1,60 @@
+---
+title: Controlli di produttività
+description: Ordina per data di iscrizione, filtra in tempo reale, seleziona intervalli con Shift+Click e monitora l'avanzamento della pulizia in blocco.
+sidebar:
+  order: 3
+---
+
+TeleTidy offre controlli di elenco di livello desktop per permetterti di gestire rapidamente centinaia di chat Telegram senza perdere il controllo delle selezioni.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Ordinamento
+
+Usa il controllo segmentato **Ordina** nella parte superiore della vista principale per alternare tre modalità:
+
+- **Predefinito**: mantiene l'ordine originale di chat/contatti restituito da Telegram.
+- **Data di iscrizione ↑ (Più vecchi)**: ordina prima gli elementi più vecchi.
+- **Data di iscrizione ↓ (Più recenti)**: ordina prima gli elementi più recenti.
+
+Il cambio di modalità di ordinamento conserva lo stato selezionato di ciascun elemento. Gli elementi privi di timestamp disponibile vengono sempre posizionati in fondo all'elenco.
+
+### Origine del timestamp per tipo di elemento
+
+`cleaner.ExtractSortTimestamp` seleziona il miglior timestamp UTC disponibile per ciascuna entità:
+
+| Tipo di entità | Origine del timestamp |
+| --- | --- |
+| Canale / Supergruppo / Limitata | `channel.Date` (data di iscrizione riportata da Telegram) |
+| Gruppo base legacy (`Chat`) | `chat.Date` (data di creazione del gruppo) |
+| Bot (`User`) | `dialog.Date` (timestamp dell'ultimo messaggio) |
+| Contatto | Timestamp dell'ultimo messaggio della chat 1-a-1 corrispondente, se presente |
+
+## Filtro per nome in tempo reale
+
+Digita nel campo di ricerca **Filtra…** nell'intestazione per restringere le righe visibili nella scheda attiva tramite corrispondenza parziale senza distinzione tra maiuscole e minuscole sul nome visualizzato dell'elemento.
+
+## Selezione di intervalli con Shift+Click
+
+Clicca sulla casella di qualsiasi riga per impostare il punto di ancoraggio della selezione, quindi fai **Shift+Click** su un'altra riga nella stessa scheda per impostare l'intero intervallo contiguo tra l'ancoraggio e la riga di destinazione allo stato di destinazione.
+
+- Ogni scheda mantiene un proprio ancoraggio indipendente.
+- Le righe disabilitate (elementi già puliti durante la sessione corrente) vengono saltate automaticamente.
+- La modifica dell'ordinamento o della query di ricerca reimposta gli ancoraggi Shift+Click affinché la selezione corrisponda sempre a ciò che vedi.
+
+## Azioni contestuali e conferma
+
+La barra delle azioni in basso opera rigorosamente sulla **scheda attualmente attiva** (e, nella scheda **Limitate**, sul filtro di piattaforma attualmente attivo):
+
+- **Seleziona tutto**: seleziona tutti gli elementi visibili e non disabilitati nella vista corrente.
+- **Deseleziona tutto**: deseleziona tutti gli elementi visibili e non disabilitati nella vista corrente.
+- **Esegui**: apre una finestra di conferma che riepiloga quanti elementi verranno rimossi e quale azione verrà eseguita.
+
+## Avanzamento in tempo reale e riepilogo finale
+
+Durante l'esecuzione:
+
+- I controlli nell'intestazione, nella barra di ordinamento e nella barra dei filtri vengono bloccati per evitare modifiche concorrenti dello stato.
+- Una barra di avanzamento si aggiorna elemento per elemento man mano che le RPC di Telegram vengono completate.
+- Le righe pulite correttamente vengono contrassegnate come disabilitate in modo da non poter essere inviate nuovamente per errore prima di cliccare su **Aggiorna**.
+- Se un singolo elemento fallisce, TeleTidy registra l'errore e continua a elaborare gli elementi selezionati rimanenti, mostrando poi un riepilogo finale con i conteggi per ogni categoria ed eventuali errori.

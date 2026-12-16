@@ -1,0 +1,60 @@
+---
+title: Rialtáin Táirgiúlachta
+description: "Sórtáil de réir dáta ballraíochta, scag i bhfíor-am, roghnaigh raonta le Shift+Click, agus déan monatóireacht ar dhul chun cinn glanta mórchóir."
+sidebar:
+  order: 3
+---
+
+Cuireann TeleTidy rialtáin liosta de chaighdeán deisce ar fáil ionas gur féidir leat na céadta dialóg Telegram a shórtáil go tapa gan do roghanna a chailleadh.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sórtáil
+
+Úsáid an rialtán deighilte **Sort** ag barr an phríomhamhairc chun athrú idir trí mhodh:
+
+- **Default**: Coinníonn sé ord bunaidh dialóg/teagmhálaithe Telegram.
+- **Join Date ↑ (Oldest)**: Sórtálann sé na míreanna is sine ar dtús.
+- **Join Date ↓ (Newest)**: Sórtálann sé na míreanna is nuaí ar dtús.
+
+Coinníonn athrú modhanna sórtála staid sheiceáilte gach míre. Cuirtear míreanna nach bhfuil stampa ama ar fáil dóibh ag deireadh an liosta i gcónaí.
+
+### Foinse stampa ama de réir cineáil míre
+
+Roghnaíonn `cleaner.ExtractSortTimestamp` an stampa ama UTC is fearr atá ar fáil do gach aonán:
+
+| Cineál aonáin | Foinse stampa ama |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (dáta ballraíochta tuairiscithe ag Telegram) |
+| Grúpa bunúsach oidhreachta (`Chat`) | `chat.Date` (dáta cruthaithe an ghrúpa) |
+| Bot (`User`) | `dialog.Date` (stampa ama na teachtaireachta deireanaí) |
+| Contact | Stampa ama na teachtaireachta deireanaí ón dialóg 1-le-1 comhoiriúnach, má tá dialóg ann |
+
+## Scagaire ainm i bhfíor-am
+
+Clóscríobh sa bhosca cuardaigh **Filter…** sa cheanntásc chun na rónna infheicthe sa chluaisín gníomhach a chúngú trí mheaitseáil fho-theaghráin neamh-chásíogair i gcoinne ainm taispeána na míre.
+
+## Roghnú raoin Shift+Click
+
+Cliceáil ar bhosca seiceála aon ró chun an t-ancaire roghnaithe a shocrú, ansin déan **Shift+Click** ar ró eile sa chluaisín céanna chun an raon leanúnach iomlán idir an t-ancaire agus an spriocró a scoránú chun staid na sprice a mheaitseáil.
+
+- Coinníonn gach cluaisín a ancaire neamhspleách féin.
+- Scipeáiltear rónna díchumasaithe (míreanna atá glanta cheana féin le linn an tseisiúin reatha) go huathoibríoch.
+- Athshocraíonn athrú an mhodha sórtála nó an iarratais cuardaigh na hancairí Shift+Click ionas go meaitseálann roghanna raoin i gcónaí an méid a fheiceann tú.
+
+## Gníomhartha raonaithe agus deimhniú
+
+Oibríonn an barra gníomhartha íochtarach go docht ar an **gcluaisín atá gníomhach faoi láthair** (agus, sa chluaisín **Restricted**, ar an scagaire ardáin atá gníomhach faoi láthair):
+
+- **Select All**: Seiceálann sé gach mír infheicthe, neamh-dhíchumasaithe san amharc reatha.
+- **Unselect All**: Dí-sheiceálann sé gach mír infheicthe, neamh-dhíchumasaithe san amharc reatha.
+- **Execute**: Osclaíonn sé dialóg deimhnithe a thugann achoimre ar cé mhéad mír a bhainfear agus cén gníomh a dhéanfar.
+
+## Dul chun cinn beo agus achoimre críochnaithe
+
+Le linn forghníomhaithe:
+
+- Glasálann rialtáin sa cheanntásc, sa bharra sórtála agus sa bharra scagaire chun athruithe staide comhthráthacha a chosc.
+- Nuashonraíonn barra dul chun cinn mír ar mhír de réir mar a chríochnaíonn RPCanna Telegram.
+- Marcáiltear rónna a glanadh go rathúil mar dhíchumasaithe ionas nach féidir iad a athchur isteach trí thimpiste sula gcliceálann tú **Refresh**.
+- Má theipeann ar mhír aonair, logálann TeleTidy an earráid agus leanann sí ag próiseáil na míreanna roghnaithe atá fágtha, ansin taispeánann sí achoimre críochnaithe le comhaireamh do gach catagóir agus aon teipeanna.

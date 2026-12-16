@@ -1,0 +1,44 @@
+---
+title: Siivousvälilehdet
+description: Yleiskatsaus TeleTidyn viiteen siivousvälilehteen, automaattisiin turvarajauksiin ja tarkkoihin Telegram-toimintoihin, jotka kukin välilehti suorittaa.
+sidebar:
+  order: 1
+---
+
+TeleTidy luokittelee Telegram-keskustelusi ja yhteystietosi viiteen kiinteään välilehteen. Kukin välilehti näyttää reaaliaikaisen kohdemäärän ja suorittaa oman rajatun valinta- ja suoritusprosessinsa.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Välilehtien yleiskatsaus
+
+| Välilehti | Kuvake | Sisällytetyt kohteet | Telegram-toiminto suorituksessa |
+| --- | --- | --- | --- |
+| **Botti** | 🤖 | Bottikeskustelut (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanava** | 📢 | Tilatut lähetyskanavat (ei-gigaryhmä, ei-rajoitettu, ei itse luotu) | `channels.leaveChannel` |
+| **Ryhmä** | 👥 | Superryhmät, gigaryhmät ja perinteiset perusryhmät (ei-rajoitettu, ei itse luotu) | `channels.leaveChannel` tai `messages.deleteChatUser` |
+| **Rajoitetut** | 🚫 | Rajoitetut tai estetyt kanavat ja ryhmät (ei itse luotu) | `channels.leaveChannel` |
+| **Yhteystieto** | 👤 | Tallennetut Telegram-yhteystiedot (pois lukien oma tili ja botit) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automaattiset turvarajaukset
+
+Jotta omistamasi keskustelut tai yhteystietoluettelon ulkopuoliset henkilökohtaiset keskustelut eivät katoaisi vahingossa, `cleaner.ClassifyDialog` ja `cleaner.ClassifyContact` pakottavat nämä rajaukset ennen kuin kohteet koskaan päätyvät käyttöliittymään:
+
+- **Omistetut kanavat ja superryhmät**: Kaikki kanavat ja superryhmät, joissa `Creator == true`, ohitetaan.
+- **Muiden kuin yhteystietojen yksityiskeskustelut**: Suorat keskustelut ei-bottikäyttäjien kanssa jätetään pois keskusteluvälilehdiltä. Vain Telegram-yhteystietoluettelossasi olevat käyttäjät näkyvät **Yhteystieto**-välilehdellä.
+- **Tallennetut viestit (`Self`) ja botit yhteystiedoissa**: Ohitetaan **Yhteystieto**-välilehdellä, jotta Tallennettuja viestejä ei koskaan tarjota poistettavaksi.
+
+<Aside type="caution" title="Botti- ja Yhteystieto-poistot tyhjentävät historian molemmilta osapuolilta">
+  Siivouksen suorittaminen **Botti**- tai **Yhteystieto**-välilehdellä kutsuu `messages.deleteHistory`-metodia parametreilla `Revoke: true` ja `JustClear: false`. **Yhteystieto**-välilehdellä TeleTidy poistaa ensin yhteystiedon ja tyhjentää sitten kahdenkeskisen keskusteluhistorian molemmilta osapuolilta.
+</Aside>
+
+## Kohteiden nimeäminen ja aikaleimat
+
+Jokaisella rivillä näkyy luokkakuvake, näyttönimi ja valinnainen UTC-päivämääräpääte (`YYYY-MM-DD`):
+
+- **Botti**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (käyttää varanimeä `@no_username`, jos käyttäjänimeä ei ole asetettu)
+- **Kanava**: `📢 <Title>  (YYYY-MM-DD)`
+- **Ryhmä**: `👥 <Title>  (YYYY-MM-DD)`
+- **Rajoitetut**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Yhteystieto**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (poistetut tilit näkyvät muodossa `Deleted Account (<ID>)`)
+
+Katso [Tuottavuustyökalut](/fi/guides/productivity-controls) nähdäksesi, miten TeleTidy poimii aikaleimat ja lajittelee kohteet.

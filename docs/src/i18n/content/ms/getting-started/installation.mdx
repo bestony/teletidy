@@ -1,0 +1,72 @@
+---
+title: Pemasangan & Mula Pantas
+description: "Pasang prasyarat, jalankan TeleTidy daripada sumber atau bina himpunan aplikasi desktop natif dengan MyGo."
+sidebar:
+  order: 1
+---
+
+TeleTidy dibina sepenuhnya dalam Go menggunakan `github.com/egoist/mygo/ui` dan `github.com/gotd/td`. Anda boleh menjalankannya terus dengan `go run` atau membungkusnya sebagai aplikasi desktop natif dengan MyGo CLI.
+
+## Penggunaan lanjutan
+
+### Prasyarat
+
+- **Go 1.27+** (sepadan dengan `go.mod`)
+- **Bukti kelayakan API Telegram** (`API_ID` dan `API_HASH`) daripada [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (pilihan, diperlukan untuk `mygo dev`, `mygo build` dan `mygo vet`)
+
+### Jalankan daripada sumber
+
+<Steps>
+  <Step title="Klon repositori dan masuk ke direktori">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Pilihan: cipta fail .env">
+    Salin `.env.example` ke `.env` jika anda mahu TeleTidy pra-mengisi bukti kelayakan anda semasa permulaan:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Lancarkan aplikasi">
+    Jalankan terus dengan Go:
+
+    ```bash
+    go run .
+    ```
+
+    Atau jalankan dengan alat pembangunan MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Bina himpunan aplikasi desktop
+
+Untuk membungkus TeleTidy sebagai aplikasi desktop kendiri menggunakan tetapan dalam `mygo.json`:
+
+```bash
+mygo build
+```
+
+Output binaan ditulis ke direktori `build/` dengan ikon aplikasi terbenam (`resources/icon.png`) dan pengecam aplikasi `com.teletidy.app`.
+
+### Sahkan binaan
+
+Sebelum membungkus atau membuat komit perubahan, jalankan penyemak statik UI dan ujian unit Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

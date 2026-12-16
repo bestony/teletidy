@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Dọn dẹp Telegram trong vài giây, không phải hàng giờ.",
+    "description": "Ứng dụng desktop thuần Go xây dựng với MyGo và gotd/td để dọn dẹp hàng loạt bot, kênh, nhóm, đoạn chat bị hạn chế và danh bạ trên Telegram.",
+    "homeLabel": "Trang chủ",
+    "docsLabel": "Tài liệu",
+    "skipToContent": "Chuyển đến nội dung",
+    "languageLabel": "Ngôn ngữ",
+    "searchLanguagePlaceholder": "Tìm ngôn ngữ…",
+    "noLanguageMatch": "Không tìm thấy ngôn ngữ phù hợp",
+    "prevLabel": "Trước",
+    "nextLabel": "Tiếp",
+    "feedbackLabel": "Liên hệ & Phản hồi",
+    "feedbackPrompt": "Bạn có câu hỏi, báo lỗi hoặc đề xuất nào không?",
+    "feedbackAction": "Gửi phản hồi"
+  },
+  "sidebar": {
+    "gettingStarted": "Bắt đầu",
+    "guides": "Hướng dẫn",
+    "reference": "Tham chiếu"
+  },
+  "landing": {
+    "badge": "Ứng dụng Desktop thuần Go · MyGo + gotd/td",
+    "heroLine1": "Dọn dẹp Telegram",
+    "heroLine2": "trong vài giây, không phải hàng giờ.",
+    "heroDescription": "TeleTidy là ứng dụng desktop thuần Go để dọn dẹp hàng loạt bot, kênh, nhóm, đoạn chat bị hạn chế và danh bạ Telegram trực tiếp qua MTProto—với mặc định an toàn và không tốn tài nguyên web runtime.",
+    "ctaReadDocs": "Đọc tài liệu",
+    "ctaQuickstart": "Bắt đầu nhanh",
+    "ctaApiRef": "Tham chiếu Telegram API",
+    "runFromSourceTitle": "Chạy từ mã nguồn",
+    "stageEyebrow": "Không gian làm việc Desktop",
+    "stageTitle": "Phân loại hàng trăm đoạn chat trong một cửa sổ gốc duy nhất.",
+    "stageDescription": "Sắp xếp theo ngày tham gia, lọc theo tên theo thời gian thực, thu hẹp các đoạn chat bị hạn chế theo nền tảng và dùng Shift+Click để chọn dải trước khi chạy dọn dẹp hàng loạt có xác nhận.",
+    "previewHeader": "Chọn đoạn chat/bot để xóa",
+    "previewFilterPlaceholder": "Lọc…",
+    "previewRefresh": "Làm mới",
+    "previewSignOut": "Đăng xuất",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kênh (128)",
+    "previewTabGroup": "Nhóm (64)",
+    "previewTabRestricted": "Bị hạn chế (19)",
+    "previewTabContact": "Danh bạ (31)",
+    "previewFilterLabel": "Lọc:",
+    "previewFilterAll": "Tất cả (19)",
+    "previewFilterAllPlatform": "Cấm trên mọi nền tảng (11)",
+    "previewFilterIos": "Hạn chế trên iOS (8)",
+    "previewSortLabel": "Sắp xếp: Ngày tham gia ↑ (Cũ nhất)",
+    "previewFooterStatus": "Đã chọn 3 trong 19 mục hiển thị · Shift+Click để chọn dải",
+    "previewSelectAll": "Chọn tất cả",
+    "previewExecute": "Thực hiện (3)",
+    "tabsEyebrow": "Năm tab dọn dẹp",
+    "tabsTitle": "Mỗi thực thể Telegram được định tuyến tới đúng hành động MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Xóa sạch các cuộc trò chuyện với bot bị bỏ hoang từ cả hai phía mà không cần nhấp từng đoạn chat."
+      },
+      "channel": {
+        "name": "Kênh",
+        "summary": "Rời khỏi các kênh phát sóng đã đăng ký đồng thời tự động bỏ qua các kênh do bạn tạo."
+      },
+      "group": {
+        "name": "Nhóm",
+        "summary": "Thoát siêu nhóm, gigagroup và nhóm cơ bản cũ từ một danh sách thống nhất."
+      },
+      "restricted": {
+        "name": "Bị hạn chế",
+        "summary": "Tách riêng các đoạn chat bị cấm hoặc bị hạn chế theo nền tảng và lọc theo Cấm trên mọi nền tảng hoặc Hạn chế trên iOS."
+      },
+      "contact": {
+        "name": "Danh bạ",
+        "summary": "Xóa các liên hệ đã lưu (bao gồm Tài khoản đã xóa) và xóa lịch sử trò chuyện 1-1 từ cả hai phía."
+      },
+      "productivity": {
+        "name": "Công cụ nâng cao hiệu suất",
+        "summary": "Sắp xếp theo ngày tham gia, bộ lọc tìm kiếm trực tiếp, chọn dải Shift+Click theo từng tab và theo dõi tiến trình trực tiếp.",
+        "cta": "Khám phá công cụ →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Mặc định an toàn",
+        "title": "Được xây dựng để tránh mất dữ liệu ngoài ý muốn.",
+        "items": [
+          "Các kênh và siêu nhóm bạn sở hữu (Creator == true) tự động được loại trừ",
+          "Đoạn chat riêng không nằm trong danh bạ và Saved Messages không bao giờ xuất hiện trong các tab dọn dẹp",
+          "Hộp thoại xác nhận tóm tắt số lượng và hành động chính xác trước khi gửi RPC",
+          "Các hàng đã dọn dẹp bị khóa ngay lập tức để không thể gửi trùng lặp"
+        ]
+      },
+      {
+        "label": "MTProto trực tiếp",
+        "title": "Không máy chủ proxy. Không cồng kềnh như Electron.",
+        "items": [
+          "Giao diện desktop gốc thuần Go qua MyGo — không có runtime Node hay Chromium trong ứng dụng",
+          "Kết nối trực tiếp tới Telegram qua MTProto bằng gotd/td",
+          "Thông tin xác thực và teletidy.session.json chỉ lưu cục bộ trên máy của bạn",
+          "Tự động xử lý FLOOD_WAIT (tối đa 30 giây) và chờ tăng dần theo hàm mũ khi gặp lỗi tạm thời"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Câu hỏi thường gặp",
+    "faqs": [
+      {
+        "q": "Thông tin xác thực Telegram và phiên đăng nhập của tôi được lưu ở đâu?",
+        "a": "Mọi thứ đều ở cục bộ. TeleTidy đọc các biến tùy chọn API_ID, API_HASH và PHONE từ biến môi trường hoặc tệp .env, và lưu bộ nhớ đệm phiên MTProto trong teletidy.session.json bên trong thư mục dữ liệu người dùng của hệ điều hành. Nhấn Đăng xuất sẽ gọi auth.logOut và xóa tệp phiên cục bộ."
+      },
+      {
+        "q": "TeleTidy có thể vô tình rời khỏi kênh hoặc nhóm do tôi sở hữu không?",
+        "a": "Không. Trong quá trình phân loại hội thoại, TeleTidy bỏ qua mọi kênh hoặc siêu nhóm có Creator bằng true, cũng như các đoạn chat riêng với người dùng không nằm trong danh bạ của bạn."
+      },
+      {
+        "q": "Bộ lọc trong tab Bị hạn chế hoạt động như thế nào?",
+        "a": "TeleTidy kiểm tra cờ Restricted và trường RestrictionReasons của Telegram, sau đó hiển thị các nút lọc Tất cả, Cấm trên mọi nền tảng và Hạn chế trên iOS. Chọn tất cả, bộ đếm và Thực hiện chỉ áp dụng cho các mục đang hiển thị sau khi lọc."
+      },
+      {
+        "q": "Làm sao để chọn nhanh hàng chục đoạn chat cũ?",
+        "a": "Sắp xếp bất kỳ tab nào theo Ngày tham gia ↑ (Cũ nhất) hoặc Ngày tham gia ↓ (Mới nhất), thu hẹp bằng ô Lọc theo thời gian thực và dùng Shift+Click để bật/tắt cả một dải liên tiếp. Trạng thái đã chọn được giữ nguyên khi đổi chế độ sắp xếp."
+      }
+    ],
+    "bottomCtaTitle": "Dọn dẹp Telegram của bạn trong hai phút.",
+    "bottomCtaDescription": "Làm theo hướng dẫn bắt đầu nhanh hoặc đọc tài liệu tham chiếu MTProto trước lần chạy đầu tiên.",
+    "bottomCtaStart": "Bắt đầu ngay",
+    "footerDocs": "Tài liệu",
+    "footerInstallation": "Cài đặt",
+    "footerCleanupTabs": "Các tab dọn dẹp",
+    "footerTelegramApi": "Telegram API"
+  }
+}

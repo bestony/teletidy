@@ -1,0 +1,48 @@
+---
+title: Киришүү
+description: "Telegram'ды сааттап эмес, секунданын ичинде тазалаңыз. Telegram ботторун, каналдарын, топторун, чектелген чаттарын жана байланыштарын жапырт тазалоочу таза Go иш такта колдонмосу."
+sidebar:
+  order: 0
+---
+
+**TeleTidy** — Telegram ботторун, каналдарын, топторун, чектелген чаттарын жана байланыштарын жапырт тазалоочу таза Go иш такта колдонмосу. Ал нативдик иш такта UI үчүн [MyGo](https://mygo.run/) жана түз MTProto байланышы үчүн [gotd/td](https://github.com/gotd/td) колдонот — эч кандай веб-фронтенд же браузер чөйрөсү талап кылынбайт.
+
+<Aside type="note" title="Дизайн боюнча коопсуз демейки жөндөөлөр">
+  TeleTidy сиз түзгөн каналдарды жана супертопторду, ошондой эле байланыш тизмеңизде жок колдонуучулар менен жеке чаттарды автоматтык түрдө чыгарып салат. Ар бир тазалоо Telegram'га сурам жөнөтүүдөн мурун ырастоону талап кылат.
+</Aside>
+
+## Эмне кыла аласыз
+
+<CardGrid>
+  <Card title="Беш тазалоо өтмөгү" href="/ky/guides/cleanup-tabs">
+    Ботторду, Каналдарды, Топторду, Чектелген чаттарды жана Байланыштарды жандуу элемент саны бар өзүнчө өтмөктөрдө башкарыңыз.
+  </Card>
+  <Card title="Чектелген чат чыпкалары" href="/ky/guides/restricted-chats">
+    Бөгөттөлгөн же чектелген каналдар менен топтордон чыгаардан мурун All, All-Platform Ban же iOS Restricted боюнча чыпкалаңыз.
+  </Card>
+  <Card title="Ыкчам жапырт тандоо" href="/ky/guides/productivity-controls">
+    Кошулган күнү боюнча иреттеңиз, аты боюнча реалдуу убакытта чыпкалаңыз жана узун тизмелерде Shift+Click диапазон тандоосун колдонуңуз.
+  </Card>
+  <Card title="Түз MTProto кардары">
+    Автоматтык `FLOOD_WAIT` иштетүүсү жана убактылуу RPC кайра аракеттери менен түздөн-түз Telegram'га туташыңыз.
+  </Card>
+</CardGrid>
+
+## Ыкчам баштоо
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/ky/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Кийинки кадамдар
+
+- Иш такта пакетин иштетүү же куруу үчүн [Орнотуу жана ыкчам баштоо](/ky/getting-started/installation) бөлүмүн аткарыңыз.
+- Ар бир өтмөк кандай так Telegram аракетин аткарарын көрүү үчүн [Тазалоо өтмөктөрү](/ky/guides/cleanup-tabs) бөлүмүн окуңуз.

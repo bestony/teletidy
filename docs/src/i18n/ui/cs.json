@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Ukliďte Telegram během sekund, ne hodin.",
+    "description": "Nativní desktopová aplikace v čistém Go postavená na MyGo a gotd/td pro hromadné čištění Telegram botů, kanálů, skupin, omezených chatů a kontaktů.",
+    "homeLabel": "Domů",
+    "docsLabel": "Dokumentace",
+    "skipToContent": "Přejít na obsah",
+    "languageLabel": "Jazyk",
+    "searchLanguagePlaceholder": "Hledat jazyk…",
+    "noLanguageMatch": "Žádné odpovídající jazyky",
+    "prevLabel": "Předchozí",
+    "nextLabel": "Další",
+    "feedbackLabel": "Kontakt a zpětná vazba",
+    "feedbackPrompt": "Máte dotaz, hlášení chyby nebo návrh?",
+    "feedbackAction": "Odeslat zpětnou vazbu"
+  },
+  "sidebar": {
+    "gettingStarted": "Začínáme",
+    "guides": "Průvodce",
+    "reference": "Reference"
+  },
+  "landing": {
+    "badge": "Nativní desktopová aplikace v čistém Go · MyGo + gotd/td",
+    "heroLine1": "Ukliďte Telegram",
+    "heroLine2": "během sekund, ne hodin.",
+    "heroDescription": "TeleTidy je desktopová aplikace v čistém Go pro hromadné čištění Telegram botů, kanálů, skupin, omezených chatů a kontaktů přímo přes MTProto — s bezpečným výchozím chováním a nulovou režií webového runtime.",
+    "ctaReadDocs": "Číst dokumentaci",
+    "ctaQuickstart": "Rychlý start",
+    "ctaApiRef": "Reference Telegram API",
+    "runFromSourceTitle": "Spustit ze zdrojového kódu",
+    "stageEyebrow": "Desktopový pracovní prostor",
+    "stageTitle": "Roztřiďte stovky chatů v jednom nativním okně.",
+    "stageDescription": "Řaďte podle data připojení, filtrujte podle názvu v reálném čase, omezte zobrazení omezených chatů podle platformy a vybírejte souvislé rozsahy pomocí Shift+Klik před potvrzeným hromadným čištěním.",
+    "previewHeader": "Vyberte chaty/boty k odstranění",
+    "previewFilterPlaceholder": "Filtrovat…",
+    "previewRefresh": "Obnovit",
+    "previewSignOut": "Odhlásit se",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanál (128)",
+    "previewTabGroup": "Skupina (64)",
+    "previewTabRestricted": "Omezené (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filtr:",
+    "previewFilterAll": "Vše (19)",
+    "previewFilterAllPlatform": "Zákaz na všech platformách (11)",
+    "previewFilterIos": "Omezeno na iOS (8)",
+    "previewSortLabel": "Řazení: Datum připojení ↑ (Nejstarší)",
+    "previewFooterStatus": "Vybráno 3 z 19 viditelných · Shift+Klik pro rozsah",
+    "previewSelectAll": "Vybrat vše",
+    "previewExecute": "Spustit (3)",
+    "tabsEyebrow": "Pět karet pro čištění",
+    "tabsTitle": "Každá entita Telegramu směrovaná na přesnou akci MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Smažte opuštěné konverzace s boty na obou stranách bez proklikávání každého chatu zvlášť."
+      },
+      "channel": {
+        "name": "Kanál",
+        "summary": "Opusťte odebírané vysílací kanály s automatickým přeskočením kanálů, které jste sami vytvořili."
+      },
+      "group": {
+        "name": "Skupina",
+        "summary": "Opusťte superskupiny, gigaskupiny i starší základní skupiny z jednoho sjednoceného seznamu."
+      },
+      "restricted": {
+        "name": "Omezené",
+        "summary": "Oddělte zablokované nebo platformově omezené chaty a filtrujte je podle zákazu na všech platformách nebo omezení pro iOS."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Smažte uložené kontakty (včetně smazaných účtů) a vymažte historii 1-na-1 na obou stranách."
+      },
+      "productivity": {
+        "name": "Ovládání produktivity",
+        "summary": "Řazení podle data připojení, živý filtr vyhledávání, výběr rozsahu Shift+Klik pro každou kartu a sledování průběhu v reálném čase.",
+        "cta": "Prozkoumat ovládání →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Bezpečné výchozí nastavení",
+        "title": "Navrženo tak, aby zabránilo nechtěné ztrátě dat.",
+        "items": [
+          "Vlastněné kanály a superskupiny (Creator == true) jsou automaticky vyloučeny",
+          "Soukromé chaty s lidmi mimo kontakty a Uložené zprávy se v kartách čištění nikdy neobjeví",
+          "Potvrzovací dialog před odesláním RPC shrne počty i přesné akce",
+          "Vyčištěné řádky se okamžitě uzamknou, aby nebylo možné položky odeslat dvakrát"
+        ]
+      },
+      {
+        "label": "Přímý MTProto",
+        "title": "Žádné proxy servery. Žádná zátěž Electronu.",
+        "items": [
+          "Nativní desktopové rozhraní v čistém Go přes MyGo — nulový runtime Node nebo Chromium v aplikaci",
+          "Připojuje se přímo k Telegramu přes MTProto pomocí gotd/td",
+          "Přihlašovací údaje a teletidy.session.json zůstávají výhradně na vašem počítači",
+          "Automatické zpracování FLOOD_WAIT (až 30 s) a exponenciální odstup při dočasných chybách"
+        ]
+      }
+    ],
+    "faqEyebrow": "Časté dotazy",
+    "faqTitle": "Otázky",
+    "faqs": [
+      {
+        "q": "Kde jsou uloženy mé přihlašovací údaje a relace Telegramu?",
+        "a": "Vše zůstává lokálně. TeleTidy načítá volitelné API_ID, API_HASH a PHONE z proměnných prostředí nebo souboru .env a ukládá relaci MTProto do teletidy.session.json v uživatelském datovém adresáři vašeho OS. Kliknutím na Odhlásit se zavolá auth.logOut a smaže lokální soubor relace."
+      },
+      {
+        "q": "Může TeleTidy omylem opustit kanál nebo skupinu, kterou vlastním?",
+        "a": "Ne. Během klasifikace dialogů TeleTidy přeskočí každý kanál nebo superskupinu, kde je Creator nastaveno na true, a také soukromé chaty s uživateli, kteří nejsou ve vašich kontaktech."
+      },
+      {
+        "q": "Jak funguje filtr v kartě Omezené?",
+        "a": "TeleTidy zkontroluje příznak Telegramu Restricted a pole RestrictionReasons a zobrazí filtry Vše, Zákaz na všech platformách a Omezeno na iOS. Vybrat vše, počty i Spustit platí výhradně pro aktuálně viditelné vyfiltrované položky."
+      },
+      {
+        "q": "Jak rychle vybrat desítky starých chatů?",
+        "a": "Seřaďte libovolnou kartu podle Datum připojení ↑ (Nejstarší) nebo Datum připojení ↓ (Nejnovější), zužte seznam pomocí živého pole Filtrovat a pomocí Shift+Klik přepněte souvislé rozsahy. Zaškrtnutí zůstane zachováno i při přepnutí režimu řazení."
+      }
+    ],
+    "bottomCtaTitle": "Ukliďte si Telegram za dvě minuty.",
+    "bottomCtaDescription": "Postupujte podle rychlého průvodce nebo si před prvním spuštěním přečtěte referenci MTProto.",
+    "bottomCtaStart": "Začít",
+    "footerDocs": "Dokumentace",
+    "footerInstallation": "Instalace",
+    "footerCleanupTabs": "Karty čištění",
+    "footerTelegramApi": "Telegram API"
+  }
+}

@@ -1,0 +1,50 @@
+---
+title: Avtentikacija in seja
+description: Kako se TeleTidy prijavi v Telegram, naloži poverilnice, predpomni lokalno sejo in se odjavi.
+sidebar:
+  order: 2
+---
+
+TeleTidy se avtenticira neposredno s Telegramom prek MTProto z uporabo `github.com/gotd/td`. Vaše poverilnice in datoteka seje ostanejo na vašem lokalnem računalniku.
+
+## Potek prijave
+
+<Steps>
+  <Step title="Vnesite poverilnice na zaslonu za povezavo">
+    Vnesite `API_ID`, `API_HASH` in `PHONE` (v mednarodni obliki, npr. `+1234567890`). Če že imate pooblaščeno lokalno datoteko seje, TeleTidy preskoči korak s telefonsko kodo in takoj naloži vaše pogovore.
+  </Step>
+  <Step title="Vnesite prijavno kodo Telegrama">
+    Ob prvi prijavi Telegram pošlje potrditveno kodo v vašo aktivno aplikacijo Telegram ali prek SMS-a. Vnesite kodo na zaslonu za preverjanje.
+  </Step>
+  <Step title="Vnesite oblačno geslo 2FA (če je omogočeno)">
+    Če vaš račun Telegram uporablja dvostopenjsko preverjanje, TeleTidy pred avtorizacijo seje zahteva vaše oblačno geslo.
+  </Step>
+</Steps>
+
+## Vrstni red iskanja poverilnic
+
+Ob zagonu TeleTidy funkcija `cleaner.LoadCredentialsFromEnv` razreši `API_ID`, `API_HASH` in `PHONE` v naslednjem vrstnem redu (za vsak ključ velja prva neprazna vrednost):
+
+1. Okoljske spremenljivke procesa (`os.Getenv`)
+2. `.env` v trenutni delovni mapi
+3. `.env` v mapi uporabniških podatkov OS (`mygo.App.Path(mygo.PathUserData)`)
+
+Poverilnice lahko vedno uredite ali vnesete neposredno na zaslonu za povezavo, tudi če datoteka `.env` ne obstaja.
+
+## Shranjevanje seje
+
+TeleTidy hrani vašo sejo MTProto lokalno v datoteki `teletidy.session.json`:
+
+- **Privzeta lokacija**: `<userDataDir>/teletidy.session.json`
+- **Nadomestna lokacija**: `<cwd>/teletidy.session.json` (kadar mapa uporabniških podatkov OS ni na voljo)
+
+## Odjava
+
+Klik na **Odjava** v glavni orodni vrstici izvede dve dejanji:
+
+1. Pokliče Telegram RPC `auth.logOut` v aktivni seji.
+2. Zapre povezavo MTProto in izbriše lokalno datoteko `teletidy.session.json`.
+
+<Aside type="caution" title="Zaščitite svojo datoteko seje">
+  `teletidy.session.json` omogoča dostop do vašega računa Telegram. Nikoli ne oddajajte `.env` ali datotek `*.session.json` v nadzor različic — oba vzorca sta navedena v `.gitignore`.
+</Aside>

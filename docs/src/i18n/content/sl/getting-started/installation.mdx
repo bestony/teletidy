@@ -1,0 +1,72 @@
+---
+title: Namestitev in hitri začetek
+description: Namestite predpogoje, zaženite TeleTidy iz izvorne kode ali zgradite domorodni namizni paket aplikacije z MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy je v celoti napisan v jeziku Go z uporabo `github.com/egoist/mygo/ui` in `github.com/gotd/td`. Zaženete ga lahko neposredno z `go run` ali ga zapakirate kot domorodno namizno aplikacijo z MyGo CLI.
+
+## Napredna uporaba
+
+### Predpogoji
+
+- **Go 1.27+** (v skladu z `go.mod`)
+- **Poverilnice Telegram API** (`API_ID` in `API_HASH`) s strani [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (izbirno, potrebno za `mygo dev`, `mygo build` in `mygo vet`)
+
+### Zagon iz izvorne kode
+
+<Steps>
+  <Step title="Klonirajte repozitorij in vstopite v mapo">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Izbirno: ustvarite datoteko .env">
+    Kopirajte `.env.example` v `.env`, če želite, da TeleTidy ob zagonu vnaprej izpolni vaše poverilnice:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Zaženite aplikacijo">
+    Zaženite neposredno z Go:
+
+    ```bash
+    go run .
+    ```
+
+    Ali zaženite z razvojnim orodjem MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Gradnja namiznega paketa aplikacije
+
+Za pakiranje TeleTidy kot samostojne namizne aplikacije z nastavitvami v `mygo.json`:
+
+```bash
+mygo build
+```
+
+Izhod gradnje se zapiše v mapo `build/` z vdelano ikono aplikacije (`resources/icon.png`) in identifikatorjem aplikacije `com.teletidy.app`.
+
+### Preverjanje gradnje
+
+Pred pakiranjem ali oddajo sprememb zaženite statično preverjanje uporabniškega vmesnika in teste enot Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Sakārtojiet Telegram dažu sekunžu, nevis stundu laikā.",
+    "description": "Tīrā Go valodā veidota natīva darbvirsmas lietotne ar MyGo un gotd/td Telegram botu, kanālu, grupu, ierobežoto čatu un kontaktu masveida tīrīšanai.",
+    "homeLabel": "Sākums",
+    "docsLabel": "Dokumentācija",
+    "skipToContent": "Pāriet uz saturu",
+    "languageLabel": "Valoda",
+    "searchLanguagePlaceholder": "Meklēt valodu…",
+    "noLanguageMatch": "Nav atbilstošu valodu",
+    "prevLabel": "Iepriekšējā",
+    "nextLabel": "Nākamā",
+    "feedbackLabel": "Kontakti un atsauksmes",
+    "feedbackPrompt": "Vai jums ir jautājums, kļūdas ziņojums vai ieteikums?",
+    "feedbackAction": "Sūtīt atsauksmi"
+  },
+  "sidebar": {
+    "gettingStarted": "Darba sākšana",
+    "guides": "Ceļveži",
+    "reference": "Uzziņas"
+  },
+  "landing": {
+    "badge": "Tīra Go natīva darbvirsmas lietotne · MyGo + gotd/td",
+    "heroLine1": "Sakārtojiet Telegram",
+    "heroLine2": "dažu sekunžu, nevis stundu laikā.",
+    "heroDescription": "TeleTidy ir tīrā Go valodā veidota darbvirsmas lietotne Telegram botu, kanālu, grupu, ierobežoto čatu un kontaktu masveida tīrīšanai tieši caur MTProto — ar drošiem noklusējuma iestatījumiem un bez tīmekļa izpildlaika slodzes.",
+    "ctaReadDocs": "Lasīt dokumentāciju",
+    "ctaQuickstart": "Ātrā sākšana",
+    "ctaApiRef": "Telegram API uzziņa",
+    "runFromSourceTitle": "Palaist no pirmkoda",
+    "stageEyebrow": "Darbvirsmas darba telpa",
+    "stageTitle": "Šķirojiet simtiem čatu vienā natīvā logā.",
+    "stageDescription": "Kārtojiet pēc pievienošanās datuma, filtrējiet pēc nosaukuma reāllaikā, sašauriniet ierobežotos čatus pēc platformas un izmantojiet Shift+Click diapazonu atlasei pirms apstiprinātas masveida tīrīšanas.",
+    "previewHeader": "Atlasiet čatus/botus dzēšanai",
+    "previewFilterPlaceholder": "Filtrēt…",
+    "previewRefresh": "Atsvaidzināt",
+    "previewSignOut": "Izrakstīties",
+    "previewTabBot": "Boti (42)",
+    "previewTabChannel": "Kanāli (128)",
+    "previewTabGroup": "Grupas (64)",
+    "previewTabRestricted": "Ierobežotie (19)",
+    "previewTabContact": "Kontakti (31)",
+    "previewFilterLabel": "Filtrs:",
+    "previewFilterAll": "Visi (19)",
+    "previewFilterAllPlatform": "Visu platformu bloķēšana (11)",
+    "previewFilterIos": "Ierobežots iOS (8)",
+    "previewSortLabel": "Kārtot: Pievienošanās datums ↑ (Vecākie)",
+    "previewFooterStatus": "Atlasīti 3 no 19 redzamajiem · Shift+Click diapazonam",
+    "previewSelectAll": "Atlasīt visus",
+    "previewExecute": "Izpildīt (3)",
+    "tabsEyebrow": "Piecas tīrīšanas cilnes",
+    "tabsTitle": "Katra Telegram vienība tiek novirzīta uz precīzu MTProto darbību.",
+    "tabs": {
+      "bot": {
+        "name": "Boti",
+        "summary": "Dzēsiet pamestas botu sarunas abās pusēs, neklikšķinot cauri katram čatam."
+      },
+      "channel": {
+        "name": "Kanāli",
+        "summary": "Pametiet abonētos apraides kanālus, automātiski izlaižot jūsu izveidotos kanālus."
+      },
+      "group": {
+        "name": "Grupas",
+        "summary": "Izstājieties no supergrupām, gigagrupām un mantotajām pamata grupām no viena vienota saraksta."
+      },
+      "restricted": {
+        "name": "Ierobežotie",
+        "summary": "Izolējiet bloķētos vai platformā ierobežotos čatus un filtrējiet pēc Visu platformu bloķēšanas vai Ierobežots iOS."
+      },
+      "contact": {
+        "name": "Kontakti",
+        "summary": "Dzēsiet saglabātos kontaktus (tostarp Deleted Accounts) un notīriet 1-pret-1 vēsturi abās pusēs."
+      },
+      "productivity": {
+        "name": "Produktivitātes vadīklas",
+        "summary": "Kārtošana pēc pievienošanās datuma, tiešraides meklēšanas filtrs, Shift+Click diapazonu atlase katrā cilnē un tiešraides progresa izsekošana.",
+        "cta": "Izpētīt vadīklas →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Droši noklusējuma iestatījumi",
+        "title": "Izstrādāts, lai novērstu nejaušu datu zudumu.",
+        "items": [
+          "Jums piederošie kanāli un supergrupas (Creator == true) tiek izslēgti automātiski",
+          "Privātie čati ar lietotājiem ārpus kontaktiem un Saved Messages nekad neparādās tīrīšanas cilnēs",
+          "Apstiprinājuma dialogs apkopo skaitu un precīzas darbības pirms RPC nosūtīšanas",
+          "Iztīrītās rindas tiek nekavējoties bloķētas, lai vienumus nevarētu iesniegt divreiz"
+        ]
+      },
+      {
+        "label": "Tiešs MTProto",
+        "title": "Bez starpniekserveriem. Bez Electron smaguma.",
+        "items": [
+          "Tīra Go natīva darbvirsmas saskarne ar MyGo — lietotnē nav Node vai Chromium izpildlaika",
+          "Savienojas tieši ar Telegram caur MTProto, izmantojot gotd/td",
+          "Akreditācijas dati un teletidy.session.json paliek stingri jūsu datorā",
+          "Automātiska FLOOD_WAIT apstrāde (līdz 30s) un eksponenciāla aizture īslaicīgām kļūdām"
+        ]
+      }
+    ],
+    "faqEyebrow": "BUJ",
+    "faqTitle": "Jautājumi",
+    "faqs": [
+      {
+        "q": "Kur tiek glabāti mani Telegram akreditācijas dati un sesija?",
+        "a": "Viss paliek lokāli. TeleTidy nolasa neobligātos API_ID, API_HASH un PHONE no vides mainīgajiem vai .env un kešo MTProto sesiju failā teletidy.session.json jūsu OS lietotāja datu direktorijā. Noklikšķinot uz Sign Out, tiek izsaukts auth.logOut un izdzēsts lokālais sesijas fails."
+      },
+      {
+        "q": "Vai TeleTidy var nejauši pamest kanālu vai grupu, kas pieder man?",
+        "a": "Nē. Dialogu klasifikācijas laikā TeleTidy izlaiž katru kanālu vai supergrupu, kur Creator ir true, kā arī privātos čatus ar lietotājiem, kuri nav jūsu kontaktos."
+      },
+      {
+        "q": "Kā darbojas cilnes Ierobežotie filtrs?",
+        "a": "TeleTidy pārbauda Telegram karodziņu Restricted un RestrictionReasons, pēc tam parāda filtra pogas All, All-Platform Ban un iOS Restricted. Select All, skaits un Execute attiecas tikai uz pašlaik redzamajiem filtrētajiem vienumiem."
+      },
+      {
+        "q": "Kā ātri atlasīt desmitiem vecu čatu?",
+        "a": "Sakārtojiet jebkuru cilni pēc Join Date ↑ (Oldest) vai Join Date ↓ (Newest), sašauriniet ar reāllaika lauku Filter un izmantojiet Shift+Click, lai pārslēgtu nepārtrauktus diapazonus. Atzīmētie stāvokļi saglabājas, mainot kārtošanas režīmus."
+      }
+    ],
+    "bottomCtaTitle": "Sakārtojiet savu Telegram divās minūtēs.",
+    "bottomCtaDescription": "Sekojiet ātrās sākšanas ceļvedim vai izlasiet MTProto uzziņu pirms pirmās palaišanas.",
+    "bottomCtaStart": "Sākt darbu",
+    "footerDocs": "Dokumentācija",
+    "footerInstallation": "Instalēšana",
+    "footerCleanupTabs": "Tīrīšanas cilnes",
+    "footerTelegramApi": "Telegram API"
+  }
+}

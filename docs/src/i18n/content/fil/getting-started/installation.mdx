@@ -1,0 +1,72 @@
+---
+title: "Pag-install at Mabilisang Simula"
+description: "I-install ang mga kinakailangan, patakbuhin ang TeleTidy mula sa source, o bumuo ng native desktop app bundle gamit ang MyGo."
+sidebar:
+  order: 1
+---
+
+Ang TeleTidy ay ganap na binuo sa Go gamit ang `github.com/egoist/mygo/ui` at `github.com/gotd/td`. Maaari mo itong patakbuhin nang direkta gamit ang `go run` o i-package bilang isang native desktop application gamit ang MyGo CLI.
+
+## Advanced na paggamit
+
+### Mga kinakailangan
+
+- **Go 1.27+** (tugma sa `go.mod`)
+- **Mga kredensyal ng Telegram API** (`API_ID` at `API_HASH`) mula sa [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (opsyonal, kinakailangan para sa `mygo dev`, `mygo build`, at `mygo vet`)
+
+### Patakbuhin mula sa source
+
+<Steps>
+  <Step title="I-clone ang repository at pumasok sa direktoryo">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opsyonal: gumawa ng .env file">
+    Kopyahin ang `.env.example` patungo sa `.env` kung nais mong awtomatikong punan ng TeleTidy ang iyong mga kredensyal sa pagsisimula:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Ilunsad ang application">
+    Patakbuhin nang direkta gamit ang Go:
+
+    ```bash
+    go run .
+    ```
+
+    O patakbuhin gamit ang MyGo development tool:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Bumuo ng desktop app bundle
+
+Upang i-package ang TeleTidy bilang standalone desktop application gamit ang mga setting sa `mygo.json`:
+
+```bash
+mygo build
+```
+
+Isinusulat ang build output sa direktoryong `build/` kasama ang naka-embed na icon ng app (`resources/icon.png`) at application identifier na `com.teletidy.app`.
+
+### Beripikahin ang build
+
+Bago mag-package o mag-commit ng mga pagbabago, patakbuhin ang UI static checker at mga Go unit test:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

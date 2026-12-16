@@ -1,0 +1,48 @@
+---
+title: Inleiding
+description: Ruim Telegram binne sekondes op, nie ure nie. Suiwer-Go lessenaartoepassing vir die grootmaat-skoonmaak van Telegram-botte, kanale, groepe, beperkte kletse en kontakte.
+sidebar:
+  order: 0
+---
+
+**TeleTidy** is 'n suiwer-Go lessenaartoepassing wat Telegram-botte, kanale, groepe, beperkte kletse en kontakte in grootmaat skoonmaak. Dit gebruik [MyGo](https://mygo.run/) vir sy inheemse lessenaar-UI en [gotd/td](https://github.com/gotd/td) vir direkte MTProto-kommunikasie—sonder enige webvoorpunt of blaaier-looptyd wat vereis word.
+
+<Aside type="note" title="Veilige verstekinstellings volgens ontwerp">
+  TeleTidy sluit outomaties kanale en supergroepe wat jy geskep het uit, sowel as privaatkletse met gebruikers wat nie in jou kontaklys is nie. Elke skoonmaaklopie vereis bevestiging voordat versoeke aan Telegram gestuur word.
+</Aside>
+
+## Wat jy kan doen
+
+<CardGrid>
+  <Card title="Vyf skoonmaakoortjies" href="/af/guides/cleanup-tabs">
+    Bestuur Botte, Kanale, Groepe, Beperkte kletse en Kontakte in toegewyde oortjies met regstreekse itemtellings.
+  </Card>
+  <Card title="Filters vir beperkte kletse" href="/af/guides/restricted-chats">
+    Filtreer verbanne of beperkte kanale en groepe volgens Alles, Alle-platform-verbod of iOS-beperk voordat jy hulle verlaat.
+  </Card>
+  <Card title="Vinnige grootmaat-seleksie" href="/af/guides/productivity-controls">
+    Sorteer volgens aansluitingsdatum, filtreer intyds volgens naam, en gebruik Shift+Click-reeksseleksie oor lang lyste.
+  </Card>
+  <Card title="Direkte MTProto-kliënt">
+    Koppel direk aan Telegram met outomatiese `FLOOD_WAIT`-hantering en tydelike RPC-herproberings.
+  </Card>
+</CardGrid>
+
+## Vinnige begin
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/af/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Volgende stappe
+
+- Volg [Installasie & Vinnige begin](/af/getting-started/installation) om die lessenaarbundel te loop of te bou.
+- Lees [Skoonmaakoortjies](/af/guides/cleanup-tabs) om die presiese Telegram-aksie te sien wat elke oortjie uitvoer.

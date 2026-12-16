@@ -1,0 +1,46 @@
+---
+title: Obrolan Terbatas
+description: "Identifikasi, saring, dan tinggalkan channel serta grup Telegram yang diblokir atau dibatasi platform."
+sidebar:
+  order: 2
+---
+
+Channel dan grup yang dibatasi atau diblokir oleh Telegram sering kali tetap tersangkut di daftar dialog Anda. TeleTidy memisahkannya ke tab **Restricted** agar Anda dapat memeriksa alasan pembatasannya dan meninggalkannya secara massal.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Cara obrolan terbatas dideteksi
+
+Saat memuat dialog, TeleTidy memeriksa setiap channel atau supergroup yang bukan milik Anda untuk:
+
+- `Channel.Restricted == true`
+- Entri `Channel.RestrictionReasons` yang tidak kosong (masing-masing membawa `Platform`, `Reason`, dan `Text`)
+
+Item terbatas diklasifikasikan ke tab **Restricted** (`CategoryRestricted`) sebelum klasifikasi channel/grup normal, sehingga tidak muncul ganda di tab **Channel** atau **Group**.
+
+## Tombol filter platform
+
+Saat tab **Restricted** aktif, bilah filter muncul di bawah bilah tab dengan jumlah langsung untuk setiap filter:
+
+| Tombol filter | Kecocokan |
+| --- | --- |
+| **All** | Setiap channel atau grup terbatas di dalam tab |
+| **All-Platform Ban** | Item dengan cakupan pembatasan ternormalisasi yang mencakup `all` (termasuk pemblokiran Ketentuan Layanan) |
+| **iOS Restricted** | Item dengan cakupan pembatasan ternormalisasi yang mencakup `ios` (dinormalisasi dari `ios` atau `appstore`) |
+
+<Aside type="important" title="Pemilihan dan eksekusi mengikuti filter aktif">
+  Di tab **Restricted**, **Select All**, **Unselect All**, jumlah yang dipilih, dan **Execute** berlaku ketat hanya pada item tersaring yang saat ini terlihat. Mengganti tombol filter tidak menyebabkan item tersembunyi ditinggalkan tanpa sengaja.
+</Aside>
+
+## Tag cakupan
+
+Setiap baris terbatas menampilkan tag ternormalisasi di dalam tanda kurung siku, yang dihasilkan oleh `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Alasan pembatasan adalah `terms` atau teks pembatasan menyebut `terms of service`.
+- `All-Platform` — Platform adalah `all`, atau channel ditandai `Restricted` tanpa alasan platform tertentu.
+- `iOS` — Platform adalah `ios` atau `appstore`.
+- Pengenal platform lainnya (seperti `android`) diurutkan secara alfabetis dan ditambahkan ke daftar tag.
+
+## Tindakan pembersihan
+
+Menjalankan pembersihan pada obrolan terbatas yang dipilih akan memanggil `channels.leaveChannel` untuk setiap item terlihat yang dipilih.

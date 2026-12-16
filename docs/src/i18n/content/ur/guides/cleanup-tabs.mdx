@@ -1,0 +1,44 @@
+---
+title: کلین اپ ٹیبز
+description: TeleTidy کے پانچ کلین اپ ٹیبز، خودکار حفاظتی استثنیٰ، اور ہر ٹیب کے درست Telegram اعمال کا جائزہ۔
+sidebar:
+  order: 1
+---
+
+TeleTidy آپ کے Telegram ڈائیلاگز اور رابطوں کو پانچ مقررہ ٹیبز میں درجہ بند کرتا ہے۔ ہر ٹیب لائیو آئٹم گنتی دکھاتا ہے اور اس کا اپنا الگ انتخاب اور عمل درآمد کا نظام ہوتا ہے۔
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## ٹیب کا جائزہ
+
+| ٹیب | آئیکن | شامل اشیاء | Execute پر Telegram عمل |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | بوٹ گفتگو (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | سبسکرائب شدہ براڈکاسٹ چینلز (غیر گیگاگروپ، غیر محدود، آپ کے بنائے ہوئے نہیں) | `channels.leaveChannel` |
+| **Group** | 👥 | سپرگروپس، گیگاگروپس اور پرانے بنیادی گروپس (غیر محدود، آپ کے بنائے ہوئے نہیں) | `channels.leaveChannel` یا `messages.deleteChatUser` |
+| **Restricted** | 🚫 | پابندی شدہ یا ممنوعہ چینلز اور گروپس (آپ کے بنائے ہوئے نہیں) | `channels.leaveChannel` |
+| **Contact** | 👤 | محفوظ شدہ Telegram رابطے (اپنے آپ اور بوٹس کے علاوہ) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## خودکار حفاظتی استثنیٰ
+
+آپ کی ملکیت والی چیٹس یا رابطہ فہرست سے باہر کی ذاتی گفتگو کے غلطی سے ضائع ہونے کو روکنے کے لیے، `cleaner.ClassifyDialog` اور `cleaner.ClassifyContact` اشیاء کے UI تک پہنچنے سے پہلے ہی یہ استثنیٰ لاگو کرتے ہیں:
+
+- **ملکیتی چینلز اور سپرگروپس**: کوئی بھی چینل یا سپرگروپ جہاں `Creator == true` ہو، چھوڑ دیا جاتا ہے۔
+- **غیر رابطہ نجی چیٹس**: غیر بوٹ صارفین کے ساتھ براہِ راست ڈائیلاگز کو ڈائیلاگ ٹیبز سے خارج رکھا جاتا ہے۔ صرف آپ کی Telegram رابطہ فہرست کے صارفین **Contact** ٹیب میں ظاہر ہوتے ہیں۔
+- **Saved Messages (`Self`) اور رابطوں میں بوٹس**: **Contact** ٹیب میں چھوڑ دیے جاتے ہیں تاکہ Saved Messages کبھی حذف کرنے کے لیے پیش نہ ہوں۔
+
+<Aside type="caution" title="بوٹ اور رابطہ حذف کرنے سے دونوں اطراف کی ہسٹری مٹ جاتی ہے">
+  **Bot** یا **Contact** ٹیب میں کلین اپ چلانے سے `messages.deleteHistory` کو `Revoke: true` اور `JustClear: false` کے ساتھ کال کیا جاتا ہے۔ **Contact** ٹیب میں TeleTidy پہلے رابطہ حذف کرتا ہے اور پھر دونوں اطراف سے یک بہ یک چیٹ ہسٹری صاف کرتا ہے۔
+</Aside>
+
+## اشیاء کے نام اور ٹائم اسٹیمپس
+
+ہر قطار میں زمرے کا آئیکن، ڈسپلے نام، اور اختیاری UTC تاریخ کا لاحقہ (`YYYY-MM-DD`) شامل ہوتا ہے:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (غیر مقرر ہونے پر `@no_username` استعمال ہوتا ہے)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (حذف شدہ اکاؤنٹس `Deleted Account (<ID>)` کے طور پر ظاہر ہوتے ہیں)
+
+یہ جاننے کے لیے کہ TeleTidy ٹائم اسٹیمپس کیسے نکالتا اور اشیاء کو کیسے ترتیب دیتا ہے، [پروڈکٹیوٹی کنٹرولز](/ur/guides/productivity-controls) دیکھیں۔

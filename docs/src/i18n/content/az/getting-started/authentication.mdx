@@ -1,0 +1,50 @@
+---
+title: Autentifikasiya və Sessiya
+description: "TeleTidy Telegram-a necə daxil olur, giriş məlumatlarını necə yükləyir, lokal sessiyanı necə keşləyir və necə çıxış edir."
+sidebar:
+  order: 2
+---
+
+TeleTidy `github.com/gotd/td` istifadə edərək MTProto üzərindən birbaşa Telegram ilə autentifikasiya olunur. Giriş məlumatlarınız və sessiya faylınız lokal cihazınızda qalır.
+
+## Giriş axını
+
+<Steps>
+  <Step title="Qoşulma ekranında giriş məlumatlarını daxil edin">
+    `API_ID`, `API_HASH` və `PHONE` (beynəlxalq formatda, məsələn `+1234567890`) dəyərlərini təqdim edin. Artıq səlahiyyətli lokal sessiya faylınız varsa, TeleTidy telefon kodu addımını keçir və dialoqlarınızı dərhal yükləyir.
+  </Step>
+  <Step title="Telegram giriş kodunu göndərin">
+    İlk giriş zamanı Telegram aktiv Telegram tətbiqinizə və ya SMS vasitəsilə təsdiq kodu göndərir. Kodu təsdiq ekranında daxil edin.
+  </Step>
+  <Step title="2FA bulud şifrəsini tamamlayın (aktivdirsə)">
+    Telegram hesabınızda İki Addımlı Təsdiqləmə aktivdirsə, TeleTidy sessiyanı təsdiqləməzdən əvvəl bulud şifrənizi istəyir.
+  </Step>
+</Steps>
+
+## Giriş məlumatlarının axtarış sırası
+
+TeleTidy işə düşəndə `cleaner.LoadCredentialsFromEnv` funksiyası `API_ID`, `API_HASH` və `PHONE` dəyərlərini aşağıdakı sıra ilə tapır (hər açar üçün ilk boş olmayan dəyər üstünlük təşkil edir):
+
+1. Proses mühit dəyişənləri (`os.Getenv`)
+2. Cari iş qovluğundakı `.env`
+3. ƏS istifadəçi məlumatları qovluğundakı `.env` (`mygo.App.Path(mygo.PathUserData)`)
+
+Heç bir `.env` faylı olmasa belə, giriş məlumatlarını həmişə birbaşa Qoşulma ekranında redaktə edə və ya daxil edə bilərsiniz.
+
+## Sessiya saxlanması
+
+TeleTidy MTProto sessiyanızı lokal olaraq `teletidy.session.json` faylında saxlayır:
+
+- **Standart yer**: `<userDataDir>/teletidy.session.json`
+- **Ehtiyat yer**: `<cwd>/teletidy.session.json` (ƏS istifadəçi məlumatları qovluğu əlçatan olmadıqda)
+
+## Çıxış etmək
+
+Əsas alətlər panelində **Çıxış** (**Sign Out**) düyməsinə klikləmək iki əməliyyat yerinə yetirir:
+
+1. Aktiv sessiyada Telegram-ın `auth.logOut` RPC metodunu çağırır.
+2. MTProto bağlantısını bağlayır və lokal `teletidy.session.json` faylını silir.
+
+<Aside type="caution" title="Sessiya faylınızı qoruyun">
+  `teletidy.session.json` Telegram hesabınıza giriş imkanı verir. `.env` və ya `*.session.json` fayllarını heç vaxt versiya nəzarətinə əlavə etməyin — hər iki şablon `.gitignore` faylında qeyd olunub.
+</Aside>

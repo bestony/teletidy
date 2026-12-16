@@ -1,0 +1,50 @@
+---
+title: Authentication & Session
+description: How TeleTidy signs in to Telegram, loads credentials, caches your local session, and signs out.
+sidebar:
+  order: 2
+---
+
+TeleTidy authenticates directly with Telegram over MTProto using `github.com/gotd/td`. Your credentials and session file stay on your local machine.
+
+## Sign-in flow
+
+<Steps>
+  <Step title="Enter your phone number on the Connect screen">
+    Official releases bundle built-in Telegram API credentials, so you only need to enter your `PHONE` (in international format, such as `+1234567890`). If you build from source without bundled defaults—or want to use your own credentials—see [Custom API ID & API Hash](/guides/custom-api-credentials/). If you already have an authorized local session file, TeleTidy skips the verification code step and loads your dialogs immediately.
+  </Step>
+  <Step title="Submit the Telegram login code">
+    On first sign-in, Telegram sends a verification code to your active Telegram app or SMS. Enter the code on the verification screen.
+  </Step>
+  <Step title="Complete 2FA cloud password (if enabled)">
+    If your Telegram account uses Two-Step Verification, TeleTidy prompts for your cloud password before authorizing the session.
+  </Step>
+</Steps>
+
+## Credential lookup order
+
+When TeleTidy starts, API credentials are resolved in the following order:
+
+1. **Custom Settings** saved in **Settings → Advanced Settings (Optional)** (`teletidy.settings.json`)
+2. **Environment variables and `.env` files** (`os.Getenv`, `<cwd>/.env`, then `<userDataDir>/.env`)
+3. **Built-in release defaults** bundled in official TeleTidy binaries
+
+You can override or clear custom API credentials at any time under **Settings → Advanced Settings (Optional)**. See [Custom API ID & API Hash](/guides/custom-api-credentials/) for a step-by-step walkthrough.
+
+## Session storage
+
+TeleTidy stores your MTProto session locally in `teletidy.session.json`:
+
+- **Default location**: `<userDataDir>/teletidy.session.json`
+- **Fallback location**: `<cwd>/teletidy.session.json` (when the OS user data directory is unavailable)
+
+## Signing out
+
+Clicking **Sign Out** in the main toolbar performs two actions:
+
+1. Calls Telegram's `auth.logOut` RPC on the active session.
+2. Closes the MTProto connection and deletes the local `teletidy.session.json` file.
+
+<Aside type="caution" title="Protect your session file">
+  `teletidy.session.json` grants access to your Telegram account. Never commit `.env` or `*.session.json` files to version control—both patterns are listed in `.gitignore`.
+</Aside>

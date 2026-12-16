@@ -1,0 +1,50 @@
+---
+title: Autenticação e sessão
+description: Como o TeleTidy inicia sessão no Telegram, carrega credenciais, guarda a sessão local em cache e termina sessão.
+sidebar:
+  order: 2
+---
+
+O TeleTidy autentica-se diretamente no Telegram por MTProto utilizando `github.com/gotd/td`. As suas credenciais e o ficheiro de sessão permanecem no seu computador local.
+
+## Fluxo de início de sessão
+
+<Steps>
+  <Step title="Introduza as credenciais no ecrã de ligação">
+    Indique o seu `API_ID`, `API_HASH` e `PHONE` (em formato internacional, como `+1234567890`). Se já possuir um ficheiro de sessão local autorizado, o TeleTidy ignora o passo do código telefónico e carrega os seus diálogos imediatamente.
+  </Step>
+  <Step title="Submeta o código de início de sessão do Telegram">
+    No primeiro início de sessão, o Telegram envia um código de verificação para a sua aplicação Telegram ativa ou por SMS. Introduza o código no ecrã de verificação.
+  </Step>
+  <Step title="Introduza a palavra-passe na nuvem 2FA (se estiver ativa)">
+    Se a sua conta Telegram utilizar Verificação em Dois Passos, o TeleTidy solicita a sua palavra-passe na nuvem antes de autorizar a sessão.
+  </Step>
+</Steps>
+
+## Ordem de pesquisa das credenciais
+
+Quando o TeleTidy arranca, `cleaner.LoadCredentialsFromEnv` resolve `API_ID`, `API_HASH` e `PHONE` pela seguinte ordem (o primeiro valor não vazio prevalece para cada chave):
+
+1. Variáveis de ambiente do processo (`os.Getenv`)
+2. `.env` no diretório de trabalho atual
+3. `.env` no diretório de dados do utilizador do sistema operativo (`mygo.App.Path(mygo.PathUserData)`)
+
+Pode sempre editar ou introduzir credenciais diretamente no ecrã de ligação, mesmo que não exista qualquer ficheiro `.env`.
+
+## Armazenamento de sessão
+
+O TeleTidy guarda a sua sessão MTProto localmente em `teletidy.session.json`:
+
+- **Localização predefinida**: `<userDataDir>/teletidy.session.json`
+- **Localização alternativa**: `<cwd>/teletidy.session.json` (quando o diretório de dados do utilizador do sistema operativo não está disponível)
+
+## Terminar sessão
+
+Clicar em **Terminar sessão** na barra de ferramentas principal executa duas ações:
+
+1. Chama a RPC `auth.logOut` do Telegram na sessão ativa.
+2. Encerra a ligação MTProto e elimina o ficheiro local `teletidy.session.json`.
+
+<Aside type="caution" title="Proteja o seu ficheiro de sessão">
+  `teletidy.session.json` dá acesso à sua conta Telegram. Nunca submeta ficheiros `.env` ou `*.session.json` para controlo de versões — ambos os padrões estão listados em `.gitignore`.
+</Aside>

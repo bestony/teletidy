@@ -1,0 +1,50 @@
+---
+title: Autentifikazioa eta Saioa
+description: "Nola hasten duen saioa TeleTidyk Telegramen, nola kargatzen dituen kredentzialak, nola gordetzen duen saio lokala eta nola ixten duen saioa."
+sidebar:
+  order: 2
+---
+
+TeleTidy zuzenean autentifikatzen da Telegramekin MTProto bidez `github.com/gotd/td` erabiliz. Zure kredentzialak eta saio-fitxategia zure makina lokalean geratzen dira.
+
+## Saioa hasteko fluxua
+
+<Steps>
+  <Step title="Sartu kredentzialak Konexio-pantailan">
+    Eman zure `API_ID`, `API_HASH` eta `PHONE` (nazioarteko formatuan, adibidez `+1234567890`). Dagoeneko baimendutako saio-fitxategi lokala baduzu, TeleTidyk telefono-kodearen urratsa saltatzen du eta zure elkarrizketak berehala kargatzen ditu.
+  </Step>
+  <Step title="Bidali Telegram saio-kodea">
+    Lehen saio-hasieran, Telegramek egiaztapen-kode bat bidaltzen du zure Telegram aplikazio aktibora edo SMS bidez. Sartu kodea egiaztapen-pantailan.
+  </Step>
+  <Step title="Osatu 2FA hodeiko pasahitza (gaituta badago)">
+    Zure Telegram kontuak Bi Urratseko Egiaztapena erabiltzen badu, TeleTidyk zure hodeiko pasahitza eskatzen du saioa baimendu aurretik.
+  </Step>
+</Steps>
+
+## Kredentzialen bilaketa-ordena
+
+TeleTidy abiarazten denean, `cleaner.LoadCredentialsFromEnv` funtzioak `API_ID`, `API_HASH` eta `PHONE` ordena honetan ebazten ditu (gako bakoitzerako hutsik ez dagoen lehen balioak irabazten du):
+
+1. Prozesuko ingurune-aldagaiak (`os.Getenv`)
+2. Uneko lan-direktorioko `.env`
+3. SEaren erabiltzaile-datuen direktorioko `.env` (`mygo.App.Path(mygo.PathUserData)`)
+
+Beti edita edo sar ditzakezu kredentzialak zuzenean Konexio-pantailan, nahiz eta `.env` fitxategirik ez egon.
+
+## Saioaren biltegiratzea
+
+TeleTidyk zure MTProto saioa lokalean gordetzen du `teletidy.session.json` fitxategian:
+
+- **Kokapen lehenetsia**: `<userDataDir>/teletidy.session.json`
+- **Ordezko kokapena**: `<cwd>/teletidy.session.json` (SEaren erabiltzaile-datuen direktorioa erabilgarri ez dagoenean)
+
+## Saioa ixtea
+
+Tresna-barra nagusiko **Itxi saioa** (**Sign Out**) botoian klik egiteak bi ekintza gauzatzen ditu:
+
+1. Telegramen `auth.logOut` RPCa deitzen du saio aktiboan.
+2. MTProto konexioa ixten du eta `teletidy.session.json` fitxategi lokala ezabatzen du.
+
+<Aside type="caution" title="Babestu zure saio-fitxategia">
+  `teletidy.session.json` fitxategiak zure Telegram konturako sarbidea ematen du. Ez bidali inoiz `.env` edo `*.session.json` fitxategiak bertsio-kontrolera — bi ereduak `.gitignore` fitxategian zerrendatuta daude.
+</Aside>

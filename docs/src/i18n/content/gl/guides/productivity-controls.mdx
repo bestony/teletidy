@@ -1,0 +1,60 @@
+---
+title: Controis de produtividade
+description: Ordena por data de unión, filtra en tempo real, selecciona intervalos con Shift+Click e supervisa o progreso da limpeza masiva.
+sidebar:
+  order: 3
+---
+
+TeleTidy ofrece controis de lista de nivel de escritorio para que poidas revisar centos de diálogos de Telegram rapidamente sen perder o control das túas seleccións.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Ordenación
+
+Usa o control segmentado **Orde** na parte superior da vista principal para alternar entre tres modos:
+
+- **Predeterminado**: mantén a orde orixinal de diálogos/contactos de Telegram.
+- **Data de unión ↑ (Máis antigos)**: ordena primeiro os elementos máis antigos.
+- **Data de unión ↓ (Máis recentes)**: ordena primeiro os elementos máis recentes.
+
+Cambiar o modo de ordenación conserva o estado marcado de cada elemento. Os elementos sen marca de tempo dispoñible colócanse sempre ao final da lista.
+
+### Orixe da marca de tempo por tipo de elemento
+
+`cleaner.ExtractSortTimestamp` selecciona a mellor marca de tempo UTC dispoñible para cada entidade:
+
+| Tipo de entidade | Orixe da marca de tempo |
+| --- | --- |
+| Canle / Supergrupo / Restrinxido | `channel.Date` (data de unión comunicada por Telegram) |
+| Grupo básico antigo (`Chat`) | `chat.Date` (data de creación do grupo) |
+| Bot (`User`) | `dialog.Date` (marca de tempo da última mensaxe) |
+| Contacto | Marca de tempo da última mensaxe do diálogo privado correspondente, se existe |
+
+## Filtro de nome en tempo real
+
+Escribe na caixa de busca **Filtrar…** da cabeceira para reducir as filas visibles na lapela activa mediante coincidencia de subcadea sen distinguir maiúsculas nin minúsculas sobre o nome visible do elemento.
+
+## Selección de intervalos con Shift+Click
+
+Fai clic na caixa de verificación de calquera fila para fixar a áncora de selección e logo fai **Shift+Click** noutra fila da mesma lapela para cambiar todo o intervalo contiguo entre a áncora e a fila destino ao estado desta última.
+
+- Cada lapela mantén a súa propia áncora independente.
+- As filas desactivadas (elementos xa limpados durante a sesión actual) omítense automaticamente.
+- Cambiar o modo de ordenación ou a consulta de busca reinicia as áncoras de Shift+Click para que as seleccións de intervalos coincidan sempre co que ves en pantalla.
+
+## Accións acoutadas e confirmación
+
+A barra de accións inferior opera estritamente sobre a **lapela actualmente activa** (e, na lapela **Restrinxido**, sobre o filtro de plataforma activo):
+
+- **Seleccionar todo**: marca todos os elementos visibles e non desactivados na vista actual.
+- **Deseleccionar todo**: desmarca todos os elementos visibles e non desactivados na vista actual.
+- **Executar**: abre un diálogo de confirmación que resume cantos elementos se eliminarán e que acción se executará.
+
+## Progreso en directo e resumo final
+
+Durante a execución:
+
+- Os controis da cabeceira, da barra de ordenación e da barra de filtros bloquéanse para evitar mutacións de estado concorrentes.
+- Unha barra de progreso actualízase elemento a elemento a medida que completan os RPC de Telegram.
+- As filas limpadas correctamente márcanse como desactivadas para que non poidan volver enviarse por accidente antes de premer **Actualizar**.
+- Se falla un elemento individual, TeleTidy rexistra o erro e continúa procesando o resto dos elementos seleccionados, mostrando ao final un resumo cos totais por categoría e os posibles fallos.

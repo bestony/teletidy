@@ -1,0 +1,50 @@
+---
+title: "Authenticatie & Sessie"
+description: "Hoe TeleTidy inlogt bij Telegram, inloggegevens laadt, je lokale sessie opslaat en uitlogt."
+sidebar:
+  order: 2
+---
+
+TeleTidy authenticeert rechtstreeks bij Telegram via MTProto met behulp van `github.com/gotd/td`. Je inloggegevens en sessiebestand blijven op je eigen computer staan.
+
+## Inlogproces
+
+<Steps>
+  <Step title="Vul je gegevens in op het verbindingsscherm">
+    Voer je `API_ID`, `API_HASH` en `PHONE` in (in internationaal formaat, zoals `+1234567890`). Als je al een geautoriseerd lokaal sessiebestand hebt, slaat TeleTidy de verificatiecode over en laadt het direct je dialogen.
+  </Step>
+  <Step title="Voer de Telegram-inlogcode in">
+    Bij de eerste aanmelding stuurt Telegram een verificatiecode naar je actieve Telegram-app of via sms. Voer deze code in op het verificatiescherm.
+  </Step>
+  <Step title="Voltooi het 2FA-cloudwachtwoord (indien ingeschakeld)">
+    Als je Telegram-account tweestapsverificatie gebruikt, vraagt TeleTidy om je cloudwachtwoord voordat de sessie wordt geautoriseerd.
+  </Step>
+</Steps>
+
+## Zoekvolgorde voor inloggegevens
+
+Wanneer TeleTidy start, zoekt `cleaner.LoadCredentialsFromEnv` naar `API_ID`, `API_HASH` en `PHONE` in de volgende volgorde (de eerste niet-lege waarde wint per sleutel):
+
+1. Omgevingsvariabelen van het proces (`os.Getenv`)
+2. `.env` in de huidige werkmap
+3. `.env` in de gebruikersgegevensmap van het besturingssysteem (`mygo.App.Path(mygo.PathUserData)`)
+
+Je kunt inloggegevens altijd rechtstreeks invoeren of bewerken op het verbindingsscherm, ook als er geen `.env`-bestand bestaat.
+
+## Sessieopslag
+
+TeleTidy slaat je MTProto-sessie lokaal op in `teletidy.session.json`:
+
+- **Standaardlocatie**: `<userDataDir>/teletidy.session.json`
+- **Terugvallocatie**: `<cwd>/teletidy.session.json` (wanneer de gebruikersgegevensmap van het besturingssysteem niet beschikbaar is)
+
+## Uitloggen
+
+Klikken op **Sign Out** in de hoofdwerkbalk voert twee acties uit:
+
+1. Roept de `auth.logOut`-RPC van Telegram aan op de actieve sessie.
+2. Sluit de MTProto-verbinding en verwijdert het lokale bestand `teletidy.session.json`.
+
+<Aside type="caution" title="Bescherm je sessiebestand">
+  `teletidy.session.json` geeft toegang tot je Telegram-account. Commit nooit `.env`- of `*.session.json`-bestanden naar versiebeheer—beide patronen staan in `.gitignore`.
+</Aside>

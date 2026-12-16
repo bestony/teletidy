@@ -1,0 +1,44 @@
+---
+title: Cluaisíní Glanta
+description: "Forbhreathnú ar chúig chluaisín glanta TeleTidy, eisiaimh sábháilteachta uathoibríocha, agus na gníomhartha Telegram beachta a ritheann gach cluaisín."
+sidebar:
+  order: 1
+---
+
+Aicmíonn TeleTidy do dhialóga agus do theagmhálaithe Telegram i gcúig chluaisín sheasta. Taispeánann gach cluaisín comhaireamh beo míreanna agus ritheann sé a shreabhadh oibre roghnaithe agus forghníomhaithe féin.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Forbhreathnú ar chluaisíní
+
+| Cluaisín | Deilbhín | Míreanna san áireamh | Gníomh Telegram ar Rith |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Comhráite bota (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Cainéil chraolta síntiúsaithe (neamh-ghigeaghrúpa, neamhshrianta, nach tusa a chruthaigh) | `channels.leaveChannel` |
+| **Group** | 👥 | Sárghrúpaí, gigeaghrúpaí agus grúpaí bunúsacha oidhreachta (neamhshrianta, nach tusa a chruthaigh) | `channels.leaveChannel` nó `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Cainéil agus grúpaí srianta nó toirmiscthe (nach tusa a chruthaigh) | `channels.leaveChannel` |
+| **Contact** | 👤 | Teagmhálaithe Telegram sábháilte (gan tú féin ná botaí) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Eisiaimh sábháilteachta uathoibríocha
+
+Chun caillteanas trí thimpiste ar chomhráite atá agat féin nó comhráite pearsanta lasmuigh de do liosta teagmhálaithe a chosc, cuireann `cleaner.ClassifyDialog` agus `cleaner.ClassifyContact` na heisiaimh seo i bhfeidhm sula sroicheann míreanna an UI riamh:
+
+- **Cainéil agus sárghrúpaí atá agat féin**: Scipeáiltear aon chainéal nó sárghrúpa ina bhfuil `Creator == true`.
+- **Comhráite príobháideacha neamh-theagmhálaithe**: Eisiatar dialóga díreacha le húsáideoirí nach botaí iad ó na cluaisíní dialóige. Ní thaispeántar ach úsáideoirí i do liosta teagmhálaithe Telegram faoin gcluaisín **Contact**.
+- **Saved Messages (`Self`) agus botaí i dTeagmhálaithe**: Scipeáilte sa chluaisín **Contact** ionas nach dtairgtear Saved Messages le scriosadh riamh.
+
+<Aside type="caution" title="Cúlghaireann scriostaí Bot agus Contact stair ar an dá thaobh">
+  Glaonn rith glanta sa chluaisín **Bot** nó **Contact** ar `messages.deleteHistory` le `Revoke: true` agus `JustClear: false`. Sa chluaisín **Contact**, scriosann TeleTidy an teagmhálaí ar dtús agus ansin glanann sé an stair chomhrá 1-le-1 ar an dá thaobh.
+</Aside>
+
+## Ainmniú míreanna agus stampaí ama
+
+Áiríonn gach ró deilbhín catagóire, ainm taispeána, agus iarmhír dáta UTC roghnach (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (téann sé siar go `@no_username` mura bhfuil sé socraithe)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (taispeántar cuntais scriosta mar `Deleted Account (<ID>)`)
+
+Féach [Rialtáin Táirgiúlachta](/ga/guides/productivity-controls) maidir le conas a bhaineann TeleTidy stampaí ama agus a shórtálann sí míreanna.

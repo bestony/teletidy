@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Irranġa Telegram f'sekondi, mhux f'sigħat.",
+    "description": "Applikazzjoni desktop nattiva mibnija għalkollox f'Go b'MyGo u gotd/td biex tnaddaf bil-massa bots, kanali, gruppi, chats ristretti, u kuntatti ta' Telegram.",
+    "homeLabel": "Paġna ewlenija",
+    "docsLabel": "Dokumentazzjoni",
+    "skipToContent": "Aqbeż għall-kontenut",
+    "languageLabel": "Lingwa",
+    "searchLanguagePlaceholder": "Fittex lingwa…",
+    "noLanguageMatch": "L-ebda lingwa li taqbel",
+    "prevLabel": "Preċedenti",
+    "nextLabel": "Li jmiss",
+    "feedbackLabel": "Kuntatt u Rispons",
+    "feedbackPrompt": "Għandek mistoqsija, rapport ta' żball, jew suġġeriment?",
+    "feedbackAction": "Ibgħat rispons"
+  },
+  "sidebar": {
+    "gettingStarted": "Bidu",
+    "guides": "Gwidi",
+    "reference": "Referenza"
+  },
+  "landing": {
+    "badge": "App Desktop Nattiva Pure-Go · MyGo + gotd/td",
+    "heroLine1": "Irranġa Telegram",
+    "heroLine2": "f'sekondi, mhux f'sigħat.",
+    "heroDescription": "TeleTidy hija applikazzjoni desktop pure-Go biex tnaddaf bil-massa bots, kanali, gruppi, chats ristretti, u kuntatti ta' Telegram direttament fuq MTProto—b'defaults siguri u mingħajr ebda piż ta' web runtime.",
+    "ctaReadDocs": "Aqra d-dokumentazzjoni",
+    "ctaQuickstart": "Bidu malajr",
+    "ctaApiRef": "Referenza tal-API ta' Telegram",
+    "runFromSourceTitle": "Ħaddem mis-sors",
+    "stageEyebrow": "Spazju tax-Xogħol Desktop",
+    "stageTitle": "Agħżel u organizza mijiet ta' chats f'tieqa nattiva waħda.",
+    "stageDescription": "Issortja skont id-data tas-sħubija, iffiltra skont l-isem f'ħin reali, iffiltra chats ristretti skont il-pjattaforma, u agħżel meded b'Shift+Click qabel ma tmexxi tindif bil-massa kkonfermat.",
+    "previewHeader": "Agħżel chats/bots biex tneħħi",
+    "previewFilterPlaceholder": "Iffiltra…",
+    "previewRefresh": "Aġġorna",
+    "previewSignOut": "Oħroġ",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Channel (128)",
+    "previewTabGroup": "Group (64)",
+    "previewTabRestricted": "Restricted (19)",
+    "previewTabContact": "Contact (31)",
+    "previewFilterLabel": "Filtru:",
+    "previewFilterAll": "Kollha (19)",
+    "previewFilterAllPlatform": "Projbit fuq il-Pjattaformi Kollha (11)",
+    "previewFilterIos": "Ristrett fuq iOS (8)",
+    "previewSortLabel": "Ordni: Data tas-Sħubija ↑ (L-Eqdem)",
+    "previewFooterStatus": "3 minn 19 viżibbli magħżula · Shift+Click għal medda",
+    "previewSelectAll": "Agħżel Kollox",
+    "previewExecute": "Eżegwixxi (3)",
+    "tabsEyebrow": "Ħames Tabs tat-Tindif",
+    "tabsTitle": "Kull entità ta' Telegram tintbagħat lill-azzjoni eżatta tagħha fuq MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Ħassar konversazzjonijiet ta' bots abbandunati miż-żewġ naħat mingħajr ma tikklikkja fuq kull chat waħda waħda."
+      },
+      "channel": {
+        "name": "Channel",
+        "summary": "Oħroġ minn kanali tax-xandir abbonati filwaqt li taqbeż awtomatikament il-kanali li ħloqt int."
+      },
+      "group": {
+        "name": "Group",
+        "summary": "Oħroġ minn supergruppi, gigagruppi, u gruppi bażiċi antiki minn lista unifikata waħda."
+      },
+      "restricted": {
+        "name": "Restricted",
+        "summary": "Iżola chats projbiti jew ristretti skont il-pjattaforma u iffiltra skont All-Platform Ban jew iOS Restricted."
+      },
+      "contact": {
+        "name": "Contact",
+        "summary": "Ħassar kuntatti ssejvjati (inklużi Deleted Accounts) u ħassar l-istorja 1-on-1 miż-żewġ naħat."
+      },
+      "productivity": {
+        "name": "Kontrolli tal-Produttività",
+        "summary": "Issortjar skont id-data tas-sħubija, filtru tat-tiftix f'ħin reali, għażla ta' medda b'Shift+Click għal kull tab, u monitoraġġ tal-progress f'ħin reali.",
+        "cta": "Esplora l-kontrolli →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Defaults siguri",
+        "title": "Mibni biex jevita telf aċċidentali ta' dejta.",
+        "items": [
+          "Kanali u supergruppi tiegħek (Creator == true) jiġu esklużi awtomatikament",
+          "Chats privati ma' persuni li mhumiex kuntatti u Saved Messages qatt ma jidhru fit-tabs tat-tindif",
+          "Id-djalogu tal-konferma jiġbor fil-qosor l-għadd u l-azzjonijiet eżatti qabel ma jintbagħtu l-RPCs",
+          "Ir-ringieli mnaddfa jissakkru mill-ewwel sabiex l-oġġetti ma jkunux jistgħu jintbagħtu darbtejn"
+        ]
+      },
+      {
+        "label": "MTProto Dirett",
+        "title": "L-ebda server proxy. L-ebda piż ta' Electron.",
+        "items": [
+          "UI desktop nattiva Pure-Go permezz ta' MyGo — żero Node jew Chromium runtime fl-app",
+          "Jikkonnettja direttament ma' Telegram fuq MTProto permezz ta' gotd/td",
+          "Il-kredenzjali u teletidy.session.json jibqgħu strettament fuq il-kompjuter tiegħek",
+          "Ġestjoni awtomatika ta' FLOOD_WAIT (sa 30s) u exponential backoff fuq żbalji temporanji"
+        ]
+      }
+    ],
+    "faqEyebrow": "Mistoqsijiet Frekwenti",
+    "faqTitle": "Mistoqsijiet",
+    "faqs": [
+      {
+        "q": "Fejn jinħażnu l-kredenzjali u s-sessjoni tiegħi ta' Telegram?",
+        "a": "Kollox jibqa' lokali. TeleTidy jaqra API_ID, API_HASH, u PHONE fakultattivi minn varjabbli tal-ambjent jew .env, u jżomm is-sessjoni MTProto f'teletidy.session.json ġewwa d-direttorju tad-dejta tal-utent tal-OS tiegħek. Meta tikklikkja Sign Out tissejjaħ auth.logOut u jitħassar il-fajl lokali tas-sessjoni."
+      },
+      {
+        "q": "Jista' TeleTidy joħroġ bi żball minn kanal jew grupp li jien is-sid tiegħu?",
+        "a": "Le. Matul il-klassifikazzjoni tad-djalogi, TeleTidy jaqbeż kull kanal jew supergrupp fejn Creator huwa true, kif ukoll chats privati ma' utenti li mhumiex fil-kuntatti tiegħek."
+      },
+      {
+        "q": "Kif jaħdem il-filtru tat-tab Restricted?",
+        "a": "TeleTidy jispezzjona l-flag Restricted u RestrictionReasons ta' Telegram, imbagħad juri l-buttuni tal-filtru All, All-Platform Ban, u iOS Restricted. Select All, l-għadd, u Execute japplikaw strettament għall-oġġetti ffiltrati li jidhru bħalissa."
+      },
+      {
+        "q": "Kif nista' nagħżel għexieren ta' chats antiki malajr?",
+        "a": "Issortja kwalunkwe tab skont Join Date ↑ (Oldest) jew Join Date ↓ (Newest), ċekken il-lista bil-kaxxa Filter f'ħin reali, u uża Shift+Click biex tagħżel jew tneħħi meded kontigwi. L-oġġetti magħżula jibqgħu intatti meta tbiddel il-mod tal-ordni."
+      }
+    ],
+    "bottomCtaTitle": "Naddaf Telegram tiegħek f'żewġ minuti.",
+    "bottomCtaDescription": "Segwi l-gwida tal-bidu malajr jew aqra r-referenza ta' MTProto qabel l-ewwel użu tiegħek.",
+    "bottomCtaStart": "Ibda issa",
+    "footerDocs": "Dokumentazzjoni",
+    "footerInstallation": "Installazzjoni",
+    "footerCleanupTabs": "Tabs tat-Tindif",
+    "footerTelegramApi": "API ta' Telegram"
+  }
+}

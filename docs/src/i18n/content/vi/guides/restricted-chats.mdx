@@ -1,0 +1,46 @@
+---
+title: Đoạn chat bị hạn chế
+description: Nhận diện, lọc và rời khỏi các kênh và nhóm Telegram bị cấm hoặc bị hạn chế theo nền tảng.
+sidebar:
+  order: 2
+---
+
+Các kênh và nhóm bị Telegram hạn chế hoặc cấm thường vẫn nằm kẹt trong danh sách hội thoại của bạn. TeleTidy tách chúng vào tab **Restricted** để bạn kiểm tra lý do hạn chế và rời khỏi hàng loạt.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Cách phát hiện đoạn chat bị hạn chế
+
+Trong quá trình tải hội thoại, TeleTidy kiểm tra mỗi kênh hoặc siêu nhóm không phải do bạn sở hữu theo các điều kiện:
+
+- `Channel.Restricted == true`
+- Danh sách `Channel.RestrictionReasons` không rỗng (mỗi mục chứa `Platform`, `Reason` và `Text`)
+
+Các mục bị hạn chế được phân loại vào tab **Restricted** (`CategoryRestricted`) trước bước phân loại kênh/nhóm thông thường, nên chúng không bị trùng lặp trong tab **Channel** hoặc **Group**.
+
+## Nút lọc theo nền tảng
+
+Khi tab **Restricted** đang được chọn, một dải bộ lọc xuất hiện bên dưới thanh tab kèm số lượng trực tiếp cho từng bộ lọc:
+
+| Nút lọc | Phạm vi khớp |
+| --- | --- |
+| **All** | Mọi kênh hoặc nhóm bị hạn chế trong tab |
+| **All-Platform Ban** | Các mục có phạm vi hạn chế chuẩn hóa chứa `all` (bao gồm lệnh cấm do Điều khoản dịch vụ) |
+| **iOS Restricted** | Các mục có phạm vi hạn chế chuẩn hóa chứa `ios` (chuẩn hóa từ `ios` hoặc `appstore`) |
+
+<Aside type="important" title="Việc chọn và thực thi tuân theo bộ lọc đang bật">
+  Trong tab **Restricted**, **Select All**, **Unselect All**, bộ đếm đã chọn và **Execute** chỉ áp dụng nghiêm ngặt cho các mục đang hiển thị sau khi lọc. Chuyển đổi nút lọc sẽ không khiến các mục đang ẩn bị rời khỏi ngoài ý muốn.
+</Aside>
+
+## Thẻ phạm vi
+
+Mỗi hàng bị hạn chế hiển thị một thẻ đã chuẩn hóa trong dấu ngoặc vuông, do `cleaner.ExtractRestrictionInfo` tạo ra:
+
+- `All-Platform · ToS` — Lý do hạn chế là `terms` hoặc nội dung hạn chế đề cập đến `terms of service`.
+- `All-Platform` — Nền tảng là `all`, hoặc kênh được đánh dấu `Restricted` mà không có lý do cụ thể theo nền tảng.
+- `iOS` — Nền tảng là `ios` hoặc `appstore`.
+- Các định danh nền tảng khác (như `android`) được sắp xếp theo thứ tự bảng chữ cái và nối vào danh sách thẻ.
+
+## Hành động dọn dẹp
+
+Thực thi dọn dẹp trên các đoạn chat bị hạn chế đã chọn sẽ gọi `channels.leaveChannel` cho từng mục đang hiển thị được chọn.

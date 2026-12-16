@@ -1,0 +1,72 @@
+---
+title: Instalazioa eta Hasiera azkarra
+description: "Instalatu aurrebaldintzak, exekutatu TeleTidy iturburutik edo eraiki mahaigaineko aplikazio-pakete natiboa MyGo erabiliz."
+sidebar:
+  order: 1
+---
+
+TeleTidy osorik Go-n eraikita dago `github.com/egoist/mygo/ui` eta `github.com/gotd/td` erabiliz. Zuzenean exekuta dezakezu `go run` komandoarekin edo mahaigaineko aplikazio natibo gisa paketatu MyGo CLIrekin.
+
+## Erabilera aurreratua
+
+### Aurrebaldintzak
+
+- **Go 1.27+** (`go.mod` fitxategiarekin bat datorrena)
+- **Telegram API kredentzialak** (`API_ID` eta `API_HASH`) [my.telegram.org](https://my.telegram.org) gunetik
+- **MyGo CLI** (aukerakoa, beharrezkoa `mygo dev`, `mygo build` eta `mygo vet` komandoetarako)
+
+### Exekutatu iturburutik
+
+<Steps>
+  <Step title="Klonatu biltegia eta sartu direktorioan">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Aukerakoa: sortu .env fitxategi bat">
+    Kopiatu `.env.example` fitxategia `.env` izenarekin TeleTidyk abiaraztean zure kredentzialak aldez aurretik betetzea nahi baduzu:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Abiarazi aplikazioa">
+    Exekutatu zuzenean Go-rekin:
+
+    ```bash
+    go run .
+    ```
+
+    Edo exekutatu MyGo garapen-tresnarekin:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Eraiki mahaigaineko aplikazio-paketea
+
+TeleTidy mahaigaineko aplikazio autonomo gisa paketatzeko `mygo.json` fitxategiko ezarpenak erabiliz:
+
+```bash
+mygo build
+```
+
+Eraikuntzaren irteera `build/` direktorioan idazten da txertatutako aplikazio-ikonoarekin (`resources/icon.png`) eta `com.teletidy.app` aplikazio-identifikatzailearekin.
+
+### Egiaztatu eraikuntza
+
+Aldaketak paketatu edo bidali aurretik, exekutatu UI egiaztatzaile estatikoa eta Go unitate-probak:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

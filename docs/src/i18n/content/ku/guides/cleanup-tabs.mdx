@@ -1,0 +1,44 @@
+---
+title: Tabên Paqijkirinê
+description: Kurteya pênc tabên paqijkirinê yên TeleTidy, derxistinên ewlehiyê yên jixweber û çalakiyên rast ên Telegramê ku her tab pêk tîne.
+sidebar:
+  order: 1
+---
+
+TeleTidy diyalog û têkiliyên te yên Telegramê li pênc tabên sabît dabeş dike. Her tab hejmara zindî ya hêmanan nîşan dide û herikîna xwe ya taybet a hilbijartin û xebitandinê dimeşîne.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Kurteya taban
+
+| Tab | Îkon | Hêmanên tê de | Çalakiya Telegramê li ser Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Sohbetên bot (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Kanalên weşanê yên aboneyî (ne gigagroup, ne sînordarkirî, ne ji aliyê te ve hatî afirandin) | `channels.leaveChannel` |
+| **Group** | 👥 | Superkom, gigakom û komên bingehîn ên kevn (ne sînordarkirî, ne ji aliyê te ve hatî afirandin) | `channels.leaveChannel` an `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Kanal û komên sînordarkirî an qedexekirî (ne ji aliyê te ve hatî afirandin) | `channels.leaveChannel` |
+| **Contact** | 👤 | Têkiliyên tomarkirî yên Telegramê (ji bilî xwe û botan) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Derxistinên ewlehiyê yên jixweber
+
+Ji bo pêşîgirtina li windabûna bi xeletî ya sohbetên ku tu xwediyê wan î an axaftinên kesane yên li derveyî lîsteya têkiliyên te, `cleaner.ClassifyDialog` û `cleaner.ClassifyContact` berî ku hêman bigihîjin UI van derxistinan disepînin:
+
+- **Kanal û superkomên xwedîlêderketî**: Her kanal an superkoma ku `Creator == true` ye tê derbaskirin.
+- **Sohbetên taybet ên ne-têkilî**: Diyalogên rasterast bi bikarhênerên ne-bot re ji tabên diyalogê tên derxistin. Tenê bikarhênerên di lîsteya têkiliyên te yên Telegramê de di bin taba **Contact** de xuya dibin.
+- **Saved Messages (`Self`) û bot di Têkiliyan de**: Di taba **Contact** de tên derbaskirin da ku Saved Messages qet ji bo jêbirinê neyê pêşniyarkirin.
+
+<Aside type="caution" title="Jêbirina Bot û Contact dîrokê li her du aliyan betal dike">
+  Xebitandina paqijkirinê di taba **Bot** an **Contact** de `messages.deleteHistory` bi `Revoke: true` û `JustClear: false` bang dike. Di taba **Contact** de, TeleTidy pêşî têkiliyê jê dibe û paşê dîroka sohbeta 1-bi-1 li her du aliyan paqij dike.
+</Aside>
+
+## Navkirina hêmanan û mohrên demê
+
+Her rêz îkoneke kategoriyê, navekî nîşandanê û paşgireke dîroka UTC ya vebijarkî (`YYYY-MM-DD`) vedihewîne:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (dema nehatibe diyarkirin dibe `@no_username`)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (hesabên jêbirî wekî `Deleted Account (<ID>)` tên nîşandan)
+
+Ji bo ku bibînî TeleTidy çawa mohrên demê derdixe û hêmanan rêz dike, li [Kontrolên Berhemdariyê](/ku/guides/productivity-controls) binêre.

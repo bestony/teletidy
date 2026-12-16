@@ -1,0 +1,72 @@
+---
+title: Насбкунӣ ва оғози зуд
+description: Пешшартҳоро насб кунед, TeleTidy-ро аз рамзи манбаъ иҷро намоед ё бо MyGo бастаи барномаи маҳаллии мизи корӣ созед.
+sidebar:
+  order: 1
+---
+
+TeleTidy комилан бо забони Go бо истифода аз `github.com/egoist/mygo/ui` ва `github.com/gotd/td` сохта шудааст. Шумо метавонед онро мустақиман бо `go run` иҷро кунед ё бо MyGo CLI ҳамчун барномаи маҳаллии мизи корӣ бастабандӣ намоед.
+
+## Истифодаи пешрафта
+
+### Пешшартҳо
+
+- **Go 1.27+** (мувофиқ ба `go.mod`)
+- **Маълумоти API-и Telegram** (`API_ID` ва `API_HASH`) аз [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (ихтиёрӣ, барои `mygo dev`, `mygo build` ва `mygo vet` лозим аст)
+
+### Иҷро аз рамзи манбаъ
+
+<Steps>
+  <Step title="Анборро нусхабардорӣ кунед ва ба феҳрист ворид шавед">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Ихтиёрӣ: файли .env эҷод кунед">
+    Агар хоҳед, ки TeleTidy ҳангоми оғоз маълумоти воридшавии шуморо пешакӣ пур кунад, `.env.example`-ро ба `.env` нусхабардорӣ намоед:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Барномаро оғоз кунед">
+    Мустақиман бо Go иҷро кунед:
+
+    ```bash
+    go run .
+    ```
+
+    Ё бо абзори таҳияи MyGo иҷро намоед:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Сохтани бастаи барномаи мизи корӣ
+
+Барои бастабандии TeleTidy ҳамчун барномаи мустақили мизи корӣ бо истифода аз танзимоти `mygo.json`:
+
+```bash
+mygo build
+```
+
+Натиҷаи сохт ба феҳристи `build/` бо нишонаи дарунсохти барнома (`resources/icon.png`) ва шиносаи барномаи `com.teletidy.app` навишта мешавад.
+
+### Санҷиши сохт
+
+Пеш аз бастабандӣ ё сабти тағйирот санҷишгари статикии UI ва тестҳои воҳидии Go-ро иҷро кунед:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

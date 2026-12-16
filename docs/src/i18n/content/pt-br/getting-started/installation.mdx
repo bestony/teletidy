@@ -1,0 +1,72 @@
+---
+title: Instalação e início rápido
+description: Instale os pré-requisitos, execute o TeleTidy a partir do código-fonte ou compile um pacote de aplicativo desktop nativo com MyGo.
+sidebar:
+  order: 1
+---
+
+O TeleTidy é desenvolvido inteiramente em Go usando `github.com/egoist/mygo/ui` e `github.com/gotd/td`. Você pode executá-lo diretamente com `go run` ou empacotá-lo como um aplicativo desktop nativo com a CLI do MyGo.
+
+## Uso avançado
+
+### Pré-requisitos
+
+- **Go 1.27+** (compatível com `go.mod`)
+- **Credenciais da API do Telegram** (`API_ID` e `API_HASH`) obtidas em [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (opcional, necessário para `mygo dev`, `mygo build` e `mygo vet`)
+
+### Executar a partir do código-fonte
+
+<Steps>
+  <Step title="Clone o repositório e acesse o diretório">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opcional: crie um arquivo .env">
+    Copie `.env.example` para `.env` se quiser que o TeleTidy preencha suas credenciais automaticamente ao iniciar:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Inicie o aplicativo">
+    Execute diretamente com Go:
+
+    ```bash
+    go run .
+    ```
+
+    Ou execute com a ferramenta de desenvolvimento MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Compilar um pacote de aplicativo desktop
+
+Para empacotar o TeleTidy como um aplicativo desktop autônomo usando as configurações em `mygo.json`:
+
+```bash
+mygo build
+```
+
+A saída do build é gravada no diretório `build/` com o ícone incorporado do aplicativo (`resources/icon.png`) e o identificador `com.teletidy.app`.
+
+### Verificar o build
+
+Antes de empacotar ou fazer commit de alterações, execute o verificador estático de UI e os testes unitários em Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

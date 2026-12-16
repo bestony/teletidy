@@ -1,0 +1,50 @@
+---
+title: "ማረጋገጫ እና ክፍለ ጊዜ"
+description: TeleTidy ወደ Telegram እንዴት እንደሚገባ፣ መረጃዎችን እንዴት እንደሚጭን፣ የአካባቢ ክፍለ ጊዜዎን እንዴት እንደሚያስቀምጥ እና እንዴት እንደሚወጣ።
+sidebar:
+  order: 2
+---
+
+TeleTidy `github.com/gotd/td` ን በመጠቀም በቀጥታ በMTProto ከTelegram ጋር ያረጋግጣል። መረጃዎችዎ እና የክፍለ ጊዜ ፋይልዎ በአካባቢዎ ኮምፒውተር ላይ ይቀመጣሉ።
+
+## የመግቢያ ሂደት
+
+<Steps>
+  <Step title="በConnect ማያ ገጽ ላይ መረጃዎችን ያስገቡ">
+    የእርስዎን `API_ID`፣ `API_HASH` እና `PHONE` (በዓለም አቀፍ ቅርጸት፣ ለምሳሌ `+1234567890`) ያቅርቡ። ቀድሞውኑ የተፈቀደ የአካባቢ ክፍለ ጊዜ ፋይል ካለዎት፣ TeleTidy የስልክ ኮድ ደረጃውን ይዘላል እና ውይይቶችዎን ወዲያውኑ ይጭናል።
+  </Step>
+  <Step title="የTelegram መግቢያ ኮዱን ያስገቡ">
+    በመጀመሪያ መግቢያ ላይ Telegram ወደ ንቁ የTelegram መተግበሪያዎ ወይም በSMS የማረጋገጫ ኮድ ይልካል። ኮዱን በማረጋገጫ ማያ ገጹ ላይ ያስገቡ።
+  </Step>
+  <Step title="የ2FA ደመና የይለፍ ቃልን ያጠናቅቁ (ከነቃ)">
+    የTelegram መለያዎ ባለሁለት-ደረጃ ማረጋገጫ የሚጠቀም ከሆነ፣ TeleTidy ክፍለ ጊዜውን ከመፍቀዱ በፊት የደመና የይለፍ ቃልዎን ይጠይቃል።
+  </Step>
+</Steps>
+
+## የመረጃ ፍለጋ ቅደም ተከተል
+
+TeleTidy ሲጀምር `cleaner.LoadCredentialsFromEnv` የ `API_ID`፣ `API_HASH` እና `PHONE` ዋጋዎችን በሚከተለው ቅደም ተከተል ይፈታል (ለእያንዳንዱ ቁልፍ የመጀመሪያው ባዶ ያልሆነ ዋጋ ያሸንፋል):
+
+1. የሂደት አካባቢ ተለዋዋጮች (`os.Getenv`)
+2. በአሁኑ የስራ አቃፊ ውስጥ ያለ `.env`
+3. በስርዓተ ክወናው የተጠቃሚ ውሂብ አቃፊ ውስጥ ያለ `.env` (`mygo.App.Path(mygo.PathUserData)`)
+
+ምንም `.env` ፋይል ባይኖርም ሁልጊዜ በConnect ማያ ገጽ ላይ መረጃዎችን በቀጥታ ማርትዕ ወይም ማስገባት ይችላሉ።
+
+## የክፍለ ጊዜ ማከማቻ
+
+TeleTidy የMTProto ክፍለ ጊዜዎን በአካባቢዎ `teletidy.session.json` ውስጥ ያስቀምጣል:
+
+- **ነባሪ ቦታ**: `<userDataDir>/teletidy.session.json`
+- **ተለዋጭ ቦታ**: `<cwd>/teletidy.session.json` (የስርዓተ ክወናው የተጠቃሚ ውሂብ አቃፊ በማይገኝበት ጊዜ)
+
+## መውጣት
+
+በዋናው የመሳሪያ አሞሌ ውስጥ **ውጣ** ን ጠቅ ማድረግ ሁለት እርምጃዎችን ያከናውናል:
+
+1. በንቁው ክፍለ ጊዜ ላይ የTelegram ን `auth.logOut` RPC ይጠራል።
+2. የMTProto ግንኙነቱን ይዘጋል እና የአካባቢውን `teletidy.session.json` ፋይል ይሰርዛል።
+
+<Aside type="caution" title="የክፍለ ጊዜ ፋይልዎን ይጠብቁ">
+  `teletidy.session.json` ወደ Telegram መለያዎ መዳረሻ ይሰጣል። `.env` ወይም `*.session.json` ፋይሎችን በጭራሽ ወደ ስሪት ቁጥጥር አያስገቡ—ሁለቱም ቅጦች በ `.gitignore` ውስጥ ተዘርዝረዋል።
+</Aside>

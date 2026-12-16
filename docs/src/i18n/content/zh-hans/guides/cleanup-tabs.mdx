@@ -1,0 +1,44 @@
+---
+title: 清理标签页
+description: 概览 TeleTidy 的五个清理标签页、自动安全排除规则，以及每个标签页实际执行的 Telegram 操作。
+sidebar:
+  order: 1
+---
+
+TeleTidy 会将你的 Telegram 对话和联系人归类到五个固定标签页中。每个标签页都会实时显示项目数量，并拥有独立的作用域选择与执行流程。
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## 标签页概览
+
+| 标签页 | 图标 | 包含项目 | 执行时的 Telegram 操作 |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | 机器人对话（`User.Bot == true`） | `messages.deleteHistory`（`revoke=true`） |
+| **Channel** | 📢 | 已订阅的广播频道（非巨型群组、非受限、非你创建） | `channels.leaveChannel` |
+| **Group** | 👥 | 超级群组、巨型群组和传统基础群组（非受限、非你创建） | `channels.leaveChannel` 或 `messages.deleteChatUser` |
+| **Restricted** | 🚫 | 受限或被封禁的频道和群组（非你创建） | `channels.leaveChannel` |
+| **Contact** | 👤 | 已保存的 Telegram 联系人（排除自己和机器人） | `contacts.deleteContacts` + `messages.deleteHistory`（`revoke=true`） |
+
+## 自动安全排除规则
+
+为避免误删你自己拥有的对话或通讯录之外的私人聊天，`cleaner.ClassifyDialog` 和 `cleaner.ClassifyContact` 会在数据进入界面前强制应用以下排除规则：
+
+- **自己创建的频道和超级群组**：自动跳过所有 `Creator == true` 的频道和超级群组。
+- **非联系人私聊**：与非机器人用户的直接对话不会出现在对话标签页中。只有你 Telegram 通讯录里的用户才会出现在 **Contact** 标签页。
+- **收藏夹（`Self`）与通讯录中的机器人**：在 **Contact** 标签页中自动跳过，确保收藏夹（Saved Messages）绝不会被列入删除列表。
+
+<Aside type="caution" title="Bot 与 Contact 清理会双边清空聊天记录">
+  在 **Bot** 或 **Contact** 标签页执行清理时，会以 `Revoke: true` 和 `JustClear: false` 调用 `messages.deleteHistory`。在 **Contact** 标签页中，TeleTidy 会先删除联系人，再双边清空一对一聊天记录。
+</Aside>
+
+## 项目命名与时间戳
+
+每一行都包含分类图标、显示名称以及可选的 UTC 日期后缀（`YYYY-MM-DD`）：
+
+- **Bot**：`🤖 <FirstName> @<username>  (YYYY-MM-DD)`（未设置用户名时回退为 `@no_username`）
+- **Channel**：`📢 <Title>  (YYYY-MM-DD)`
+- **Group**：`👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**：`🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**：`👤 <FirstName LastName> @<username>  (YYYY-MM-DD)`（已注销账号显示为 `Deleted Account (<ID>)`）
+
+关于 TeleTidy 如何提取时间戳和排序，请参阅 [效率控制](/zh-hans/guides/productivity-controls)。

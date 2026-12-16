@@ -1,0 +1,44 @@
+---
+title: የጽዳት ትሮች
+description: የTeleTidy አምስት የጽዳት ትሮች አጠቃላይ እይታ፣ ራስ-ሰር የደህንነት መገለያዎች እና እያንዳንዱ ትር የሚያስፈጽማቸው ትክክለኛ የTelegram እርምጃዎች።
+sidebar:
+  order: 1
+---
+
+TeleTidy የTelegram ውይይቶችዎን እና እውቂያዎችዎን በአምስት ቋሚ ትሮች ይመድባል። እያንዳንዱ ትር ቀጥታ የእቃ ብዛት ያሳያል እና የራሱን የተወሰነ የምርጫ እና የአፈጻጸም የስራ ሂደት ያካሂዳል።
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## የትር አጠቃላይ እይታ
+
+| ትር | አዶ | የተካተቱ እቃዎች | በአስፈጽም ላይ የTelegram እርምጃ |
+| --- | --- | --- | --- |
+| **ቦት** | 🤖 | የቦት ውይይቶች (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **ቻናል** | 📢 | የተመዘገቡባቸው የስርጭት ቻናሎች (ጊጋግሩፕ ያልሆኑ፣ ያልተገደቡ፣ በእርስዎ ያልተፈጠሩ) | `channels.leaveChannel` |
+| **ቡድን** | 👥 | ሱፐርግሩፖች፣ ጊጋግሩፖች እና የድሮ መሰረታዊ ቡድኖች (ያልተገደቡ፣ በእርስዎ ያልተፈጠሩ) | `channels.leaveChannel` ወይም `messages.deleteChatUser` |
+| **የተገደበ** | 🚫 | የተገደቡ ወይም የታገዱ ቻናሎች እና ቡድኖች (በእርስዎ ያልተፈጠሩ) | `channels.leaveChannel` |
+| **እውቂያ** | 👤 | የተቀመጡ የTelegram እውቂያዎች (ራስን እና ቦቶችን ሳይጨምር) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## ራስ-ሰር የደህንነት መገለያዎች
+
+የእርስዎ የሆኑ ውይይቶችን ወይም ከእውቂያ ዝርዝርዎ ውጭ ያሉ የግል ውይይቶችን በስህተት እንዳያጡ ለመከላከል `cleaner.ClassifyDialog` እና `cleaner.ClassifyContact` እቃዎች ወደ UI ከመድረሳቸው በፊት እነዚህን መገለያዎች ያስፈጽማሉ:
+
+- **የእርስዎ የሆኑ ቻናሎች እና ሱፐርግሩፖች**: `Creator == true` የሆነ ማንኛውም ቻናል ወይም ሱፐርግሩፕ ይዘለላል።
+- **እውቂያ ያልሆኑ የግል ውይይቶች**: ቦት ካልሆኑ ተጠቃሚዎች ጋር ያሉ ቀጥታ ውይይቶች ከውይይት ትሮች ይገለላሉ። በTelegram እውቂያዎች ዝርዝርዎ ውስጥ ያሉ ተጠቃሚዎች ብቻ በ **እውቂያ** ትር ስር ይታያሉ።
+- **የተቀመጡ መልዕክቶች (`Self`) እና በእውቂያዎች ውስጥ ያሉ ቦቶች**: የተቀመጡ መልዕክቶች ለመሰረዝ በጭራሽ እንዳይቀርቡ በ **እውቂያ** ትር ውስጥ ይዘለላሉ።
+
+<Aside type="caution" title="የቦት እና የእውቂያ ስረዛዎች ታሪክን በሁለቱም ወገን ይሰርዛሉ">
+  በ **ቦት** ወይም **እውቂያ** ትር ውስጥ ጽዳት ማስፈጸም `messages.deleteHistory` ን በ `Revoke: true` እና `JustClear: false` ይጠራል። በ **እውቂያ** ትር ውስጥ TeleTidy መጀመሪያ እውቂያውን ይሰርዛል ከዚያም የ1-ለ-1 ውይይት ታሪክን በሁለቱም ወገን ያጥፋል።
+</Aside>
+
+## የእቃ ስያሜ እና የጊዜ ማህተሞች
+
+እያንዳንዱ ረድፍ የምድብ አዶ፣ የማሳያ ስም እና አማራጭ የUTC ቀን ቅጥያ (`YYYY-MM-DD`) ያካትታል:
+
+- **ቦት**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (ካልተዘጋጀ ወደ `@no_username` ይመለሳል)
+- **ቻናል**: `📢 <Title>  (YYYY-MM-DD)`
+- **ቡድን**: `👥 <Title>  (YYYY-MM-DD)`
+- **የተገደበ**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **እውቂያ**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (የተሰረዙ መለያዎች እንደ `Deleted Account (<ID>)` ይታያሉ)
+
+TeleTidy የጊዜ ማህተሞችን እንዴት እንደሚያወጣ እና እቃዎችን እንዴት እንደሚደርድር ለማየት [የምርታማነት መቆጣጠሪያዎች](/am/guides/productivity-controls) ን ይመልከቱ።

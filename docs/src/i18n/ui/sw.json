@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Panga Telegram kwa sekunde, si kwa saa.",
+    "description": "Programu asili ya kompyuta ya mezani iliyojengwa kwa Go tupu kupitia MyGo na gotd/td kwa kusafisha kwa pamoja boti, chaneli, makundi, soga zilizozuiwa, na anwani za Telegram.",
+    "homeLabel": "Nyumbani",
+    "docsLabel": "Nyaraka",
+    "skipToContent": "Ruka hadi maudhui",
+    "languageLabel": "Lugha",
+    "searchLanguagePlaceholder": "Tafuta lugha…",
+    "noLanguageMatch": "Hakuna lugha zinazolingana",
+    "prevLabel": "Iliyotangulia",
+    "nextLabel": "Inayofuata",
+    "feedbackLabel": "Mawasiliano na Maoni",
+    "feedbackPrompt": "Je, una swali, ripoti ya hitilafu, au pendekezo?",
+    "feedbackAction": "Tuma maoni"
+  },
+  "sidebar": {
+    "gettingStarted": "Kuanza",
+    "guides": "Miongozo",
+    "reference": "Rejea"
+  },
+  "landing": {
+    "badge": "Programu Asili ya Kompyuta ya Mezani ya Go Tupu · MyGo + gotd/td",
+    "heroLine1": "Panga Telegram",
+    "heroLine2": "kwa sekunde, si kwa saa.",
+    "heroDescription": "TeleTidy ni programu ya kompyuta ya mezani ya Go tupu kwa kusafisha kwa pamoja boti, chaneli, makundi, soga zilizozuiwa, na anwani za Telegram moja kwa moja kupitia MTProto—ikiwa na chaguo-msingi salama na bila mzigo wa kivinjari cha wavuti.",
+    "ctaReadDocs": "Soma nyaraka",
+    "ctaQuickstart": "Mwongozo wa haraka",
+    "ctaApiRef": "Rejea ya API ya Telegram",
+    "runFromSourceTitle": "Endesha kutoka msimbo chanzo",
+    "stageEyebrow": "Nafasi ya Kazi ya Kompyuta",
+    "stageTitle": "Chambua mamia ya soga katika dirisha moja asili.",
+    "stageDescription": "Panga kwa tarehe ya kujiunga, chuja kwa jina kwa wakati halisi, finyaza soga zilizozuiwa kwa jukwaa, na tumia Shift+Bofya kuchagua safu kabla ya kutekeleza usafishaji wa pamoja uliothibitishwa.",
+    "previewHeader": "Chagua soga/boti za kuondoa",
+    "previewFilterPlaceholder": "Chuja…",
+    "previewRefresh": "Onyesha upya",
+    "previewSignOut": "Toka",
+    "previewTabBot": "Boti (42)",
+    "previewTabChannel": "Chaneli (128)",
+    "previewTabGroup": "Kundi (64)",
+    "previewTabRestricted": "Zilizozuiwa (19)",
+    "previewTabContact": "Anwani (31)",
+    "previewFilterLabel": "Kichujio:",
+    "previewFilterAll": "Zote (19)",
+    "previewFilterAllPlatform": "Marufuku ya Majukwaa Yote (11)",
+    "previewFilterIos": "Imezuiwa kwenye iOS (8)",
+    "previewSortLabel": "Mpangilio: Tarehe ya Kujiunga ↑ (Za Zamani)",
+    "previewFooterStatus": "3 kati ya 19 zinazoonekana zimechaguliwa · Shift+Bofya kwa safu",
+    "previewSelectAll": "Chagua Zote",
+    "previewExecute": "Tekeleza (3)",
+    "tabsEyebrow": "Vichupo Vitano vya Usafishaji",
+    "tabsTitle": "Kila kipengele cha Telegram kinaelekezwa kwenye kitendo chake halisi cha MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Boti",
+        "summary": "Futa mazungumzo ya boti yaliyoachwa pande zote mbili bila kubofya kila soga moja baada ya nyingine."
+      },
+      "channel": {
+        "name": "Chaneli",
+        "summary": "Ondoka kwenye chaneli za matangazo ulizojisajili huku ukiruka kiotomatiki chaneli ulizounda."
+      },
+      "group": {
+        "name": "Kundi",
+        "summary": "Ondoka kwenye makundi makubwa, gigagroups, na makundi ya msingi ya zamani kutoka orodha moja."
+      },
+      "restricted": {
+        "name": "Zilizozuiwa",
+        "summary": "Tenga soga zilizopigwa marufuku au zilizozuiwa kwa jukwaa na chuja kwa Marufuku ya Majukwaa Yote au Imezuiwa kwenye iOS."
+      },
+      "contact": {
+        "name": "Anwani",
+        "summary": "Futa anwani zilizohifadhiwa (ikiwemo Akaunti Zilizofutwa) na safisha historia ya mazungumzo ya 1-kwa-1 pande zote mbili."
+      },
+      "productivity": {
+        "name": "Vidhibiti vya Tija",
+        "summary": "Upangaji kwa tarehe ya kujiunga, kichujio cha utafutaji wa papo hapo, uchaguzi wa safu wa Shift+Bofya kwa kila kichupo, na ufuatiliaji wa maendeleo moja kwa moja.",
+        "cta": "Gundua vidhibiti →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Chaguo-msingi salama",
+        "title": "Imejengwa kuzuia upotevu wa data kwa bahati mbaya.",
+        "items": [
+          "Chaneli na makundi makubwa unayomiliki (Creator == true) hutengwa kiotomatiki",
+          "Soga za faragha za wasio anwani na Ujumbe Uliohifadhiwa hazionekani kamwe kwenye vichupo vya usafishaji",
+          "Dirisha la uthibitisho linaonyesha muhtasari wa idadi na vitendo halisi kabla ya kutuma RPC",
+          "Safu zilizosafishwa hufungwa mara moja ili vipengele visisilishwe mara mbili"
+        ]
+      },
+      {
+        "label": "MTProto ya moja kwa moja",
+        "title": "Hakuna seva za proksi. Hakuna mzigo wa Electron.",
+        "items": [
+          "Kiolesura asili cha kompyuta ya mezani cha Go tupu kupitia MyGo — hakuna mazingira ya Node au Chromium kwenye programu",
+          "Huunganisha moja kwa moja na Telegram kupitia MTProto kwa kutumia gotd/td",
+          "Vitambulisho na teletidy.session.json hubaki kwenye kompyuta yako pekee",
+          "Ushughulikiaji wa kiotomatiki wa FLOOD_WAIT (hadi sekunde 30) na kuchelewesha kwa kipeo kwa makosa ya muda"
+        ]
+      }
+    ],
+    "faqEyebrow": "Maswali Yanayoulizwa Mara kwa Mara",
+    "faqTitle": "Maswali",
+    "faqs": [
+      {
+        "q": "Vitambulisho vyangu vya Telegram na kipindi vinahifadhiwa wapi?",
+        "a": "Kila kitu hubaki kwenye kifaa chako. TeleTidy husoma API_ID, API_HASH, na PHONE za hiari kutoka vigeu vya mazingira au .env, na kuhifadhi kipindi cha MTProto katika teletidy.session.json ndani ya saraka ya data ya mtumiaji ya mfumo wako. Kubofya Toka huita auth.logOut na kufuta faili la kipindi la ndani."
+      },
+      {
+        "q": "Je, TeleTidy inaweza kuondoka kwa bahati mbaya kwenye chaneli au kundi ninalomiliki?",
+        "a": "Hapana. Wakati wa kuainisha mazungumzo, TeleTidy huruka kila chaneli au kundi kubwa ambapo Creator ni true, pamoja na soga za faragha na watumiaji ambao hawako kwenye anwani zako."
+      },
+      {
+        "q": "Kichujio cha kichupo cha Zilizozuiwa hufanyaje kazi?",
+        "a": "TeleTidy hukagua bendera ya Restricted ya Telegram na RestrictionReasons, kisha huonyesha vichujio vya Zote, Marufuku ya Majukwaa Yote, na Imezuiwa kwenye iOS. Chagua Zote, idadi, na Tekeleza hutumika tu kwa vipengele vilivyochujwa vinavyoonekana kwa sasa."
+      },
+      {
+        "q": "Ninachaguaje makumi ya soga za zamani haraka?",
+        "a": "Panga kichupo chochote kwa Tarehe ya Kujiunga ↑ (Za Zamani) au Tarehe ya Kujiunga ↓ (Mpya Zaidi), finyaza kwa kisanduku cha Chuja cha wakati halisi, na tumia Shift+Bofya kuchagua safu mfululizo. Hali zilizotiwa alama hubaki salama unapobadilisha hali ya upangaji."
+      }
+    ],
+    "bottomCtaTitle": "Safisha Telegram yako kwa dakika mbili.",
+    "bottomCtaDescription": "Fuata mwongozo wa haraka au soma rejea ya MTProto kabla ya uendeshaji wako wa kwanza.",
+    "bottomCtaStart": "Anza sasa",
+    "footerDocs": "Nyaraka",
+    "footerInstallation": "Usakinishaji",
+    "footerCleanupTabs": "Vichupo vya Usafishaji",
+    "footerTelegramApi": "API ya Telegram"
+  }
+}

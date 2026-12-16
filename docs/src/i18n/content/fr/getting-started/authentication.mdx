@@ -1,0 +1,50 @@
+---
+title: Authentification et session
+description: Comment TeleTidy se connecte à Telegram, charge les identifiants, met en cache votre session locale et se déconnecte.
+sidebar:
+  order: 2
+---
+
+TeleTidy s'authentifie directement auprès de Telegram via MTProto en utilisant `github.com/gotd/td`. Vos identifiants et votre fichier de session restent sur votre machine locale.
+
+## Processus de connexion
+
+<Steps>
+  <Step title="Saisir les identifiants sur l'écran de connexion">
+    Indiquez votre `API_ID`, votre `API_HASH` et votre `PHONE` (au format international, par exemple `+1234567890`). Si vous disposez déjà d'un fichier de session local autorisé, TeleTidy ignore l'étape du code téléphonique et charge immédiatement vos dialogues.
+  </Step>
+  <Step title="Envoyer le code de connexion Telegram">
+    Lors de la première connexion, Telegram envoie un code de vérification à votre application Telegram active ou par SMS. Saisissez ce code sur l'écran de vérification.
+  </Step>
+  <Step title="Saisir le mot de passe cloud 2FA (si activé)">
+    Si votre compte Telegram utilise la vérification en deux étapes, TeleTidy vous demande votre mot de passe cloud avant d'autoriser la session.
+  </Step>
+</Steps>
+
+## Ordre de recherche des identifiants
+
+Au démarrage de TeleTidy, `cleaner.LoadCredentialsFromEnv` résout `API_ID`, `API_HASH` et `PHONE` dans l'ordre suivant (la première valeur non vide l'emporte pour chaque clé) :
+
+1. Variables d'environnement du processus (`os.Getenv`)
+2. `.env` dans le répertoire de travail courant
+3. `.env` dans le répertoire de données utilisateur du système (`mygo.App.Path(mygo.PathUserData)`)
+
+Vous pouvez toujours modifier ou saisir vos identifiants directement sur l'écran de connexion, même sans fichier `.env`.
+
+## Stockage de session
+
+TeleTidy enregistre votre session MTProto localement dans `teletidy.session.json` :
+
+- **Emplacement par défaut** : `<userDataDir>/teletidy.session.json`
+- **Emplacement de repli** : `<cwd>/teletidy.session.json` (lorsque le répertoire de données utilisateur du système est indisponible)
+
+## Déconnexion
+
+Cliquer sur **Se déconnecter** dans la barre d'outils principale effectue deux actions :
+
+1. Appelle le RPC `auth.logOut` de Telegram sur la session active.
+2. Ferme la connexion MTProto et supprime le fichier local `teletidy.session.json`.
+
+<Aside type="caution" title="Protégez votre fichier de session">
+  `teletidy.session.json` donne accès à votre compte Telegram. Ne commitez jamais de fichiers `.env` ou `*.session.json` dans votre système de contrôle de version — les deux motifs sont listés dans `.gitignore`.
+</Aside>

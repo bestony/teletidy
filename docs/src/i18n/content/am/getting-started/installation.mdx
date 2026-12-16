@@ -1,0 +1,72 @@
+---
+title: "መጫኛ እና ፈጣን ጅምር"
+description: ቅድመ-ሁኔታዎችን ይጫኑ፣ TeleTidy ን ከምንጭ ኮድ ያሂዱ ወይም በMyGo ዴስክቶፕ መተግበሪያ ጥቅል ይገንቡ።
+sidebar:
+  order: 1
+---
+
+TeleTidy ሙሉ በሙሉ በGo `github.com/egoist/mygo/ui` እና `github.com/gotd/td` ን በመጠቀም የተገነባ ነው። በቀጥታ በ `go run` ማሄድ ወይም በMyGo CLI እንደ ዴስክቶፕ መተግበሪያ ማሸግ ይችላሉ።
+
+## የላቀ አጠቃቀም
+
+### ቅድመ-ሁኔታዎች
+
+- **Go 1.27+** (ከ `go.mod` ጋር የሚዛመድ)
+- **የTelegram API መረጃዎች** (`API_ID` እና `API_HASH`) ከ [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (አማራጭ፣ ለ `mygo dev`፣ `mygo build` እና `mygo vet` ያስፈልጋል)
+
+### ከምንጭ ኮድ ያሂዱ
+
+<Steps>
+  <Step title="ማከማቻውን ይቅዱ እና ወደ አቃፊው ይግቡ">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="አማራጭ: .env ፋይል ይፍጠሩ">
+    TeleTidy ሲጀምር መረጃዎችዎን አስቀድሞ እንዲሞላ ከፈለጉ `.env.example` ን ወደ `.env` ይቅዱ:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="መተግበሪያውን ያስጀምሩ">
+    በቀጥታ በGo ያሂዱ:
+
+    ```bash
+    go run .
+    ```
+
+    ወይም በMyGo የልማት መሣሪያ ያሂዱ:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### የዴስክቶፕ መተግበሪያ ጥቅል ይገንቡ
+
+በ `mygo.json` ውስጥ ያሉትን ቅንብሮች በመጠቀም TeleTidy ን እንደ ራሱን የቻለ የዴስክቶፕ መተግበሪያ ለማሸግ:
+
+```bash
+mygo build
+```
+
+የግንባታ ውጤቱ ከተካተተው የመተግበሪያ አዶ (`resources/icon.png`) እና የመተግበሪያ መለያ `com.teletidy.app` ጋር ወደ `build/` አቃፊ ይጻፋል።
+
+### ግንባታውን ያረጋግጡ
+
+ለውጦችን ከማሸግዎ ወይም ከማስገባትዎ በፊት የUI ስታቲክ ፈታሹን እና የGo ዩኒት ሙከራዎችን ያሂዱ:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Txukundu Telegram segundotan, ez ordutan.",
+    "description": "MyGo eta gotd/td erabiliz Go hutsean eraikitako mahaigaineko aplikazio natiboa, Telegram botak, kanalak, taldeak, murriztutako txatak eta kontaktuak multzoka garbitzeko.",
+    "homeLabel": "Hasiera",
+    "docsLabel": "Dokumentazioa",
+    "skipToContent": "Joan edukira",
+    "languageLabel": "Hizkuntza",
+    "searchLanguagePlaceholder": "Bilatu hizkuntza…",
+    "noLanguageMatch": "Ez dago bat datorren hizkuntzarik",
+    "prevLabel": "Aurrekoa",
+    "nextLabel": "Hurrengoa",
+    "feedbackLabel": "Kontaktua eta iruzkinak",
+    "feedbackPrompt": "Galderarik, errore-txostenik edo iradokizunik baduzu?",
+    "feedbackAction": "Bidali iruzkina"
+  },
+  "sidebar": {
+    "gettingStarted": "Hasierako urratsak",
+    "guides": "Gidak",
+    "reference": "Erreferentzia"
+  },
+  "landing": {
+    "badge": "Go hutseko mahaigaineko aplikazio natiboa · MyGo + gotd/td",
+    "heroLine1": "Txukundu Telegram",
+    "heroLine2": "segundotan, ez ordutan.",
+    "heroDescription": "TeleTidy Go hutseko mahaigaineko aplikazioa da, Telegram botak, kanalak, taldeak, murriztutako txatak eta kontaktuak zuzenean MTProto bidez multzoka garbitzeko — lehenespen seguruekin eta web exekuzio-ingurunearen gainkargarik gabe.",
+    "ctaReadDocs": "Irakurri dokumentazioa",
+    "ctaQuickstart": "Hasiera azkarra",
+    "ctaApiRef": "Telegram API erreferentzia",
+    "runFromSourceTitle": "Exekutatu iturburutik",
+    "stageEyebrow": "Mahaigaineko lan-eremua",
+    "stageTitle": "Sailkatu ehunka txat leiho natibo bakar batean.",
+    "stageDescription": "Ordenatu sartze-dataren arabera, iragazi izenaren arabera denbora errealean, murriztu mugatutako txatak plataformaren arabera eta erabili Shift+Click tarteak hautatzeko baieztatutako multzo-garbiketa exekutatu aurretik.",
+    "previewHeader": "Hautatu kendu beharreko txatak/botak",
+    "previewFilterPlaceholder": "Iragazi…",
+    "previewRefresh": "Freskatu",
+    "previewSignOut": "Itxi saioa",
+    "previewTabBot": "Bota (42)",
+    "previewTabChannel": "Kanala (128)",
+    "previewTabGroup": "Taldea (64)",
+    "previewTabRestricted": "Murriztua (19)",
+    "previewTabContact": "Kontaktua (31)",
+    "previewFilterLabel": "Iragazkia:",
+    "previewFilterAll": "Guztiak (19)",
+    "previewFilterAllPlatform": "Plataforma guztietan debekatua (11)",
+    "previewFilterIos": "iOSen murriztua (8)",
+    "previewSortLabel": "Ordena: Sartze-data ↑ (Zaharrenak)",
+    "previewFooterStatus": "Ikusgai dauden 19tik 3 hautatuta · Shift+Click tarterako",
+    "previewSelectAll": "Hautatu guztiak",
+    "previewExecute": "Exekutatu (3)",
+    "tabsEyebrow": "Bost garbiketa-fitxa",
+    "tabsTitle": "Telegram entitate bakoitza bere MTProto ekintza zehatzera bideratua.",
+    "tabs": {
+      "bot": {
+        "name": "Bota",
+        "summary": "Ezabatu utzitako bot-elkarrizketak bi aldeetan txat bakoitzean klik egin gabe."
+      },
+      "channel": {
+        "name": "Kanala",
+        "summary": "Utzi harpidetutako difusio-kanalak, zuk sortutako kanalak automatikoki saltatuz."
+      },
+      "group": {
+        "name": "Taldea",
+        "summary": "Irten supertaldeetatik, gigataldeetatik eta oinarrizko talde zaharretatik zerrenda bateratu bakar batetik."
+      },
+      "restricted": {
+        "name": "Murriztua",
+        "summary": "Isolatu debekatutako edo plataformagatik murriztutako txatak eta iragazi Plataforma guztietan debekatua edo iOSen murriztua iragazkiekin."
+      },
+      "contact": {
+        "name": "Kontaktua",
+        "summary": "Ezabatu gordetako kontaktuak (Ezabatutako kontuak barne) eta garbitu 1-era-1 historia bi aldeetan."
+      },
+      "productivity": {
+        "name": "Produktibitate-kontrolak",
+        "summary": "Sartze-dataren araberako ordenaketa, zuzeneko bilaketa-iragazkia, fitxako Shift+Click tarte-hautaketa eta aurrerapenaren zuzeneko jarraipena.",
+        "cta": "Arakatu kontrolak →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Lehenespen seguruak",
+        "title": "Ustekabeko datu-galera saihesteko eraikia.",
+        "items": [
+          "Zure jabetzako kanalak eta supertaldeak (Creator == true) automatikoki baztertzen dira",
+          "Kontaktu ez diren txat pribatuak eta Gordetako mezuak ez dira inoiz agertzen garbiketa-fitxetan",
+          "Berrespen-elkarrizketak kopuruak eta ekintza zehatzak laburbiltzen ditu RPCak bidali aurretik",
+          "Garbitutako errenkadak berehala blokeatzen dira elementuak bi aldiz ez bidaltzeko"
+        ]
+      },
+      {
+        "label": "MTProto zuzena",
+        "title": "Proxy zerbitzaririk ez. Electron gainkargarik ez.",
+        "items": [
+          "Go hutseko mahaigaineko UI natiboa MyGo bidez — Node edo Chromium exekuzio-ingurunerik gabe aplikazioan",
+          "Zuzenean konektatzen da Telegramera MTProto bidez gotd/td erabiliz",
+          "Kredentzialak eta teletidy.session.json zure makinan soilik gordetzen dira",
+          "FLOOD_WAIT kudeaketa automatikoa (30 segundora arte) eta itxaronaldi esponentziala aldi baterako erroreetan"
+        ]
+      }
+    ],
+    "faqEyebrow": "Maiz egindako galderak",
+    "faqTitle": "Galderak",
+    "faqs": [
+      {
+        "q": "Non gordetzen dira nire Telegram kredentzialak eta saioa?",
+        "a": "Dena lokalean geratzen da. TeleTidyk aukerako API_ID, API_HASH eta PHONE ingurune-aldagaietatik edo .env fitxategitik irakurtzen ditu, eta MTProto saioa zure SEaren erabiltzaile-datuen karpetako teletidy.session.json fitxategian gordetzen du. Itxi saioa sakatzeak auth.logOut deitzen du eta saio-fitxategi lokala ezabatzen du."
+      },
+      {
+        "q": "Ustekabean nire jabetzako kanal edo talde bat utz al dezake TeleTidyk?",
+        "a": "Ez. Elkarrizketak sailkatzean, TeleTidyk Creator true duten kanal eta supertalde guztiak saltatzen ditu, baita zure kontaktuetan ez dauden erabiltzaileekiko txat pribatuak ere."
+      },
+      {
+        "q": "Nola funtzionatzen du Murriztua fitxako iragazkiak?",
+        "a": "TeleTidyk Telegramen Restricted bandera eta RestrictionReasons aztertzen ditu, eta ondoren Guztiak, Plataforma guztietan debekatua eta iOSen murriztua iragazki-pilulak erakusten ditu. Hautatu guztiak, kopuruak eta Exekutatu unean ikusgai dauden elementu iragaziei soilik aplikatzen zaizkie."
+      },
+      {
+        "q": "Nola hauta ditzaket azkar dozenaka txat zahar?",
+        "a": "Ordenatu edozein fitxa Sartze-data ↑ (Zaharrenak) edo Sartze-data ↓ (Berrienak) arabera, murriztu denbora errealeko Iragazi koadroarekin eta erabili Shift+Click tarte jarraituak hautatzeko. Hautatutako egoerak mantendu egiten dira ordenatzeko modua aldatzean."
+      }
+    ],
+    "bottomCtaTitle": "Garbitu zure Telegram bi minututan.",
+    "bottomCtaDescription": "Jarraitu hasiera azkarreko gida edo irakurri MTProto erreferentzia lehen exekuzioaren aurretik.",
+    "bottomCtaStart": "Hasi",
+    "footerDocs": "Dokumentazioa",
+    "footerInstallation": "Instalazioa",
+    "footerCleanupTabs": "Garbiketa-fitxak",
+    "footerTelegramApi": "Telegram API"
+  }
+}

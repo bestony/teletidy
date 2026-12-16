@@ -1,0 +1,663 @@
+{
+  "@@locale": "en",
+  "appSlogan": "Tidy up Telegram in seconds, not hours.",
+  "@appSlogan": {
+    "description": "Application tagline shown on the Connect screen and About window."
+  },
+  "aboutWindowTitle": "About {app}",
+  "@aboutWindowTitle": {
+    "description": "Title of the About window.",
+    "placeholders": {
+      "app": { "type": "String", "example": "TeleTidy" }
+    }
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "Application version label in the About window.",
+    "placeholders": {
+      "version": { "type": "String", "example": "0.1.0" }
+    }
+  },
+  "logsWindowTitle": "{app} Logs",
+  "@logsWindowTitle": {
+    "description": "Title of the Logs viewer window.",
+    "placeholders": {
+      "app": { "type": "String", "example": "TeleTidy" }
+    }
+  },
+  "menuAbout": "About {app}",
+  "@menuAbout": {
+    "description": "Application menu item to open the About window.",
+    "placeholders": {
+      "app": { "type": "String", "example": "TeleTidy" }
+    }
+  },
+  "menuSettings": "Settings…",
+  "@menuSettings": {
+    "description": "Application menu item to open Settings."
+  },
+  "menuLanguage": "Language",
+  "@menuLanguage": {
+    "description": "Application menu item for the Language submenu."
+  },
+  "menuLanguageSystem": "System Default",
+  "@menuLanguageSystem": {
+    "description": "Language option that follows the operating system language."
+  },
+  "menuViewLogs": "View Logs…",
+  "@menuViewLogs": {
+    "description": "Help menu item to open the Logs viewer window."
+  },
+  "authConnectSubtitle": "Sign in with your Telegram API credentials from my.telegram.org.",
+  "@authConnectSubtitle": {
+    "description": "Subtitle on the Connect screen."
+  },
+  "fieldApiId": "API ID",
+  "@fieldApiId": {
+    "description": "Form label for Telegram API ID."
+  },
+  "fieldApiIdPlaceholder": "e.g. 12345678",
+  "@fieldApiIdPlaceholder": {
+    "description": "Placeholder text for the API ID input."
+  },
+  "fieldApiHash": "API Hash",
+  "@fieldApiHash": {
+    "description": "Form label for Telegram API Hash."
+  },
+  "fieldApiHashPlaceholder": "Your API Hash",
+  "@fieldApiHashPlaceholder": {
+    "description": "Placeholder text for the API Hash input."
+  },
+  "fieldPhone": "Phone Number",
+  "@fieldPhone": {
+    "description": "Form label for the phone number input."
+  },
+  "fieldPhonePlaceholderFirstSignIn": "+1234567890 (required on first sign-in)",
+  "@fieldPhonePlaceholderFirstSignIn": {
+    "description": "Placeholder text for phone number on the Connect screen."
+  },
+  "fieldPhonePlaceholder": "+1234567890",
+  "@fieldPhonePlaceholder": {
+    "description": "Placeholder text for phone number on the Settings screen."
+  },
+  "fieldLanguage": "Language",
+  "@fieldLanguage": {
+    "description": "Form label for the display language selector in Settings."
+  },
+  "btnSettings": "Settings",
+  "@btnSettings": {
+    "description": "Button label to open Settings."
+  },
+  "btnConnecting": "Connecting…",
+  "@btnConnecting": {
+    "description": "Button label while connecting to Telegram."
+  },
+  "btnConnect": "Connect",
+  "@btnConnect": {
+    "description": "Button label to connect to Telegram."
+  },
+  "authCodeTitle": "Verification Code",
+  "@authCodeTitle": {
+    "description": "Heading on the verification code screen."
+  },
+  "authCodeSubtitle": "Enter the login code sent to your Telegram app or phone.",
+  "@authCodeSubtitle": {
+    "description": "Subtitle on the verification code screen."
+  },
+  "fieldTelegramCode": "Telegram Code",
+  "@fieldTelegramCode": {
+    "description": "Form label for the Telegram verification code input."
+  },
+  "btnBack": "Back",
+  "@btnBack": {
+    "description": "Button label to navigate back."
+  },
+  "btnVerifying": "Verifying…",
+  "@btnVerifying": {
+    "description": "Button label while verifying the login code."
+  },
+  "btnVerifyCode": "Verify Code",
+  "@btnVerifyCode": {
+    "description": "Button label to submit the verification code."
+  },
+  "authPasswordTitle": "Two-Factor Authentication",
+  "@authPasswordTitle": {
+    "description": "Heading on the 2FA password screen."
+  },
+  "authPasswordSubtitle": "Your Telegram account is protected by a 2FA cloud password.",
+  "@authPasswordSubtitle": {
+    "description": "Subtitle on the 2FA password screen."
+  },
+  "fieldPassword": "2FA Password",
+  "@fieldPassword": {
+    "description": "Form label for the 2FA cloud password."
+  },
+  "fieldPasswordPlaceholder": "Cloud password",
+  "@fieldPasswordPlaceholder": {
+    "description": "Placeholder text for the 2FA password input."
+  },
+  "btnSigningIn": "Signing In…",
+  "@btnSigningIn": {
+    "description": "Button label while signing in with 2FA password."
+  },
+  "btnSignIn": "Sign In",
+  "@btnSignIn": {
+    "description": "Button label to submit the 2FA password."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Heading on the Settings screen."
+  },
+  "settingsSubtitle": "Save your Telegram API credentials locally for automatic sign-in on launch.",
+  "@settingsSubtitle": {
+    "description": "Subtitle on the Settings screen."
+  },
+  "btnSave": "Save",
+  "@btnSave": {
+    "description": "Button label to save settings."
+  },
+  "settingsSavedNotice": "Settings saved.",
+  "@settingsSavedNotice": {
+    "description": "Confirmation banner shown after saving settings."
+  },
+  "settingsSaveFailed": "Failed to save settings: {error}",
+  "@settingsSaveFailed": {
+    "description": "Error banner shown when saving settings fails.",
+    "placeholders": {
+      "error": { "type": "String", "example": "permission denied" }
+    }
+  },
+  "mainHeaderTitle": "Select chats/bots to remove",
+  "@mainHeaderTitle": {
+    "description": "Header title on the main cleanup screen."
+  },
+  "mainFilterPlaceholder": "Filter…",
+  "@mainFilterPlaceholder": {
+    "description": "Placeholder text in the main search input."
+  },
+  "btnRefreshing": "Refreshing…",
+  "@btnRefreshing": {
+    "description": "Button label while refreshing Telegram items."
+  },
+  "btnRefresh": "Refresh",
+  "@btnRefresh": {
+    "description": "Button label to refresh data."
+  },
+  "btnSignOut": "Sign Out",
+  "@btnSignOut": {
+    "description": "Button label to sign out of Telegram."
+  },
+  "mainSortLabel": "Sort:",
+  "@mainSortLabel": {
+    "description": "Label before the sort order segmented control."
+  },
+  "mainSortOrderAccessibility": "Sort Order",
+  "@mainSortOrderAccessibility": {
+    "description": "Accessibility label for the sort order control."
+  },
+  "sortDefault": "Default",
+  "@sortDefault": {
+    "description": "Default sort mode label."
+  },
+  "sortJoinAsc": "Join Date ↑ (Oldest)",
+  "@sortJoinAsc": {
+    "description": "Sort mode label for oldest join date first."
+  },
+  "sortJoinDesc": "Join Date ↓ (Newest)",
+  "@sortJoinDesc": {
+    "description": "Sort mode label for newest join date first."
+  },
+  "tabBot": "Bot",
+  "@tabBot": {
+    "description": "Tab label for bots."
+  },
+  "tabChannel": "Channel",
+  "@tabChannel": {
+    "description": "Tab label for channels."
+  },
+  "tabGroup": "Group",
+  "@tabGroup": {
+    "description": "Tab label for groups."
+  },
+  "tabRestricted": "Restricted",
+  "@tabRestricted": {
+    "description": "Tab label for restricted chats."
+  },
+  "tabContact": "Contact",
+  "@tabContact": {
+    "description": "Tab label for contacts."
+  },
+  "tabCountLabel": "{label} ({count})",
+  "@tabCountLabel": {
+    "description": "Tab or filter pill label with item count.",
+    "placeholders": {
+      "label": { "type": "String", "example": "Bot" },
+      "count": { "type": "int", "example": "2" }
+    }
+  },
+  "mainFilterLabel": "Filter:",
+  "@mainFilterLabel": {
+    "description": "Label before the restricted platform filter pills."
+  },
+  "filterAll": "All",
+  "@filterAll": {
+    "description": "Filter pill showing all restricted chats."
+  },
+  "filterAllPlatform": "All-Platform Ban",
+  "@filterAllPlatform": {
+    "description": "Filter pill showing chats banned across all platforms."
+  },
+  "filterIos": "iOS Restricted",
+  "@filterIos": {
+    "description": "Filter pill showing chats restricted on iOS."
+  },
+  "emptyNoMatchingItems": "No matching items.",
+  "@emptyNoMatchingItems": {
+    "description": "Empty state when search filter matches no items."
+  },
+  "emptyNoMatchingRestricted": "No matching restricted chats.",
+  "@emptyNoMatchingRestricted": {
+    "description": "Empty state when restricted platform filter matches no items."
+  },
+  "emptyNoBots": "No bots found.",
+  "@emptyNoBots": {
+    "description": "Empty state for the Bot tab."
+  },
+  "emptyNoChannels": "No channels found.",
+  "@emptyNoChannels": {
+    "description": "Empty state for the Channel tab."
+  },
+  "emptyNoGroups": "No groups found.",
+  "@emptyNoGroups": {
+    "description": "Empty state for the Group tab."
+  },
+  "emptyNoRestricted": "No restricted chats found.",
+  "@emptyNoRestricted": {
+    "description": "Empty state for the Restricted tab."
+  },
+  "emptyNoContacts": "No contacts found.",
+  "@emptyNoContacts": {
+    "description": "Empty state for the Contact tab."
+  },
+  "emptyNoItems": "No items found.",
+  "@emptyNoItems": {
+    "description": "Generic empty state when a list has no items."
+  },
+  "btnSelectAll": "Select All",
+  "@btnSelectAll": {
+    "description": "Button label to select all visible items in the current tab."
+  },
+  "btnUnselectAll": "Unselect All",
+  "@btnUnselectAll": {
+    "description": "Button label to clear selection in the current tab."
+  },
+  "btnExecute": "Execute",
+  "@btnExecute": {
+    "description": "Button label to execute cleanup on selected items."
+  },
+  "dialogCancel": "Cancel",
+  "@dialogCancel": {
+    "description": "Cancel button in confirmation dialogs."
+  },
+  "dialogConfirm": "Confirm",
+  "@dialogConfirm": {
+    "description": "Confirm button in confirmation dialogs."
+  },
+  "dialogOk": "OK",
+  "@dialogOk": {
+    "description": "OK button in alert dialogs."
+  },
+  "loadingDialogs": "Loading dialogs and contacts…",
+  "@loadingDialogs": {
+    "description": "Generic loading message while fetching dialogs and contacts."
+  },
+  "loadingConnecting": "Connecting to Telegram…",
+  "@loadingConnecting": {
+    "description": "Loading message during auto-connect."
+  },
+  "loadingDialogsFromTelegram": "Loading dialogs and contacts from Telegram…",
+  "@loadingDialogsFromTelegram": {
+    "description": "Loading message while fetching dialogs and contacts from Telegram."
+  },
+  "loadingRefreshing": "Refreshing dialogs and contacts…",
+  "@loadingRefreshing": {
+    "description": "Overlay message while refreshing dialogs and contacts."
+  },
+  "summaryCategoryCount": "{label}: {count}",
+  "@summaryCategoryCount": {
+    "description": "Per-category selected count segment in the summary line.",
+    "placeholders": {
+      "label": { "type": "String", "example": "Bot" },
+      "count": { "type": "int", "example": "2" }
+    }
+  },
+  "summaryLine": "Current tab ({tab}) selected: {count} | All tabs — {breakdown}",
+  "@summaryLine": {
+    "description": "Selection summary bar below the checklist.",
+    "placeholders": {
+      "tab": { "type": "String", "example": "Bot" },
+      "count": { "type": "int", "example": "2" },
+      "breakdown": { "type": "String", "example": "Bot: 2, Channel: 0" }
+    }
+  },
+  "dialogNoSelectionTitle": "No Selection",
+  "@dialogNoSelectionTitle": {
+    "description": "Alert title when Execute is clicked with nothing selected."
+  },
+  "dialogNoSelectionMessage": "Please select at least one item in the {tab} tab.",
+  "@dialogNoSelectionMessage": {
+    "description": "Alert message when Execute is clicked with nothing selected.",
+    "placeholders": {
+      "tab": { "type": "String", "example": "Bot" }
+    }
+  },
+  "dialogConfirmCleanupTitle": "Confirm Cleanup",
+  "@dialogConfirmCleanupTitle": {
+    "description": "Title of the cleanup confirmation dialog."
+  },
+  "dialogConfirmContactMessage": "{count, plural, one {Delete # selected contact and permanently wipe 1-on-1 chat history for BOTH sides?\n\nThis action cannot be undone.} other {Delete # selected contacts and permanently wipe 1-on-1 chat history for BOTH sides?\n\nThis action cannot be undone.}}",
+  "@dialogConfirmContactMessage": {
+    "description": "Confirmation message before deleting selected contacts and wiping chat history.",
+    "placeholders": {
+      "count": { "type": "int", "example": "2" }
+    }
+  },
+  "dialogConfirmGeneralMessage": "Execute selected actions in the {tab} tab?\n\n{tab}: {count}",
+  "@dialogConfirmGeneralMessage": {
+    "description": "Confirmation message before executing cleanup on non-contact tabs.",
+    "placeholders": {
+      "tab": { "type": "String", "example": "Channel" },
+      "count": { "type": "int", "example": "3" }
+    }
+  },
+  "progressStarting": "Processing {tab}: 0/{total}…",
+  "@progressStarting": {
+    "description": "Initial progress text when cleanup begins.",
+    "placeholders": {
+      "tab": { "type": "String", "example": "Channel" },
+      "total": { "type": "int", "example": "3" }
+    }
+  },
+  "progressItem": "Processing {tab} ({current}/{total}): {name}",
+  "@progressItem": {
+    "description": "Progress text while processing an individual item.",
+    "placeholders": {
+      "tab": { "type": "String", "example": "Channel" },
+      "current": { "type": "int", "example": "1" },
+      "total": { "type": "int", "example": "3" },
+      "name": { "type": "String", "example": "News" }
+    }
+  },
+  "progressCompleted": "Completed {tab} ({done}/{total}) — {summary}",
+  "@progressCompleted": {
+    "description": "Progress text after cleanup completes.",
+    "placeholders": {
+      "tab": { "type": "String", "example": "Channel" },
+      "done": { "type": "int", "example": "3" },
+      "total": { "type": "int", "example": "3" },
+      "summary": { "type": "String", "example": "Left channels: 3" }
+    }
+  },
+  "dialogDoneTitle": "Done",
+  "@dialogDoneTitle": {
+    "description": "Title of the completion dialog."
+  },
+  "resultDeletedBots": "Deleted bot chats: {count}",
+  "@resultDeletedBots": {
+    "description": "Summary line for deleted bot chats.",
+    "placeholders": {
+      "count": { "type": "int", "example": "2" }
+    }
+  },
+  "resultLeftChannels": "Left channels: {count}",
+  "@resultLeftChannels": {
+    "description": "Summary line for left channels.",
+    "placeholders": {
+      "count": { "type": "int", "example": "3" }
+    }
+  },
+  "resultLeftRestricted": "Left restricted chats: {count}",
+  "@resultLeftRestricted": {
+    "description": "Summary line for left restricted chats.",
+    "placeholders": {
+      "count": { "type": "int", "example": "1" }
+    }
+  },
+  "resultDeletedContacts": "Deleted contacts (two-way chat wiped): {count}",
+  "@resultDeletedContacts": {
+    "description": "Summary line for deleted contacts.",
+    "placeholders": {
+      "count": { "type": "int", "example": "2" }
+    }
+  },
+  "resultLeftGroups": "Left groups: {count}",
+  "@resultLeftGroups": {
+    "description": "Summary line for left groups.",
+    "placeholders": {
+      "count": { "type": "int", "example": "2" }
+    }
+  },
+  "resultFailed": "Failed: {count}",
+  "@resultFailed": {
+    "description": "Summary line for failed cleanup actions.",
+    "placeholders": {
+      "count": { "type": "int", "example": "1" }
+    }
+  },
+  "loadItemsFailed": "Failed to load Telegram items: {error}",
+  "@loadItemsFailed": {
+    "description": "Error shown when initial loading of Telegram items fails.",
+    "placeholders": {
+      "error": { "type": "String", "example": "timeout" }
+    }
+  },
+  "refreshFailedTitle": "Refresh Failed",
+  "@refreshFailedTitle": {
+    "description": "Alert title when refreshing Telegram items fails."
+  },
+  "refreshFailedMessage": "Failed to refresh Telegram items: {error}",
+  "@refreshFailedMessage": {
+    "description": "Alert message when refreshing Telegram items fails.",
+    "placeholders": {
+      "error": { "type": "String", "example": "temporary timeout" }
+    }
+  },
+  "logsRunLabel": "Run:",
+  "@logsRunLabel": {
+    "description": "Label before the log run selector."
+  },
+  "logsRunSelectLabel": "Log Run",
+  "@logsRunSelectLabel": {
+    "description": "Accessibility label for the log run selector."
+  },
+  "logsCurrentRun": "Current Run ({timestamp})",
+  "@logsCurrentRun": {
+    "description": "Selector label for the active run's log file.",
+    "placeholders": {
+      "timestamp": { "type": "String", "example": "2026-12-16 22:00:00" }
+    }
+  },
+  "logsNoRuns": "No log runs",
+  "@logsNoRuns": {
+    "description": "Selector label when no log runs exist."
+  },
+  "btnCopy": "Copy",
+  "@btnCopy": {
+    "description": "Button label to copy logs to the clipboard."
+  },
+  "logsFilterPlaceholder": "Filter logs (e.g. failed, reason, leave_channel)…",
+  "@logsFilterPlaceholder": {
+    "description": "Placeholder text in the log filter input."
+  },
+  "logsErrorsOnly": "Warnings & Errors only",
+  "@logsErrorsOnly": {
+    "description": "Checkbox label to filter logs to warnings and errors only."
+  },
+  "logsStoreUnavailable": "Log store is unavailable.",
+  "@logsStoreUnavailable": {
+    "description": "Error shown when the log store could not be opened."
+  },
+  "logsReadFailed": "Failed to read log: {error}",
+  "@logsReadFailed": {
+    "description": "Error shown when reading a log file fails.",
+    "placeholders": {
+      "error": { "type": "String", "example": "file not found" }
+    }
+  },
+  "logsListFailed": "Failed to list log runs: {error}",
+  "@logsListFailed": {
+    "description": "Error shown when listing log files fails.",
+    "placeholders": {
+      "error": { "type": "String", "example": "permission denied" }
+    }
+  },
+  "logsNothingToCopy": "Nothing to copy",
+  "@logsNothingToCopy": {
+    "description": "Status message when Copy is clicked with empty logs."
+  },
+  "logsCopyFailed": "Copy failed",
+  "@logsCopyFailed": {
+    "description": "Status message when copying to clipboard fails."
+  },
+  "logsCopied": "Copied!",
+  "@logsCopied": {
+    "description": "Status message after copying logs to clipboard."
+  },
+  "logsEmptyRun": "No log entries recorded for this run yet.",
+  "@logsEmptyRun": {
+    "description": "Empty state when the selected log run has no entries."
+  },
+  "logsEmptyFilter": "No log entries match the current filter.",
+  "@logsEmptyFilter": {
+    "description": "Empty state when no log entries match the active filter."
+  },
+  "logsShowingLines": "Showing {shown} / {total} lines",
+  "@logsShowingLines": {
+    "description": "Footer count when a log filter is active.",
+    "placeholders": {
+      "shown": { "type": "int", "example": "3" },
+      "total": { "type": "int", "example": "10" }
+    }
+  },
+  "logsTotalLines": "{count, plural, one {# line} other {# lines}}",
+  "@logsTotalLines": {
+    "description": "Footer count showing total log lines.",
+    "placeholders": {
+      "count": { "type": "int", "example": "10" }
+    }
+  },
+  "logsLiveBadge": "Live",
+  "@logsLiveBadge": {
+    "description": "Badge in the log viewer footer indicating live streaming for the active run."
+  },
+  "optionHideToTrayOnRun": "Hide to tray after starting",
+  "@optionHideToTrayOnRun": {
+    "description": "Checkbox label to automatically hide the main window to the system tray when a cleanup task starts."
+  },
+  "btnHideToTray": "Hide to Tray",
+  "@btnHideToTray": {
+    "description": "Button label to manually hide the main window to the system tray while a cleanup task is running."
+  },
+  "trayStatusIdle": "{app} — Idle",
+  "@trayStatusIdle": {
+    "description": "Disabled status menu item in the system tray when no cleanup task is running.",
+    "placeholders": {
+      "app": { "type": "String", "example": "TeleTidy" }
+    }
+  },
+  "trayStatusRunning": "Running: {done}/{total}",
+  "@trayStatusRunning": {
+    "description": "Disabled status menu item in the system tray while a cleanup task is running.",
+    "placeholders": {
+      "done": { "type": "int", "example": "3" },
+      "total": { "type": "int", "example": "10" }
+    }
+  },
+  "trayShowWindow": "Show {app}",
+  "@trayShowWindow": {
+    "description": "Tray menu item to restore and focus the main application window.",
+    "placeholders": {
+      "app": { "type": "String", "example": "TeleTidy" }
+    }
+  },
+  "trayHideWindow": "Hide to Tray",
+  "@trayHideWindow": {
+    "description": "Tray menu item to hide the main application window to the system tray."
+  },
+  "trayQuit": "Quit {app}",
+  "@trayQuit": {
+    "description": "Tray menu item to quit the application.",
+    "placeholders": {
+      "app": { "type": "String", "example": "TeleTidy" }
+    }
+  },
+  "notificationCleanupCompleteTitle": "{app} — Cleanup Complete",
+  "@notificationCleanupCompleteTitle": {
+    "description": "Desktop notification title when a background cleanup task finishes.",
+    "placeholders": {
+      "app": { "type": "String", "example": "TeleTidy" }
+    }
+  },
+  "notificationCleanupCompleteBody": "{summary}. Click to return to {app}.",
+  "@notificationCleanupCompleteBody": {
+    "description": "Desktop notification body summarizing cleanup results and inviting the user back to the app.",
+    "placeholders": {
+      "summary": { "type": "String", "example": "Deleted bots: 5" },
+      "app": { "type": "String", "example": "TeleTidy" }
+    }
+  },
+  "settingsUpdatesTitle": "Updates",
+  "@settingsUpdatesTitle": {
+    "description": "Section heading for automatic update preferences in Settings."
+  },
+  "optionAutoCheckUpdates": "Automatically check for updates",
+  "@optionAutoCheckUpdates": {
+    "description": "Checkbox label to enable background update checks."
+  },
+  "optionAutoDownloadUpdates": "Automatically download and install updates",
+  "@optionAutoDownloadUpdates": {
+    "description": "Checkbox label to automatically download and install updates in the background."
+  },
+  "btnCheckForUpdates": "Check for Updates…",
+  "@btnCheckForUpdates": {
+    "description": "Button and tray menu label to manually check for application updates."
+  },
+  "updateAvailableNotice": "Version {version} is available.",
+  "@updateAvailableNotice": {
+    "description": "Status text in Settings when a newer application version is available.",
+    "placeholders": {
+      "version": { "type": "String", "example": "0.2.0" }
+    }
+  },
+  "updateLastChecked": "Last checked: {time}",
+  "@updateLastChecked": {
+    "description": "Status text in Settings showing when the app last checked for updates.",
+    "placeholders": {
+      "time": { "type": "String", "example": "2026-12-16 23:30" }
+    }
+  },
+  "updateCheckFailedDetail": "Could not reach the update server. Check your network connection and try again.",
+  "@updateCheckFailedDetail": {
+    "description": "Detail message shown in the updater window when checking for updates fails."
+  },
+  "authConnectSubtitleBuiltin": "Sign in with your Telegram phone number. Custom API credentials can be configured in Settings.",
+  "@authConnectSubtitleBuiltin": {
+    "description": "Subtitle on the Connect screen when built-in API credentials are available."
+  },
+  "settingsAdvancedTitle": "Advanced Settings (Optional)",
+  "@settingsAdvancedTitle": {
+    "description": "Collapsible section title for custom Telegram API credentials in Settings."
+  },
+  "settingsAdvancedBuiltinHint": "Built-in API credentials are active by default. Leave blank to use them, or enter your own API ID and API Hash from my.telegram.org to override.",
+  "@settingsAdvancedBuiltinHint": {
+    "description": "Helper text under Advanced Settings when built-in API credentials are available."
+  },
+  "settingsAdvancedCustomHint": "This build does not include built-in API credentials. Enter your own API ID and API Hash from my.telegram.org.",
+  "@settingsAdvancedCustomHint": {
+    "description": "Helper text under Advanced Settings when no built-in API credentials are bundled."
+  },
+  "fieldApiOptionalPlaceholder": "Leave blank to use built-in default",
+  "@fieldApiOptionalPlaceholder": {
+    "description": "Placeholder text for optional custom API ID / API Hash fields when built-in defaults exist."
+  }
+}

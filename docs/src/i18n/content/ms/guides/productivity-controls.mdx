@@ -1,0 +1,60 @@
+---
+title: Kawalan Produktiviti
+description: "Isih mengikut tarikh penyertaan, tapis secara masa nyata, pilih julat dengan Shift+Click dan pantau kemajuan pembersihan pukal."
+sidebar:
+  order: 3
+---
+
+TeleTidy menyediakan kawalan senarai bertaraf desktop supaya anda boleh menapis ratusan dialog Telegram dengan cepat tanpa kehilangan jejak pilihan anda.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Pengisihan
+
+Gunakan kawalan bersegmen **Sort** di bahagian atas paparan utama untuk bertukar antara tiga mod:
+
+- **Default**: Mengekalkan susunan dialog/kenalan asal Telegram.
+- **Join Date ↑ (Oldest)**: Mengisih item paling lama terlebih dahulu.
+- **Join Date ↓ (Newest)**: Mengisih item paling baharu terlebih dahulu.
+
+Menukar mod isihan mengekalkan keadaan bertanda setiap item. Item yang tiada cap masa tersedia sentiasa diletakkan di penghujung senarai.
+
+### Sumber cap masa mengikut jenis item
+
+`cleaner.ExtractSortTimestamp` memilih cap masa UTC terbaik yang tersedia bagi setiap entiti:
+
+| Jenis entiti | Sumber cap masa |
+| --- | --- |
+| Saluran / Kumpulan Super / Terhad | `channel.Date` (tarikh penyertaan yang dilaporkan oleh Telegram) |
+| Kumpulan asas legasi (`Chat`) | `chat.Date` (tarikh penciptaan kumpulan) |
+| Bot (`User`) | `dialog.Date` (cap masa mesej terakhir) |
+| Kenalan | Cap masa mesej terakhir dialog 1-lawan-1 yang sepadan, jika dialog wujud |
+
+## Penapis nama masa nyata
+
+Taip ke dalam kotak carian **Filter…** pada pengepala untuk mengecilkan baris kelihatan dalam tab aktif mengikut padanan subrentetan tidak peka huruf besar/kecil terhadap nama paparan item.
+
+## Pemilihan julat Shift+Click
+
+Klik mana-mana kotak pilihan baris untuk menetapkan sauh pilihan, kemudian tekan **Shift+Click** pada baris lain dalam tab yang sama untuk menogol keseluruhan julat bersebelahan antara sauh dan baris sasaran agar sepadan dengan keadaan sasaran.
+
+- Setiap tab mengekalkan sauh bebasnya sendiri.
+- Baris dilumpuhkan (item yang sudah dibersihkan semasa sesi semasa) dilangkau secara automatik.
+- Menukar mod isihan atau pertanyaan carian menetapkan semula sauh Shift+Click supaya pemilihan julat sentiasa sepadan dengan apa yang anda lihat.
+
+## Tindakan berskop dan pengesahan
+
+Bar tindakan bawah beroperasi secara ketat pada **tab yang sedang aktif** (dan, dalam tab **Restricted**, penapis platform yang sedang aktif):
+
+- **Select All**: Menanda semua item kelihatan yang tidak dilumpuhkan dalam paparan semasa.
+- **Unselect All**: Menyahpilih semua item kelihatan yang tidak dilumpuhkan dalam paparan semasa.
+- **Execute**: Membuka dialog pengesahan yang meringkaskan bilangan item yang akan dibuang dan tindakan yang akan diambil.
+
+## Kemajuan langsung dan ringkasan penyelesaian
+
+Semasa pelaksanaan:
+
+- Kawalan pada pengepala, bar isihan dan bar penapis dikunci untuk mengelakkan mutasi keadaan serentak.
+- Bar kemajuan dikemas kini item demi item apabila RPC Telegram selesai.
+- Baris yang berjaya dibersihkan ditandakan sebagai dilumpuhkan supaya ia tidak dapat dihantar semula secara tidak sengaja sebelum anda mengklik **Refresh**.
+- Jika sesuatu item gagal, TeleTidy merekodkan ralat dan meneruskan pemprosesan item terpilih yang selebihnya, kemudian memaparkan ringkasan penyelesaian dengan bilangan bagi setiap kategori dan sebarang kegagalan.

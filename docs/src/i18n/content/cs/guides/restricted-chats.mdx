@@ -1,0 +1,46 @@
+---
+title: Omezené chaty
+description: Identifikujte, filtrujte a opusťte zablokované nebo platformově omezené kanály a skupiny Telegramu.
+sidebar:
+  order: 2
+---
+
+Kanály a skupiny, které Telegram omezil nebo zablokoval, často zůstávají viset ve vašem seznamu dialogů. TeleTidy je odděluje do karty **Omezené (Restricted)**, abyste mohli zjistit důvod omezení a hromadně je opustit.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Jak jsou omezené chaty rozpoznány
+
+Při načítání dialogů TeleTidy u každého nevlastněného kanálu nebo superskupiny kontroluje:
+
+- `Channel.Restricted == true`
+- Neprázdné položky `Channel.RestrictionReasons` (každá obsahuje `Platform`, `Reason` a `Text`)
+
+Omezené položky jsou zařazeny do karty **Omezené** (`CategoryRestricted`) ještě před běžnou klasifikací kanálů/skupin, takže se neduplikují v kartách **Kanál** nebo **Skupina**.
+
+## Filtrovací štítky podle platformy
+
+Když je aktivní karta **Omezené**, zobrazí se pod lištou karet pruh filtrů s živými počty pro každý filtr:
+
+| Štítek filtru | Odpovídající položky |
+| --- | --- |
+| **Vše (All)** | Každý omezený kanál nebo skupina na kartě |
+| **Zákaz na všech platformách (All-Platform Ban)** | Položky, jejichž normalizovaný rozsah omezení zahrnuje `all` (včetně zákazů za porušení podmínek služby) |
+| **Omezeno na iOS (iOS Restricted)** | Položky, jejichž normalizovaný rozsah omezení zahrnuje `ios` (normalizováno z `ios` nebo `appstore`) |
+
+<Aside type="important" title="Výběr a spuštění se řídí aktivním filtrem">
+  V kartě **Omezené** platí **Vybrat vše**, **Zrušit výběr**, počty vybraných položek i **Spustit** výhradně pro aktuálně viditelné vyfiltrované položky. Přepínání filtrovacích štítků nezpůsobí nechtěné opuštění skrytých položek.
+</Aside>
+
+## Štítky rozsahu
+
+Každý omezený řádek zobrazuje normalizovaný štítek v hranatých závorkách vygenerovaný funkcí `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Důvod omezení je `terms` nebo text omezení zmiňuje `terms of service`.
+- `All-Platform` — Platforma je `all`, nebo je kanál označen jako `Restricted` bez konkrétních důvodů pro platformu.
+- `iOS` — Platforma je `ios` nebo `appstore`.
+- Další identifikátory platforem (například `android`) jsou seřazeny abecedně a přidány do seznamu štítků.
+
+## Akce čištění
+
+Spuštění čištění u vybraných omezených chatů zavolá `channels.leaveChannel` pro každou viditelnou vybranou položku.

@@ -1,0 +1,46 @@
+---
+title: Çäklendirilen Söhbetler
+description: "Gadagan edilen ýa-da platforma boýunça çäklendirilen Telegram kanallaryny we toparlaryny kesgitläň, süzüň we olardan çykyň."
+sidebar:
+  order: 2
+---
+
+Telegram tarapyndan çäklendirilen ýa-da gadagan edilen kanallar we toparlar köplenç dialog sanawyňyzda galyp gidýär. TeleTidy olary **Restricted** goýmasyna bölýär, şonuň bilen olaryň näme üçin çäklendirilendigini barlap we köpçülikleýin çykyp bilersiňiz.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Çäklendirilen söhbetler nähili kesgitlenýär
+
+Dialoglary ýüklemek wagtynda TeleTidy öz eýeçilik etmeýän her kanaly ýa-da supertopary aşakdakylar üçin barlaýar:
+
+- `Channel.Restricted == true`
+- Boş däl `Channel.RestrictionReasons` ýazgylary (her biri `Platform`, `Reason` we `Text` saklaýar)
+
+Çäklendirilen elementler adaty kanal/topar bölünişiginden öň **Restricted** goýmasyna (`CategoryRestricted`) bölünýär, şonuň üçin olar **Channel** ýa-da **Group** goýmalarynda gaýtalanmaýar.
+
+## Platforma süzgüç düwmeleri
+
+**Restricted** goýmasy işjeň bolanda, goýma zolagynyň aşagynda her süzgüç üçin janly sanly süzgüç zolagy peýda bolýar:
+
+| Süzgüç düwmesi | Gabat gelýänler |
+| --- | --- |
+| **All** | Goýmadaky ähli çäklendirilen kanallar we toparlar |
+| **All-Platform Ban** | Kadalaşdyrylan çäklendirme gerimlerinde `all` saklaýan elementler (Hyzmat Şertleri gadaganlyklary bilen bilelikde) |
+| **iOS Restricted** | Kadalaşdyrylan çäklendirme gerimlerinde `ios` saklaýan elementler (`ios` ýa-da `appstore` bahalaryndan kadalaşdyrylan) |
+
+<Aside type="important" title="Saýlaw we ýerine ýetiriş işjeň süzgüje eýerýär">
+  **Restricted** goýmasynda **Select All**, **Unselect All**, saýlanan sanlar we **Execute** diňe häzirki wagtda görünýän süzülen elementlere degişlidir. Süzgüç düwmelerini çalyşmak gizlin elementlerden tötänleýin çykmaga getirmeýär.
+</Aside>
+
+## Gerim bellikleri
+
+Her çäklendirilen setir `cleaner.ExtractRestrictionInfo` tarapyndan döredilen kadalaşdyrylan belligi inedördül ýaýlaryň içinde görkezýär:
+
+- `All-Platform · ToS` — Çäklendirme sebäbi `terms` bolanda ýa-da çäklendirme tekstinde `terms of service` agzalanda.
+- `All-Platform` — Platforma `all` bolanda ýa-da kanal belli platforma sebäpleri bolmazdan `Restricted` diýlip bellenende.
+- `iOS` — Platforma `ios` ýa-da `appstore` bolanda.
+- Beýleki platforma kesgitleýjileri (`android` ýaly) elipbiý tertibinde tertiplenip bellik sanawyna goşulýar.
+
+## Arassalaýyş hereketi
+
+Saýlanan çäklendirilen söhbetlerde arassalaýyşy ýerine ýetirmek her görünýän saýlanan element üçin `channels.leaveChannel` çagyryşyny edýär.

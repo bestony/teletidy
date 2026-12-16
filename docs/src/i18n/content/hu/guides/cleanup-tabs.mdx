@@ -1,0 +1,44 @@
+---
+title: Takarítási lapok
+description: "Áttekintés a TeleTidy öt takarítási lapjáról, az automatikus biztonsági kizárásokról és az egyes lapok által végrehajtott pontos Telegram műveletekről."
+sidebar:
+  order: 1
+---
+
+A TeleTidy öt rögzített lapra sorolja a Telegram párbeszédeidet és névjegyeidet. Minden lap élő elemszámot jelenít meg, és saját, elszigetelt kijelölési és végrehajtási folyamattal rendelkezik.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Lapok áttekintése
+
+| Lap | Ikon | Tartalmazott elemek | Telegram művelet végrehajtáskor |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot-beszélgetések (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Feliratkozott műsorszóró csatornák (nem gigacsoport, nem korlátozott, nem te hoztad létre) | `channels.leaveChannel` |
+| **Group** | 👥 | Szupercsoportok, gigacsoportok és régi alapcsoportok (nem korlátozott, nem te hoztad létre) | `channels.leaveChannel` vagy `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Korlátozott vagy tiltott csatornák és csoportok (nem te hoztad létre) | `channels.leaveChannel` |
+| **Contact** | 👤 | Mentett Telegram névjegyek (saját magad és botok kivételével) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatikus biztonsági kizárások
+
+A saját tulajdonú csevegések vagy a névjegyzéken kívüli személyes beszélgetések véletlen elvesztésének megelőzése érdekében a `cleaner.ClassifyDialog` és a `cleaner.ClassifyContact` még azelőtt alkalmazza az alábbi kizárásokat, hogy az elemek megjelennének a felületen:
+
+- **Saját csatornák és szupercsoportok**: Minden csatorna és szupercsoport, ahol `Creator == true`, kimarad.
+- **Nem névjegyként mentett privát csevegések**: A nem bot felhasználókkal folytatott közvetlen beszélgetések kimaradnak a párbeszéd-lapokról. Kizárólag a Telegram névjegyzékedben szereplő felhasználók jelennek meg a **Contact** lapon.
+- **Saved Messages (`Self`) és botok a névjegyek között**: Kimaradnak a **Contact** lapról, így a Saved Messages soha nem kerül felkínálásra törlésre.
+
+<Aside type="caution" title="A Bot és Contact törlések mindkét oldalon eltávolítják az előzményeket">
+  A **Bot** vagy **Contact** lapon végrehajtott takarítás meghívja a `messages.deleteHistory` műveletet `Revoke: true` és `JustClear: false` paraméterekkel. A **Contact** lapon a TeleTidy először törli a névjegyet, majd mindkét oldalon törli a privát csevegési előzményeket.
+</Aside>
+
+## Elemek elnevezése és időbélyegek
+
+Minden sor tartalmaz egy kategóriaikont, megjelenített nevet és opcionális UTC dátumutótagot (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (ha nincs megadva, `@no_username` jelenik meg)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (a törölt fiókok `Deleted Account (<ID>)` néven jelennek meg)
+
+Lásd a [Hatékonysági vezérlők](/hu/guides/productivity-controls) oldalt arról, hogyan nyeri ki a TeleTidy az időbélyegeket és hogyan rendezi az elemeket.

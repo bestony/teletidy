@@ -1,0 +1,60 @@
+---
+title: Kontrolli tal-Produttività
+description: Issortja skont id-data tas-sħubija, iffiltra f'ħin reali, agħżel meded b'Shift+Click, u immonitorja l-progress tat-tindif bil-massa.
+sidebar:
+  order: 3
+---
+
+TeleTidy tipprovdi kontrolli ta' lista ta' livell desktop sabiex tkun tista' torganizza mijiet ta' djalogi ta' Telegram malajr mingħajr ma titlef il-ħjiel tal-għażliet tiegħek.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Issortjar
+
+Uża l-kontroll segmentat **Sort** fin-naħa ta' fuq tal-veduta ewlenija biex taqleb bejn tliet modi:
+
+- **Default**: Iżomm l-ordni oriġinali tad-djalogi/kuntatti ta' Telegram.
+- **Join Date ↑ (Oldest)**: Issortja l-eqdem oġġetti l-ewwel.
+- **Join Date ↓ (Newest)**: Issortja l-aktar oġġetti ġodda l-ewwel.
+
+Meta tbiddel il-modi tal-issortjar, l-istat magħżul ta' kull oġġett jibqa' intatt. Oġġetti mingħajr timestamp disponibbli dejjem jitqiegħdu fl-aħħar tal-lista.
+
+### Sors tat-timestamp skont it-tip ta' oġġett
+
+`cleaner.ExtractSortTimestamp` tagħżel l-aħjar timestamp UTC disponibbli għal kull entità:
+
+| Tip ta' entità | Sors tat-timestamp |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (data tas-sħubija rrappurtata minn Telegram) |
+| Grupp bażiku antik (`Chat`) | `chat.Date` (data tal-ħolqien tal-grupp) |
+| Bot (`User`) | `dialog.Date` (timestamp tal-aħħar messaġġ) |
+| Contact | It-timestamp tal-aħħar messaġġ tad-djalogu 1-on-1 korrispondenti, jekk jeżisti djalogu |
+
+## Filtru tal-isem f'ħin reali
+
+Ittajpja fil-kaxxa tat-tiftix **Filter…** fil-header biex tnaqqas ir-ringieli viżibbli fit-tab attiva permezz ta' tqabbil ta' substring li ma jagħmilx distinzjoni bejn ittri kbar u żgħar kontra l-isem tal-oġġett.
+
+## Għażla ta' medda b'Shift+Click
+
+Ikklikkja l-checkbox ta' kwalunkwe ringiela biex tissettja l-ankra tal-għażla, imbagħad agħmel **Shift+Click** fuq ringiela oħra fl-istess tab biex tibdel il-medda kontigwa kollha bejn l-ankra u r-ringiela fil-mira biex taqbel mal-istat tal-mira.
+
+- Kull tab iżżomm l-ankra indipendenti tagħha.
+- Ringieli diżattivati (oġġetti diġà mnaddfa matul is-sessjoni kurrenti) jinqabżu awtomatikament.
+- Il-bdil tal-mod tal-issortjar jew tat-tiftix jirrisettja l-ankri ta' Shift+Click sabiex l-għażliet tal-medda dejjem jaqblu ma' dak li qed tara.
+
+## Azzjonijiet limitati u konferma
+
+L-action bar t'isfel taħdem strettament fuq **it-tab attiva bħalissa** (u, fit-tab **Restricted**, fuq il-filtru tal-pjattaforma attiv bħalissa):
+
+- **Select All**: Tagħżel l-oġġetti kollha viżibbli u mhux diżattivati fil-veduta kurrenti.
+- **Unselect All**: Tneħħi l-għażla mill-oġġetti kollha viżibbli u mhux diżattivati fil-veduta kurrenti.
+- **Execute**: Tiftaħ djalogu ta' konferma li jiġbor fil-qosor kemm oġġetti se jitneħħew u liema azzjoni se tittieħed.
+
+## Progress f'ħin reali u sommarju tat-tlestija
+
+Matul l-eżekuzzjoni:
+
+- Il-kontrolli fil-header, fis-sort bar, u fil-filter bar jissakkru biex jevitaw tibdil konkorrenti fl-istat.
+- Progress bar taġġorna oġġett b'oġġett hekk kif jitlestew l-RPCs ta' Telegram.
+- Ringieli mnaddfa b'suċċess jiġu mmarkati bħala diżattivati sabiex ma jkunux jistgħu jintbagħtu mill-ġdid bi żball qabel ma tikklikkja **Refresh**.
+- Jekk oġġett individwali jfalli, TeleTidy tilloggja l-iżball u tkompli tipproċessa l-oġġetti magħżula li fadal, imbagħad turi sommarju tat-tlestija bl-għadd għal kull kategorija u kwalunkwe falliment.

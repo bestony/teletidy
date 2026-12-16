@@ -1,0 +1,46 @@
+---
+title: Məhdudlaşdırılmış söhbətlər
+description: "Qadağan olunmuş və ya platforma məhdudiyyətli Telegram kanallarını və qruplarını müəyyən edin, filtrləyin və tərk edin."
+sidebar:
+  order: 2
+---
+
+Telegram tərəfindən məhdudlaşdırılmış və ya qadağan olunmuş kanallar və qruplar çox vaxt dialoq siyahınızda ilişib qalır. TeleTidy onları **Restricted** nişanında ayırır ki, niyə məhdudlaşdırıldıqlarını görə və toplu şəkildə tərk edə biləsiniz.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Məhdudlaşdırılmış söhbətlər necə aşkarlanır
+
+Dialoq yüklənməsi zamanı TeleTidy sahib olmadığınız hər kanal və ya superqrup üçün bunları yoxlayır:
+
+- `Channel.Restricted == true`
+- Boş olmayan `Channel.RestrictionReasons` qeydləri (hər biri `Platform`, `Reason` və `Text` daşıyır)
+
+Məhdudlaşdırılmış elementlər normal kanal/qrup təsnifatından əvvəl **Restricted** nişanına (`CategoryRestricted`) təsnif edilir, buna görə də **Channel** və ya **Group** nişanlarında təkrarlanmırlar.
+
+## Platforma filtr düymələri
+
+**Restricted** nişanı aktiv olduqda nişan panelinin altında hər filtr üçün canlı saylarla filtr zolağı görünür:
+
+| Filtr düyməsi | Uyğunluq |
+| --- | --- |
+| **All** | Nişandakı bütün məhdudlaşdırılmış kanal və qruplar |
+| **All-Platform Ban** | Normallaşdırılmış məhdudiyyət əhatəsinə `all` daxil olan elementlər (Xidmət Şərtləri qadağaları daxil olmaqla) |
+| **iOS Restricted** | Normallaşdırılmış məhdudiyyət əhatəsinə `ios` daxil olan elementlər (`ios` və ya `appstore`-dan normallaşdırılır) |
+
+<Aside type="important" title="Seçim və icra aktiv filtri izləyir">
+  **Restricted** nişanında **Select All**, **Unselect All**, seçilmiş saylar və **Execute** yalnız hazırda görünən filtrlənmiş elementlərə tətbiq olunur. Filtr düymələrini dəyişdirmək gizli elementlərin təsadüfən tərk edilməsinə səbəb olmur.
+</Aside>
+
+## Əhatə teqləri
+
+Hər məhdudlaşdırılmış sətir `cleaner.ExtractRestrictionInfo` tərəfindən yaradılan kvadrat mötərizədə normallaşdırılmış teq göstərir:
+
+- `All-Platform · ToS` — Məhdudiyyət səbəbi `terms` olduqda və ya məhdudiyyət mətnində `terms of service` qeyd olunduqda.
+- `All-Platform` — Platforma `all` olduqda və ya kanal xüsusi platforma səbəbləri olmadan `Restricted` kimi işarələndikdə.
+- `iOS` — Platforma `ios` və ya `appstore` olduqda.
+- Digər platforma identifikatorları (məsələn, `android`) əlifba sırası ilə düzülür və teq siyahısına əlavə olunur.
+
+## Təmizləmə əməliyyatı
+
+Seçilmiş məhdudlaşdırılmış söhbətlərdə təmizləmə icra etdikdə hər görünən seçilmiş element üçün `channels.leaveChannel` çağırılır.

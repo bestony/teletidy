@@ -1,0 +1,60 @@
+---
+title: Contrôles de productivité
+description: Triez par date d'adhésion, filtrez en temps réel, sélectionnez des plages avec Shift+Click et suivez la progression du nettoyage en masse.
+sidebar:
+  order: 3
+---
+
+TeleTidy offre des contrôles de liste de niveau bureau afin que vous puissiez trier des centaines de dialogues Telegram rapidement sans perdre le fil de vos sélections.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Tri
+
+Utilisez le contrôle segmenté **Tri** en haut de la vue principale pour basculer entre trois modes :
+
+- **Par défaut** : conserve l'ordre d'origine des dialogues/contacts de Telegram.
+- **Date d'adhésion ↑ (Plus anciens)** : trie les éléments les plus anciens en premier.
+- **Date d'adhésion ↓ (Plus récents)** : trie les éléments les plus récents en premier.
+
+Le changement de mode de tri conserve l'état coché de chaque élément. Les éléments sans horodatage disponible sont toujours placés en fin de liste.
+
+### Source d'horodatage par type d'élément
+
+`cleaner.ExtractSortTimestamp` sélectionne le meilleur horodatage UTC disponible pour chaque entité :
+
+| Type d'entité | Source d'horodatage |
+| --- | --- |
+| Chaîne / Supergroupe / Restreint | `channel.Date` (date d'adhésion rapportée par Telegram) |
+| Ancien groupe basique (`Chat`) | `chat.Date` (date de création du groupe) |
+| Bot (`User`) | `dialog.Date` (horodatage du dernier message) |
+| Contact | Horodatage du dernier message du dialogue privé correspondant, s'il existe |
+
+## Filtre de nom en temps réel
+
+Saisissez du texte dans le champ de recherche **Filtrer…** dans l'en-tête pour restreindre les lignes visibles de l'onglet actif par correspondance de sous-chaîne insensible à la casse sur le nom d'affichage de l'élément.
+
+## Sélection de plage avec Shift+Click
+
+Cliquez sur la case à cocher d'une ligne pour définir l'ancre de sélection, puis faites **Shift+Click** sur une autre ligne du même onglet pour basculer toute la plage contiguë entre l'ancre et la ligne cible vers l'état de la cible.
+
+- Chaque onglet conserve sa propre ancre indépendante.
+- Les lignes désactivées (éléments déjà nettoyés au cours de la session en cours) sont ignorées automatiquement.
+- Modifier le mode de tri ou la requête de recherche réinitialise les ancres Shift+Click afin que les sélections de plage correspondent toujours à ce qui est affiché.
+
+## Actions isolées et confirmation
+
+La barre d'actions inférieure opère strictement sur **l'onglet actuellement actif** (et, dans l'onglet **Restreint**, sur le filtre de plateforme actuellement actif) :
+
+- **Tout sélectionner** : coche tous les éléments visibles et non désactivés de la vue actuelle.
+- **Tout désélectionner** : décoche tous les éléments visibles et non désactivés de la vue actuelle.
+- **Exécuter** : ouvre une boîte de confirmation résumant le nombre d'éléments à supprimer et l'action qui sera effectuée.
+
+## Progression en direct et résumé de fin
+
+Pendant l'exécution :
+
+- Les contrôles de l'en-tête, de la barre de tri et de la barre de filtres se verrouillent pour empêcher toute modification concurrente de l'état.
+- Une barre de progression se met à jour élément par élément à mesure que les RPC Telegram se terminent.
+- Les lignes nettoyées avec succès sont marquées comme désactivées afin qu'elles ne puissent pas être soumises à nouveau par erreur avant que vous ne cliquiez sur **Actualiser**.
+- Si un élément échoue, TeleTidy journalise l'erreur et poursuit le traitement des autres éléments sélectionnés, puis affiche un résumé final avec les compteurs par catégorie et les éventuels échecs.

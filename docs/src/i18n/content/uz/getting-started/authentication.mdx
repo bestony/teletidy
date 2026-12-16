@@ -1,0 +1,50 @@
+---
+title: Autentifikatsiya va sessiya
+description: "TeleTidy Telegram’ga qanday kirishi, hisob ma’lumotlarini yuklashi, lokal sessiyani keshlashi va chiqishi."
+sidebar:
+  order: 2
+---
+
+TeleTidy `github.com/gotd/td` yordamida MTProto orqali bevosita Telegram bilan autentifikatsiya qiladi. Hisob ma’lumotlaringiz va sessiya faylingiz lokal kompyuteringizda qoladi.
+
+## Kirish jarayoni
+
+<Steps>
+  <Step title="Connect ekranida hisob ma’lumotlarini kiriting">
+    `API_ID`, `API_HASH` va `PHONE` (xalqaro formatda, masalan `+1234567890`) qiymatlarini kiriting. Agar sizda allaqachon tasdiqlangan lokal sessiya fayli bo‘lsa, TeleTidy telefon kodi bosqichini o‘tkazib yuboradi va dialoglaringizni darhol yuklaydi.
+  </Step>
+  <Step title="Telegram kirish kodini yuboring">
+    Birinchi marta kirganda Telegram faol Telegram ilovangizga yoki SMS orqali tasdiqlash kodini yuboradi. Kodni tasdiqlash ekraniga kiriting.
+  </Step>
+  <Step title="2FA bulut parolini kiriting (yoqilgan bo‘lsa)">
+    Agar Telegram akkauntingizda ikki bosqichli tekshiruv yoqilgan bo‘lsa, TeleTidy sessiyani tasdiqlashdan oldin bulut parolingizni so‘raydi.
+  </Step>
+</Steps>
+
+## Hisob ma’lumotlarini qidirish tartibi
+
+TeleTidy ishga tushganda `cleaner.LoadCredentialsFromEnv` funksiyasi `API_ID`, `API_HASH` va `PHONE` qiymatlarini quyidagi tartibda aniqlaydi (har bir kalit uchun birinchi bo‘sh bo‘lmagan qiymat olinadi):
+
+1. Jarayon muhit o‘zgaruvchilari (`os.Getenv`)
+2. Joriy ishchi katalogdagi `.env`
+3. OT foydalanuvchi ma’lumotlari katalogidagi `.env` (`mygo.App.Path(mygo.PathUserData)`)
+
+Hech qanday `.env` fayli mavjud bo‘lmasa ham, hisob ma’lumotlarini istalgan vaqtda Connect ekranida bevosita kiritishingiz yoki tahrirlashingiz mumkin.
+
+## Sessiyani saqlash
+
+TeleTidy MTProto sessiyangizni lokal ravishda `teletidy.session.json` faylida saqlaydi:
+
+- **Standart joylashuv**: `<userDataDir>/teletidy.session.json`
+- **Zaxira joylashuv**: `<cwd>/teletidy.session.json` (OT foydalanuvchi ma’lumotlari katalogi mavjud bo‘lmaganda)
+
+## Chiqish
+
+Asosiy asboblar panelidagi **Sign Out** tugmasini bosish ikkita amalni bajaradi:
+
+1. Faol sessiyada Telegram’ning `auth.logOut` RPC metodini chaqiradi.
+2. MTProto ulanishini yopadi va lokal `teletidy.session.json` faylini o‘chiradi.
+
+<Aside type="caution" title="Sessiya faylingizni himoya qiling">
+  `teletidy.session.json` Telegram akkauntingizga kirish huquqini beradi. Hech qachon `.env` yoki `*.session.json` fayllarini versiya nazoratiga commit qilmang — har ikkala andoza `.gitignore` ro‘yxatiga kiritilgan.
+</Aside>

@@ -1,0 +1,60 @@
+---
+title: Üretkenlik Kontrolleri
+description: "Katılım tarihine göre sıralayın, gerçek zamanlı filtreleyin, Shift+Click ile aralık seçin ve toplu temizlik ilerlemesini izleyin."
+sidebar:
+  order: 3
+---
+
+TeleTidy, seçimlerinizi kaybetmeden yüzlerce Telegram diyaloğunu hızlıca ayıklayabilmeniz için masaüstü düzeyinde liste kontrolleri sunar.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sıralama
+
+Üç mod arasında geçiş yapmak için ana görünümün üst kısmındaki **Sort** bölümlü kontrolünü kullanın:
+
+- **Default**: Telegram'ın özgün diyalog/kişi sırasını korur.
+- **Join Date ↑ (Oldest)**: En eski öğeleri önce sıralar.
+- **Join Date ↓ (Newest)**: En yeni öğeleri önce sıralar.
+
+Sıralama modlarını değiştirmek her öğenin işaretli durumunu korur. Kullanılabilir zaman damgası olmayan öğeler her zaman listenin sonuna yerleştirilir.
+
+### Öğe türüne göre zaman damgası kaynağı
+
+`cleaner.ExtractSortTimestamp`, her varlık için mevcut en iyi UTC zaman damgasını seçer:
+
+| Varlık türü | Zaman damgası kaynağı |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (Telegram tarafından bildirilen katılım tarihi) |
+| Eski temel grup (`Chat`) | `chat.Date` (grubun oluşturulma tarihi) |
+| Bot (`User`) | `dialog.Date` (son mesaj zaman damgası) |
+| Contact | Bir diyalog varsa eşleşen 1'e 1 diyaloğun son mesaj zaman damgası |
+
+## Gerçek zamanlı ad filtresi
+
+Etkin sekmede görünen satırları, öğenin görünen adına göre büyük/küçük harfe duyarsız alt dize eşleşmesiyle daraltmak için başlıktaki **Filter…** arama kutusuna yazın.
+
+## Shift+Click aralık seçimi
+
+Seçim çapasını ayarlamak için herhangi bir satır onay kutusuna tıklayın, ardından çapa ile hedef satır arasındaki tüm ardışık aralığı hedef duruma uyacak şekilde değiştirmek için aynı sekmedeki başka bir satıra **Shift+Click** yapın.
+
+- Her sekme kendi bağımsız çapasını korur.
+- Devre dışı satırlar (geçerli oturumda zaten temizlenmiş öğeler) otomatik olarak atlanır.
+- Sıralama modunu veya arama sorgusunu değiştirmek Shift+Click çapalarını sıfırlar; böylece aralık seçimleri her zaman gördüğünüz listeyle eşleşir.
+
+## Kapsamlı eylemler ve onay
+
+Alt eylem çubuğu kesinlikle **o anda etkin olan sekme** üzerinde (ve **Restricted** sekmesinde o anda etkin olan platform filtresi üzerinde) çalışır:
+
+- **Select All**: Geçerli görünümdeki tüm görünür, devre dışı olmayan öğeleri işaretler.
+- **Unselect All**: Geçerli görünümdeki tüm görünür, devre dışı olmayan öğelerin işaretini kaldırır.
+- **Execute**: Kaç öğenin kaldırılacağını ve hangi işlemin yapılacağını özetleyen bir onay penceresi açar.
+
+## Canlı ilerleme ve tamamlanma özeti
+
+Yürütme sırasında:
+
+- Eşzamanlı durum değişikliklerini önlemek için başlıktaki, sıralama çubuğundaki ve filtre çubuğundaki kontroller kilitlenir.
+- Telegram RPC'leri tamamlandıkça ilerleme çubuğu öğe öğe güncellenir.
+- Başarıyla temizlenen satırlar, **Refresh** düğmesine tıklamadan önce yanlışlıkla yeniden gönderilmemeleri için devre dışı olarak işaretlenir.
+- Tek bir öğe başarısız olursa TeleTidy hatayı günlüğe kaydeder, kalan seçili öğeleri işlemeye devam eder ve ardından her kategori için sayıları ve varsa hataları gösteren bir tamamlanma özeti sunar.

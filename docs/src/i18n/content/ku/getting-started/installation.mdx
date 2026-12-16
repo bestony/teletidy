@@ -1,0 +1,72 @@
+---
+title: Sazkirin û Destpêka Bilez
+description: Pêdiviyên pêşîn saz bike, TeleTidy ji çavkaniyê bixebitîne an bi MyGo pakêta sepana sermaseyê ya xwecî ava bike.
+sidebar:
+  order: 1
+---
+
+TeleTidy bi tevahî bi Go bi kar anîna `github.com/egoist/mygo/ui` û `github.com/gotd/td` hatiye avakirin. Tu dikarî wê rasterast bi `go run` bixebitînî an bi MyGo CLI wekî sepaneke sermaseyê ya xwecî pakêt bikî.
+
+## Bikaranîna pêşkeftî
+
+### Pêdiviyên pêşîn
+
+- **Go 1.27+** (li gorî `go.mod`)
+- **Nasnameyên Telegram API** (`API_ID` û `API_HASH`) ji [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (vebijarkî, ji bo `mygo dev`, `mygo build` û `mygo vet` pêwîst e)
+
+### Ji çavkaniyê bixebitîne
+
+<Steps>
+  <Step title="Depoyê klon bike û têkeve peldankê">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Vebijarkî: peleke .env biafirîne">
+    Heke tu dixwazî TeleTidy di destpêkê de nasnameyên te pêşwext dagire, `.env.example` li `.env` kopî bike:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Sepanê veke">
+    Rasterast bi Go bixebitîne:
+
+    ```bash
+    go run .
+    ```
+
+    An bi amûra pêşvebirinê ya MyGo bixebitîne:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Pakêta sepana sermaseyê ava bike
+
+Ji bo pakêtkirina TeleTidy wekî sepaneke sermaseyê ya serbixwe bi mîhengên di `mygo.json` de:
+
+```bash
+mygo build
+```
+
+Encama avakirinê bi îkona sepanê ya bicîhkirî (`resources/icon.png`) û nasnameya sepanê `com.teletidy.app` di peldanka `build/` de tê nivîsandin.
+
+### Avakirinê piştrast bike
+
+Berî pakêtkirin an commit kirina guhertinan, kontrolkera statîk a UI û testên yekeyî yên Go bixebitîne:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

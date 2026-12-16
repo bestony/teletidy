@@ -1,0 +1,72 @@
+---
+title: Suiteáil & Tús Tapa
+description: "Suiteáil réamhriachtanais, rith TeleTidy ón bhfoinse, nó tóg beart aipe deisce dúchasach le MyGo."
+sidebar:
+  order: 1
+---
+
+Tá TeleTidy tógtha go hiomlán i Go ag úsáid `github.com/egoist/mygo/ui` agus `github.com/gotd/td`. Is féidir leat í a rith go díreach le `go run` nó í a phacáistiú mar aip deisce dúchasach leis an MyGo CLI.
+
+## Ardúsáid
+
+### Réamhriachtanais
+
+- **Go 1.27+** (ag meaitseáil `go.mod`)
+- **Dintiúir Telegram API** (`API_ID` agus `API_HASH`) ó [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (roghnach, riachtanach do `mygo dev`, `mygo build`, agus `mygo vet`)
+
+### Rith ón bhfoinse
+
+<Steps>
+  <Step title="Clónáil an stór agus téigh isteach sa chomhadlann">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Roghnach: cruthaigh comhad .env">
+    Cóipeáil `.env.example` go `.env` más mian leat go réamhlíonfadh TeleTidy do dhintiúir ag am tosaithe:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Seol an feidhmchlár">
+    Rith go díreach le Go:
+
+    ```bash
+    go run .
+    ```
+
+    Nó rith leis an uirlis forbartha MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Tóg beart aipe deisce
+
+Chun TeleTidy a phacáistiú mar aip deisce neamhspleách ag úsáid na socruithe i `mygo.json`:
+
+```bash
+mygo build
+```
+
+Scríobhtar aschur an tógtála chuig an gcomhadlann `build/` leis an deilbhín aipe leabaithe (`resources/icon.png`) agus an t-aitheantóir feidhmchláir `com.teletidy.app`.
+
+### Fíoraigh an tógáil
+
+Sula bpacáistíonn tú nó sula gcuireann tú athruithe isteach, rith an seiceálaí statach UI agus tástálacha aonaid Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

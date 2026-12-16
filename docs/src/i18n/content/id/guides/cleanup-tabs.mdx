@@ -1,0 +1,44 @@
+---
+title: Tab Pembersihan
+description: "Ringkasan lima tab pembersihan TeleTidy, pengecualian keamanan otomatis, dan tindakan Telegram tepat yang dijalankan setiap tab."
+sidebar:
+  order: 1
+---
+
+TeleTidy mengelompokkan dialog dan kontak Telegram Anda ke dalam lima tab tetap. Setiap tab menampilkan jumlah item secara langsung serta memiliki alur pemilihan dan eksekusi terpisah.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Ringkasan tab
+
+| Tab | Ikon | Item yang disertakan | Tindakan Telegram saat Eksekusi |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Percakapan bot (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Channel siaran yang diikuti (bukan gigagroup, tidak dibatasi, bukan buatan Anda) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergroup, gigagroup, dan grup dasar lama (tidak dibatasi, bukan buatan Anda) | `channels.leaveChannel` atau `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Channel dan grup yang dibatasi atau diblokir (bukan buatan Anda) | `channels.leaveChannel` |
+| **Contact** | 👤 | Kontak Telegram tersimpan (tidak termasuk diri sendiri dan bot) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Pengecualian keamanan otomatis
+
+Untuk mencegah kehilangan tak sengaja pada obrolan milik Anda atau percakapan pribadi di luar daftar kontak, `cleaner.ClassifyDialog` dan `cleaner.ClassifyContact` menerapkan pengecualian berikut sebelum item ditampilkan di UI:
+
+- **Channel dan supergroup milik Anda**: Setiap channel atau supergroup dengan `Creator == true` akan dilewati.
+- **Obrolan pribadi non-kontak**: Dialog langsung dengan pengguna non-bot dikecualikan dari tab dialog. Hanya pengguna di daftar kontak Telegram Anda yang muncul di tab **Contact**.
+- **Saved Messages (`Self`) dan bot di Kontak**: Dilewati di tab **Contact** sehingga Saved Messages tidak pernah ditawarkan untuk dihapus.
+
+<Aside type="caution" title="Penghapusan Bot dan Kontak menghapus riwayat di kedua sisi">
+  Menjalankan pembersihan di tab **Bot** atau **Contact** memanggil `messages.deleteHistory` dengan `Revoke: true` dan `JustClear: false`. Di tab **Contact**, TeleTidy menghapus kontak terlebih dahulu lalu menghapus riwayat obrolan 1-lawan-1 di kedua sisi.
+</Aside>
+
+## Penamaan item dan stempel waktu
+
+Setiap baris menyertakan ikon kategori, nama tampilan, dan akhiran tanggal UTC opsional (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (menjadi `@no_username` jika kosong)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (akun terhapus ditampilkan sebagai `Deleted Account (<ID>)`)
+
+Lihat [Kontrol Produktivitas](/id/guides/productivity-controls) untuk cara TeleTidy mengekstrak stempel waktu dan mengurutkan item.

@@ -1,0 +1,72 @@
+---
+title: การติดตั้งและเริ่มต้นอย่างรวดเร็ว
+description: "ติดตั้งข้อกำหนดเบื้องต้น รัน TeleTidy จากซอร์สโค้ด หรือสร้างชุดแอปเดสก์ท็อปเนทีฟด้วย MyGo"
+sidebar:
+  order: 1
+---
+
+TeleTidy สร้างขึ้นด้วย Go ทั้งหมดโดยใช้ `github.com/egoist/mygo/ui` และ `github.com/gotd/td` คุณสามารถรันโดยตรงด้วย `go run` หรือแพ็กเกจเป็นแอปพลิเคชันเดสก์ท็อปเนทีฟด้วย MyGo CLI
+
+## การใช้งานขั้นสูง
+
+### ข้อกำหนดเบื้องต้น
+
+- **Go 1.27+** (ตรงตาม `go.mod`)
+- **ข้อมูลรับรอง Telegram API** (`API_ID` และ `API_HASH`) จาก [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (ทางเลือก จำเป็นสำหรับ `mygo dev`, `mygo build` และ `mygo vet`)
+
+### รันจากซอร์สโค้ด
+
+<Steps>
+  <Step title="โคลนรีโพซิทอรีและเข้าไปในไดเรกทอรี">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="ทางเลือก: สร้างไฟล์ .env">
+    คัดลอก `.env.example` ไปเป็น `.env` หากคุณต้องการให้ TeleTidy กรอกข้อมูลรับรองให้ล่วงหน้าเมื่อเริ่มต้น:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="เปิดใช้งานแอปพลิเคชัน">
+    รันโดยตรงด้วย Go:
+
+    ```bash
+    go run .
+    ```
+
+    หรือรันด้วยเครื่องมือพัฒนาของ MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### สร้างชุดแอปเดสก์ท็อป
+
+หากต้องการแพ็กเกจ TeleTidy เป็นแอปพลิเคชันเดสก์ท็อปแบบสแตนด์อโลนโดยใช้การตั้งค่าใน `mygo.json`:
+
+```bash
+mygo build
+```
+
+ผลลัพธ์การบิลด์จะถูกเขียนลงในไดเรกทอรี `build/` พร้อมไอคอนแอปที่ฝังไว้ (`resources/icon.png`) และตัวระบุแอปพลิเคชัน `com.teletidy.app`
+
+### ตรวจสอบการบิลด์
+
+ก่อนแพ็กเกจหรือคอมมิตการเปลี่ยนแปลง ให้รันตัวตรวจสอบ UI แบบสแตติกและยูนิตเทสต์ของ Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

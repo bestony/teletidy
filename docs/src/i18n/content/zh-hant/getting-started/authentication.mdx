@@ -1,0 +1,50 @@
+---
+title: 驗證與工作階段
+description: TeleTidy 如何登入 Telegram、載入憑證、快取本機工作階段以及登出。
+sidebar:
+  order: 2
+---
+
+TeleTidy 使用 `github.com/gotd/td` 透過 MTProto 直接與 Telegram 進行驗證。您的憑證與工作階段檔案皆保留於本機裝置上。
+
+## 登入流程
+
+<Steps>
+  <Step title="在連線畫面輸入手機號碼">
+    官方發行版已內建預設 Telegram API 憑證，只需輸入您的 `PHONE`（採用國際格式，例如 `+1234567890`）即可連線。若您是從原始碼自行編譯，或希望使用自己的 API 憑證，請參閱 [自訂 API ID 與 API Hash](/zh-hant/guides/custom-api-credentials/)。若您已有已授權的本機工作階段檔案，TeleTidy 會跳過驗證碼步驟並立即載入您的對話。
+  </Step>
+  <Step title="提交 Telegram 登入驗證碼">
+    首次登入時，Telegram 會將驗證碼發送至您已登入的 Telegram 應用程式或簡訊。請在驗證畫面中輸入該驗證碼。
+  </Step>
+  <Step title="完成兩步驟驗證雲端密碼（若已啟用）">
+    若您的 Telegram 帳號已啟用兩步驟驗證，TeleTidy 會在授權工作階段前提示您輸入雲端密碼。
+  </Step>
+</Steps>
+
+## 憑證查詢順序
+
+當 TeleTidy 啟動時，API 憑證依下列優先順序解析：
+
+1. **自訂設定**：儲存於 **設定 → 進階設定（選填）** 中的值（`teletidy.settings.json`）
+2. **環境變數與 `.env` 檔案**：行程環境變數（`os.Getenv`）、目前工作目錄中的 `.env`、使用者資料目錄中的 `.env`
+3. **內建預設憑證**：官方發行版打包內建的預設憑證
+
+您隨時都可以在 **設定 → 進階設定（選填）** 中覆蓋或清除自訂 API 憑證，詳見 [自訂 API ID 與 API Hash](/zh-hant/guides/custom-api-credentials/)。
+
+## 工作階段儲存
+
+TeleTidy 會將您的 MTProto 工作階段儲存在本機的 `teletidy.session.json` 中：
+
+- **預設位置**：`<userDataDir>/teletidy.session.json`
+- **備援位置**：`<cwd>/teletidy.session.json`（當作業系統使用者資料目錄不可用時）
+
+## 登出
+
+點擊主工具列中的**登出（Sign Out）**會執行兩項操作：
+
+1. 對目前作用中的工作階段呼叫 Telegram 的 `auth.logOut` RPC。
+2. 關閉 MTProto 連線並刪除本機的 `teletidy.session.json` 檔案。
+
+<Aside type="caution" title="保護您的工作階段檔案">
+  `teletidy.session.json` 具有存取您 Telegram 帳號的權限。切勿將 `.env` 或 `*.session.json` 檔案提交至版本控制——這兩個模式均已列於 `.gitignore` 中。
+</Aside>

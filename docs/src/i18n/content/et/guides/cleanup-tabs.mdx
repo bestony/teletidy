@@ -1,0 +1,44 @@
+---
+title: Puhastusvahekaardid
+description: "Ülevaade TeleTidy viiest puhastusvahekaardist, automaatsetest turvavälistustest ja täpsetest Telegrami toimingutest igal vahekaardil."
+sidebar:
+  order: 1
+---
+
+TeleTidy liigitab sinu Telegrami dialoogid ja kontaktid viiele fikseeritud vahekaardile. Iga vahekaart kuvab reaalajas üksuste arvu ning kasutab omaette piiritletud valiku- ja käivitustöövoogu.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Vahekaartide ülevaade
+
+| Vahekaart | Ikoon | Kaasatud üksused | Telegrami toiming käivitamisel |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Botivestlused (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Tellitud kanalid (mitte-gigagrupp, piiranguta, mitte sinu loodud) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergrupid, gigagrupid ja vanad baasgrupid (piiranguta, mitte sinu loodud) | `channels.leaveChannel` või `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Piiratud või keelatud kanalid ja grupid (mitte sinu loodud) | `channels.leaveChannel` |
+| **Contact** | 👤 | Salvestatud Telegrami kontaktid (välja arvatud sina ise ja botid) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automaatsed turvavälistused
+
+Et vältida sinu omanduses olevate vestluste või kontaktiloendist väljaspool olevate isiklike vestluste juhuslikku kaotust, rakendavad `cleaner.ClassifyDialog` ja `cleaner.ClassifyContact` järgmisi välistusi enne, kui üksused kasutajaliidesesse jõuavad:
+
+- **Sinu loodud kanalid ja supergrupid**: Iga kanal ja supergrupp, kus `Creator == true`, jäetakse vahele.
+- **Mitte-kontaktidega privaatvestlused**: Otsevestlused mitte-bot kasutajatega välistatakse dialoogide vahekaartidelt. Ainult sinu Telegrami kontaktiloendis olevad kasutajad ilmuvad vahekaardile **Contact**.
+- **Salvestatud sõnumid (`Self`) ja botid kontaktides**: Jäetakse vahekaardil **Contact** vahele, et Salvestatud sõnumeid ei pakutaks kunagi kustutamiseks.
+
+<Aside type="caution" title="Bottide ja kontaktide kustutamine eemaldab ajaloo mõlemalt poolelt">
+  Puhastuse käivitamine vahekaardil **Bot** või **Contact** kutsub `messages.deleteHistory` parameetritega `Revoke: true` ja `JustClear: false`. Vahekaardil **Contact** kustutab TeleTidy esmalt kontakti ja seejärel tühjendab 1-1 vestlusajaloo mõlemalt poolelt.
+</Aside>
+
+## Üksuste nimetamine ja ajatemplid
+
+Iga rida sisaldab kategooria ikooni, kuvatavat nime ja valikulist UTC-kuupäeva järelliidet (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (kasutab `@no_username`, kui kasutajanimi puudub)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (kustutatud kontod kuvatakse kujul `Deleted Account (<ID>)`)
+
+Vaata jaotist [Tõhusustööriistad](/et/guides/productivity-controls), et näha, kuidas TeleTidy ajatempleid eraldab ja üksusi sorteerib.

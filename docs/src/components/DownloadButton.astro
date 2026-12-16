@@ -1,0 +1,168 @@
+---
+import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+import {
+  CHECKSUMS_URL,
+  GITHUB_LATEST_RELEASE_URL,
+  GITHUB_RELEASES_URL,
+  RELEASE_PACKAGES,
+  type PlatformOS,
+} from "@/lib/releases";
+import { cn } from "@/lib/cn";
+
+interface Props {
+  /** Localized default button text before OS detection (e.g. "Download"). */
+  fallbackLabel?: string;
+  /** Localized prefix before detected OS/arch (e.g. "Download for"). */
+  downloadForPrefix?: string;
+  /** Localized aria-label for the platform picker toggle button. */
+  otherPlatformsLabel?: string;
+  /** Localized label for the "All Releases" footer link. */
+  allReleasesLabel?: string;
+  /** Visual variant for the split button. */
+  variant?: "primary" | "secondary";
+  /** Analytics location tag (e.g. "hero", "bottom_cta", "installation"). */
+  location?: string;
+  class?: string;
+}
+
+const {
+  fallbackLabel = "Download",
+  downloadForPrefix = "Download for",
+  otherPlatformsLabel = "Other platforms",
+  allReleasesLabel = "All releases on GitHub",
+  variant = "primary",
+  location = "hero",
+  class: className,
+} = Astro.props;
+
+const groups: { os: PlatformOS; title: string }[] = [
+  { os: "macos", title: "macOS" },
+  { os: "windows", title: "Windows" },
+  { os: "linux", title: "Linux" },
+];
+
+const isPrimary = variant === "primary";
+const groupContainerClass = isPrimary
+  ? "bg-primary text-primary-foreground shadow-sm"
+  : "bg-card text-foreground ring ring-border shadow-sm";
+const primaryHoverClass = isPrimary ? "hover:bg-primary-hover" : "hover:bg-accent";
+const dividerClass = isPrimary ? "border-primary-foreground/20" : "border-border";
+---
+
+<div
+  class={cn("relative inline-flex max-w-full align-middle", className)}
+  data-download-widget
+  data-download-fallback={fallbackLabel}
+  data-download-for-prefix={downloadForPrefix}
+  data-location={location}
+>
+  <div class={cn("inline-flex max-w-full items-stretch rounded-lg transition-all", groupContainerClass)}>
+    <a
+      href={GITHUB_LATEST_RELEASE_URL}
+      data-download-primary
+      data-track-download
+      data-track-platform="unknown"
+      data-track-label={`${location}_download_primary`}
+      data-track-location={location}
+      class={cn(
+        "inline-flex min-w-0 items-center gap-2 rounded-s-lg px-4 py-2 text-sm font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
+        primaryHoverClass,
+      )}
+    >
+      <Icon name="ph:download-simple" class="size-4 shrink-0" />
+      <span data-download-label class="truncate">{fallbackLabel}</span>
+      <span
+        data-download-meta
+        hidden
+        class={cn(
+          "hidden shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] leading-none sm:inline-block",
+          isPrimary ? "bg-primary-foreground/15 text-primary-foreground" : "bg-muted text-muted-foreground",
+        )}
+      ></span>
+    </a>
+
+    <button
+      type="button"
+      data-download-toggle
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-label={otherPlatformsLabel}
+      title={otherPlatformsLabel}
+      class={cn(
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-e-lg border-s px-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
+        dividerClass,
+        primaryHoverClass,
+      )}
+    >
+      <Icon name="ph:caret-down" class="size-4" />
+    </button>
+  </div>
+
+  <div
+    data-download-menu
+    role="menu"
+    hidden
+    class="absolute start-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card p-1.5 text-foreground shadow-lg"
+  >
+    <div class="max-h-80 overflow-y-auto">
+      {groups.map((group, groupIdx) => (
+        <div class={cn(groupIdx > 0 && "mt-1.5 border-t border-border pt-1.5")}>
+          <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            {group.title}
+          </div>
+          {RELEASE_PACKAGES.filter((pkg) => pkg.os === group.os).map((pkg) => (
+            <a
+              role="menuitem"
+              href={GITHUB_LATEST_RELEASE_URL}
+              data-package-id={pkg.id}
+              data-package-item={pkg.id}
+              data-track-download
+              data-track-platform={pkg.os}
+              data-track-label={`${location}_menu_${pkg.id}`}
+              data-track-location={location}
+              class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-foreground no-underline transition-colors hover:bg-accent"
+            >
+              <span class="flex min-w-0 items-center gap-2">
+                <Icon
+                  name="ph:check"
+                  data-package-check
+                  class="size-3.5 shrink-0 text-primary transition-opacity"
+                  style="opacity: 0;"
+                />
+                <span class="truncate">{pkg.shortLabel}</span>
+              </span>
+              <span class="flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+                <span data-package-size hidden></span>
+                <span class="rounded bg-muted px-1.5 py-0.5 text-foreground/80">{pkg.format}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-1.5 flex items-center justify-between gap-2 border-t border-border px-2.5 pt-2 pb-1 text-xs">
+      <a
+        href={GITHUB_RELEASES_URL}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-1 font-medium text-foreground no-underline hover:underline"
+      >
+        <span>{allReleasesLabel}</span>
+        <Icon name="ph:arrow-up-right" class="size-3.5 text-muted-foreground" />
+      </a>
+      <a
+        href={CHECKSUMS_URL}
+        target="_blank"
+        rel="noopener"
+        class="font-mono text-[11px] text-muted-foreground no-underline hover:text-foreground hover:underline"
+      >
+        SHA256SUMS
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./download-button.client.ts";
+</script>

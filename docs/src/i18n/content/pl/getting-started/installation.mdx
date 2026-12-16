@@ -1,0 +1,72 @@
+---
+title: Instalacja i szybki start
+description: Zainstaluj wymagania wstępne, uruchom TeleTidy ze źródeł lub zbuduj natywny pakiet aplikacji desktopowej za pomocą MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy jest napisane w całości w Go z użyciem `github.com/egoist/mygo/ui` oraz `github.com/gotd/td`. Możesz uruchomić aplikację bezpośrednio za pomocą `go run` lub spakować ją jako natywną aplikację desktopową przy użyciu MyGo CLI.
+
+## Zaawansowane użycie
+
+### Wymagania wstępne
+
+- **Go 1.27+** (zgodnie z `go.mod`)
+- **Dane uwierzytelniające Telegram API** (`API_ID` i `API_HASH`) z [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (opcjonalnie, wymagane dla `mygo dev`, `mygo build` oraz `mygo vet`)
+
+### Uruchomienie ze źródeł
+
+<Steps>
+  <Step title="Sklonuj repozytorium i przejdź do katalogu">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opcjonalnie: utwórz plik .env">
+    Skopiuj `.env.example` do `.env`, jeśli chcesz, aby TeleTidy automatycznie wypełniało dane uwierzytelniające przy uruchomieniu:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Uruchom aplikację">
+    Uruchom bezpośrednio za pomocą Go:
+
+    ```bash
+    go run .
+    ```
+
+    Lub uruchom za pomocą narzędzia deweloperskiego MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Budowanie pakietu aplikacji desktopowej
+
+Aby spakować TeleTidy jako samodzielną aplikację desktopową z użyciem ustawień z `mygo.json`:
+
+```bash
+mygo build
+```
+
+Wynik budowania trafia do katalogu `build/` wraz z osadzoną ikoną aplikacji (`resources/icon.png`) i identyfikatorem aplikacji `com.teletidy.app`.
+
+### Weryfikacja kompilacji
+
+Przed pakowaniem lub zatwierdzeniem zmian uruchom statyczną analizę UI oraz testy jednostkowe Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

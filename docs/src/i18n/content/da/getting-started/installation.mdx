@@ -1,0 +1,72 @@
+---
+title: Installation og hurtig start
+description: Installér forudsætninger, kør TeleTidy fra kildekode, eller byg en nativ desktop-apppakke med MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy er bygget udelukkende i Go med `github.com/egoist/mygo/ui` og `github.com/gotd/td`. Du kan køre den direkte med `go run` eller pakke den som en nativ desktopapplikation med MyGo CLI.
+
+## Avanceret brug
+
+### Forudsætninger
+
+- **Go 1.27+** (svarende til `go.mod`)
+- **Telegram API-legitimationsoplysninger** (`API_ID` og `API_HASH`) fra [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (valgfri, påkrævet til `mygo dev`, `mygo build` og `mygo vet`)
+
+### Kør fra kildekode
+
+<Steps>
+  <Step title="Klon repositoriet, og gå ind i mappen">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Valgfrit: opret en .env-fil">
+    Kopiér `.env.example` til `.env`, hvis du vil have TeleTidy til at forudfylde dine legitimationsoplysninger ved opstart:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Start applikationen">
+    Kør direkte med Go:
+
+    ```bash
+    go run .
+    ```
+
+    Eller kør med MyGo-udviklingsværktøjet:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Byg en desktop-apppakke
+
+For at pakke TeleTidy som en selvstændig desktopapplikation med indstillingerne i `mygo.json`:
+
+```bash
+mygo build
+```
+
+Byggeoutputtet skrives til mappen `build/` med det indlejrede app-ikon (`resources/icon.png`) og applikationsidentifikatoren `com.teletidy.app`.
+
+### Verificér bygget
+
+Før du pakker eller committer ændringer, skal du køre den statiske UI-kontrol og Go-enhedstestene:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

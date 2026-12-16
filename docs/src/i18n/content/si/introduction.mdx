@@ -1,0 +1,48 @@
+---
+title: හැඳින්වීම
+description: පැය ගණනක් නොව, තත්පර කිහිපයකින් Telegram පිරිසිදු කරන්න. Telegram බොට්, නාලිකා, සමූහ, සීමා කළ චැට් සහ සම්බන්ධතා තොග වශයෙන් පිරිසිදු කරන සම්පූර්ණ-Go ඩෙස්ක්ටොප් යෙදුම.
+sidebar:
+  order: 0
+---
+
+**TeleTidy** යනු Telegram බොට්, නාලිකා, සමූහ, සීමා කළ චැට් සහ සම්බන්ධතා තොග වශයෙන් පිරිසිදු කරන සම්පූර්ණ-Go ඩෙස්ක්ටොප් යෙදුමකි. එය දේශීය ඩෙස්ක්ටොප් UI සඳහා [MyGo](https://mygo.run/) සහ සෘජු MTProto සන්නිවේදනය සඳහා [gotd/td](https://github.com/gotd/td) භාවිතා කරයි — වෙබ් ඉදිරිපස හෝ බ්‍රවුසර් ධාවන කාලයක් අවශ්‍ය නොවේ.
+
+<Aside type="note" title="නිර්මාණයෙන්ම ආරක්ෂිත පෙරනිමි">
+  TeleTidy ඔබ නිර්මාණය කළ නාලිකා සහ සුපිරි සමූහ මෙන්ම ඔබේ සම්බන්ධතා ලැයිස්තුවේ නොමැති පරිශීලකයන් සමඟ ඇති පුද්ගලික චැට් ස්වයංක්‍රීයව බැහැර කරයි. Telegram වෙත ඉල්ලීම් යැවීමට පෙර සෑම පිරිසිදු කිරීමේ ධාවනයකටම තහවුරු කිරීම අවශ්‍ය වේ.
+</Aside>
+
+## ඔබට කළ හැකි දේ
+
+<CardGrid>
+  <Card title="පිරිසිදු කිරීමේ ටැබ් පහ" href="/si/guides/cleanup-tabs">
+    සජීවී අයිතම ගණන් සමඟ වෙන් වූ ටැබ්වල බොට්, නාලිකා, සමූහ, සීමා කළ චැට් සහ සම්බන්ධතා කළමනාකරණය කරන්න.
+  </Card>
+  <Card title="සීමා කළ චැට් පෙරහන්" href="/si/guides/restricted-chats">
+    ඉවත් වීමට පෙර තහනම් කළ හෝ සීමා කළ නාලිකා සහ සමූහ සියල්ල, සියලු වේදිකා තහනම හෝ iOS සීමා කළ අනුව පෙරන්න.
+  </Card>
+  <Card title="වේගවත් තොග තේරීම" href="/si/guides/productivity-controls">
+    එක් වූ දිනය අනුව පෙළගස්වන්න, තත්‍ය කාලීනව නම අනුව පෙරන්න සහ දිගු ලැයිස්තු හරහා Shift+Click පරාස තේරීම භාවිතා කරන්න.
+  </Card>
+  <Card title="සෘජු MTProto සේවාලාභියා">
+    ස්වයංක්‍රීය `FLOOD_WAIT` හැසිරවීම සහ තාවකාලික RPC නැවත උත්සාහ කිරීම් සමඟ සෘජුවම Telegram වෙත සම්බන්ධ වන්න.
+  </Card>
+</CardGrid>
+
+## ඉක්මන් ආරම්භය
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/si/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## ඊළඟ පියවර
+
+- ඩෙස්ක්ටොප් පැකේජය ධාවනය කිරීමට හෝ තැනීමට [ස්ථාපනය සහ ඉක්මන් ආරම්භය](/si/getting-started/installation) අනුගමනය කරන්න.
+- සෑම ටැබ් එකක්ම ක්‍රියාත්මක කරන නිශ්චිත Telegram ක්‍රියාව බැලීමට [පිරිසිදු කිරීමේ ටැබ්](/si/guides/cleanup-tabs) කියවන්න.

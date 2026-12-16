@@ -1,0 +1,50 @@
+---
+title: Kimlik Doğrulama ve Oturum
+description: "TeleTidy'nin Telegram'da nasıl oturum açtığı, kimlik bilgilerini nasıl yüklediği, yerel oturumunuzu nasıl önbelleğe aldığı ve nasıl çıkış yaptığı."
+sidebar:
+  order: 2
+---
+
+TeleTidy, `github.com/gotd/td` kullanarak MTProto üzerinden doğrudan Telegram ile kimlik doğrulaması yapar. Kimlik bilgileriniz ve oturum dosyanız yerel makinenizde kalır.
+
+## Oturum açma akışı
+
+<Steps>
+  <Step title="Connect ekranında kimlik bilgilerini girin">
+    `API_ID`, `API_HASH` ve `PHONE` (uluslararası biçimde, örneğin `+1234567890`) değerlerinizi girin. Yetkilendirilmiş bir yerel oturum dosyanız zaten varsa, TeleTidy telefon kodu adımını atlar ve diyaloglarınızı hemen yükler.
+  </Step>
+  <Step title="Telegram giriş kodunu gönderin">
+    İlk oturum açmada Telegram, etkin Telegram uygulamanıza veya SMS olarak bir doğrulama kodu gönderir. Kodu doğrulama ekranına girin.
+  </Step>
+  <Step title="2FA bulut parolasını tamamlayın (etkinse)">
+    Telegram hesabınız İki Adımlı Doğrulama kullanıyorsa, TeleTidy oturumu yetkilendirmeden önce bulut parolanızı ister.
+  </Step>
+</Steps>
+
+## Kimlik bilgisi arama sırası
+
+TeleTidy başladığında `cleaner.LoadCredentialsFromEnv`, `API_ID`, `API_HASH` ve `PHONE` değerlerini şu sırayla çözümler (her anahtar için boş olmayan ilk değer geçerlidir):
+
+1. İşlem ortam değişkenleri (`os.Getenv`)
+2. Geçerli çalışma dizinindeki `.env`
+3. İşletim sistemi kullanıcı veri dizinindeki `.env` (`mygo.App.Path(mygo.PathUserData)`)
+
+`.env` dosyası olmasa bile kimlik bilgilerini her zaman doğrudan Connect ekranında düzenleyebilir veya girebilirsiniz.
+
+## Oturum depolama
+
+TeleTidy, MTProto oturumunuzu yerel olarak `teletidy.session.json` dosyasında saklar:
+
+- **Varsayılan konum**: `<userDataDir>/teletidy.session.json`
+- **Yedek konum**: `<cwd>/teletidy.session.json` (işletim sistemi kullanıcı veri dizini kullanılamadığında)
+
+## Çıkış yapma
+
+Ana araç çubuğunda **Sign Out** düğmesine tıklamak iki işlem gerçekleştirir:
+
+1. Etkin oturum üzerinde Telegram'ın `auth.logOut` RPC'sini çağırır.
+2. MTProto bağlantısını kapatır ve yerel `teletidy.session.json` dosyasını siler.
+
+<Aside type="caution" title="Oturum dosyanızı koruyun">
+  `teletidy.session.json` dosyası Telegram hesabınıza erişim sağlar. `.env` veya `*.session.json` dosyalarını asla sürüm kontrolüne göndermeyin—her iki desen de `.gitignore` içinde listelenmiştir.
+</Aside>

@@ -1,0 +1,60 @@
+---
+title: Tõhusustööriistad
+description: "Sorteeri liitumiskuupäeva järgi, filtreeri reaalajas, vali vahemikke Shift+Click abil ja jälgi hulgipuhastuse edenemist."
+sidebar:
+  order: 3
+---
+
+TeleTidy pakub töölauatasemel loendijuhtimist, et saaksid kiiresti läbi vaadata sadu Telegrami dialooge ilma valikute üle järge kaotamata.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sorteerimine
+
+Kasuta põhivaate ülaosas olevat segmenteeritud **Sort** juhtelementi, et vahetada kolme režiimi vahel:
+
+- **Default**: Säilitab Telegrami algse dialoogide/kontaktide järjestuse.
+- **Join Date ↑ (Oldest)**: Sorteerib vanimad üksused ettepoole.
+- **Join Date ↓ (Newest)**: Sorteerib uusimad üksused ettepoole.
+
+Sorteerimisrežiimi vahetamine säilitab iga üksuse märgitud oleku. Üksused, millel puudub saadaval olev ajatempel, paigutatakse alati loendi lõppu.
+
+### Ajatempli allikas üksuse tüübi järgi
+
+`cleaner.ExtractSortTimestamp` valib iga üksuse jaoks parima saadaoleva UTC-ajatempli:
+
+| Üksuse tüüp | Ajatempli allikas |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (Telegrami teatatud liitumiskuupäev) |
+| Vana baasgrupp (`Chat`) | `chat.Date` (grupi loomiskuupäev) |
+| Bot (`User`) | `dialog.Date` (viimase sõnumi ajatempel) |
+| Contact | Vastava 1-1 dialoogi viimase sõnumi ajatempel, kui dialoog eksisteerib |
+
+## Reaalajas nimefilter
+
+Tippige päises olevasse otsingukasti **Filter…**, et kitsendada aktiivse vahekaardi nähtavaid ridu tõstutundetu alamstringi otsinguga üksuse kuvatava nime vastu.
+
+## Shift+Click vahemikuvalik
+
+Klõpsa mis tahes rea märkeruudul, et määrata valikuankur, ja seejärel kasuta **Shift+Click** teisel real samal vahekaardil, et lülitada kogu järjestikune vahemik ankru ja sihtrea vahel sihtrea olekusse.
+
+- Igal vahekaardil on oma sõltumatu ankur.
+- Keelatud read (üksused, mis on jooksva seansi jooksul juba puhastatud) jäetakse automaatselt vahele.
+- Sorteerimisrežiimi või otsingupäringu muutmine lähtestab Shift+Click ankrud, et vahemikuvalikud vastaksid alati ekraanil nähtavale.
+
+## Piiritletud toimingud ja kinnitus
+
+Alumine toiminguriba töötab rangelt **parajasti aktiivsel vahekaardil** (ja vahekaardil **Restricted** parajasti aktiivse platvormifiltri piires):
+
+- **Select All**: Märgib kõik nähtavad, mittekeelatud üksused praeguses vaates.
+- **Unselect All**: Eemaldab märke kõigilt nähtavatelt, mittekeelatud üksustelt praeguses vaates.
+- **Execute**: Avab kinnitusdialoogi, mis võtab kokku, mitu üksust eemaldatakse ja milline toiming käivitatakse.
+
+## Reaalajas edenemine ja lõppkokkuvõte
+
+Käivitamise ajal:
+
+- Päise, sorteerimisriba ja filtririba juhtelemendid lukustatakse, et vältida samaaegseid olekumuutusi.
+- Edenemisriba uueneb üksus haaval vastavalt Telegrami RPC-de lõppemisele.
+- Edukalt puhastatud read märgitakse keelatuks, et neid ei saaks kogemata uuesti esitada enne nupul **Refresh** klõpsamist.
+- Kui mõni üksik üksus ebaõnnestub, logib TeleTidy vea ja jätkab ülejäänud valitud üksuste töötlemist ning kuvab seejärel lõppkokkuvõtte kategooriate loendurite ja võimalike vigadega.

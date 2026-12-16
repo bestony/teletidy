@@ -1,0 +1,60 @@
+---
+title: Produktivitātes vadīklas
+description: "Kārtojiet pēc pievienošanās datuma, filtrējiet reāllaikā, atlasiet diapazonus ar Shift+Click un sekojiet masveida tīrīšanas progresam."
+sidebar:
+  order: 3
+---
+
+TeleTidy nodrošina darbvirsmas līmeņa saraksta vadīklas, lai jūs varētu ātri šķirot simtiem Telegram dialogu, nezaudējot atlasi.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Kārtošana
+
+Izmantojiet segmentēto vadīklu **Sort** galvenā skata augšpusē, lai pārslēgtos starp trim režīmiem:
+
+- **Default**: Saglabā Telegram sākotnējo dialogu/kontaktu secību.
+- **Join Date ↑ (Oldest)**: Sakārto vecākos vienumus vispirms.
+- **Join Date ↓ (Newest)**: Sakārto jaunākos vienumus vispirms.
+
+Kārtošanas režīmu maiņa saglabā katra vienuma atzīmēto stāvokli. Vienumi bez pieejama laika zīmoga vienmēr tiek novietoti saraksta beigās.
+
+### Laika zīmoga avots pēc vienuma veida
+
+`cleaner.ExtractSortTimestamp` izvēlas labāko pieejamo UTC laika zīmogu katrai vienībai:
+
+| Vienības veids | Laika zīmoga avots |
+| --- | --- |
+| Kanāls / Supergrupa / Ierobežotais | `channel.Date` (Telegram ziņotais pievienošanās datums) |
+| Mantotā pamata grupa (`Chat`) | `chat.Date` (grupas izveides datums) |
+| Bots (`User`) | `dialog.Date` (pēdējās ziņas laika zīmogs) |
+| Kontakts | Atbilstošā 1-pret-1 dialoga pēdējās ziņas laika zīmogs, ja dialogs pastāv |
+
+## Reāllaika nosaukuma filtrs
+
+Rakstiet meklēšanas lodziņā **Filter…** galvenē, lai sašaurinātu redzamās rindas aktīvajā cilnē pēc reģistrnejutīgas apakšvirknes atbilstības vienuma parādāmajam nosaukumam.
+
+## Diapazona atlase ar Shift+Click
+
+Noklikšķiniet uz jebkuras rindas izvēles rūtiņas, lai iestatītu atlases enkuru, pēc tam ar **Shift+Click** noklikšķiniet uz citas rindas tajā pašā cilnē, lai pārslēgtu visu nepārtraukto diapazonu starp enkuru un mērķa rindu atbilstoši mērķa stāvoklim.
+
+- Katra cilne uztur savu neatkarīgo enkuru.
+- Atspējotās rindas (vienumi, kas jau iztīrīti pašreizējās sesijas laikā) tiek izlaistas automātiski.
+- Kārtošanas režīma vai meklēšanas vaicājuma maiņa atiestata Shift+Click enkurus, lai diapazonu atlase vienmēr atbilstu redzamajam sarakstam.
+
+## Ierobežotas darbības un apstiprinājums
+
+Apakšējā darbību josla darbojas tikai **pašlaik aktīvajā cilnē** (un cilnē **Restricted** — pašlaik aktīvajā platformas filtrā):
+
+- **Select All**: Atzīmē visus redzamos, neatspējotos vienumus pašreizējā skatā.
+- **Unselect All**: Noņem atzīmi visiem redzamajiem, neatspējotajiem vienumiem pašreizējā skatā.
+- **Execute**: Atver apstiprinājuma dialogu ar kopsavilkumu par dzēšamo vienumu skaitu un veicamo darbību.
+
+## Tiešraides progress un pabeigšanas kopsavilkums
+
+Izpildes laikā:
+
+- Galvenes, kārtošanas joslas un filtra joslas vadīklas tiek bloķētas, lai novērstu vienlaicīgas stāvokļa izmaiņas.
+- Progresa josla tiek atjaunināta pa vienam vienumam, pabeidzot Telegram RPC pieprasījumus.
+- Veiksmīgi iztīrītās rindas tiek atzīmētas kā atspējotas, lai tās nevarētu nejauši iesniegt atkārtoti pirms noklikšķināšanas uz **Refresh**.
+- Ja kāds atsevišķs vienums neizdodas, TeleTidy reģistrē kļūdu žurnālā un turpina apstrādāt atlikušos atlasītos vienumus, pēc tam parāda pabeigšanas kopsavilkumu ar skaitu katrai kategorijai un visām kļūdām.

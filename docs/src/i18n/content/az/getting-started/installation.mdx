@@ -1,0 +1,72 @@
+---
+title: Quraşdırma və Sürətli başlanğıc
+description: "Tələbləri quraşdırın, TeleTidy tətbiqini mənbədən işə salın və ya MyGo ilə yerli masaüstü tətbiq paketi qurun."
+sidebar:
+  order: 1
+---
+
+TeleTidy tamamilə Go dilində `github.com/egoist/mygo/ui` və `github.com/gotd/td` istifadə edilərək yazılıb. Onu birbaşa `go run` ilə işə sala və ya MyGo CLI ilə yerli masaüstü tətbiqi kimi paketləyə bilərsiniz.
+
+## Qabaqcıl istifadə
+
+### Tələblər
+
+- **Go 1.27+** (`go.mod` faylına uyğun)
+- [my.telegram.org](https://my.telegram.org) ünvanından **Telegram API giriş məlumatları** (`API_ID` və `API_HASH`)
+- **MyGo CLI** (istəyə bağlı, `mygo dev`, `mygo build` və `mygo vet` üçün tələb olunur)
+
+### Mənbədən işə salma
+
+<Steps>
+  <Step title="Repozitoriyanı klonlayın və qovluğa daxil olun">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="İstəyə bağlı: .env faylı yaradın">
+    TeleTidy işə düşəndə giriş məlumatlarınızın əvvəlcədən doldurulması üçün `.env.example` faylını `.env` kimi köçürün:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Tətbiqi işə salın">
+    Birbaşa Go ilə işə salın:
+
+    ```bash
+    go run .
+    ```
+
+    Və ya MyGo inkişaf aləti ilə işə salın:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Masaüstü tətbiq paketi qurmaq
+
+`mygo.json` faylındakı tənzimləmələrdən istifadə edərək TeleTidy-ni müstəqil masaüstü tətbiqi kimi paketləmək üçün:
+
+```bash
+mygo build
+```
+
+Qurma nəticəsi daxili tətbiq ikonu (`resources/icon.png`) və `com.teletidy.app` tətbiq identifikatoru ilə `build/` qovluğuna yazılır.
+
+### Qurmanı yoxlayın
+
+Paketləmədən və ya dəyişiklikləri təsdiqləməzdən əvvəl UI statik yoxlayıcısını və Go vahid testlərini işə salın:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

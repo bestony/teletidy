@@ -1,0 +1,50 @@
+---
+title: Autentifikácia a relácia
+description: Ako sa TeleTidy prihlasuje do Telegramu, načítava prihlasovacie údaje, ukladá lokálnu reláciu a odhlasuje sa.
+sidebar:
+  order: 2
+---
+
+TeleTidy sa autentifikuje priamo s Telegramom cez MTProto pomocou `github.com/gotd/td`. Vaše prihlasovacie údaje a súbor relácie zostávajú na vašom lokálnom počítači.
+
+## Priebeh prihlásenia
+
+<Steps>
+  <Step title="Zadajte prihlasovacie údaje na obrazovke pripojenia">
+    Zadajte svoje `API_ID`, `API_HASH` a `PHONE` (v medzinárodnom formáte, napríklad `+1234567890`). Ak už máte autorizovaný lokálny súbor relácie, TeleTidy preskočí krok s telefónnym kódom a okamžite načíta vaše dialógy.
+  </Step>
+  <Step title="Zadajte prihlasovací kód Telegramu">
+    Pri prvom prihlásení Telegram odošle overovací kód do vašej aktívnej aplikácie Telegram alebo cez SMS. Zadajte kód na obrazovke overenia.
+  </Step>
+  <Step title="Zadajte cloudové heslo 2FA (ak je zapnuté)">
+    Ak váš účet Telegram používa dvojstupňové overenie, TeleTidy pred autorizáciou relácie požiada o vaše cloudové heslo.
+  </Step>
+</Steps>
+
+## Poradie vyhľadávania prihlasovacích údajov
+
+Pri spustení TeleTidy funkcia `cleaner.LoadCredentialsFromEnv` vyhodnocuje `API_ID`, `API_HASH` a `PHONE` v nasledujúcom poradí (pre každý kľúč vyhráva prvá neprázdna hodnota):
+
+1. Premenné prostredia procesu (`os.Getenv`)
+2. `.env` v aktuálnom pracovnom priečinku
+3. `.env` v priečinku používateľských údajov OS (`mygo.App.Path(mygo.PathUserData)`)
+
+Prihlasovacie údaje môžete vždy upraviť alebo zadať priamo na obrazovke pripojenia, aj keď súbor `.env` neexistuje.
+
+## Ukladanie relácie
+
+TeleTidy ukladá vašu reláciu MTProto lokálne do súboru `teletidy.session.json`:
+
+- **Predvolené umiestnenie**: `<userDataDir>/teletidy.session.json`
+- **Záložné umiestnenie**: `<cwd>/teletidy.session.json` (ak priečinok používateľských údajov OS nie je dostupný)
+
+## Odhlásenie
+
+Kliknutie na **Odhlásiť sa** v hlavnom paneli nástrojov vykoná dve akcie:
+
+1. Zavolá Telegram RPC `auth.logOut` pre aktívnu reláciu.
+2. Zatvorí pripojenie MTProto a odstráni lokálny súbor `teletidy.session.json`.
+
+<Aside type="caution" title="Chráňte svoj súbor relácie">
+  `teletidy.session.json` poskytuje prístup k vášmu účtu Telegram. Nikdy necommitujte `.env` ani súbory `*.session.json` do systému správy verzií — oba vzory sú uvedené v `.gitignore`.
+</Aside>

@@ -1,0 +1,60 @@
+---
+title: Hatékonysági vezérlők
+description: "Rendezés csatlakozási dátum szerint, valós idejű szűrés, Shift+Click tartománykijelölés és a tömeges takarítás folyamatának követése."
+sidebar:
+  order: 3
+---
+
+A TeleTidy asztali szintű listavezérlőket kínál, így több száz Telegram párbeszédet rendszerezhetsz gyorsan anélkül, hogy elveszítenéd a kijelöléseidet.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Rendezés
+
+Használd a fő nézet tetején található **Sort** szegmentált vezérlőt a három mód közötti váltáshoz:
+
+- **Default**: Megőrzi a Telegram eredeti párbeszéd-/névjegysorrendjét.
+- **Join Date ↑ (Oldest)**: A legrégebbi elemeket teszi előre.
+- **Join Date ↓ (Newest)**: A legújabb elemeket teszi előre.
+
+A rendezési mód váltása megőrzi minden elem kijelölt állapotát. Az elérhető időbélyeggel nem rendelkező elemek mindig a lista végére kerülnek.
+
+### Időbélyeg forrása elemtípusonként
+
+A `cleaner.ExtractSortTimestamp` minden entitáshoz kiválasztja a legjobb elérhető UTC időbélyeget:
+
+| Entitástípus | Időbélyeg forrása |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (a Telegram által közölt csatlakozási dátum) |
+| Régi alapcsoport (`Chat`) | `chat.Date` (a csoport létrehozásának dátuma) |
+| Bot (`User`) | `dialog.Date` (utolsó üzenet időbélyege) |
+| Contact | A hozzá tartozó privát párbeszéd utolsó üzenetének időbélyege, ha létezik párbeszéd |
+
+## Valós idejű névszűrő
+
+Írj a fejlécben található **Filter…** keresőmezőbe, hogy az aktív lap látható sorait kis- és nagybetű-érzéketlen részsztring-egyezéssel szűkítsd az elem megjelenített nevére.
+
+## Shift+Click tartománykijelölés
+
+Kattints bármely sor jelölőnégyzetére a kijelölési horgony beállításához, majd **Shift+Click** kombinációval kattints egy másik sorra ugyanazon a lapon, hogy a horgony és a célsor közötti teljes összefüggő tartomány felvegye a cél állapotát.
+
+- Minden lap saját, független horgonyt tart fenn.
+- A letiltott sorok (az aktuális munkamenetben már megtisztított elemek) automatikusan kimaradnak.
+- A rendezési mód vagy a keresési kifejezés módosítása visszaállítja a Shift+Click horgonyokat, hogy a tartománykijelölés mindig pontosan a látható listához igazodjon.
+
+## Hatókörhöz kötött műveletek és megerősítés
+
+Az alsó műveletsáv szigorúan az **aktuálisan aktív lapra** (a **Restricted** lapon pedig az aktuálisan aktív platformszűrőre) vonatkozik:
+
+- **Select All**: Kijelöli az összes látható, nem letiltott elemet az aktuális nézetben.
+- **Unselect All**: Megszünteti az összes látható, nem letiltott elem kijelölését az aktuális nézetben.
+- **Execute**: Megnyit egy megerősítő párbeszédablakot, amely összefoglalja az eltávolítandó elemek számát és a végrehajtandó műveletet.
+
+## Élő folyamatjelzés és befejezési összefoglaló
+
+Végrehajtás közben:
+
+- A fejléc, a rendezősáv és a szűrősáv vezérlői zárolódnak a párhuzamos állapotváltozások megakadályozására.
+- A folyamatjelző sáv elemenként frissül, ahogy a Telegram RPC-k befejeződnek.
+- A sikeresen megtisztított sorok letiltott állapotot kapnak, így nem küldhetők el véletlenül újra a **Refresh** gomb megnyomása előtt.
+- Ha egy elem sikertelen, a TeleTidy naplózza a hibát és folytatja a fennmaradó kijelölt elemek feldolgozását, majd megjelenít egy befejezési összefoglalót kategóriánkénti darabszámokkal és az esetleges hibákkal.

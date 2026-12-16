@@ -1,0 +1,60 @@
+---
+title: Controls de productivitat
+description: Ordena per data d'unió, filtra en temps real, selecciona intervals amb Maj+Clic i supervisa el progrés de la neteja en bloc.
+sidebar:
+  order: 3
+---
+
+TeleTidy ofereix controls de llista d'escriptori perquè puguis revisar centenars de diàlegs de Telegram ràpidament sense perdre el fil de les seleccions.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Ordenació
+
+Utilitza el control segmentat **Ordre** a la part superior de la vista principal per alternar entre tres modes:
+
+- **Predeterminat**: Manté l'ordre original de diàlegs/contactes de Telegram.
+- **Data d'unió ↑ (Més antics)**: Ordena primer els elements més antics.
+- **Data d'unió ↓ (Més recents)**: Ordena primer els elements més recents.
+
+Canviar el mode d'ordenació conserva l'estat marcat de cada element. Els elements que no tenen marca de temps disponible sempre es col·loquen al final de la llista.
+
+### Origen de la marca de temps per tipus d'element
+
+`cleaner.ExtractSortTimestamp` selecciona la millor marca de temps UTC disponible per a cada entitat:
+
+| Tipus d'entitat | Origen de la marca de temps |
+| --- | --- |
+| Canal / Supergrup / Restringits | `channel.Date` (data d'unió informada per Telegram) |
+| Grup bàsic antic (`Chat`) | `chat.Date` (data de creació del grup) |
+| Bot (`User`) | `dialog.Date` (marca de temps del darrer missatge) |
+| Contacte | Marca de temps del darrer missatge del diàleg 1 a 1 corresponent, si existeix |
+
+## Filtre per nom en temps real
+
+Escriu al quadre de cerca **Filtra…** de la capçalera per acotar les files visibles a la pestanya activa mitjançant coincidència de subcadena sense distinció entre majúscules i minúscules sobre el nom mostrat de l'element.
+
+## Selecció d'intervals amb Maj+Clic
+
+Fes clic a la casella de selecció de qualsevol fila per establir l'àncora de selecció i, tot seguit, fes **Maj+Clic** en una altra fila de la mateixa pestanya per alternar tot l'interval contigu entre l'àncora i la fila de destinació perquè coincideixi amb l'estat de destinació.
+
+- Cada pestanya manté la seva pròpia àncora independent.
+- Les files desactivades (elements ja netejats durant la sessió actual) s'ometen automàticament.
+- Canviar el mode d'ordenació o la consulta de cerca reinicia les àncores de Maj+Clic perquè les seleccions d'interval sempre coincideixin amb el que veus.
+
+## Accions acotades i confirmació
+
+La barra d'accions inferior actua estrictament sobre la **pestanya activa actual** (i, a la pestanya **Restringits**, sobre el filtre de plataforma actiu actual):
+
+- **Selecciona-ho tot**: Marca tots els elements visibles i no desactivats de la vista actual.
+- **Desselecciona-ho tot**: Desmarca tots els elements visibles i no desactivats de la vista actual.
+- **Executa**: Obre un diàleg de confirmació que resumeix quants elements s'eliminaran i quina acció es durà a terme.
+
+## Progrés en directe i resum de finalització
+
+Durant l'execució:
+
+- Els controls de la capçalera, la barra d'ordenació i la barra de filtres es bloquegen per evitar mutacions concurrents d'estat.
+- Una barra de progrés s'actualitza element a element a mesura que es completen les RPC de Telegram.
+- Les files netejades correctament es marquen com a desactivades perquè no es puguin tornar a enviar accidentalment abans de clicar **Actualitza**.
+- Si un element individual falla, TeleTidy registra l'error i continua processant la resta d'elements seleccionats; en acabar, mostra un resum amb els recomptes de cada categoria i qualsevol error.

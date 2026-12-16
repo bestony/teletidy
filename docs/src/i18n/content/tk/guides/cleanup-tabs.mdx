@@ -1,0 +1,44 @@
+---
+title: Arassalaýyş Goýmalary
+description: "TeleTidy-nyň bäş arassalaýyş goýmasy, awtomatiki howpsuzlyk aýyrmalary we her goýmanyň ýerine ýetirýän takyk Telegram hereketleri barada syn."
+sidebar:
+  order: 1
+---
+
+TeleTidy Telegram dialoglaryňyzy we kontaktlaryňyzy bäş hemişelik goýma bölýär. Her goýma janly element sanyny görkezýär we öz çäkli saýlaw hem-de ýerine ýetiriş iş akymyny işletýär.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Goýmalar barada syn
+
+| Goýma | Nyşan | Goşulýan elementler | Execute edilende Telegram hereketi |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot söhbetdeşlikleri (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Ýazylan ýaýlym kanallary (gigatopar däl, çäklendirilmedik, siziň döretmedigiňiz) | `channels.leaveChannel` |
+| **Group** | 👥 | Supertoparlar, gigatoparlar we köne ýönekeý toparlar (çäklendirilmedik, siziň döretmedigiňiz) | `channels.leaveChannel` ýa-da `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Çäklendirilen ýa-da gadagan edilen kanallar we toparlar (siziň döretmedigiňiz) | `channels.leaveChannel` |
+| **Contact** | 👤 | Saklanan Telegram kontaktlary (özüňiz we botlar muňa girmeýär) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Awtomatiki howpsuzlyk aýyrmalary
+
+Öz eýeçilik edýän söhbetleriňiziň ýa-da kontakt sanawyňyzyň daşyndaky şahsy söhbetdeşlikleriň tötänleýin ýitirilmeginiň öňüni almak üçin, elementler UI-a ýetmezden öň `cleaner.ClassifyDialog` we `cleaner.ClassifyContact` şu aýyrmalary ýerine ýetirýär:
+
+- **Öz eýeçilik edýän kanallaryňyz we supertoparlaryňyz**: `Creator == true` bolan islendik kanal ýa-da supertopar geçirilýär.
+- **Kontaktda bolmadyk şahsy söhbetler**: Bot däl ulanyjylar bilen göni dialoglar dialog goýmalaryndan aýrylýar. Diňe Telegram kontakt sanawyňyzdaky ulanyjylar **Contact** goýmasynda görünýär.
+- **Saved Messages (`Self`) we Kontaktlardaky botlar**: Saved Messages hiç haçan pozmak üçin hödürlenmezligi üçin **Contact** goýmasynda geçirilýär.
+
+<Aside type="caution" title="Bot we Kontakt pozmalary taryhy iki tarapdan hem ýatyrýar">
+  **Bot** ýa-da **Contact** goýmasynda arassalaýyşy ýerine ýetirmek `Revoke: true` we `JustClear: false` bilen `messages.deleteHistory` çagyryşyny edýär. **Contact** goýmasynda TeleTidy ilki kontakty pozýar, soňra bolsa 1-e-1 söhbet taryhyny iki tarapdan hem arassalaýar.
+</Aside>
+
+## Elementleri atlandyrmak we wagt bellikleri
+
+Her setir kategoriýa nyşanyny, görkezilýän ady we hökmany däl UTC sene goşulmasyny (`YYYY-MM-DD`) öz içine alýar:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (bellenmedik bolsa `@no_username` ulanylýar)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (pozulan hasaplar `Deleted Account (<ID>)` görnüşinde görkezilýär)
+
+TeleTidy-nyň wagt belliklerini nähili alýandygyny we elementleri nähili tertipleýändigini öwrenmek üçin [Öndürijilik Dolandyryşlary](/tk/guides/productivity-controls) sahypasyna serediň.

@@ -1,0 +1,60 @@
+---
+title: Công cụ nâng cao hiệu suất
+description: Sắp xếp theo ngày tham gia, lọc theo thời gian thực, chọn dải bằng Shift+Click và theo dõi tiến trình dọn dẹp hàng loạt.
+sidebar:
+  order: 3
+---
+
+TeleTidy cung cấp các công cụ điều khiển danh sách chuẩn ứng dụng desktop giúp bạn phân loại hàng trăm hội thoại Telegram nhanh chóng mà không làm mất trạng thái đã chọn.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sắp xếp
+
+Sử dụng nút phân đoạn **Sort** ở đầu giao diện chính để chuyển giữa ba chế độ:
+
+- **Default**: Giữ nguyên thứ tự hội thoại/danh bạ gốc của Telegram.
+- **Join Date ↑ (Oldest)**: Sắp xếp các mục cũ nhất lên trước.
+- **Join Date ↓ (Newest)**: Sắp xếp các mục mới nhất lên trước.
+
+Chuyển đổi chế độ sắp xếp vẫn giữ nguyên trạng thái đã đánh dấu của mọi mục. Những mục không có dấu thời gian luôn được đặt ở cuối danh sách.
+
+### Nguồn dấu thời gian theo loại mục
+
+`cleaner.ExtractSortTimestamp` chọn dấu thời gian UTC tốt nhất hiện có cho từng thực thể:
+
+| Loại thực thể | Nguồn dấu thời gian |
+| --- | --- |
+| Kênh / Siêu nhóm / Bị hạn chế | `channel.Date` (ngày tham gia do Telegram báo cáo) |
+| Nhóm cơ bản cũ (`Chat`) | `chat.Date` (ngày tạo nhóm) |
+| Bot (`User`) | `dialog.Date` (dấu thời gian tin nhắn cuối cùng) |
+| Danh bạ | Dấu thời gian tin nhắn cuối cùng của hội thoại 1-1 tương ứng, nếu có |
+
+## Bộ lọc tên theo thời gian thực
+
+Nhập vào ô tìm kiếm **Filter…** ở thanh tiêu đề để thu hẹp các hàng hiển thị trong tab đang mở bằng cách khớp chuỗi con không phân biệt chữ hoa/thường theo tên hiển thị của mục.
+
+## Chọn dải bằng Shift+Click
+
+Nhấp vào hộp kiểm của bất kỳ hàng nào để đặt điểm neo chọn, sau đó nhấn **Shift+Click** vào một hàng khác trong cùng tab để chuyển toàn bộ dải liên tiếp giữa điểm neo và hàng đích sang trạng thái của hàng đích.
+
+- Mỗi tab duy trì điểm neo độc lập riêng.
+- Các hàng bị vô hiệu hóa (mục đã được dọn dẹp trong phiên hiện tại) tự động bị bỏ qua.
+- Thay đổi chế độ sắp xếp hoặc từ khóa tìm kiếm sẽ đặt lại điểm neo Shift+Click để vùng chọn luôn khớp với những gì bạn nhìn thấy.
+
+## Hành động theo phạm vi và xác nhận
+
+Thanh hành động phía dưới chỉ tác động lên **tab đang mở** (và trong tab **Restricted** là bộ lọc nền tảng đang bật):
+
+- **Select All**: Đánh dấu tất cả các mục đang hiển thị và chưa bị khóa trong khung nhìn hiện tại.
+- **Unselect All**: Bỏ đánh dấu tất cả các mục đang hiển thị và chưa bị khóa trong khung nhìn hiện tại.
+- **Execute**: Mở hộp thoại xác nhận tóm tắt số lượng mục sẽ bị xóa và hành động sẽ được thực thi.
+
+## Tiến trình trực tiếp và tóm tắt hoàn tất
+
+Trong quá trình thực thi:
+
+- Các điều khiển ở thanh tiêu đề, thanh sắp xếp và thanh lọc bị khóa để tránh thay đổi trạng thái đồng thời.
+- Thanh tiến trình cập nhật từng mục khi các RPC Telegram hoàn tất.
+- Các hàng dọn dẹp thành công được đánh dấu vô hiệu hóa để không thể vô tình gửi lại trước khi bạn nhấn **Refresh**.
+- Nếu một mục riêng lẻ thất bại, TeleTidy ghi nhật ký lỗi và tiếp tục xử lý các mục đã chọn còn lại, sau đó hiển thị bảng tóm tắt hoàn tất với số lượng cho từng danh mục và mọi lỗi phát sinh.

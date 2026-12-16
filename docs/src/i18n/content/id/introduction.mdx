@@ -1,0 +1,48 @@
+---
+title: Pengenalan
+description: "Rapikan Telegram dalam hitungan detik, bukan jam. Aplikasi desktop murni Go untuk membersihkan bot, channel, grup, obrolan terbatas, dan kontak Telegram secara massal."
+sidebar:
+  order: 0
+---
+
+**TeleTidy** adalah aplikasi desktop murni Go untuk membersihkan bot, channel, grup, obrolan terbatas, dan kontak Telegram secara massal. Aplikasi ini menggunakan [MyGo](https://mygo.run/) untuk antarmuka desktop native dan [gotd/td](https://github.com/gotd/td) untuk komunikasi MTProto langsung—tanpa frontend web maupun runtime browser.
+
+<Aside type="note" title="Bawaan aman sejak dirancang">
+  TeleTidy secara otomatis mengecualikan channel dan supergroup yang Anda buat, serta obrolan pribadi dengan pengguna yang tidak ada di daftar kontak Anda. Setiap proses pembersihan memerlukan konfirmasi sebelum mengirim permintaan ke Telegram.
+</Aside>
+
+## Yang dapat Anda lakukan
+
+<CardGrid>
+  <Card title="Lima tab pembersihan" href="/id/guides/cleanup-tabs">
+    Kelola Bot, Channel, Grup, Obrolan Terbatas, dan Kontak di tab khusus dengan jumlah item secara langsung.
+  </Card>
+  <Card title="Filter obrolan terbatas" href="/id/guides/restricted-chats">
+    Saring channel dan grup yang diblokir atau dibatasi berdasarkan Semua, Blokir Semua Platform, atau Terbatas iOS sebelum meninggalkannya.
+  </Card>
+  <Card title="Pemilihan massal cepat" href="/id/guides/productivity-controls">
+    Urutkan berdasarkan tanggal bergabung, saring berdasarkan nama secara real-time, dan gunakan pemilihan rentang Shift+Click pada daftar panjang.
+  </Card>
+  <Card title="Klien MTProto langsung">
+    Terhubung langsung ke Telegram dengan penanganan `FLOOD_WAIT` otomatis dan percobaan ulang RPC sementara.
+  </Card>
+</CardGrid>
+
+## Mulai cepat
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/id/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Langkah selanjutnya
+
+- Ikuti [Instalasi & Mulai Cepat](/id/getting-started/installation) untuk menjalankan atau membangun paket aplikasi desktop.
+- Baca [Tab Pembersihan](/id/guides/cleanup-tabs) untuk melihat tindakan Telegram tepat yang dijalankan setiap tab.

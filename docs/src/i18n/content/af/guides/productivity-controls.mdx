@@ -1,0 +1,60 @@
+---
+title: Produktiwiteitskontroles
+description: Sorteer volgens aansluitingsdatum, filtreer intyds, kies reekse met Shift+Click, en monitor grootmaat-skoonmaakvordering.
+sidebar:
+  order: 3
+---
+
+TeleTidy bied lessenaargraad-lyskontroles sodat jy vinnig honderde Telegram-dialoë kan sorteer sonder om spoor van seleksies te verloor.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sortering
+
+Gebruik die **Sorteer**-gesegmenteerde kontrole bo-aan die hoofaansig om tussen drie modusse te wissel:
+
+- **Verstek**: Behou Telegram se oorspronklike dialoog-/kontakvolgorde.
+- **Aansluitingsdatum ↑ (Oudste)**: Sorteer oudste items eerste.
+- **Aansluitingsdatum ↓ (Nuutste)**: Sorteer nuutste items eerste.
+
+Om sorteermodusse te wissel behou elke item se gemerkte status. Items wat geen beskikbare tydstempel het nie word altyd aan die einde van die lys geplaas.
+
+### Tydstempelbron volgens itemtipe
+
+`cleaner.ExtractSortTimestamp` kies die beste beskikbare UTC-tydstempel vir elke entiteit:
+
+| Entiteittipe | Tydstempelbron |
+| --- | --- |
+| Kanaal / Supergroep / Beperk | `channel.Date` (aansluitingsdatum gerapporteer deur Telegram) |
+| Verouderde basiese groep (`Chat`) | `chat.Date` (groepskeppingsdatum) |
+| Bot (`User`) | `dialog.Date` (tydstempel van laaste boodskap) |
+| Kontak | Bypassende 1-op-1-dialoog se laaste boodskaptydstempel, indien 'n dialoog bestaan |
+
+## Intydse naamfilter
+
+Tik in die **Filtreer…**-soekkassie in die opskrif om die sigbare rye in die aktiewe oortjie te vernou deur hoofletter-onsensitiewe substring-passing teen die item se vertoonnaam.
+
+## Shift+Click-reeksseleksie
+
+Klik op enige ry se merkblokkie om die seleksie-anker te stel, en **Shift+Click** dan op 'n ander ry in dieselfde oortjie om die hele aaneenlopende reeks tussen die anker en die teikenry te wissel om by die teikenstatus te pas.
+
+- Elke oortjie handhaaf sy eie onafhanklike anker.
+- Gedeaktiveerde rye (items wat reeds tydens die huidige sessie skoongemaak is) word outomaties oorgeslaan.
+- Om die sorteermodus of soeknavraag te verander stel die Shift+Click-ankers terug sodat reeksseleksies altyd ooreenstem met wat jy sien.
+
+## Afgebakende aksies en bevestiging
+
+Die onderste aksiebalk werk streng op die **tans aktiewe oortjie** (en, in die **Beperk**-oortjie, die tans aktiewe platformfilter):
+
+- **Kies alles**: Merk alle sigbare, nie-gedeaktiveerde items in die huidige aansig.
+- **Ontkies alles**: Ontmerk alle sigbare, nie-gedeaktiveerde items in die huidige aansig.
+- **Voer uit**: Open 'n bevestigingsdialoog wat opsom hoeveel items verwyder sal word en watter aksie geneem sal word.
+
+## Regstreekse vordering en voltooiingsopsomming
+
+Tydens uitvoering:
+
+- Kontroles in die opskrif, sorteerbalk en filterbalk sluit om gelyktydige statuswysigings te voorkom.
+- 'n Vorderingsbalk werk item vir item by soos Telegram-RPC's voltooi.
+- Suksesvol skoongeveegde rye word as gedeaktiveer gemerk sodat hulle nie per ongeluk weer ingedien kan word voordat jy op **Verfris** klik nie.
+- As 'n individuele item misluk, teken TeleTidy die fout aan en gaan voort om die oorblywende geselekteerde items te verwerk, en wys dan 'n voltooiingsopsomming met tellings vir elke kategorie en enige mislukkings.

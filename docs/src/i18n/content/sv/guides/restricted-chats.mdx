@@ -1,0 +1,46 @@
+---
+title: Begränsade chattar
+description: Identifiera, filtrera och lämna spärrade eller plattformsbegränsade Telegram-kanaler och grupper.
+sidebar:
+  order: 2
+---
+
+Kanaler och grupper som Telegram har begränsat eller spärrat blir ofta kvar i din dialoglista. TeleTidy isolerar dem i fliken **Begränsad** så att du kan granska varför de begränsades och lämna dem i grupp.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Hur begränsade chattar identifieras
+
+Under inläsningen av dialoger kontrollerar TeleTidy varje kanal eller supergrupp som du inte äger efter:
+
+- `Channel.Restricted == true`
+- Icke-tomma poster i `Channel.RestrictionReasons` (var och en med `Platform`, `Reason` och `Text`)
+
+Begränsade objekt klassificeras i fliken **Begränsad** (`CategoryRestricted`) före vanlig kanal-/gruppklassificering, så att de inte dupliceras i flikarna **Kanal** eller **Grupp**.
+
+## Plattformsfilterknappar
+
+När fliken **Begränsad** är aktiv visas en filterrad under flikfältet med aktuellt antal per filter:
+
+| Filterknapp | Matchar |
+| --- | --- |
+| **Alla** | Varje begränsad kanal eller grupp i fliken |
+| **Spärrad på alla plattformar** | Objekt vars normaliserade begränsningsomfattning inkluderar `all` (inklusive spärrar för användarvillkor) |
+| **Begränsad på iOS** | Objekt vars normaliserade begränsningsomfattning inkluderar `ios` (normaliserat från `ios` eller `appstore`) |
+
+<Aside type="important" title="Markering och körning följer det aktiva filtret">
+  I fliken **Begränsad** gäller **Markera alla**, **Avmarkera alla**, antal markerade och **Kör** strikt för de filtrerade objekt som för närvarande visas. Att byta filterknapp leder inte till att dolda objekt lämnas oavsiktligt.
+</Aside>
+
+## Omfattningstaggar
+
+Varje begränsad rad visar en normaliserad tagg inom hakparenteser, genererad av `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Begränsningsorsaken är `terms` eller begränsningstexten nämner `terms of service`.
+- `All-Platform` — Plattformen är `all`, eller kanalen är markerad som `Restricted` utan specifika plattformsorsaker.
+- `iOS` — Plattformen är `ios` eller `appstore`.
+- Andra plattformsidentifierare (som `android`) sorteras alfabetiskt och läggs till i tagglistan.
+
+## Rensningsåtgärd
+
+När du kör rensning på markerade begränsade chattar anropas `channels.leaveChannel` för varje synligt markerat objekt.

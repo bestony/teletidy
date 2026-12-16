@@ -1,0 +1,44 @@
+---
+title: Temizlik Sekmeleri
+description: "TeleTidy'nin beş temizlik sekmesine, otomatik güvenlik hariç tutmalarına ve her sekmenin yürüttüğü kesin Telegram işlemlerine genel bakış."
+sidebar:
+  order: 1
+---
+
+TeleTidy, Telegram diyaloglarınızı ve kişilerinizi beş sabit sekmeye sınıflandırır. Her sekme canlı öğe sayısını gösterir ve kendi kapsamına özel seçim ve yürütme iş akışını çalıştırır.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Sekmelere genel bakış
+
+| Sekme | Simge | Dahil edilen öğeler | Execute işleminde Telegram eylemi |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot konuşmaları (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Abone olunan yayın kanalları (giga grup olmayan, kısıtlı olmayan, sizin oluşturmadığınız) | `channels.leaveChannel` |
+| **Group** | 👥 | Süper gruplar, giga gruplar ve eski temel gruplar (kısıtlı olmayan, sizin oluşturmadığınız) | `channels.leaveChannel` veya `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Kısıtlı veya yasaklı kanallar ve gruplar (sizin oluşturmadığınız) | `channels.leaveChannel` |
+| **Contact** | 👤 | Kayıtlı Telegram kişileri (kendiniz ve botlar hariç) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Otomatik güvenlik hariç tutmaları
+
+Sahip olduğunuz sohbetlerin veya kişi listenizin dışındaki kişisel konuşmaların yanlışlıkla kaybolmasını önlemek için `cleaner.ClassifyDialog` ve `cleaner.ClassifyContact`, öğeler arayüze ulaşmadan önce şu hariç tutmaları uygular:
+
+- **Sahip olunan kanallar ve süper gruplar**: `Creator == true` olan tüm kanallar ve süper gruplar atlanır.
+- **Kişi listesinde olmayan özel sohbetler**: Bot olmayan kullanıcılarla doğrudan yapılan diyaloglar diyalog sekmelerinden hariç tutulur. Yalnızca Telegram kişi listenizdeki kullanıcılar **Contact** sekmesinde görünür.
+- **Saved Messages (`Self`) ve Kişilerdeki botlar**: Saved Messages'ın asla silinmek üzere sunulmaması için **Contact** sekmesinde atlanır.
+
+<Aside type="caution" title="Bot ve Kişi silme işlemleri geçmişi her iki taraftan kaldırır">
+  **Bot** veya **Contact** sekmesinde temizlik yürütmek, `Revoke: true` ve `JustClear: false` parametreleriyle `messages.deleteHistory` çağrısını yapar. **Contact** sekmesinde TeleTidy önce kişiyi siler, ardından 1'e 1 sohbet geçmişini her iki taraftan temizler.
+</Aside>
+
+## Öğe adlandırma ve zaman damgaları
+
+Her satır bir kategori simgesi, görünen ad ve isteğe bağlı bir UTC tarih son eki (`YYYY-MM-DD`) içerir:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (ayarlı değilse `@no_username` kullanılır)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (silinen hesaplar `Deleted Account (<ID>)` olarak görünür)
+
+TeleTidy'nin zaman damgalarını nasıl çıkardığını ve öğeleri nasıl sıraladığını öğrenmek için [Üretkenlik Kontrolleri](/tr/guides/productivity-controls) sayfasına bakın.

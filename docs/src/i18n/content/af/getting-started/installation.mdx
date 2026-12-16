@@ -1,0 +1,72 @@
+---
+title: "Installasie & Vinnige begin"
+description: Installeer voorvereistes, loop TeleTidy vanaf bronkode, of bou 'n inheemse lessenaartoepassingbundel met MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy is volledig in Go gebou met `github.com/egoist/mygo/ui` en `github.com/gotd/td`. Jy kan dit direk met `go run` loop of dit as 'n inheemse lessenaartoepassing met die MyGo CLI verpak.
+
+## Gevorderde gebruik
+
+### Voorvereistes
+
+- **Go 1.27+** (ooreenstemmend met `go.mod`)
+- **Telegram API-aanmeldbesonderhede** (`API_ID` en `API_HASH`) vanaf [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (opsioneel, vereis vir `mygo dev`, `mygo build` en `mygo vet`)
+
+### Loop vanaf bronkode
+
+<Steps>
+  <Step title="Kloon die bewaarplek en gaan die gids binne">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opsioneel: skep 'n .env-lêer">
+    Kopieer `.env.example` na `.env` as jy wil hê TeleTidy moet jou aanmeldbesonderhede by opstart vooraf invul:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Begin die toepassing">
+    Loop direk met Go:
+
+    ```bash
+    go run .
+    ```
+
+    Of loop met die MyGo-ontwikkelingshulpmiddel:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Bou 'n lessenaartoepassingbundel
+
+Om TeleTidy as 'n selfstandige lessenaartoepassing te verpak met die instellings in `mygo.json`:
+
+```bash
+mygo build
+```
+
+Die bou-uitvoer word na die `build/`-gids geskryf met die ingebedde toepassingsikoon (`resources/icon.png`) en toepassingsidentifiseerder `com.teletidy.app`.
+
+### Verifieer die bou
+
+Voordat jy verpak of veranderinge commit, loop die UI-statiese nagaaner en Go-eenheidstoetse:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

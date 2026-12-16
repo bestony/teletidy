@@ -1,0 +1,44 @@
+---
+title: File de curățare
+description: Prezentare generală a celor cinci file de curățare ale TeleTidy, excluderile automate de siguranță și acțiunile exacte Telegram pe care le execută fiecare filă.
+sidebar:
+  order: 1
+---
+
+TeleTidy clasifică dialogurile și contactele tale Telegram în cinci file fixe. Fiecare filă afișează un contor live de elemente și rulează propriul flux izolat de selecție și execuție.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Prezentare generală a filelor
+
+| Filă | Pictogramă | Elemente incluse | Acțiune Telegram la Execută |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Conversații cu boți (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Canal** | 📢 | Canale de difuzare la care ești abonat (non-gigagrup, nerestricționate, necreate de tine) | `channels.leaveChannel` |
+| **Grup** | 👥 | Supergrupuri, gigagrupuri și grupuri de bază vechi (nerestricționate, necreate de tine) | `channels.leaveChannel` sau `messages.deleteChatUser` |
+| **Restricționate** | 🚫 | Canale și grupuri restricționate sau interzise (necreate de tine) | `channels.leaveChannel` |
+| **Contact** | 👤 | Contacte salvate în Telegram (excluzându-te pe tine și boții) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Excluderi automate de siguranță
+
+Pentru a preveni pierderea accidentală a chat-urilor pe care le deții sau a conversațiilor personale din afara listei de contacte, `cleaner.ClassifyDialog` și `cleaner.ClassifyContact` aplică aceste excluderi înainte ca elementele să ajungă în interfață:
+
+- **Canale și supergrupuri proprii**: Orice canal sau supergrup unde `Creator == true` este omis.
+- **Chat-uri private cu persoane care nu sunt contacte**: Dialogurile directe cu utilizatori care nu sunt boți sunt excluse din filele de dialoguri. Doar utilizatorii din lista ta de contacte Telegram apar în fila **Contact**.
+- **Mesaje salvate (`Self`) și boți din Contacte**: Omise din fila **Contact**, astfel încât Mesajele salvate să nu fie niciodată propuse spre ștergere.
+
+<Aside type="caution" title="Ștergerile din Bot și Contact revocă istoricul pe ambele părți">
+  Executarea curățării în fila **Bot** sau **Contact** apelează `messages.deleteHistory` cu `Revoke: true` și `JustClear: false`. În fila **Contact**, TeleTidy șterge mai întâi contactul și apoi curăță istoricul chat-ului 1-la-1 pe ambele părți.
+</Aside>
+
+## Denumirea elementelor și marcajele de timp
+
+Fiecare rând include o pictogramă de categorie, numele afișat și un sufix opțional de dată UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (folosește `@no_username` când lipsește)
+- **Canal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grup**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricționate**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (conturile șterse apar ca `Deleted Account (<ID>)`)
+
+Vezi [Controale de productivitate](/ro/guides/productivity-controls) pentru modul în care TeleTidy extrage marcajele de timp și sortează elementele.

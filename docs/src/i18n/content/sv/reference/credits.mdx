@@ -1,0 +1,25 @@
+---
+title: Erkännanden
+description: Ramverk med öppen källkod, ikonbibliotek och beroenderepositorier som driver TeleTidy.
+sidebar:
+  order: 4
+---
+
+TeleTidy bygger på projekt med öppen källkod och designresurser. Vi riktar ett varmt tack till följande beroenderepositorier och deras upphovspersoner.
+
+## MyGo
+
+- **Webbplats**: [https://mygo.run](https://mygo.run)
+- **Repositorium**: [github.com/egoist/mygo](https://github.com/egoist/mygo)
+- **Användning i TeleTidy**: Driver det inbyggda skrivbordsgränssnittet i ren Go (`ui.Signal`, `ui.Memo`, reaktiva vyer), fönsterhantering, lokalisering och applikationspaketering (`mygo.json`).
+
+## Kubai Icons
+
+- **Webbplats**: [https://icons.kubai.design/](https://icons.kubai.design/)
+- **Licens**: MIT-licens
+- **Användning i TeleTidy**: Tillhandahåller de inbäddade flerskiktade flertons- och linjebaserade enfärgade SVG-ikonerna som visas i TeleTidys vyer för autentisering, huvudrensning, inställningar och loggar (`internal/icons`).
+
+## Ytterligare beroenden med öppen källkod
+
+- **[gotd/td](https://github.com/gotd/td)**: Implementation av en Telegram MTProto-klient i ren Go som används i `internal/telegram`.
+- **[Nimbus](https://nimbus-docs.com)**: Astro-baserat dokumentationsramverk som används för att bygga denna dokumentationswebbplats.

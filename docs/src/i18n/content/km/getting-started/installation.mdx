@@ -1,0 +1,72 @@
+---
+title: ការដំឡើង និងការចាប់ផ្ដើមរហ័ស
+description: ដំឡើងតម្រូវការជាមុន ដំណើរការ TeleTidy ពីកូដប្រភព ឬបង្កើតកញ្ចប់កម្មវិធីកុំព្យូទ័រដើមដោយប្រើ MyGo។
+sidebar:
+  order: 1
+---
+
+TeleTidy ត្រូវបានបង្កើតឡើងទាំងស្រុងដោយភាសា Go ដោយប្រើ `github.com/egoist/mygo/ui` និង `github.com/gotd/td`។ អ្នកអាចដំណើរការវាដោយផ្ទាល់ជាមួយ `go run` ឬវេចខ្ចប់វាជាកម្មវិធីកុំព្យូទ័រដើមដោយប្រើ MyGo CLI។
+
+## ការប្រើប្រាស់កម្រិតខ្ពស់
+
+### តម្រូវការជាមុន
+
+- **Go 1.27+** (ត្រូវគ្នានឹង `go.mod`)
+- **ព័ត៌មានសម្គាល់ Telegram API** (`API_ID` និង `API_HASH`) ពី [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (ជាជម្រើស ត្រូវការសម្រាប់ `mygo dev`, `mygo build` និង `mygo vet`)
+
+### ដំណើរការពីកូដប្រភព
+
+<Steps>
+  <Step title="ចម្លងឃ្លាំងកូដ ហើយចូលទៅក្នុងថត">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="ជាជម្រើស៖ បង្កើតឯកសារ .env">
+    ចម្លង `.env.example` ទៅ `.env` ប្រសិនបើអ្នកចង់ឱ្យ TeleTidy បំពេញព័ត៌មានសម្គាល់របស់អ្នកជាមុនពេលចាប់ផ្ដើម៖
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="បើកដំណើរការកម្មវិធី">
+    ដំណើរការដោយផ្ទាល់ជាមួយ Go៖
+
+    ```bash
+    go run .
+    ```
+
+    ឬដំណើរការជាមួយឧបករណ៍អភិវឌ្ឍន៍ MyGo៖
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### បង្កើតកញ្ចប់កម្មវិធីកុំព្យូទ័រ
+
+ដើម្បីវេចខ្ចប់ TeleTidy ជាកម្មវិធីកុំព្យូទ័រឯករាជ្យដោយប្រើការកំណត់ក្នុង `mygo.json`៖
+
+```bash
+mygo build
+```
+
+លទ្ធផលនៃការបង្កើតត្រូវបានសរសេរទៅក្នុងថត `build/` ជាមួយរូបតំណាងកម្មវិធីដែលបានបង្កប់ (`resources/icon.png`) និងលេខសម្គាល់កម្មវិធី `com.teletidy.app`។
+
+### ផ្ទៀងផ្ទាត់ការបង្កើត
+
+មុនពេលវេចខ្ចប់ ឬ commit ការផ្លាស់ប្ដូរ សូមដំណើរការកម្មវិធីពិនិត្យ UI ឋិតិវន្ត និងការធ្វើតេស្តឯកតា Go៖
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

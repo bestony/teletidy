@@ -1,0 +1,44 @@
+---
+title: Purigaj langetoj
+description: "Superrigardo de la kvin purigaj langetoj de TeleTidy, aŭtomataj sekurecaj ekskludoj kaj la precizaj Telegram-agoj kiujn ĉiu langeto plenumas."
+sidebar:
+  order: 1
+---
+
+TeleTidy klasifikas viajn Telegram-dialogojn kaj kontaktojn en kvin fiksajn langetojn. Ĉiu langeto montras vivan eronombron kaj rulas sian propran limigitan elekto- kaj plenumfluon.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Superrigardo de langetoj
+
+| Langeto | Ikono | Inkluzivitaj eroj | Telegram-ago ĉe Plenumo |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Robotaj konversacioj (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Abonitaj dissendaj kanaloj (ne-gigagrupo, ne-limigita, ne kreita de vi) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergrupoj, gigagrupoj kaj malnovaj bazaj grupoj (ne-limigitaj, ne kreitaj de vi) | `channels.leaveChannel` aŭ `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Limigitaj aŭ malpermesitaj kanaloj kaj grupoj (ne kreitaj de vi) | `channels.leaveChannel` |
+| **Contact** | 👤 | Konservitaj Telegram-kontaktoj (ekskludante vin mem kaj robotojn) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Aŭtomataj sekurecaj ekskludoj
+
+Por malhelpi akcidentan perdon de babilejoj kiujn vi posedas aŭ personaj konversacioj ekster via kontaktlisto, `cleaner.ClassifyDialog` kaj `cleaner.ClassifyContact` devigas ĉi tiujn ekskludojn antaŭ ol eroj atingas la uzantinterfacon:
+
+- **Propraj kanaloj kaj supergrupoj**: Ĉiu kanalo aŭ supergrupo kie `Creator == true` estas preterpasata.
+- **Privataj babilejoj kun ne-kontaktoj**: Rektaj dialogoj kun ne-robotaj uzantoj estas ekskluditaj el dialogaj langetoj. Nur uzantoj en via Telegram-kontaktlisto aperas sub la langeto **Contact**.
+- **Konservitaj Mesaĝoj (`Self`) kaj robotoj en Kontaktoj**: Preterpasataj en la langeto **Contact** por ke Konservitaj Mesaĝoj neniam estu proponitaj por forigo.
+
+<Aside type="caution" title="Forigo de robotoj kaj kontaktoj revokas historion ambaŭflanke">
+  Plenumi purigon en la langeto **Bot** aŭ **Contact** vokas `messages.deleteHistory` kun `Revoke: true` kaj `JustClear: false`. En la langeto **Contact**, TeleTidy unue forigas la kontakton kaj poste viŝas la 1-al-1 babilhistorion ambaŭflanke.
+</Aside>
+
+## Nomado kaj tempomarkoj de eroj
+
+Ĉiu vico inkluzivas kategorian ikonon, montran nomon kaj nedevigan UTC-datan sufikson (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (uzas `@no_username` kiam ne agordita)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (forigitaj kontoj montriĝas kiel `Deleted Account (<ID>)`)
+
+Vidu [Produktivecaj kontroliloj](/eo/guides/productivity-controls) pri kiel TeleTidy eltiras tempomarkojn kaj ordigas erojn.

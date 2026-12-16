@@ -1,0 +1,60 @@
+---
+title: Vidhibiti vya Tija
+description: Panga kwa tarehe ya kujiunga, chuja kwa wakati halisi, chagua safu kwa Shift+Bofya, na fuatilia maendeleo ya usafishaji wa pamoja.
+sidebar:
+  order: 3
+---
+
+TeleTidy hutoa vidhibiti vya orodha vya kiwango cha kompyuta ya mezani ili uweze kuchambua mamia ya mazungumzo ya Telegram haraka bila kupoteza mwelekeo wa uchaguzi wako.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Upangaji
+
+Tumia kidhibiti kilichogawanywa cha **Mpangilio** juu ya mwonekano mkuu ili kubadilisha kati ya hali tatu:
+
+- **Chaguo-msingi**: Huhifadhi mpangilio asili wa mazungumzo/anwani wa Telegram.
+- **Tarehe ya Kujiunga ↑ (Za Zamani)**: Hupanga vipengele vya zamani zaidi kwanza.
+- **Tarehe ya Kujiunga ↓ (Mpya Zaidi)**: Hupanga vipengele vipya zaidi kwanza.
+
+Kubadilisha hali za upangaji huhifadhi hali ya kutiwa alama ya kila kipengele. Vipengele ambavyo havina muhuri wa muda huwekwa mwishoni mwa orodha kila wakati.
+
+### Chanzo cha muhuri wa muda kwa aina ya kipengele
+
+`cleaner.ExtractSortTimestamp` huchagua muhuri bora wa muda wa UTC unaopatikana kwa kila kipengele:
+
+| Aina ya kipengele | Chanzo cha muhuri wa muda |
+| --- | --- |
+| Chaneli / Kundi kubwa / Zilizozuiwa | `channel.Date` (tarehe ya kujiunga iliyoripotiwa na Telegram) |
+| Kundi la msingi la zamani (`Chat`) | `chat.Date` (tarehe ya kuundwa kwa kundi) |
+| Boti (`User`) | `dialog.Date` (muhuri wa muda wa ujumbe wa mwisho) |
+| Anwani | Muhuri wa muda wa ujumbe wa mwisho wa mazungumzo yanayolingana ya 1-kwa-1, ikiwa mazungumzo yapo |
+
+## Kichujio cha jina cha wakati halisi
+
+Andika kwenye kisanduku cha utafutaji cha **Chuja…** kwenye kichwa ili kufinyaza safu zinazoonekana kwenye kichupo hai kwa kulinganisha sehemu ya maandishi bila kujali herufi kubwa au ndogo dhidi ya jina la kuonyesha la kipengele.
+
+## Uchaguzi wa safu kwa Shift+Bofya
+
+Bofya kisanduku tiki cha safu yoyote ili kuweka nanga ya uchaguzi, kisha **Shift+Bofya** safu nyingine katika kichupo hicho hicho ili kubadilisha safu nzima mfululizo kati ya nanga na safu lengwa ilingane na hali lengwa.
+
+- Kila kichupo hudumisha nanga yake huru.
+- Safu zilizozimwa (vipengele vilivyokwisha safishwa wakati wa kipindi cha sasa) hurukwa kiotomatiki.
+- Kubadilisha hali ya upangaji au swali la utafutaji huweka upya nanga za Shift+Bofya ili uchaguzi wa safu ulingane kila wakati na unachokiona.
+
+## Vitendo vyenye wigo na uthibitisho
+
+Upau wa vitendo wa chini hufanya kazi kikamilifu kwenye **kichupo kinachofanya kazi kwa sasa** (na, katika kichupo cha **Zilizozuiwa**, kichujio cha jukwaa kinachofanya kazi kwa sasa):
+
+- **Chagua Zote**: Hutia alama vipengele vyote vinavyoonekana na ambavyo havijazimwa katika mwonekano wa sasa.
+- **Ondoa Uchaguzi Wote**: Huondoa alama kwa vipengele vyote vinavyoonekana na ambavyo havijazimwa katika mwonekano wa sasa.
+- **Tekeleza**: Hufungua dirisha la uthibitisho linaloonyesha muhtasari wa idadi ya vipengele vitakavyoondolewa na kitendo kitakachochukuliwa.
+
+## Maendeleo ya moja kwa moja na muhtasari wa kukamilika
+
+Wakati wa utekelezaji:
+
+- Vidhibiti vilivyo kwenye kichwa, upau wa upangaji, na upau wa vichujio hufungwa ili kuzuia mabadiliko ya hali kwa wakati mmoja.
+- Upau wa maendeleo husasishwa kipengele baada ya kipengele kadri RPC za Telegram zinavyokamilika.
+- Safu zilizosafishwa kwa mafanikio huwekwa alama kuwa zimezimwa ili zisiweze kuwasilishwa tena kwa bahati mbaya kabla hujabofya **Onyesha upya**.
+- Ikiwa kipengele kimoja kitashindwa, TeleTidy huandika kosa kwenye kumbukumbu na kuendelea kushughulikia vipengele vilivyosalia vilivyochaguliwa, kisha huonyesha muhtasari wa kukamilika wenye idadi kwa kila kategoria na makosa yoyote.

@@ -1,0 +1,46 @@
+---
+title: Beperkte chats
+description: "Identificeer, filter en verlaat geblokkeerde of platformbeperkte Telegram-kanalen en groepen."
+sidebar:
+  order: 2
+---
+
+Kanalen en groepen die door Telegram zijn beperkt of geblokkeerd blijven vaak hangen in je dialooglijst. TeleTidy isoleert ze in het tabblad **Restricted**, zodat je kunt zien waarom ze beperkt zijn en ze in bulk kunt verlaten.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Hoe beperkte chats worden gedetecteerd
+
+Tijdens het laden van dialogen controleert TeleTidy elk niet-eigen kanaal en elke niet-eigen supergroep op:
+
+- `Channel.Restricted == true`
+- Niet-lege `Channel.RestrictionReasons`-vermeldingen (elk met `Platform`, `Reason` en `Text`)
+
+Beperkte items worden geclassificeerd in het tabblad **Restricted** (`CategoryRestricted`) vóór de normale kanaal-/groepclassificatie, zodat ze niet dubbel verschijnen in de tabbladen **Channel** of **Group**.
+
+## Platformfilterknoppen
+
+Wanneer het tabblad **Restricted** actief is, verschijnt onder de tabbladbalk een filterbalk met live aantallen per filter:
+
+| Filterknop | Komt overeen met |
+| --- | --- |
+| **All** | Elk beperkt kanaal of elke beperkte groep op het tabblad |
+| **All-Platform Ban** | Items waarvan de genormaliseerde beperkingsscopes `all` bevatten (inclusief schendingen van de servicevoorwaarden) |
+| **iOS Restricted** | Items waarvan de genormaliseerde beperkingsscopes `ios` bevatten (genormaliseerd vanuit `ios` of `appstore`) |
+
+<Aside type="important" title="Selectie en uitvoering volgen het actieve filter">
+  Op het tabblad **Restricted** gelden **Select All**, **Unselect All**, geselecteerde aantallen en **Execute** strikt voor de momenteel zichtbare gefilterde items. Het wisselen van filterknop zorgt er niet voor dat verborgen items onbedoeld worden verlaten.
+</Aside>
+
+## Scopetags
+
+Elke beperkte rij toont een genormaliseerde tag tussen vierkante haken, gegenereerd door `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Beperkingsreden is `terms` of de beperkingstekst vermeldt `terms of service`.
+- `All-Platform` — Platform is `all`, of het kanaal is gemarkeerd als `Restricted` zonder specifieke platformredenen.
+- `iOS` — Platform is `ios` of `appstore`.
+- Andere platformidentifiers (zoals `android`) worden alfabetisch gesorteerd en aan de taglijst toegevoegd.
+
+## Opruimactie
+
+Het uitvoeren van opruiming op geselecteerde beperkte chats roept `channels.leaveChannel` aan voor elk zichtbaar geselecteerd item.

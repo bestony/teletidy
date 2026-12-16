@@ -1,0 +1,46 @@
+---
+title: Chat-uri restricționate
+description: Identifică, filtrează și părăsește canalele și grupurile Telegram interzise sau restricționate pe platformă.
+sidebar:
+  order: 2
+---
+
+Canalele și grupurile pe care Telegram le-a restricționat sau interzis rămân adesea blocate în lista ta de dialoguri. TeleTidy le izolează în fila **Restricționate** pentru a putea vedea motivul restricției și a le părăsi în masă.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Cum sunt detectate chat-urile restricționate
+
+În timpul încărcării dialogurilor, TeleTidy verifică fiecare canal sau supergrup pe care nu îl deții pentru:
+
+- `Channel.Restricted == true`
+- Intrări nevide în `Channel.RestrictionReasons` (fiecare având `Platform`, `Reason` și `Text`)
+
+Elementele restricționate sunt clasificate în fila **Restricționate** (`CategoryRestricted`) înaintea clasificării normale de canal/grup, astfel încât să nu apară duplicate în filele **Canal** sau **Grup**.
+
+## Filtre de platformă
+
+Când fila **Restricționate** este activă, sub bara de file apare o bandă de filtre cu contoare live pentru fiecare filtru:
+
+| Filtru | Potrivire |
+| --- | --- |
+| **Toate** | Fiecare canal sau grup restricționat din filă |
+| **Interdicție pe toate platformele** | Elemente ale căror domenii de restricție normalizate includ `all` (inclusiv interdicțiile pentru Termenii de utilizare) |
+| **Restricționat pe iOS** | Elemente ale căror domenii de restricție normalizate includ `ios` (normalizat din `ios` sau `appstore`) |
+
+<Aside type="important" title="Selecția și execuția urmează filtrul activ">
+  În fila **Restricționate**, **Selectează tot**, **Deselectează tot**, contoarele de selecție și **Execută** se aplică strict elementelor filtrate vizibile în prezent. Schimbarea filtrelor nu duce la părăsirea neintenționată a elementelor ascunse.
+</Aside>
+
+## Etichete de domeniu
+
+Fiecare rând restricționat afișează o etichetă normalizată între paranteze pătrate, generată de `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Motivul restricției este `terms` sau textul restricției menționează `terms of service`.
+- `All-Platform` — Platforma este `all` sau canalul este marcat `Restricted` fără motive specifice de platformă.
+- `iOS` — Platforma este `ios` sau `appstore`.
+- Alți identificatori de platformă (cum ar fi `android`) sunt sortați alfabetic și adăugați la lista de etichete.
+
+## Acțiunea de curățare
+
+Executarea curățării pentru chat-urile restricționate selectate apelează `channels.leaveChannel` pentru fiecare element vizibil selectat.

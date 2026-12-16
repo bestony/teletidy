@@ -1,0 +1,50 @@
+---
+title: Uthibitishaji na Kipindi
+description: Jinsi TeleTidy inavyoingia kwenye Telegram, inavyopakia vitambulisho, inavyohifadhi kipindi chako cha ndani, na inavyotoka.
+sidebar:
+  order: 2
+---
+
+TeleTidy huthibitisha moja kwa moja na Telegram kupitia MTProto kwa kutumia `github.com/gotd/td`. Vitambulisho vyako na faili la kipindi hubaki kwenye kompyuta yako.
+
+## Mtiririko wa kuingia
+
+<Steps>
+  <Step title="Ingiza vitambulisho kwenye skrini ya Kuunganisha">
+    Toa `API_ID`, `API_HASH`, na `PHONE` yako (katika muundo wa kimataifa, kama `+1234567890`). Ikiwa tayari una faili la kipindi la ndani lililoidhinishwa, TeleTidy huruka hatua ya msimbo wa simu na kupakia mazungumzo yako mara moja.
+  </Step>
+  <Step title="Wasilisha msimbo wa kuingia wa Telegram">
+    Unapoingia kwa mara ya kwanza, Telegram hutuma msimbo wa uthibitishaji kwenye programu yako hai ya Telegram au kupitia SMS. Ingiza msimbo kwenye skrini ya uthibitishaji.
+  </Step>
+  <Step title="Kamilisha nenosiri la wingu la 2FA (ikiwa limewashwa)">
+    Ikiwa akaunti yako ya Telegram inatumia Uthibitishaji wa Hatua Mbili, TeleTidy huomba nenosiri lako la wingu kabla ya kuidhinisha kipindi.
+  </Step>
+</Steps>
+
+## Mpangilio wa kutafuta vitambulisho
+
+TeleTidy inapoanza, `cleaner.LoadCredentialsFromEnv` hutafuta `API_ID`, `API_HASH`, na `PHONE` kwa mpangilio ufuatao (thamani ya kwanza isiyo tupu ndiyo hushinda kwa kila ufunguo):
+
+1. Vigeu vya mazingira vya mchakato (`os.Getenv`)
+2. `.env` katika saraka ya sasa ya kazi
+3. `.env` katika saraka ya data ya mtumiaji ya mfumo wa uendeshaji (`mygo.App.Path(mygo.PathUserData)`)
+
+Unaweza kuhariri au kuingiza vitambulisho moja kwa moja kwenye skrini ya Kuunganisha hata kama hakuna faili la `.env`.
+
+## Uhifadhi wa kipindi
+
+TeleTidy huhifadhi kipindi chako cha MTProto kwenye kifaa katika `teletidy.session.json`:
+
+- **Eneo chaguo-msingi**: `<userDataDir>/teletidy.session.json`
+- **Eneo mbadala**: `<cwd>/teletidy.session.json` (wakati saraka ya data ya mtumiaji ya mfumo haipatikani)
+
+## Kutoka
+
+Kubofya **Toka** kwenye upau wa zana mkuu hutekeleza vitendo viwili:
+
+1. Huita RPC ya Telegram `auth.logOut` kwenye kipindi kinachofanya kazi.
+2. Hufunga muunganisho wa MTProto na kufuta faili la ndani `teletidy.session.json`.
+
+<Aside type="caution" title="Linda faili lako la kipindi">
+  `teletidy.session.json` hutoa ufikiaji wa akaunti yako ya Telegram. Usiwahi kuhifadhi faili za `.env` au `*.session.json` katika udhibiti wa matoleo—mifumo yote miwili imeorodheshwa katika `.gitignore`.
+</Aside>

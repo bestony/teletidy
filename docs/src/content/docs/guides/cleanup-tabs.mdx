@@ -1,0 +1,44 @@
+---
+title: Cleanup Tabs
+description: Overview of TeleTidy's five cleanup tabs, automatic safety exclusions, and the exact Telegram actions each tab executes.
+sidebar:
+  order: 1
+---
+
+TeleTidy classifies your Telegram dialogs and contacts into five fixed tabs. Each tab displays a live item count and runs its own scoped selection and execution workflow.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Tab overview
+
+| Tab | Icon | Included items | Telegram action on Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot conversations (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Subscribed broadcast channels (non-gigagroup, non-restricted, not created by you) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergroups, gigagroups, and legacy basic groups (non-restricted, not created by you) | `channels.leaveChannel` or `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Restricted or banned channels and groups (not created by you) | `channels.leaveChannel` |
+| **Contact** | 👤 | Saved Telegram contacts (excluding self and bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatic safety exclusions
+
+To prevent accidental loss of chats you own or personal conversations outside your contact list, `cleaner.ClassifyDialog` and `cleaner.ClassifyContact` enforce these exclusions before items ever reach the UI:
+
+- **Owned channels and supergroups**: Any channel or supergroup where `Creator == true` is skipped.
+- **Non-contact private chats**: Direct dialogs with non-bot users are excluded from dialog tabs. Only users in your Telegram contacts list appear under the **Contact** tab.
+- **Saved Messages (`Self`) and bots in Contacts**: Skipped in the **Contact** tab so Saved Messages is never offered for deletion.
+
+<Aside type="caution" title="Bot and Contact deletions revoke history on both sides">
+  Executing cleanup in the **Bot** or **Contact** tab calls `messages.deleteHistory` with `Revoke: true` and `JustClear: false`. In the **Contact** tab, TeleTidy deletes the contact first and then wipes the 1-on-1 chat history on both sides.
+</Aside>
+
+## Item naming and timestamps
+
+Each row includes a category icon, display name, and an optional UTC date suffix (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (falls back to `@no_username` when unset)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (deleted accounts display as `Deleted Account (<ID>)`)
+
+See [Productivity Controls](/guides/productivity-controls) for how TeleTidy extracts timestamps and sorts items.

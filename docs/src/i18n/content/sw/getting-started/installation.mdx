@@ -1,0 +1,72 @@
+---
+title: Usakinishaji na Mwongozo wa Haraka
+description: Sakinisha mahitaji ya awali, endesha TeleTidy kutoka msimbo chanzo, au jenga kifurushi asili cha programu ya kompyuta ya mezani kwa MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy imejengwa kikamilifu kwa Go kwa kutumia `github.com/egoist/mygo/ui` na `github.com/gotd/td`. Unaweza kuiendesha moja kwa moja kwa `go run` au kuifungasha kama programu asili ya kompyuta ya mezani kwa kutumia MyGo CLI.
+
+## Matumizi ya hali ya juu
+
+### Mahitaji ya awali
+
+- **Go 1.27+** (inayolingana na `go.mod`)
+- **Vitambulisho vya API ya Telegram** (`API_ID` na `API_HASH`) kutoka [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (hiari, inahitajika kwa `mygo dev`, `mygo build`, na `mygo vet`)
+
+### Endesha kutoka msimbo chanzo
+
+<Steps>
+  <Step title="Nakili hazina na ingia kwenye saraka">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Hiari: unda faili la .env">
+    Nakili `.env.example` hadi `.env` ikiwa unataka TeleTidy ijaze mapema vitambulisho vyako wakati wa kuanza:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Zindua programu">
+    Endesha moja kwa moja kwa Go:
+
+    ```bash
+    go run .
+    ```
+
+    Au endesha kwa zana ya maendeleo ya MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Jenga kifurushi cha programu ya kompyuta ya mezani
+
+Ili kufungasha TeleTidy kama programu huru ya kompyuta ya mezani kwa kutumia mipangilio katika `mygo.json`:
+
+```bash
+mygo build
+```
+
+Toleo la ujenzi huandikwa kwenye saraka ya `build/` likiwa na aikoni ya programu iliyopachikwa (`resources/icon.png`) na kitambulishi cha programu `com.teletidy.app`.
+
+### Thibitisha ujenzi
+
+Kabla ya kufungasha au kuhifadhi mabadiliko, endesha kikagua tuli cha kiolesura na majaribio ya kitengo ya Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

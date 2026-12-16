@@ -1,0 +1,50 @@
+---
+title: 認証とセッション
+description: TeleTidy の Telegram サインイン手順、認証情報の読み込み順序、ローカルセッションの保存、およびサインアウトの仕組み。
+sidebar:
+  order: 2
+---
+
+TeleTidy は `github.com/gotd/td` を使用して MTProto 経由で Telegram と直接認証を行います。認証情報とセッションファイルはすべてローカルマシン上に留まります。
+
+## サインインの流れ
+
+<Steps>
+  <Step title="接続画面で認証情報を入力する">
+    `API_ID`、`API_HASH`、`PHONE`（`+1234567890` のような国際形式）を入力します。すでに認証済みのローカルセッションファイルが存在する場合、TeleTidy は確認コードの入力をスキップして直ちにダイアログを読み込みます。
+  </Step>
+  <Step title="Telegram ログインコードを入力する">
+    初回サインイン時、Telegram から利用中の Telegram アプリまたは SMS に確認コードが送信されます。確認画面でコードを入力してください。
+  </Step>
+  <Step title="2FA クラウドパスワードを入力する（有効な場合）">
+    Telegram アカウントで 2 段階認証が有効になっている場合、セッションを認可する前にクラウドパスワードの入力が求められます。
+  </Step>
+</Steps>
+
+## 認証情報の探索順序
+
+TeleTidy の起動時、`cleaner.LoadCredentialsFromEnv` は以下の順序で `API_ID`、`API_HASH`、`PHONE` を解決します（各キーについて最初に見つかった空でない値が採用されます）。
+
+1. プロセス環境変数（`os.Getenv`）
+2. カレントワーキングディレクトリ内の `.env`
+3. OS のユーザーデータディレクトリ内の `.env`（`mygo.App.Path(mygo.PathUserData)`）
+
+`.env` ファイルが存在しない場合でも、接続画面で直接認証情報を入力・編集できます。
+
+## セッションの保存
+
+TeleTidy は MTProto セッションをローカルの `teletidy.session.json` に保存します。
+
+- **デフォルト保存先**: `<userDataDir>/teletidy.session.json`
+- **フォールバック保存先**: `<cwd>/teletidy.session.json`（OS のユーザーデータディレクトリが利用できない場合）
+
+## サインアウト
+
+メインツールバーの **サインアウト** をクリックすると、次の 2 つの処理が実行されます。
+
+1. アクティブなセッションに対して Telegram の `auth.logOut` RPC を呼び出します。
+2. MTProto 接続を閉じ、ローカルの `teletidy.session.json` ファイルを削除します。
+
+<Aside type="caution" title="セッションファイルを保護してください">
+  `teletidy.session.json` にはあなたの Telegram アカウントへのアクセス権限が含まれています。`.env` や `*.session.json` ファイルをバージョン管理にコミットしないでください（両パターンとも `.gitignore` に登録済みです）。
+</Aside>

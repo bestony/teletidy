@@ -1,0 +1,17 @@
+{
+  "name": "TeleTidy",
+  "slug": "teletidy",
+  "identifier": "com.teletidy.app",
+  "version": "1.0.0",
+  "publisher": "TeleTidy (www.teletidy.com)",
+  "icon": "resources/icon.png",
+  "out": "build",
+  "i18n": {
+    "dir": "locales",
+    "source": "en"
+  },
+  "updates": {
+    "publicKey": "XmGNVQfonJYq5AQkImVMl6clca8+tKBvFZvRXVztRe4=",
+    "github": "bestony/teletidy"
+  }
+}

@@ -1,0 +1,46 @@
+---
+title: Omejeni klepeti
+description: Prepoznajte, filtrirajte in zapustite prepovedane ali platformno omejene kanale in skupine Telegrama.
+sidebar:
+  order: 2
+---
+
+Kanali in skupine, ki jih je Telegram omejil ali prepovedal, pogosto ostanejo zataknjeni na vašem seznamu pogovorov. TeleTidy jih izolira v zavihek **Omejeni**, da lahko preverite razlog omejitve in jih množično zapustite.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Kako se zaznajo omejeni klepeti
+
+Med nalaganjem pogovorov TeleTidy za vsak kanal ali superskupino, ki ni v vaši lasti, preveri:
+
+- `Channel.Restricted == true`
+- Neprazne vnose v `Channel.RestrictionReasons` (vsak vsebuje `Platform`, `Reason` in `Text`)
+
+Omejeni elementi se razvrstijo v zavihek **Omejeni** (`CategoryRestricted`) pred običajno klasifikacijo kanalov/skupin, zato se ne podvajajo v zavihkih **Kanal** ali **Skupina**.
+
+## Filtri po platformah
+
+Ko je aktiven zavihek **Omejeni**, se pod vrstico zavihkov prikaže vrstica filtrov s sprotnim številom elementov za vsak filter:
+
+| Filter | Ujemanja |
+| --- | --- |
+| **Vsi** | Vsak omejeni kanal ali skupina v zavihku |
+| **Prepoved na vseh platformah** | Elementi, katerih normalizirani obsegi omejitev vključujejo `all` (vključno s prepovedmi zaradi kršitve pogojev uporabe) |
+| **Omejeno na iOS** | Elementi, katerih normalizirani obsegi omejitev vključujejo `ios` (normalizirano iz `ios` ali `appstore`) |
+
+<Aside type="important" title="Izbira in izvedba sledita aktivnemu filtru">
+  V zavihku **Omejeni** veljajo **Izberi vse**, **Prekliči izbiro**, števci izbranih elementov in **Izvedi** izključno za trenutno vidne filtrirane elemente. Preklapljanje filtrov ne povzroči nenamernega zapuščanja skritih elementov.
+</Aside>
+
+## Oznake obsegov
+
+Vsaka omejena vrstica prikaže normalizirano oznako v oglatih oklepajih, ki jo ustvari `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Razlog omejitve je `terms` ali besedilo omejitve omenja `terms of service`.
+- `All-Platform` — Platforma je `all` ali pa je kanal označen kot `Restricted` brez posebnih razlogov za posamezno platformo.
+- `iOS` — Platforma je `ios` ali `appstore`.
+- Drugi identifikatorji platform (kot je `android`) so razvrščeni po abecedi in dodani na seznam oznak.
+
+## Dejanje čiščenja
+
+Izvedba čiščenja za izbrane omejene klepete pokliče `channels.leaveChannel` za vsak vidni izbrani element.

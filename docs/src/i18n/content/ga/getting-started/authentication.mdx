@@ -1,0 +1,50 @@
+---
+title: Fíordheimhniú & Seisiún
+description: "Conas a shíníonn TeleTidy isteach i Telegram, a lódálann sí dintiúir, a stórálann sí do sheisiún áitiúil, agus a shíníonn sí amach."
+sidebar:
+  order: 2
+---
+
+Fíordheimhníonn TeleTidy go díreach le Telegram thar MTProto ag úsáid `github.com/gotd/td`. Fanann do dhintiúir agus do chomhad seisiúin ar do ríomhaire áitiúil.
+
+## Sreabhadh sínithe isteach
+
+<Steps>
+  <Step title="Cuir isteach dintiúir ar an scáileán Connect">
+    Cuir ar fáil do `API_ID`, `API_HASH`, agus `PHONE` (i bhformáid idirnáisiúnta, amhail `+1234567890`). Má tá comhad seisiúin áitiúil údaraithe agat cheana féin, scipeálann TeleTidy céim an chóid ghutháin agus lódálann sí do dhialóga láithreach.
+  </Step>
+  <Step title="Cuir isteach cód logála isteach Telegram">
+    Ar an gcéad síniú isteach, seolann Telegram cód fíoraithe chuig d'aip Telegram ghníomhach nó SMS. Cuir isteach an cód ar an scáileán fíoraithe.
+  </Step>
+  <Step title="Comhlánaigh pasfhocal scamall 2FA (má tá sé cumasaithe)">
+    Má úsáideann do chuntas Telegram Fíorú Dhá Chéim, iarrann TeleTidy do phasfhocal scamall sula n-údaraítear an seisiún.
+  </Step>
+</Steps>
+
+## Ord cuardaigh dintiúr
+
+Nuair a thosaíonn TeleTidy, réitíonn `cleaner.LoadCredentialsFromEnv` `API_ID`, `API_HASH`, agus `PHONE` san ord seo a leanas (buaiteann an chéad luach neamhfholamh in aghaidh an eochrach):
+
+1. Athróga timpeallachta an phróisis (`os.Getenv`)
+2. `.env` sa chomhadlann oibre reatha
+3. `.env` i gcomhadlann sonraí úsáideora an chórais oibriúcháin (`mygo.App.Path(mygo.PathUserData)`)
+
+Is féidir leat dintiúir a chur in eagar nó a chur isteach go díreach ar an scáileán Connect i gcónaí fiú mura bhfuil aon chomhad `.env` ann.
+
+## Stóráil seisiúin
+
+Stórálann TeleTidy do sheisiún MTProto go háitiúil i `teletidy.session.json`:
+
+- **Suíomh réamhshocraithe**: `<userDataDir>/teletidy.session.json`
+- **Suíomh cúltaca**: `<cwd>/teletidy.session.json` (nuair nach bhfuil comhadlann sonraí úsáideora an OS ar fáil)
+
+## Síniú amach
+
+Déanann cliceáil ar **Sign Out** sa phríomhbharra uirlisí dhá ghníomh:
+
+1. Glaonn sé ar RPC `auth.logOut` Telegram ar an seisiún gníomhach.
+2. Dúnann sé an nasc MTProto agus scriosann sé an comhad áitiúil `teletidy.session.json`.
+
+<Aside type="caution" title="Cosain do chomhad seisiúin">
+  Tugann `teletidy.session.json` rochtain ar do chuntas Telegram. Ná cuir comhaid `.env` ná `*.session.json` isteach i rialú leaganacha riamh—tá an dá phatrún liostaithe i `.gitignore`.
+</Aside>

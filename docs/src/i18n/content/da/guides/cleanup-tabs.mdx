@@ -1,0 +1,44 @@
+---
+title: Oprydningsfaner
+description: Oversigt over TeleTidys fem oprydningsfaner, automatiske sikkerhedsudeladelser og de nøjagtige Telegram-handlinger, hver fane udfører.
+sidebar:
+  order: 1
+---
+
+TeleTidy klassificerer dine Telegram-dialoger og kontakter i fem faste faner. Hver fane viser et live-antal elementer og kører sit eget afgrænsede valg- og udførelsesflow.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Faneoversigt
+
+| Fane | Ikon | Inkluderede elementer | Telegram-handling ved udførelse |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot-samtaler (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanal (Channel)** | 📢 | Abonnerede udsendelseskanaler (ikke gigagrupper, ikke begrænsede, ikke oprettet af dig) | `channels.leaveChannel` |
+| **Gruppe (Group)** | 👥 | Supergrupper, gigagrupper og ældre basisgrupper (ikke begrænsede, ikke oprettet af dig) | `channels.leaveChannel` eller `messages.deleteChatUser` |
+| **Begrænset (Restricted)** | 🚫 | Begrænsede eller spærrede kanaler og grupper (ikke oprettet af dig) | `channels.leaveChannel` |
+| **Kontakt (Contact)** | 👤 | Gemte Telegram-kontakter (ekskl. dig selv og bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatiske sikkerhedsudeladelser
+
+For at forhindre utilsigtet tab af chats, du ejer, eller personlige samtaler uden for din kontaktliste håndhæver `cleaner.ClassifyDialog` og `cleaner.ClassifyContact` disse udeladelser, før elementer nogensinde når brugerfladen:
+
+- **Ejede kanaler og supergrupper**: Enhver kanal eller supergruppe, hvor `Creator == true`, springes over.
+- **Private chats med ikke-kontakter**: Direkte dialoger med brugere, der ikke er bots, udelades fra dialogfanerne. Kun brugere på din Telegram-kontaktliste vises under fanen **Kontakt**.
+- **Gemte beskeder (`Self`) og bots i kontakter**: Springes over i fanen **Kontakt**, så Gemte beskeder aldrig tilbydes til sletning.
+
+<Aside type="caution" title="Sletning af bots og kontakter tilbagekalder historik på begge sider">
+  Udførelse af oprydning i fanen **Bot** eller **Kontakt** kalder `messages.deleteHistory` med `Revoke: true` og `JustClear: false`. I fanen **Kontakt** sletter TeleTidy først kontakten og rydder derefter 1-til-1-chathistorikken på begge sider.
+</Aside>
+
+## Navngivning og tidsstempler
+
+Hver række indeholder et kategoriikon, et visningsnavn og et valgfrit UTC-datosuffiks (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (falder tilbage til `@no_username`, når brugernavn ikke er angivet)
+- **Kanal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Gruppe**: `👥 <Title>  (YYYY-MM-DD)`
+- **Begrænset**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Kontakt**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (slettede konti vises som `Deleted Account (<ID>)`)
+
+Se [Produktivitetskontroller](/da/guides/productivity-controls) for at lære, hvordan TeleTidy udtrækker tidsstempler og sorterer elementer.

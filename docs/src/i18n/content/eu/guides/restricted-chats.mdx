@@ -1,0 +1,46 @@
+---
+title: Murriztutako txatak
+description: "Identifikatu, iragazi eta utzi debekatutako edo plataformagatik murriztutako Telegram kanalak eta taldeak."
+sidebar:
+  order: 2
+---
+
+Telegramek murriztutako edo debekatutako kanalak eta taldeak askotan zure elkarrizketa-zerrendan trabatuta geratzen dira. TeleTidyk **Restricted** fitxan isolatzen ditu zergatik murriztu ziren ikus dezazun eta multzoka utz ditzazun.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Nola detektatzen diren murriztutako txatak
+
+Elkarrizketak kargatzean, TeleTidyk zure jabetzakoa ez den kanal edo supertalde bakoitzean hau egiaztatzen du:
+
+- `Channel.Restricted == true`
+- Hutsik ez dauden `Channel.RestrictionReasons` sarrerak (bakoitzak `Platform`, `Reason` eta `Text` ditu)
+
+Murriztutako elementuak **Restricted** fitxan (`CategoryRestricted`) sailkatzen dira ohiko kanal/talde sailkapenaren aurretik, **Channel** edo **Group** fitxetan bikoiztu ez daitezen.
+
+## Plataformaren iragazki-pilulak
+
+**Restricted** fitxa aktibo dagoenean, iragazki-zerrenda bat agertzen da fitxa-barraren azpian, iragazki bakoitzeko zuzeneko kopuruekin:
+
+| Iragazki-pilula | Bat-etortzea |
+| --- | --- |
+| **All** | Fitxako murriztutako kanal edo talde guztiak |
+| **All-Platform Ban** | Murrizketa-esparru normalizatuetan `all` duten elementuak (Zerbitzu Baldintzen debekuak barne) |
+| **iOS Restricted** | Murrizketa-esparru normalizatuetan `ios` duten elementuak (`ios` edo `appstore`-tik normalizatua) |
+
+<Aside type="important" title="Hautaketak eta exekuzioak iragazki aktiboari jarraitzen diote">
+  **Restricted** fitxan, **Select All**, **Unselect All**, hautatutako kopuruak eta **Execute** unean ikusgai dauden elementu iragaziei soilik aplikatzen zaizkie. Iragazki-pilulak aldatzeak ez ditu ezkutuko elementuak nahi gabe uzten.
+</Aside>
+
+## Esparru-etiketak
+
+Murriztutako errenkada bakoitzak etiketa normalizatu bat erakusten du kortxeteen artean, `cleaner.ExtractRestrictionInfo` funtzioak sortua:
+
+- `All-Platform · ToS` — Murrizketa-arrazoia `terms` denean edo murrizketa-testuak `terms of service` aipatzen duenean.
+- `All-Platform` — Plataforma `all` denean, edo kanala `Restricted` gisa markatuta dagoenean plataforma-arrazoi zehatzik gabe.
+- `iOS` — Plataforma `ios` edo `appstore` denean.
+- Beste plataforma-identifikatzaile batzuk (adibidez `android`) alfabetikoki ordenatzen dira eta etiketa-zerrendari gehitzen zaizkio.
+
+## Garbiketa-ekintza
+
+Hautatutako murriztutako txatetan garbiketa exekutatzeak `channels.leaveChannel` deitzen du ikusgai dagoen hautatutako elementu bakoitzeko.

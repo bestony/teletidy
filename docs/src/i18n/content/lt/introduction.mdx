@@ -1,0 +1,48 @@
+---
+title: Įvadas
+description: "Sutvarkykite Telegram per kelias sekundes, o ne valandas. Gryna Go darbalaukio programa, skirta masiniam Telegram botų, kanalų, grupių, apribotų pokalbių ir kontaktų valymui."
+sidebar:
+  order: 0
+---
+
+**TeleTidy** yra gryna Go darbalaukio programa, skirta masiškai valyti Telegram botus, kanalus, grupes, apribotus pokalbius ir kontaktus. Ji naudoja [MyGo](https://mygo.run/) natūraliai darbalaukio naudotojo sąsajai ir [gotd/td](https://github.com/gotd/td) tiesioginiam MTProto ryšiui — be jokios žiniatinklio sąsajos ar naršyklės vykdymo aplinkos.
+
+<Aside type="note" title="Saugūs numatytieji nustatymai pagal dizainą">
+  TeleTidy automatiškai neįtraukia jūsų sukurtų kanalų ir supergrupių bei privačių pokalbių su naudotojais, kurių nėra jūsų kontaktų sąraše. Kiekvienam valymo vykdymui būtinas patvirtinimas prieš siunčiant užklausas į Telegram.
+</Aside>
+
+## Ką galite padaryti
+
+<CardGrid>
+  <Card title="Penkios valymo kortelės" href="/lt/guides/cleanup-tabs">
+    Tvarkykite botus, kanalus, grupes, apribotus pokalbius ir kontaktus atskirose kortelėse su realiuoju laiku atnaujinamais elementų kiekiais.
+  </Card>
+  <Card title="Apribotų pokalbių filtrai" href="/lt/guides/restricted-chats">
+    Filtruokite užblokuotus ar apribotus kanalus ir grupes pagal All, All-Platform Ban arba iOS Restricted prieš juos palikdami.
+  </Card>
+  <Card title="Greitas masinis pasirinkimas" href="/lt/guides/productivity-controls">
+    Rikiuokite pagal prisijungimo datą, filtruokite pagal pavadinimą realiuoju laiku ir naudokite Shift+Click intervalų pasirinkimą ilguose sąrašuose.
+  </Card>
+  <Card title="Tiesioginis MTProto klientas">
+    Jungkitės tiesiogiai prie Telegram su automatiniu `FLOOD_WAIT` apdorojimu ir laikinų RPC pakartojimais.
+  </Card>
+</CardGrid>
+
+## Greita pradžia
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/lt/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Kiti žingsniai
+
+- Sekite [Diegimas ir greita pradžia](/lt/getting-started/installation), kad paleistumėte arba sukurtumėte darbalaukio paketą.
+- Perskaitykite [Valymo kortelės](/lt/guides/cleanup-tabs), kad sužinotumėte tikslų Telegram veiksmą, kurį vykdo kiekviena kortelė.

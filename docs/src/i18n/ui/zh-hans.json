@@ -1,0 +1,134 @@
+{
+  "site": {
+    "title": "TeleTidy — 几秒整理 Telegram，而不是几小时。",
+    "description": "基于 MyGo 与 gotd/td 构建的纯 Go 原生桌面应用，用于批量清理 Telegram 机器人、频道、群组、受限对话与联系人。",
+    "homeLabel": "首页",
+    "docsLabel": "文档",
+    "skipToContent": "跳转到正文",
+    "languageLabel": "语言",
+    "searchLanguagePlaceholder": "搜索语言…",
+    "noLanguageMatch": "没有匹配的语言",
+    "prevLabel": "上一页",
+    "nextLabel": "下一页",
+    "feedbackLabel": "联系与反馈",
+    "feedbackPrompt": "有问题、Bug 反馈或功能建议？",
+    "feedbackAction": "提交反馈"
+  },
+  "sidebar": {
+    "gettingStarted": "快速开始",
+    "guides": "使用指南",
+    "reference": "参考文档"
+  },
+  "landing": {
+    "badge": "纯 Go 原生桌面应用 · MyGo + gotd/td",
+    "heroLine1": "整理 Telegram",
+    "heroLine2": "只需几秒，而非几小时。",
+    "heroDescription": "TeleTidy 是一款纯 Go 桌面应用，直接通过 MTProto 批量清理 Telegram 机器人、频道、群组、受限对话和联系人——默认安全，无任何 Web 运行时开销。",
+    "ctaDownload": "下载",
+    "ctaDownloadForPrefix": "下载",
+    "ctaOtherPlatforms": "其他平台与架构",
+    "ctaAllReleases": "GitHub 全部版本",
+    "ctaReadDocs": "阅读文档",
+    "ctaQuickstart": "快速开始",
+    "ctaApiRef": "Telegram API 参考",
+    "runFromSourceTitle": "快速安装",
+    "stageEyebrow": "桌面工作区",
+    "stageTitle": "在一个原生窗口中高效整理数百个对话。",
+    "stageDescription": "按加入时间排序、按名称实时筛选、按平台过滤受限对话，并在执行带确认的批量清理前通过 Shift+Click 范围选择。",
+    "previewHeader": "选择要移除的对话/机器人",
+    "previewFilterPlaceholder": "筛选…",
+    "previewRefresh": "刷新",
+    "previewSignOut": "退出登录",
+    "previewTabBot": "机器人 (42)",
+    "previewTabChannel": "频道 (128)",
+    "previewTabGroup": "群组 (64)",
+    "previewTabRestricted": "受限 (19)",
+    "previewTabContact": "联系人 (31)",
+    "previewFilterLabel": "筛选：",
+    "previewFilterAll": "全部 (19)",
+    "previewFilterAllPlatform": "全平台封禁 (11)",
+    "previewFilterIos": "iOS 受限 (8)",
+    "previewSortLabel": "排序：加入时间 ↑（最早）",
+    "previewFooterStatus": "当前可见 19 项中已选 3 项 · Shift+Click 范围选择",
+    "previewSelectAll": "全选",
+    "previewExecute": "执行 (3)",
+    "tabsEyebrow": "五大清理标签页",
+    "tabsTitle": "每类 Telegram 对象都映射到精准的 MTProto 操作。",
+    "tabs": {
+      "bot": {
+        "name": "机器人",
+        "summary": "无需逐个点开对话，直接双边清空已弃用的机器人聊天记录。"
+      },
+      "channel": {
+        "name": "频道",
+        "summary": "批量退出已订阅的广播频道，并自动跳过你自己创建的频道。"
+      },
+      "group": {
+        "name": "群组",
+        "summary": "在一个统一列表中退出超级群组、巨型群组和传统基础群组。"
+      },
+      "restricted": {
+        "name": "受限",
+        "summary": "单独列出被封禁或受平台限制的对话，并支持按全平台封禁或 iOS 受限筛选。"
+      },
+      "contact": {
+        "name": "联系人",
+        "summary": "删除已保存的联系人（含已注销账号），并双边清空一对一聊天记录。"
+      },
+      "productivity": {
+        "name": "效率控制",
+        "summary": "按加入时间排序、实时搜索筛选、按标签页独立的 Shift+Click 范围选择以及实时进度追踪。",
+        "cta": "查看效率控制 →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "安全默认策略",
+        "title": "专为避免误删数据而设计。",
+        "items": [
+          "自动排除你自己创建的频道和超级群组（Creator == true）",
+          "非联系人私聊与收藏夹（Saved Messages）绝不会出现在清理标签页中",
+          "发送 RPC 前弹出确认对话框，汇总数量与具体操作",
+          "已清理的行会立即锁定，防止重复提交"
+        ]
+      },
+      {
+        "label": "MTProto 直连",
+        "title": "无代理服务器，无 Electron 冗余。",
+        "items": [
+          "基于 MyGo 的纯 Go 原生桌面 UI——应用内不含任何 Node 或 Chromium 运行时",
+          "使用 gotd/td 直接通过 MTProto 连接 Telegram",
+          "凭据和 teletidy.session.json 严格保留在你的本地设备上",
+          "自动处理 FLOOD_WAIT（最长 30 秒），并对瞬时错误执行指数退避重试"
+        ]
+      }
+    ],
+    "faqEyebrow": "常见问题",
+    "faqTitle": "常见疑问",
+    "faqs": [
+      {
+        "q": "我的 Telegram 凭据和会话保存在哪里？",
+        "a": "所有数据都保存在本地。TeleTidy 会从环境变量或 .env 读取可选的 API_ID、API_HASH 和 PHONE，并将 MTProto 会话缓存在操作系统用户数据目录下的 teletidy.session.json 中。点击退出登录会调用 auth.logOut 并删除本地会话文件。"
+      },
+      {
+        "q": "TeleTidy 会不小心退出我自己创建的频道或群组吗？",
+        "a": "不会。在对话分类阶段，TeleTidy 会自动跳过所有 Creator 为 true 的频道和超级群组，以及与非联系人用户的私聊对话。"
+      },
+      {
+        "q": "受限标签页的筛选是如何工作的？",
+        "a": "TeleTidy 会检查 Telegram 的 Restricted 标志和 RestrictionReasons，并提供全部、全平台封禁和 iOS 受限筛选标签。全选、计数和执行操作仅作用于当前可见的筛选结果。"
+      },
+      {
+        "q": "如何快速选中几十个旧对话？",
+        "a": "在任意标签页按加入时间 ↑（最早）或加入时间 ↓（最新）排序，结合实时筛选框缩小范围，再用 Shift+Click 切换连续区间。切换排序模式时，已勾选状态会自动保留。"
+      }
+    ],
+    "bottomCtaTitle": "两分钟内清理你的 Telegram。",
+    "bottomCtaDescription": "在首次运行前，可以先阅读快速开始指南或查阅 MTProto 参考文档。",
+    "bottomCtaStart": "开始使用",
+    "footerDocs": "文档",
+    "footerInstallation": "安装",
+    "footerCleanupTabs": "清理标签页",
+    "footerTelegramApi": "Telegram API"
+  }
+}

@@ -1,0 +1,46 @@
+---
+title: Ograničeni razgovori
+description: Prepoznajte, filtrirajte i napustite zabranjene ili platformski ograničene Telegram kanale i grupe.
+sidebar:
+  order: 2
+---
+
+Kanali i grupe koje je Telegram ograničio ili zabranio često ostaju zaglavljeni na vašem popisu dijaloga. TeleTidy ih izdvaja u karticu **Ograničeno (Restricted)** kako biste mogli pregledati razlog ograničenja i skupno ih napustiti.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Kako se prepoznaju ograničeni razgovori
+
+Tijekom učitavanja dijaloga, TeleTidy za svaki kanal ili supergrupu koja nije u vašem vlasništvu provjerava:
+
+- `Channel.Restricted == true`
+- Neprazne unose `Channel.RestrictionReasons` (svaki sadrži `Platform`, `Reason` i `Text`)
+
+Ograničene stavke razvrstavaju se u karticu **Ograničeno** (`CategoryRestricted`) prije uobičajene klasifikacije kanala/grupa, pa se ne dupliciraju u karticama **Kanal** ili **Grupa**.
+
+## Oznake filtra po platformi
+
+Kada je kartica **Ograničeno** aktivna, ispod trake s karticama prikazuje se traka filtra s brojačima u stvarnom vremenu po filtru:
+
+| Oznaka filtra | Podudaranja |
+| --- | --- |
+| **Sve (All)** | Svaki ograničeni kanal ili grupa u kartici |
+| **Zabrana na svim platformama (All-Platform Ban)** | Stavke čiji normalizirani opsezi ograničenja uključuju `all` (uključujući zabrane zbog uvjeta pružanja usluge) |
+| **Ograničeno na iOS-u (iOS Restricted)** | Stavke čiji normalizirani opsezi ograničenja uključuju `ios` (normalizirano iz `ios` ili `appstore`) |
+
+<Aside type="important" title="Odabir i izvršavanje prate aktivni filtar">
+  U kartici **Ograničeno**, radnje **Odaberi sve**, **Poništi odabir**, brojači odabranih stavki i **Izvrši** primjenjuju se isključivo na trenutačno vidljive filtrirane stavke. Promjena oznake filtra neće uzrokovati nenamjerno napuštanje skrivenih stavki.
+</Aside>
+
+## Oznake opsega
+
+Svaki ograničeni redak prikazuje normaliziranu oznaku u uglatim zagradama koju generira `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Razlog ograničenja je `terms` ili tekst ograničenja spominje `terms of service`.
+- `All-Platform` — Platforma je `all` ili je kanal označen kao `Restricted` bez određenih platformskih razloga.
+- `iOS` — Platforma je `ios` ili `appstore`.
+- Ostali identifikatori platformi (poput `android`) sortiraju se abecedno i dodaju na popis oznaka.
+
+## Radnja čišćenja
+
+Izvršavanje čišćenja za odabrane ograničene razgovore poziva `channels.leaveChannel` za svaku vidljivu odabranu stavku.

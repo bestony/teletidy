@@ -1,0 +1,60 @@
+---
+title: Nástroje produktivity
+description: Zoraďte podľa dátumu pripojenia, filtrujte v reálnom čase, vyberajte rozsahy pomocou Shift+Click a sledujte priebeh hromadného čistenia.
+sidebar:
+  order: 3
+---
+
+TeleTidy poskytuje desktopové ovládacie prvky zoznamov, aby ste mohli rýchlo roztriediť stovky dialógov Telegramu bez straty prehľadu o výbere.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Zoradenie
+
+Pomocou segmentovaného ovládacieho prvku **Zoradenie** v hornej časti hlavného zobrazenia prepínajte medzi tromi režimami:
+
+- **Predvolené**: Zachováva pôvodné poradie dialógov/kontaktov z Telegramu.
+- **Dátum pripojenia ↑ (Najstaršie)**: Zobrazí najstaršie položky ako prvé.
+- **Dátum pripojenia ↓ (Najnovšie)**: Zobrazí najnovšie položky ako prvé.
+
+Prepínanie režimov zoradenia zachováva stav zaškrtnutia každej položky. Položky bez dostupnej časovej značky sú vždy umiestnené na koniec zoznamu.
+
+### Zdroj časovej značky podľa typu položky
+
+`cleaner.ExtractSortTimestamp` vyberá najlepšiu dostupnú časovú značku UTC pre každú entitu:
+
+| Typ entity | Zdroj časovej značky |
+| --- | --- |
+| Kanál / Superskupina / Obmedzené | `channel.Date` (dátum pripojenia hlásený Telegramom) |
+| Staršia základná skupina (`Chat`) | `chat.Date` (dátum vytvorenia skupiny) |
+| Bot (`User`) | `dialog.Date` (časová značka poslednej správy) |
+| Kontakt | Časová značka poslednej správy zodpovedajúceho dialógu 1-na-1, ak dialóg existuje |
+
+## Filter podľa názvu v reálnom čase
+
+Píšte do vyhľadávacieho poľa **Filter…** v hlavičke, aby ste zúžili viditeľné riadky na aktívnej karte podľa podreťazca v zobrazovanom názve položky bez rozlišovania veľkosti písmen.
+
+## Výber rozsahu pomocou Shift+Click
+
+Kliknutím na zaškrtávacie políčko ľubovoľného riadku nastavte kotvu výberu a potom použite **Shift+Click** na ďalší riadok na tej istej karte — celý súvislý rozsah medzi kotvou a cieľovým riadkom sa prepne do stavu cieľového riadku.
+
+- Každá karta si udržiava vlastnú nezávislú kotvu.
+- Zakázané riadky (položky už vyčistené počas aktuálnej relácie) sa automaticky preskakujú.
+- Zmena režimu zoradenia alebo vyhľadávacieho dopytu resetuje kotvy Shift+Click, aby výber rozsahu vždy zodpovedal tomu, čo vidíte.
+
+## Akcie viazané na kartu a potvrdenie
+
+Spodná lišta akcií pôsobí výhradne na **aktuálne aktívnu kartu** (a na karte **Obmedzené** aj na aktuálne aktívny filter platformy):
+
+- **Vybrať všetko**: Zaškrtne všetky viditeľné, nezakázané položky v aktuálnom zobrazení.
+- **Zrušiť výber**: Zruší zaškrtnutie všetkých viditeľných, nezakázaných položiek v aktuálnom zobrazení.
+- **Vykonať**: Otvorí potvrdzovacie okno so zhrnutím počtu odstraňovaných položiek a vykonávanej akcie.
+
+## Priebeh v reálnom čase a súhrn dokončenia
+
+Počas vykonávania:
+
+- Ovládacie prvky v hlavičke, lište zoradenia a lište filtrov sa uzamknú, aby sa zabránilo súbežným zmenám stavu.
+- Indikátor priebehu sa aktualizuje položku po položke podľa dokončovania volaní Telegram RPC.
+- Úspešne vyčistené riadky sú označené ako zakázané, aby ich nebolo možné omylom odoslať znova pred kliknutím na **Obnoviť**.
+- Ak jednotlivá položka zlyhá, TeleTidy chybu zaloguje a pokračuje v spracovaní zvyšných vybraných položiek, následne zobrazí súhrn dokončenia s počtami pre každú kategóriu a prípadnými chybami.

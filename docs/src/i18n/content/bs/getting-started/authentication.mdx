@@ -1,0 +1,50 @@
+---
+title: Autentifikacija i sesija
+description: Kako se TeleTidy prijavljuje na Telegram, učitava akreditive, kešira lokalnu sesiju i odjavljuje.
+sidebar:
+  order: 2
+---
+
+TeleTidy se autentifikuje direktno s Telegramom preko MTProto protokola koristeći `github.com/gotd/td`. Vaši akreditivi i datoteka sesije ostaju na vašem lokalnom računaru.
+
+## Tok prijave
+
+<Steps>
+  <Step title="Unesite akreditive na ekranu za povezivanje">
+    Unesite `API_ID`, `API_HASH` i `PHONE` (u međunarodnom formatu, npr. `+1234567890`). Ako već imate autorizovanu lokalnu datoteku sesije, TeleTidy preskače korak s kodom za telefon i odmah učitava vaše dijaloge.
+  </Step>
+  <Step title="Pošaljite Telegram kod za prijavu">
+    Pri prvoj prijavi Telegram šalje verifikacijski kod u vašu aktivnu Telegram aplikaciju ili putem SMS-a. Unesite kod na ekranu za verifikaciju.
+  </Step>
+  <Step title="Unesite 2FA lozinku u oblaku (ako je uključena)">
+    Ako vaš Telegram račun koristi dvostepenu verifikaciju, TeleTidy će zatražiti vašu lozinku u oblaku prije autorizacije sesije.
+  </Step>
+</Steps>
+
+## Redoslijed traženja akreditiva
+
+Kada se TeleTidy pokrene, `cleaner.LoadCredentialsFromEnv` razrješava `API_ID`, `API_HASH` i `PHONE` sljedećim redoslijedom (prva neprazna vrijednost ima prednost za svaki ključ):
+
+1. Varijable okruženja procesa (`os.Getenv`)
+2. `.env` u trenutnom radnom direktoriju
+3. `.env` u direktoriju korisničkih podataka operativnog sistema (`mygo.App.Path(mygo.PathUserData)`)
+
+Uvijek možete urediti ili unijeti akreditive direktno na ekranu za povezivanje čak i ako `.env` datoteka ne postoji.
+
+## Pohrana sesije
+
+TeleTidy pohranjuje vašu MTProto sesiju lokalno u `teletidy.session.json`:
+
+- **Zadana lokacija**: `<userDataDir>/teletidy.session.json`
+- **Rezervna lokacija**: `<cwd>/teletidy.session.json` (kada direktorij korisničkih podataka OS-a nije dostupan)
+
+## Odjava
+
+Klikom na **Odjava** u glavnoj alatnoj traci izvršavaju se dvije radnje:
+
+1. Poziva se Telegramov `auth.logOut` RPC na aktivnoj sesiji.
+2. Zatvara se MTProto veza i briše lokalna datoteka `teletidy.session.json`.
+
+<Aside type="caution" title="Zaštitite datoteku sesije">
+  `teletidy.session.json` omogućava pristup vašem Telegram računu. Nikada nemojte commitovati `.env` ili `*.session.json` datoteke u sistem za kontrolu verzija — oba obrasca su navedena u `.gitignore`.
+</Aside>

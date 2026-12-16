@@ -1,0 +1,44 @@
+---
+title: Tīrīšanas cilnes
+description: "Pārskats par TeleTidy piecām tīrīšanas cilnēm, automātiskajiem drošības izņēmumiem un precīzajām Telegram darbībām, ko izpilda katra cilne."
+sidebar:
+  order: 1
+---
+
+TeleTidy klasificē jūsu Telegram dialogus un kontaktus piecās fiksētās cilnēs. Katra cilne rāda tiešraides vienumu skaitu un nodrošina savu atlases un izpildes darba plūsmu.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Cilņu pārskats
+
+| Cilne | Ikona | Iekļautie vienumi | Telegram darbība, noklikšķinot uz Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Botu sarunas (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Abonētie apraides kanāli (ne-gigagrupa, neierobežoti, nav jūsu izveidoti) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergrupas, gigagrupas un mantotās pamata grupas (neierobežotas, nav jūsu izveidotas) | `channels.leaveChannel` vai `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Ierobežoti vai bloķēti kanāli un grupas (nav jūsu izveidoti) | `channels.leaveChannel` |
+| **Contact** | 👤 | Saglabātie Telegram kontakti (izņemot sevi un botus) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automātiskie drošības izņēmumi
+
+Lai novērstu nejaušu jums piederošu čatu vai personisku sarunu ārpus kontaktu saraksta zaudēšanu, `cleaner.ClassifyDialog` un `cleaner.ClassifyContact` piemēro šos izņēmumus, pirms vienumi nonāk lietotāja saskarnē:
+
+- **Jums piederošie kanāli un supergrupas**: Jebkurš kanāls vai supergrupa, kur `Creator == true`, tiek izlaists.
+- **Privātie čati ārpus kontaktiem**: Tiešie dialogi ar lietotājiem, kas nav boti, tiek izslēgti no dialogu cilnēm. Cilnē **Contact** parādās tikai lietotāji no jūsu Telegram kontaktu saraksta.
+- **Saved Messages (`Self`) un boti kontaktos**: Tiek izlaisti cilnē **Contact**, lai Saved Messages nekad netiktu piedāvāts dzēšanai.
+
+<Aside type="caution" title="Botu un kontaktu dzēšana atsauc vēsturi abās pusēs">
+  Izpildot tīrīšanu cilnē **Bot** vai **Contact**, tiek izsaukts `messages.deleteHistory` ar `Revoke: true` un `JustClear: false`. Cilnē **Contact** TeleTidy vispirms izdzēš kontaktu un pēc tam notīra 1-pret-1 čata vēsturi abās pusēs.
+</Aside>
+
+## Vienumu nosaukumi un laika zīmogi
+
+Katrā rindā ir kategorijas ikona, parādāmais nosaukums un neobligāts UTC datuma sufikss (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (ja nav iestatīts, tiek izmantots `@no_username`)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (dzēstie konti tiek rādīti kā `Deleted Account (<ID>)`)
+
+Skatiet [Produktivitātes vadīklas](/lv/guides/productivity-controls), lai uzzinātu, kā TeleTidy iegūst laika zīmogus un kārto vienumus.

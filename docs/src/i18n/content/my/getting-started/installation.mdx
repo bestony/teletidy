@@ -1,0 +1,72 @@
+---
+title: ထည့်သွင်းခြင်းနှင့် အမြန်စတင်ခြင်း
+description: လိုအပ်ချက်များ ထည့်သွင်းပါ၊ TeleTidy ကို source မှ တိုက်ရိုက်ဖွင့်ပါ သို့မဟုတ် MyGo ဖြင့် native desktop အက်ပ် bundle တည်ဆောက်ပါ။
+sidebar:
+  order: 1
+---
+
+TeleTidy ကို `github.com/egoist/mygo/ui` နှင့် `github.com/gotd/td` တို့ကို အသုံးပြု၍ Go ဘာသာစကားဖြင့် အပြည့်အဝ တည်ဆောက်ထားသည်။ ၎င်းကို `go run` ဖြင့် တိုက်ရိုက်ဖွင့်နိုင်သည် သို့မဟုတ် MyGo CLI ဖြင့် native desktop အက်ပ်အဖြစ် ထုပ်ပိုးနိုင်သည်။
+
+## အဆင့်မြင့် အသုံးပြုပုံ
+
+### လိုအပ်ချက်များ
+
+- **Go 1.27+** (`go.mod` နှင့် ကိုက်ညီသော)
+- [my.telegram.org](https://my.telegram.org) မှ **Telegram API အထောက်အထားများ** (`API_ID` နှင့် `API_HASH`)
+- **MyGo CLI** (ရွေးချယ်နိုင်သည်၊ `mygo dev`, `mygo build` နှင့် `mygo vet` တို့အတွက် လိုအပ်သည်)
+
+### Source မှ တိုက်ရိုက်ဖွင့်ခြင်း
+
+<Steps>
+  <Step title="Repository ကို clone လုပ်ပြီး ဖိုဒါအတွင်းသို့ ဝင်ပါ">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="ရွေးချယ်နိုင်သည်: .env ဖိုင်တစ်ခု ဖန်တီးပါ">
+    TeleTidy စတင်ချိန်တွင် သင့်အထောက်အထားများကို အလိုအလျောက် ဖြည့်သွင်းစေလိုပါက `.env.example` ကို `.env` သို့ ကူးယူပါ-
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="အက်ပ်ကို ဖွင့်ပါ">
+    Go ဖြင့် တိုက်ရိုက်ဖွင့်ရန်-
+
+    ```bash
+    go run .
+    ```
+
+    သို့မဟုတ် MyGo development tool ဖြင့် ဖွင့်ရန်-
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Desktop အက်ပ် bundle တည်ဆောက်ခြင်း
+
+`mygo.json` အတွင်းရှိ ဆက်တင်များကို အသုံးပြု၍ TeleTidy ကို သီးခြား desktop အက်ပ်အဖြစ် ထုပ်ပိုးရန်-
+
+```bash
+mygo build
+```
+
+တည်ဆောက်ပြီးသော ရလဒ်ကို ထည့်သွင်းထားသော အက်ပ်အိုင်ကွန် (`resources/icon.png`) နှင့် အက်ပ်အမှတ်အသား `com.teletidy.app` တို့နှင့်အတူ `build/` ဖိုဒါတွင် သိမ်းဆည်းပေးပါမည်။
+
+### တည်ဆောက်မှုကို စစ်ဆေးခြင်း
+
+ထုပ်ပိုးခြင်း သို့မဟုတ် ပြောင်းလဲမှုများ commit မလုပ်မီ UI static checker နှင့် Go unit test များကို စမ်းသပ်ပါ-
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

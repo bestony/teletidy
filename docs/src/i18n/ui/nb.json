@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Rydd opp i Telegram på sekunder, ikke timer.",
+    "description": "En ren Go-basert skrivebordsapp bygget med MyGo og gotd/td for masserydding av Telegram-boter, kanaler, grupper, begrensede chatter og kontakter.",
+    "homeLabel": "Hjem",
+    "docsLabel": "Dokumentasjon",
+    "skipToContent": "Hopp til innhold",
+    "languageLabel": "Språk",
+    "searchLanguagePlaceholder": "Søk etter språk…",
+    "noLanguageMatch": "Ingen samsvarende språk",
+    "prevLabel": "Forrige",
+    "nextLabel": "Neste",
+    "feedbackLabel": "Kontakt og tilbakemelding",
+    "feedbackPrompt": "Har du et spørsmål, en feilrapport eller et forslag?",
+    "feedbackAction": "Send tilbakemelding"
+  },
+  "sidebar": {
+    "gettingStarted": "Kom i gang",
+    "guides": "Veiledninger",
+    "reference": "Referanse"
+  },
+  "landing": {
+    "badge": "Ren Go-skrivebordsapp · MyGo + gotd/td",
+    "heroLine1": "Rydd opp i Telegram",
+    "heroLine2": "på sekunder, ikke timer.",
+    "heroDescription": "TeleTidy er en ren Go-skrivebordsapplikasjon for masserydding av Telegram-boter, kanaler, grupper, begrensede chatter og kontakter direkte over MTProto—med trygge standardinnstillinger og null overhead fra nettkjøretidsmiljøer.",
+    "ctaReadDocs": "Les dokumentasjonen",
+    "ctaQuickstart": "Hurtigstart",
+    "ctaApiRef": "Telegram API-referanse",
+    "runFromSourceTitle": "Kjør fra kildekode",
+    "stageEyebrow": "Skrivebordsarbeidsflate",
+    "stageTitle": "Sorter hundrevis av chatter i ett enkelt vindu.",
+    "stageDescription": "Sorter etter innmeldingsdato, filtrer etter navn i sanntid, avgrens begrensede chatter etter plattform, og bruk Shift+Click for å velge områder før du kjører en bekreftet masserydding.",
+    "previewHeader": "Velg chatter/boter som skal fjernes",
+    "previewFilterPlaceholder": "Filtrer…",
+    "previewRefresh": "Oppdater",
+    "previewSignOut": "Logg ut",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Gruppe (64)",
+    "previewTabRestricted": "Begrenset (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Alle (19)",
+    "previewFilterAllPlatform": "Utestengt på alle plattformer (11)",
+    "previewFilterIos": "Begrenset på iOS (8)",
+    "previewSortLabel": "Sortering: Innmeldingsdato ↑ (Eldste)",
+    "previewFooterStatus": "3 av 19 synlige valgt · Shift+Click for område",
+    "previewSelectAll": "Velg alle",
+    "previewExecute": "Utfør (3)",
+    "tabsEyebrow": "Fem ryddefaner",
+    "tabsTitle": "Hver Telegram-enhet rutes til sin eksakte MTProto-handling.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Slett forlatte botsamtaler på begge sider uten å klikke deg gjennom hver enkelt chat."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Forlat abonnerte kringkastingskanaler mens kanaler du selv har opprettet automatisk hoppes over."
+      },
+      "group": {
+        "name": "Gruppe",
+        "summary": "Forlat supergrupper, gigagrupper og eldre basisgrupper fra én samlet liste."
+      },
+      "restricted": {
+        "name": "Begrenset",
+        "summary": "Isoler utestengte eller plattformbegrensede chatter og filtrer etter Utestengt på alle plattformer eller Begrenset på iOS."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Slett lagrede kontakter (inkludert slettede kontoer) og tøm 1-til-1-historikk på begge sider."
+      },
+      "productivity": {
+        "name": "Produktivitetskontroller",
+        "summary": "Sortering etter innmeldingsdato, søkefilter i sanntid, Shift+Click-områdevalg per fane og sanntids fremdriftsvisning.",
+        "cta": "Utforsk kontroller →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Trygge standarder",
+        "title": "Bygget for å forhindre utilsiktet datatap.",
+        "items": [
+          "Egne kanaler og supergrupper (Creator == true) ekskluderes automatisk",
+          "Private chatter med ikke-kontakter og Saved Messages vises aldri i ryddefanene",
+          "Bekreftelsesdialogen oppsummerer antall og eksakte handlinger før RPC-kall sendes",
+          "Ryddede rader låses umiddelbart slik at elementer ikke kan sendes inn to ganger"
+        ]
+      },
+      {
+        "label": "Direkte MTProto",
+        "title": "Ingen proxy-servere. Ingen Electron-tyngde.",
+        "items": [
+          "Ren Go-basert skrivebords-UI via MyGo — null Node- eller Chromium-kjøretidsmiljø i appen",
+          "Kobler direkte til Telegram over MTProto ved hjelp av gotd/td",
+          "Påloggingsinformasjon og teletidy.session.json forblir utelukkende på din maskin",
+          "Automatisk FLOOD_WAIT-håndtering (opptil 30 s) og eksponentiell backoff ved midlertidige feil"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Spørsmål",
+    "faqs": [
+      {
+        "q": "Hvor lagres Telegram-påloggingsinformasjonen og økten min?",
+        "a": "Alt forblir lokalt. TeleTidy leser valgfrie API_ID, API_HASH og PHONE fra miljøvariabler eller .env, og mellomlagrer MTProto-økten i teletidy.session.json i operativsystemets brukerdatakatalog. Ved å klikke på Logg ut kalles auth.logOut og den lokale øktfilen slettes."
+      },
+      {
+        "q": "Kan TeleTidy ved et uhell forlate en kanal eller gruppe jeg eier?",
+        "a": "Nei. Under dialogklassifisering hopper TeleTidy over alle kanaler eller supergrupper der Creator er true, samt private chatter med brukere som ikke er i kontaktlisten din."
+      },
+      {
+        "q": "Hvordan fungerer filteret i fanen Begrenset?",
+        "a": "TeleTidy undersøker Telegrams Restricted-flagg og RestrictionReasons, og viser filterknappene Alle, Utestengt på alle plattformer og Begrenset på iOS. Velg alle, antall og Utfør gjelder kun for de synlige filtrerte elementene."
+      },
+      {
+        "q": "Hvordan velger jeg raskt dusinvis av gamle chatter?",
+        "a": "Sorter en hvilken som helst fane etter Innmeldingsdato ↑ (Eldste) eller Innmeldingsdato ↓ (Nyeste), begrens listen med sanntidsfilteret og bruk Shift+Click for å merke sammenhengende områder. Avkryssede elementer bevares når du bytter sorteringsmodus."
+      }
+    ],
+    "bottomCtaTitle": "Rydd opp i Telegram på to minutter.",
+    "bottomCtaDescription": "Følg hurtigstartveiledningen eller les MTProto-referansen før første kjøring.",
+    "bottomCtaStart": "Kom i gang",
+    "footerDocs": "Dokumentasjon",
+    "footerInstallation": "Installasjon",
+    "footerCleanupTabs": "Ryddefaner",
+    "footerTelegramApi": "Telegram API"
+  }
+}

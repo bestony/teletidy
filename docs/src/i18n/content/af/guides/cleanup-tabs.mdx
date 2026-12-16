@@ -1,0 +1,44 @@
+---
+title: Skoonmaakoortjies
+description: Oorsig van TeleTidy se vyf skoonmaakoortjies, outomatiese veiligheidsuitsluitings, en die presiese Telegram-aksies wat elke oortjie uitvoer.
+sidebar:
+  order: 1
+---
+
+TeleTidy klassifiseer jou Telegram-dialoë en kontakte in vyf vaste oortjies. Elke oortjie wys 'n regstreekse itemtelling en loop sy eie afgebakende seleksie- en uitvoeringswerkvloei.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Oortjie-oorsig
+
+| Oortjie | Ikoon | Ingeslote items | Telegram-aksie by Uitvoer |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot-gesprekke (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanaal** | 📢 | Ingeteken uitsaaikanale (nie-gigagroep, nie-beperk, nie deur jou geskep nie) | `channels.leaveChannel` |
+| **Groep** | 👥 | Supergroepe, gigagroepe en verouderde basiese groepe (nie-beperk, nie deur jou geskep nie) | `channels.leaveChannel` of `messages.deleteChatUser` |
+| **Beperk** | 🚫 | Beperkte of verbanne kanale en groepe (nie deur jou geskep nie) | `channels.leaveChannel` |
+| **Kontak** | 👤 | Gestoorde Telegram-kontakte (uitgesluit jouself en botte) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Outomatiese veiligheidsuitsluitings
+
+Om toevallige verlies van kletse wat jy besit of persoonlike gesprekke buite jou kontaklys te voorkom, dwing `cleaner.ClassifyDialog` en `cleaner.ClassifyContact` hierdie uitsluitings af voordat items ooit die UI bereik:
+
+- **Kanale en supergroepe wat jy besit**: Enige kanaal of supergroep waar `Creator == true` word oorgeslaan.
+- **Nie-kontak privaatkletse**: Direkte dialoë met nie-bot-gebruikers word uit dialoogoortjies uitgesluit. Slegs gebruikers in jou Telegram-kontaklys verskyn onder die **Kontak**-oortjie.
+- **Gestoorde Boodskappe (`Self`) en botte in Kontakte**: Word in die **Kontak**-oortjie oorgeslaan sodat Gestoorde Boodskappe nooit vir skrapping aangebied word nie.
+
+<Aside type="caution" title="Bot- en Kontak-skrappings herroep geskiedenis aan albei kante">
+  Die uitvoering van skoonmaak in die **Bot**- of **Kontak**-oortjie roep `messages.deleteHistory` op met `Revoke: true` en `JustClear: false`. In die **Kontak**-oortjie skrap TeleTidy eers die kontak en vee dan die 1-op-1-kletsgeskiedenis aan albei kante uit.
+</Aside>
+
+## Itembenaming en tydstempels
+
+Elke ry sluit 'n kategorie-ikoon, vertoonnaam en 'n opsionele UTC-datumagtervoegsel (`YYYY-MM-DD`) in:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (val terug na `@no_username` wanneer ongestel)
+- **Kanaal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Groep**: `👥 <Title>  (YYYY-MM-DD)`
+- **Beperk**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Kontak**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (geskrapte rekeninge vertoon as `Deleted Account (<ID>)`)
+
+Sien [Produktiwiteitskontroles](/af/guides/productivity-controls) vir hoe TeleTidy tydstempels onttrek en items sorteer.

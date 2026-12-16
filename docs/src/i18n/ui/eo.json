@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Ordigu Telegram en sekundoj, ne en horoj.",
+    "description": "Pura Go-indiĝena labortabla aplikaĵo konstruita per MyGo kaj gotd/td por amase purigi Telegram-robotojn, kanalojn, grupojn, limigitajn babilejojn kaj kontaktojn.",
+    "homeLabel": "Hejmo",
+    "docsLabel": "Dokumentaro",
+    "skipToContent": "Salti al la enhavo",
+    "languageLabel": "Lingvo",
+    "searchLanguagePlaceholder": "Serĉi lingvon…",
+    "noLanguageMatch": "Neniu kongrua lingvo",
+    "prevLabel": "Antaŭa",
+    "nextLabel": "Sekva",
+    "feedbackLabel": "Kontakto kaj komentoj",
+    "feedbackPrompt": "Ĉu vi havas demandon, ciman raporton aŭ proponon?",
+    "feedbackAction": "Sendi komentojn"
+  },
+  "sidebar": {
+    "gettingStarted": "Komenci",
+    "guides": "Gvidiloj",
+    "reference": "Referenco"
+  },
+  "landing": {
+    "badge": "Pura Go-indiĝena labortabla aplikaĵo · MyGo + gotd/td",
+    "heroLine1": "Ordigu Telegram",
+    "heroLine2": "en sekundoj, ne en horoj.",
+    "heroDescription": "TeleTidy estas pura Go-labortabla aplikaĵo por amase purigi Telegram-robotojn, kanalojn, grupojn, limigitajn babilejojn kaj kontaktojn rekte per MTProto—kun sekuraj defaŭltoj kaj sen ret-rultempa balasto.",
+    "ctaReadDocs": "Legi la dokumentaron",
+    "ctaQuickstart": "Rapida komenco",
+    "ctaApiRef": "Telegram API-referenco",
+    "runFromSourceTitle": "Ruli el fontkodo",
+    "stageEyebrow": "Labortabla laborspaco",
+    "stageTitle": "Tribu centojn da babilejoj en unu indiĝena fenestro.",
+    "stageDescription": "Ordigu laŭ aliĝdato, filtru laŭ nomo en reala tempo, malvastigu limigitajn babilejojn laŭ platformo, kaj uzu Shift+Click por elekti intervalojn antaŭ ol ruli konfirmitan amaspurigon.",
+    "previewHeader": "Elektu babilejojn/robotojn por forigi",
+    "previewFilterPlaceholder": "Filtri…",
+    "previewRefresh": "Refreŝigi",
+    "previewSignOut": "Elsaluti",
+    "previewTabBot": "Roboto (42)",
+    "previewTabChannel": "Kanalo (128)",
+    "previewTabGroup": "Grupo (64)",
+    "previewTabRestricted": "Limigita (19)",
+    "previewTabContact": "Kontakto (31)",
+    "previewFilterLabel": "Filtrilo:",
+    "previewFilterAll": "Ĉiuj (19)",
+    "previewFilterAllPlatform": "Tutplatforma malpermeso (11)",
+    "previewFilterIos": "Limigita en iOS (8)",
+    "previewSortLabel": "Ordigo: Aliĝdato ↑ (Plej malnovaj)",
+    "previewFooterStatus": "3 el 19 videblaj elektitaj · Shift+Click por intervalo",
+    "previewSelectAll": "Elekti ĉiujn",
+    "previewExecute": "Plenumi (3)",
+    "tabsEyebrow": "Kvin purigaj langetoj",
+    "tabsTitle": "Ĉiu Telegram-entito direktita al sia preciza MTProto-ago.",
+    "tabs": {
+      "bot": {
+        "name": "Roboto",
+        "summary": "Forviŝu forlasitajn robotajn konversaciojn ambaŭflanke sen klaki ĉiun babilejon aparte."
+      },
+      "channel": {
+        "name": "Kanalo",
+        "summary": "Forlasu abonitajn dissendajn kanalojn dum aŭtomate preterpasas kanalojn kiujn vi kreis."
+      },
+      "group": {
+        "name": "Grupo",
+        "summary": "Eliru el supergrupoj, gigagrupoj kaj malnovaj bazaj grupoj el unu unuigita listo."
+      },
+      "restricted": {
+        "name": "Limigita",
+        "summary": "Izolu malpermesitajn aŭ platforme limigitajn babilejojn kaj filtru laŭ Tutplatforma malpermeso aŭ Limigita en iOS."
+      },
+      "contact": {
+        "name": "Kontakto",
+        "summary": "Forigu konservitajn kontaktojn (inkluzive de Forigitaj Kontoj) kaj viŝu 1-al-1 historion ambaŭflanke."
+      },
+      "productivity": {
+        "name": "Produktivecaj kontroliloj",
+        "summary": "Ordigo laŭ aliĝdato, viva serĉfiltrilo, Shift+Click-intervalelekto por ĉiu langeto kaj viva progreso-spurado.",
+        "cta": "Esplori kontrolilojn →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Sekuraj defaŭltoj",
+        "title": "Konstruita por eviti akcidentan datumperdon.",
+        "items": [
+          "Propraj kanaloj kaj supergrupoj (Creator == true) estas aŭtomate ekskluditaj",
+          "Privataj babilejoj kun ne-kontaktoj kaj Konservitaj Mesaĝoj neniam aperas en purigaj langetoj",
+          "Konfirma dialogo resumas nombrojn kaj precizajn agojn antaŭ ol sendi RPC-ojn",
+          "Purigitaj vicoj tuj ŝlosiĝas por ke eroj ne povu esti senditaj dufoje"
+        ]
+      },
+      {
+        "label": "Rekta MTProto",
+        "title": "Neniuj prokuraj serviloj. Neniu Electron-balasto.",
+        "items": [
+          "Pura Go-indiĝena labortabla interfaco per MyGo — neniu Node- aŭ Chromium-rultempo en la aplikaĵo",
+          "Konektiĝas rekte al Telegram per MTProto uzante gotd/td",
+          "Akreditaĵoj kaj teletidy.session.json restas strikte en via maŝino",
+          "Aŭtomata FLOOD_WAIT-traktado (ĝis 30s) kaj eksponenta atendado ĉe provizoraj eraroj"
+        ]
+      }
+    ],
+    "faqEyebrow": "Oftaj demandoj",
+    "faqTitle": "Demandoj",
+    "faqs": [
+      {
+        "q": "Kie estas konservitaj miaj Telegram-akreditaĵoj kaj seanco?",
+        "a": "Ĉio restas loke. TeleTidy legas nedevigajn API_ID, API_HASH kaj PHONE el medivariabloj aŭ .env, kaj konservas la MTProto-seancon en teletidy.session.json ene de la uzantdatuma dosierujo de via operaciumo. Klaki Elsaluti vokas auth.logOut kaj forigas la lokan seancodosieron."
+      },
+      {
+        "q": "Ĉu TeleTidy povas akcidente forlasi kanalon aŭ grupon kiun mi posedas?",
+        "a": "Ne. Dum dialoga klasifikado, TeleTidy preterpasas ĉiun kanalon aŭ supergrupon kie Creator estas true, kaj ankaŭ privatajn babilejojn kun uzantoj kiuj ne estas en viaj kontaktoj."
+      },
+      {
+        "q": "Kiel funkcias la filtrilo de la langeto Limigita?",
+        "a": "TeleTidy inspektas la flagon Restricted kaj RestrictionReasons de Telegram, kaj montras filtrilajn butonojn Ĉiuj, Tutplatforma malpermeso kaj Limigita en iOS. Elekti ĉiujn, nombroj kaj Plenumi aplikiĝas strikte al la nun videblaj filtritaj eroj."
+      },
+      {
+        "q": "Kiel mi rapide elektas dekojn da malnovaj babilejoj?",
+        "a": "Ordigu ajnan langeton laŭ Aliĝdato ↑ (Plej malnovaj) aŭ Aliĝdato ↓ (Plej novaj), malvastigu per la realtempa filtrilkesto, kaj uzu Shift+Click por ŝalti apudajn intervalojn. Markitaj statoj restas netuŝitaj kiam vi ŝanĝas ordigreĝimon."
+      }
+    ],
+    "bottomCtaTitle": "Purigu vian Telegram en du minutoj.",
+    "bottomCtaDescription": "Sekvu la rapidan komencan gvidilon aŭ legu la MTProto-referencon antaŭ via unua rulo.",
+    "bottomCtaStart": "Komenci",
+    "footerDocs": "Dokumentaro",
+    "footerInstallation": "Instalado",
+    "footerCleanupTabs": "Purigaj langetoj",
+    "footerTelegramApi": "Telegram API"
+  }
+}

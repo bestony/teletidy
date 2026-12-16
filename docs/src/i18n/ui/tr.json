@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Telegram'ı saatler değil, saniyeler içinde düzenleyin.",
+    "description": "Telegram botlarını, kanallarını, gruplarını, kısıtlı sohbetlerini ve kişilerini toplu olarak temizlemek için MyGo ve gotd/td ile geliştirilmiş saf Go yerel masaüstü uygulaması.",
+    "homeLabel": "Ana Sayfa",
+    "docsLabel": "Belgeler",
+    "skipToContent": "İçeriğe atla",
+    "languageLabel": "Dil",
+    "searchLanguagePlaceholder": "Dil ara…",
+    "noLanguageMatch": "Eşleşen dil yok",
+    "prevLabel": "Önceki",
+    "nextLabel": "Sonraki",
+    "feedbackLabel": "İletişim ve Geri Bildirim",
+    "feedbackPrompt": "Bir sorunuz, hata bildiriminiz veya öneriniz mi var?",
+    "feedbackAction": "Geri bildirim gönder"
+  },
+  "sidebar": {
+    "gettingStarted": "Başlangıç",
+    "guides": "Kılavuzlar",
+    "reference": "Referans"
+  },
+  "landing": {
+    "badge": "Saf Go Yerel Masaüstü Uygulaması · MyGo + gotd/td",
+    "heroLine1": "Telegram'ı düzenleyin",
+    "heroLine2": "saatler değil, saniyeler içinde.",
+    "heroDescription": "TeleTidy, güvenli varsayılanlar ve sıfır web çalışma zamanı yüküyle doğrudan MTProto üzerinden Telegram botlarını, kanallarını, gruplarını, kısıtlı sohbetlerini ve kişilerini toplu olarak temizleyen saf Go bir masaüstü uygulamasıdır.",
+    "ctaReadDocs": "Belgeleri oku",
+    "ctaQuickstart": "Hızlı Başlangıç",
+    "ctaApiRef": "Telegram API referansı",
+    "runFromSourceTitle": "Kaynaktan çalıştır",
+    "stageEyebrow": "Masaüstü Çalışma Alanı",
+    "stageTitle": "Yüzlerce sohbeti tek bir yerel pencerede ayıklayın.",
+    "stageDescription": "Katılım tarihine göre sıralayın, gerçek zamanlı olarak ada göre filtreleyin, kısıtlı sohbetleri platforma göre daraltın ve onaylı toplu temizliği çalıştırmadan önce Shift+Click ile aralık seçin.",
+    "previewHeader": "Kaldırılacak sohbetleri/botları seçin",
+    "previewFilterPlaceholder": "Filtrele…",
+    "previewRefresh": "Yenile",
+    "previewSignOut": "Çıkış Yap",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Grup (64)",
+    "previewTabRestricted": "Kısıtlı (19)",
+    "previewTabContact": "Kişi (31)",
+    "previewFilterLabel": "Filtre:",
+    "previewFilterAll": "Tümü (19)",
+    "previewFilterAllPlatform": "Tüm Platformlarda Yasaklı (11)",
+    "previewFilterIos": "iOS Kısıtlı (8)",
+    "previewSortLabel": "Sırala: Katılım Tarihi ↑ (En Eski)",
+    "previewFooterStatus": "Görünen 19 öğeden 3'ü seçildi · Aralık için Shift+Click",
+    "previewSelectAll": "Tümünü Seç",
+    "previewExecute": "Çalıştır (3)",
+    "tabsEyebrow": "Beş Temizlik Sekmesi",
+    "tabsTitle": "Her Telegram varlığı tam olarak ilgili MTProto işlemine yönlendirilir.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Her sohbete tek tek tıklamadan terk edilmiş bot konuşmalarını her iki taraftan silin."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Oluşturduğunuz kanalları otomatik olarak atlarken abone olduğunuz yayın kanallarından ayrılın."
+      },
+      "group": {
+        "name": "Grup",
+        "summary": "Tek bir birleşik listeden süper gruplardan, giga gruplardan ve eski temel gruplardan çıkın."
+      },
+      "restricted": {
+        "name": "Kısıtlı",
+        "summary": "Yasaklanmış veya platform kısıtlı sohbetleri ayırın ve Tüm Platformlarda Yasaklı veya iOS Kısıtlı olarak filtreleyin."
+      },
+      "contact": {
+        "name": "Kişi",
+        "summary": "Kayıtlı kişileri (Deleted Accounts dahil) silin ve 1'e 1 sohbet geçmişini her iki taraftan temizleyin."
+      },
+      "productivity": {
+        "name": "Üretkenlik Kontrolleri",
+        "summary": "Katılım tarihine göre sıralama, canlı arama filtresi, sekme bazlı Shift+Click aralık seçimi ve canlı ilerleme takibi.",
+        "cta": "Kontrolleri keşfet →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Güvenli varsayılanlar",
+        "title": "Yanlışlıkla veri kaybını önlemek için tasarlandı.",
+        "items": [
+          "Sahip olduğunuz kanallar ve süper gruplar (Creator == true) otomatik olarak hariç tutulur",
+          "Kişi listenizde olmayan özel sohbetler ve Saved Messages temizlik sekmelerinde asla görünmez",
+          "Onay penceresi, RPC göndermeden önce sayıları ve kesin işlemleri özetler",
+          "Temizlenen satırlar öğelerin iki kez gönderilmemesi için anında kilitlenir"
+        ]
+      },
+      {
+        "label": "Doğrudan MTProto",
+        "title": "Proxy sunucusu yok. Electron yükü yok.",
+        "items": [
+          "MyGo aracılığıyla saf Go yerel masaüstü arayüzü — uygulamada Node veya Chromium çalışma zamanı yok",
+          "gotd/td kullanarak MTProto üzerinden doğrudan Telegram'a bağlanır",
+          "Kimlik bilgileri ve teletidy.session.json kesinlikle kendi makinenizde kalır",
+          "Otomatik FLOOD_WAIT yönetimi (30 saniyeye kadar) ve geçici hatalarda üstel geri çekilme"
+        ]
+      }
+    ],
+    "faqEyebrow": "SSS",
+    "faqTitle": "Sorular",
+    "faqs": [
+      {
+        "q": "Telegram kimlik bilgilerim ve oturumum nerede saklanır?",
+        "a": "Her şey yerel olarak saklanır. TeleTidy isteğe bağlı API_ID, API_HASH ve PHONE değerlerini ortam değişkenlerinden veya .env dosyasından okur ve MTProto oturumunu işletim sisteminizin kullanıcı veri dizinindeki teletidy.session.json dosyasında önbelleğe alır. Sign Out düğmesine tıklamak auth.logOut çağrısını yapar ve yerel oturum dosyasını siler."
+      },
+      {
+        "q": "TeleTidy yanlışlıkla sahibi olduğum bir kanaldan veya gruptan ayrılabilir mi?",
+        "a": "Hayır. Diyalog sınıflandırması sırasında TeleTidy, Creator değeri true olan her kanalı veya süper grubu ve ayrıca kişilerinizde olmayan kullanıcılarla yapılan özel sohbetleri atlar."
+      },
+      {
+        "q": "Kısıtlı (Restricted) sekmesi filtresi nasıl çalışır?",
+        "a": "TeleTidy, Telegram'ın Restricted bayrağını ve RestrictionReasons alanını inceler, ardından All, All-Platform Ban ve iOS Restricted filtre haplarını sunar. Select All, sayılar ve Execute yalnızca o anda görünen filtrelenmiş öğelere uygulanır."
+      },
+      {
+        "q": "Onlarca eski sohbeti hızlıca nasıl seçebilirim?",
+        "a": "Herhangi bir sekmeyi Join Date ↑ (Oldest) veya Join Date ↓ (Newest) ölçütüne göre sıralayın, gerçek zamanlı Filter kutusuyla daraltın ve ardışık aralıkları değiştirmek için Shift+Click kullanın. Sıralama modları değiştirilirken işaretli durumlar korunur."
+      }
+    ],
+    "bottomCtaTitle": "Telegram'ınızı iki dakikada temizleyin.",
+    "bottomCtaDescription": "İlk çalıştırmanızdan önce hızlı başlangıç kılavuzunu izleyin veya MTProto referansını okuyun.",
+    "bottomCtaStart": "Başlayın",
+    "footerDocs": "Belgeler",
+    "footerInstallation": "Kurulum",
+    "footerCleanupTabs": "Temizlik Sekmeleri",
+    "footerTelegramApi": "Telegram API"
+  }
+}

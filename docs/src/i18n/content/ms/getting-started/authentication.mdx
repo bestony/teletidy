@@ -1,0 +1,50 @@
+---
+title: Pengesahan & Sesi
+description: "Cara TeleTidy log masuk ke Telegram, memuatkan bukti kelayakan, menyimpan cache sesi setempat dan log keluar."
+sidebar:
+  order: 2
+---
+
+TeleTidy mengesahkan secara langsung dengan Telegram melalui MTProto menggunakan `github.com/gotd/td`. Bukti kelayakan dan fail sesi anda kekal pada mesin setempat anda.
+
+## Aliran log masuk
+
+<Steps>
+  <Step title="Masukkan bukti kelayakan pada skrin Connect">
+    Berikan `API_ID`, `API_HASH` dan `PHONE` anda (dalam format antarabangsa, seperti `+1234567890`). Jika anda sudah mempunyai fail sesi setempat yang dibenarkan, TeleTidy melangkau langkah kod telefon dan memuatkan dialog anda dengan segera.
+  </Step>
+  <Step title="Hantar kod log masuk Telegram">
+    Pada log masuk pertama, Telegram menghantar kod pengesahan ke aplikasi Telegram aktif anda atau SMS. Masukkan kod pada skrin pengesahan.
+  </Step>
+  <Step title="Lengkapkan kata laluan awan 2FA (jika didayakan)">
+    Jika akaun Telegram anda menggunakan Pengesahan Dua Langkah, TeleTidy akan meminta kata laluan awan anda sebelum membenarkan sesi tersebut.
+  </Step>
+</Steps>
+
+## Urutan carian bukti kelayakan
+
+Apabila TeleTidy bermula, `cleaner.LoadCredentialsFromEnv` menyelesaikan `API_ID`, `API_HASH` dan `PHONE` mengikut urutan berikut (nilai tidak kosong pertama menang bagi setiap kunci):
+
+1. Pemboleh ubah persekitaran proses (`os.Getenv`)
+2. `.env` dalam direktori kerja semasa
+3. `.env` dalam direktori data pengguna OS (`mygo.App.Path(mygo.PathUserData)`)
+
+Anda sentiasa boleh mengedit atau memasukkan bukti kelayakan terus pada skrin Connect walaupun tiada fail `.env` wujud.
+
+## Storan sesi
+
+TeleTidy menyimpan sesi MTProto anda secara setempat dalam `teletidy.session.json`:
+
+- **Lokasi lalai**: `<userDataDir>/teletidy.session.json`
+- **Lokasi sandaran**: `<cwd>/teletidy.session.json` (apabila direktori data pengguna OS tidak tersedia)
+
+## Log keluar
+
+Mengklik **Sign Out** pada bar alat utama melakukan dua tindakan:
+
+1. Memanggil RPC `auth.logOut` Telegram pada sesi aktif.
+2. Menutup sambungan MTProto dan memadam fail `teletidy.session.json` setempat.
+
+<Aside type="caution" title="Lindungi fail sesi anda">
+  `teletidy.session.json` memberikan akses kepada akaun Telegram anda. Jangan sekali-kali komit fail `.env` atau `*.session.json` ke dalam kawalan versi — kedua-dua corak disenaraikan dalam `.gitignore`.
+</Aside>

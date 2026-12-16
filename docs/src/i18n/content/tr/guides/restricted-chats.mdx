@@ -1,0 +1,46 @@
+---
+title: Kısıtlı Sohbetler
+description: "Yasaklanmış veya platform kısıtlı Telegram kanallarını ve gruplarını belirleyin, filtreleyin ve bunlardan ayrılın."
+sidebar:
+  order: 2
+---
+
+Telegram'ın kısıtladığı veya yasakladığı kanallar ve gruplar çoğu zaman diyalog listenizde takılı kalır. TeleTidy bunları **Restricted** sekmesinde ayırır; böylece neden kısıtlandıklarını inceleyebilir ve toplu olarak ayrılabilirsiniz.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Kısıtlı sohbetler nasıl algılanır
+
+Diyalog yükleme sırasında TeleTidy, sahibi olmadığınız her kanal veya süper grup için şunları kontrol eder:
+
+- `Channel.Restricted == true`
+- Boş olmayan `Channel.RestrictionReasons` girdileri (her biri `Platform`, `Reason` ve `Text` içerir)
+
+Kısıtlı öğeler, normal kanal/grup sınıflandırmasından önce **Restricted** sekmesine (`CategoryRestricted`) sınıflandırılır; bu nedenle **Channel** veya **Group** sekmelerinde yinelenmezler.
+
+## Platform filtre hapları
+
+**Restricted** sekmesi etkinken, sekme çubuğunun altında her filtre için canlı sayılarla bir filtre şeridi görünür:
+
+| Filtre hapı | Eşleşenler |
+| --- | --- |
+| **All** | Sekmedeki tüm kısıtlı kanallar ve gruplar |
+| **All-Platform Ban** | Normalleştirilmiş kısıtlama kapsamları `all` içeren öğeler (Hizmet Şartları yasakları dahil) |
+| **iOS Restricted** | Normalleştirilmiş kısıtlama kapsamları `ios` içeren öğeler (`ios` veya `appstore` değerlerinden normalleştirilmiş) |
+
+<Aside type="important" title="Seçim ve yürütme etkin filtreyi izler">
+  **Restricted** sekmesinde **Select All**, **Unselect All**, seçili sayılar ve **Execute** kesinlikle o anda görünen filtrelenmiş öğelere uygulanır. Filtre haplarını değiştirmek gizli öğelerden istemeden ayrılmanıza neden olmaz.
+</Aside>
+
+## Kapsam etiketleri
+
+Her kısıtlı satır, `cleaner.ExtractRestrictionInfo` tarafından oluşturulan normalleştirilmiş bir etiketi köşeli parantez içinde gösterir:
+
+- `All-Platform · ToS` — Kısıtlama nedeni `terms` olduğunda veya kısıtlama metninde `terms of service` geçtiğinde.
+- `All-Platform` — Platform `all` olduğunda veya kanal belirli platform nedenleri olmadan `Restricted` olarak işaretlendiğinde.
+- `iOS` — Platform `ios` veya `appstore` olduğunda.
+- Diğer platform tanımlayıcıları (`android` gibi) alfabetik olarak sıralanır ve etiket listesine eklenir.
+
+## Temizlik eylemi
+
+Seçili kısıtlı sohbetlerde temizlik yürütmek, görünen her seçili öğe için `channels.leaveChannel` çağrısını yapar.

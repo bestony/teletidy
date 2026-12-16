@@ -1,0 +1,48 @@
+---
+title: Ievads
+description: "Sakārtojiet Telegram dažu sekunžu, nevis stundu laikā. Tīrā Go valodā veidota darbvirsmas lietotne Telegram botu, kanālu, grupu, ierobežoto čatu un kontaktu masveida tīrīšanai."
+sidebar:
+  order: 0
+---
+
+**TeleTidy** ir tīrā Go valodā veidota darbvirsmas lietotne Telegram botu, kanālu, grupu, ierobežoto čatu un kontaktu masveida tīrīšanai. Tā izmanto [MyGo](https://mygo.run/) natīvai darbvirsmas lietotāja saskarnei un [gotd/td](https://github.com/gotd/td) tiešai MTProto saziņai — bez tīmekļa priekšgala vai pārlūka izpildlaika.
+
+<Aside type="note" title="Droši noklusējuma iestatījumi pēc dizaina">
+  TeleTidy automātiski izslēdz jūsu izveidotos kanālus un supergrupas, kā arī privātos čatus ar lietotājiem, kuri nav jūsu kontaktu sarakstā. Katrai tīrīšanas reizei ir nepieciešams apstiprinājums pirms pieprasījumu nosūtīšanas uz Telegram.
+</Aside>
+
+## Ko varat darīt
+
+<CardGrid>
+  <Card title="Piecas tīrīšanas cilnes" href="/lv/guides/cleanup-tabs">
+    Pārvaldiet botus, kanālus, grupas, ierobežotos čatus un kontaktus atsevišķās cilnēs ar tiešraides vienumu skaitu.
+  </Card>
+  <Card title="Ierobežoto čatu filtri" href="/lv/guides/restricted-chats">
+    Filtrējiet bloķētos vai ierobežotos kanālus un grupas pēc All, All-Platform Ban vai iOS Restricted pirms to pamešanas.
+  </Card>
+  <Card title="Ātra masveida atlase" href="/lv/guides/productivity-controls">
+    Kārtojiet pēc pievienošanās datuma, filtrējiet pēc nosaukuma reāllaikā un izmantojiet Shift+Click diapazonu atlasi garos sarakstos.
+  </Card>
+  <Card title="Tiešs MTProto klients">
+    Savienojieties tieši ar Telegram ar automātisku `FLOOD_WAIT` apstrādi un īslaicīgu RPC atkārtošanu.
+  </Card>
+</CardGrid>
+
+## Ātrā sākšana
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/lv/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Nākamie soļi
+
+- Sekojiet [Instalēšana un ātrā sākšana](/lv/getting-started/installation), lai palaistu vai uzbūvētu darbvirsmas pakotni.
+- Izlasiet [Tīrīšanas cilnes](/lv/guides/cleanup-tabs), lai uzzinātu precīzu Telegram darbību, ko izpilda katra cilne.

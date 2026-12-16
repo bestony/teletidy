@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Ryd op i Telegram på sekunder, ikke timer.",
+    "description": "En ren Go-baseret nativ desktop-app bygget med MyGo og gotd/td til masseoprydning af Telegram-bots, kanaler, grupper, begrænsede chats og kontakter.",
+    "homeLabel": "Forside",
+    "docsLabel": "Dokumentation",
+    "skipToContent": "Spring til indhold",
+    "languageLabel": "Sprog",
+    "searchLanguagePlaceholder": "Søg sprog…",
+    "noLanguageMatch": "Ingen matchende sprog",
+    "prevLabel": "Forrige",
+    "nextLabel": "Næste",
+    "feedbackLabel": "Kontakt og feedback",
+    "feedbackPrompt": "Har du et spørgsmål, en fejlrapport eller et forslag?",
+    "feedbackAction": "Send feedback"
+  },
+  "sidebar": {
+    "gettingStarted": "Kom godt i gang",
+    "guides": "Vejledninger",
+    "reference": "Reference"
+  },
+  "landing": {
+    "badge": "Ren Go-nativ desktop-app · MyGo + gotd/td",
+    "heroLine1": "Ryd op i Telegram",
+    "heroLine2": "på sekunder, ikke timer.",
+    "heroDescription": "TeleTidy er en ren Go-desktopapplikation til masseoprydning af Telegram-bots, kanaler, grupper, begrænsede chats og kontakter direkte over MTProto — med sikre standarder og nul web-runtime-overhead.",
+    "ctaReadDocs": "Læs dokumentationen",
+    "ctaQuickstart": "Hurtig start",
+    "ctaApiRef": "Telegram API-reference",
+    "runFromSourceTitle": "Kør fra kildekode",
+    "stageEyebrow": "Desktop-arbejdsområde",
+    "stageTitle": "Gennemgå hundredvis af chats i ét nativt vindue.",
+    "stageDescription": "Sortér efter tilmeldingsdato, filtrér efter navn i realtid, afgræns begrænsede chats efter platform, og brug Shift+Klik til at vælge intervaller, før du kører en bekræftet masseoprydning.",
+    "previewHeader": "Vælg chats/bots, der skal fjernes",
+    "previewFilterPlaceholder": "Filtrér…",
+    "previewRefresh": "Opdater",
+    "previewSignOut": "Log ud",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Gruppe (64)",
+    "previewTabRestricted": "Begrænset (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Alle (19)",
+    "previewFilterAllPlatform": "Spærret på alle platforme (11)",
+    "previewFilterIos": "Begrænset på iOS (8)",
+    "previewSortLabel": "Sortér: Tilmeldingsdato ↑ (Ældste)",
+    "previewFooterStatus": "3 af 19 synlige valgt · Shift+Klik for interval",
+    "previewSelectAll": "Vælg alle",
+    "previewExecute": "Udfør (3)",
+    "tabsEyebrow": "Fem oprydningsfaner",
+    "tabsTitle": "Hver Telegram-entitet sendes til sin præcise MTProto-handling.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Slet forladte bot-samtaler på begge sider uden at klikke gennem hver enkelt chat."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Forlad abonnerede udsendelseskanaler, mens kanaler, du selv har oprettet, automatisk springes over."
+      },
+      "group": {
+        "name": "Gruppe",
+        "summary": "Forlad supergrupper, gigagrupper og ældre basisgrupper fra én samlet liste."
+      },
+      "restricted": {
+        "name": "Begrænset",
+        "summary": "Isolér spærrede eller platformsbegrænsede chats, og filtrér efter Spærret på alle platforme eller Begrænset på iOS."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Slet gemte kontakter (herunder slettede konti), og ryd 1-til-1-historikken på begge sider."
+      },
+      "productivity": {
+        "name": "Produktivitetskontroller",
+        "summary": "Sortering efter tilmeldingsdato, søgefilter i realtid, Shift+Klik-intervalvalg pr. fane og live-fremgangsvisning.",
+        "cta": "Udforsk kontroller →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Sikre standarder",
+        "title": "Bygget til at undgå utilsigtet datatab.",
+        "items": [
+          "Ejede kanaler og supergrupper (Creator == true) udelades automatisk",
+          "Private chats med ikke-kontakter og Gemte beskeder vises aldrig i oprydningsfanerne",
+          "Bekræftelsesdialogen opsummerer antal og nøjagtige handlinger, før RPC-kald sendes",
+          "Ryddede rækker låses med det samme, så elementer ikke kan indsendes to gange"
+        ]
+      },
+      {
+        "label": "Direkte MTProto",
+        "title": "Ingen proxyservere. Ingen Electron-ballast.",
+        "items": [
+          "Nativ desktop-brugerflade i ren Go via MyGo — nul Node- eller Chromium-runtime i appen",
+          "Forbinder direkte til Telegram over MTProto med gotd/td",
+          "Legitimationsoplysninger og teletidy.session.json bliver udelukkende på din maskine",
+          "Automatisk håndtering af FLOOD_WAIT (op til 30 s) og eksponentiel backoff ved midlertidige fejl"
+        ]
+      }
+    ],
+    "faqEyebrow": "Ofte stillede spørgsmål",
+    "faqTitle": "Spørgsmål",
+    "faqs": [
+      {
+        "q": "Hvor gemmes mine Telegram-legitimationsoplysninger og min session?",
+        "a": "Alt forbliver lokalt. TeleTidy læser valgfrie API_ID, API_HASH og PHONE fra miljøvariabler eller .env og cacher MTProto-sessionen i teletidy.session.json i dit operativsystems brugerdatamappe. Klik på Log ud kalder auth.logOut og sletter den lokale sessionsfil."
+      },
+      {
+        "q": "Kan TeleTidy ved et uheld forlade en kanal eller gruppe, jeg ejer?",
+        "a": "Nej. Under dialogklassificeringen springer TeleTidy enhver kanal eller supergruppe over, hvor Creator er true, samt private chats med brugere, der ikke er blandt dine kontakter."
+      },
+      {
+        "q": "Hvordan fungerer filteret i fanen Begrænset?",
+        "a": "TeleTidy inspicerer Telegrams Restricted-flag og RestrictionReasons og viser derefter filterknapperne Alle, Spærret på alle platforme og Begrænset på iOS. Vælg alle, tællere og Udfør gælder udelukkende for de aktuelt synlige filtrerede elementer."
+      },
+      {
+        "q": "Hvordan vælger jeg hurtigt snesevis af gamle chats?",
+        "a": "Sortér en vilkårlig fane efter Tilmeldingsdato ↑ (Ældste) eller Tilmeldingsdato ↓ (Nyeste), indsnævr med realtidsfeltet Filtrér, og brug Shift+Klik til at skifte sammenhængende intervaller. Afkrydsninger bevares, når du skifter sorteringstilstand."
+      }
+    ],
+    "bottomCtaTitle": "Ryd op i din Telegram på to minutter.",
+    "bottomCtaDescription": "Følg hurtigstartsvejledningen eller læs MTProto-referencen før din første kørsel.",
+    "bottomCtaStart": "Kom i gang",
+    "footerDocs": "Dokumentation",
+    "footerInstallation": "Installation",
+    "footerCleanupTabs": "Oprydningsfaner",
+    "footerTelegramApi": "Telegram API"
+  }
+}

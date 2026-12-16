@@ -1,0 +1,72 @@
+---
+title: Installation et démarrage rapide
+description: Installez les prérequis, exécutez TeleTidy depuis les sources ou compilez un bundle natif d'application de bureau avec MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy est entièrement développé en Go avec `github.com/egoist/mygo/ui` et `github.com/gotd/td`. Vous pouvez l'exécuter directement avec `go run` ou le packager en tant qu'application de bureau native avec la CLI MyGo.
+
+## Utilisation avancée
+
+### Prérequis
+
+- **Go 1.27+** (correspondant à `go.mod`)
+- **Identifiants API Telegram** (`API_ID` et `API_HASH`) depuis [my.telegram.org](https://my.telegram.org)
+- **CLI MyGo** (optionnelle, requise pour `mygo dev`, `mygo build` et `mygo vet`)
+
+### Exécuter depuis les sources
+
+<Steps>
+  <Step title="Cloner le dépôt et accéder au répertoire">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Optionnel : créer un fichier .env">
+    Copiez `.env.example` vers `.env` si vous souhaitez que TeleTidy préremplisse vos identifiants au démarrage :
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Lancer l'application">
+    Exécuter directement avec Go :
+
+    ```bash
+    go run .
+    ```
+
+    Ou exécuter avec l'outil de développement MyGo :
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Compiler un bundle d'application de bureau
+
+Pour packager TeleTidy en tant qu'application de bureau autonome à l'aide des paramètres définis dans `mygo.json` :
+
+```bash
+mygo build
+```
+
+Le résultat de la compilation est écrit dans le répertoire `build/` avec l'icône d'application intégrée (`resources/icon.png`) et l'identifiant d'application `com.teletidy.app`.
+
+### Vérifier la compilation
+
+Avant de packager ou de commiter vos modifications, exécutez le vérificateur statique UI et les tests unitaires Go :
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

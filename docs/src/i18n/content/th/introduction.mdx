@@ -1,0 +1,48 @@
+---
+title: บทนำ
+description: "จัดระเบียบ Telegram ในไม่กี่วินาที ไม่ใช่หลายชั่วโมง แอปเดสก์ท็อป Pure-Go สำหรับทำความสะอาดบอท ช่อง กลุ่ม แชทที่ถูกจำกัด และรายชื่อติดต่อใน Telegram แบบกลุ่ม"
+sidebar:
+  order: 0
+---
+
+**TeleTidy** เป็นแอปพลิเคชันเดสก์ท็อปแบบ Pure-Go สำหรับทำความสะอาดบอท ช่อง กลุ่ม แชทที่ถูกจำกัด และรายชื่อติดต่อใน Telegram แบบกลุ่ม แอปใช้ [MyGo](https://mygo.run/) สำหรับ UI เดสก์ท็อปเนทีฟ และ [gotd/td](https://github.com/gotd/td) สำหรับการสื่อสาร MTProto โดยตรง โดยไม่ต้องใช้เว็บฟรอนต์เอนด์หรือเบราว์เซอร์รันไทม์
+
+<Aside type="note" title="ค่าเริ่มต้นที่ปลอดภัยตั้งแต่การออกแบบ">
+  TeleTidy ยกเว้นช่องและซูเปอร์กรุ๊ปที่คุณสร้างเองโดยอัตโนมัติ รวมถึงแชทส่วนตัวกับผู้ใช้ที่ไม่ได้อยู่ในรายชื่อติดต่อของคุณ การทำความสะอาดทุกครั้งต้องได้รับการยืนยันก่อนส่งคำขอไปยัง Telegram
+</Aside>
+
+## สิ่งที่คุณทำได้
+
+<CardGrid>
+  <Card title="ห้าแท็บทำความสะอาด" href="/th/guides/cleanup-tabs">
+    จัดการบอท ช่อง กลุ่ม แชทที่ถูกจำกัด และรายชื่อติดต่อในแท็บเฉพาะพร้อมตัวนับรายการแบบเรียลไทม์
+  </Card>
+  <Card title="ตัวกรองแชทที่ถูกจำกัด" href="/th/guides/restricted-chats">
+    กรองช่องและกลุ่มที่ถูกแบนหรือถูกจำกัดตาม All, All-Platform Ban หรือ iOS Restricted ก่อนออกจากแชทเหล่านั้น
+  </Card>
+  <Card title="การเลือกแบบกลุ่มอย่างรวดเร็ว" href="/th/guides/productivity-controls">
+    เรียงลำดับตามวันที่เข้าร่วม กรองตามชื่อแบบเรียลไทม์ และใช้การเลือกเป็นช่วงด้วย Shift+Click ในรายการยาว
+  </Card>
+  <Card title="ไคลเอนต์ MTProto โดยตรง">
+    เชื่อมต่อโดยตรงกับ Telegram พร้อมการจัดการ `FLOOD_WAIT` อัตโนมัติและการลองใหม่เมื่อ RPC ล้มเหลวชั่วคราว
+  </Card>
+</CardGrid>
+
+## เริ่มต้นอย่างรวดเร็ว
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/th/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## ขั้นตอนถัดไป
+
+- ทำตาม [การติดตั้งและเริ่มต้นอย่างรวดเร็ว](/th/getting-started/installation) เพื่อรันหรือสร้างชุดแอปเดสก์ท็อป
+- อ่าน [แท็บทำความสะอาด](/th/guides/cleanup-tabs) เพื่อดูคำสั่ง Telegram ที่แน่นอนซึ่งแต่ละแท็บดำเนินการ

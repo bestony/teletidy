@@ -1,0 +1,72 @@
+---
+title: "Instalimi & Fillim i shpejtë"
+description: Instaloni parakushtet, ekzekutoni TeleTidy nga kodi burimor ose ndërtoni një paketë native desktopi me MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy është ndërtuar tërësisht në Go duke përdorur `github.com/egoist/mygo/ui` dhe `github.com/gotd/td`. Mund ta ekzekutoni drejtpërdrejt me `go run` ose ta paketoni si aplikacion nativ desktopi me MyGo CLI.
+
+## Përdorim i avancuar
+
+### Parakushtet
+
+- **Go 1.27+** (që përputhet me `go.mod`)
+- **Kredencialet e Telegram API** (`API_ID` dhe `API_HASH`) nga [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (opsionale, e nevojshme për `mygo dev`, `mygo build` dhe `mygo vet`)
+
+### Ekzekutimi nga kodi burimor
+
+<Steps>
+  <Step title="Klononi depon dhe hyni në direktori">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opsionale: krijoni një skedar .env">
+    Kopjoni `.env.example` te `.env` nëse dëshironi që TeleTidy të paraplotësojë kredencialet tuaja në nisje:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Nisni aplikacionin">
+    Ekzekutoni drejtpërdrejt me Go:
+
+    ```bash
+    go run .
+    ```
+
+    Ose ekzekutoni me mjetin e zhvillimit MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Ndërtimi i një pakete desktopi
+
+Për ta paketuar TeleTidy si një aplikacion të pavarur desktopi duke përdorur cilësimet në `mygo.json`:
+
+```bash
+mygo build
+```
+
+Rezultati i ndërtimit shkruhet në direktorinë `build/` me ikonën e integruar të aplikacionit (`resources/icon.png`) dhe identifikuesin e aplikacionit `com.teletidy.app`.
+
+### Verifikimi i ndërtimit
+
+Përpara paketimit ose commit-it të ndryshimeve, ekzekutoni kontrolluesin statik të UI dhe testet njësi të Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

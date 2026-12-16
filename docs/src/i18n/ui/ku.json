@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Telegramê di çirkeyan de paqij bike, ne di saetan de.",
+    "description": "Sepaneke sermaseyê ya xwecî bi Go ya saf ku bi MyGo û gotd/td hatiye avakirin ji bo paqijkirina bi komî ya bot, kanal, kom, sohbetên sînordarkirî û têkiliyên Telegramê.",
+    "homeLabel": "Destpêk",
+    "docsLabel": "Belge",
+    "skipToContent": "Biçe naverokê",
+    "languageLabel": "Ziman",
+    "searchLanguagePlaceholder": "Ziman bigere…",
+    "noLanguageMatch": "Tu zimanê lihevhatî nehat dîtin",
+    "prevLabel": "Pêşî",
+    "nextLabel": "Paşî",
+    "feedbackLabel": "Têkilî û Paşragihandin",
+    "feedbackPrompt": "Pirsek, rapora çewtiyê, an pêşniyarek te heye?",
+    "feedbackAction": "Paşragihandinê bişîne"
+  },
+  "sidebar": {
+    "gettingStarted": "Destpêkirin",
+    "guides": "Rêber",
+    "reference": "Çavkanî"
+  },
+  "landing": {
+    "badge": "Sepana Sermaseyê ya Xwecî bi Go ya Saf · MyGo + gotd/td",
+    "heroLine1": "Telegramê paqij bike",
+    "heroLine2": "di çirkeyan de, ne di saetan de.",
+    "heroDescription": "TeleTidy sepaneke sermaseyê ya Go ya saf e ji bo paqijkirina bi komî ya bot, kanal, kom, sohbetên sînordarkirî û têkiliyên Telegramê rasterast bi MTProto—bi mîhengên ewle yên jixweber û bêyî barê web runtime.",
+    "ctaReadDocs": "Belgeyan bixwîne",
+    "ctaQuickstart": "Destpêka bilez",
+    "ctaApiRef": "Çavkaniya Telegram API",
+    "runFromSourceTitle": "Ji çavkaniyê bixebitîne",
+    "stageEyebrow": "Qada Karê Sermaseyê",
+    "stageTitle": "Bi sedan sohbetan di pencereyeke xwecî de bi rêk û pêk bike.",
+    "stageDescription": "Li gorî dîroka tevlîbûnê rêz bike, li gorî navê di dema rast de parzûn bike, sohbetên sînordarkirî li gorî platformê teng bike û berî paqijkirina bi komî ya pejirandî bi Shift+Click rêzan hilbijêre.",
+    "previewHeader": "Sohbet/botên ji bo jêbirinê hilbijêre",
+    "previewFilterPlaceholder": "Parzûn…",
+    "previewRefresh": "Nû bike",
+    "previewSignOut": "Derkeve",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Kom (64)",
+    "previewTabRestricted": "Sînordarkirî (19)",
+    "previewTabContact": "Têkilî (31)",
+    "previewFilterLabel": "Parzûn:",
+    "previewFilterAll": "Hemû (19)",
+    "previewFilterAllPlatform": "Qedexeya Hemû Platforman (11)",
+    "previewFilterIos": "Li iOS Sînordarkirî (8)",
+    "previewSortLabel": "Rêzkirin: Dîroka Tevlîbûnê ↑ (Herî Kevn)",
+    "previewFooterStatus": "3 ji 19 xuyayî hatine hilbijartin · Shift+Click ji bo rêzê",
+    "previewSelectAll": "Hemûyan Hilbijêre",
+    "previewExecute": "Bixebitîne (3)",
+    "tabsEyebrow": "Pênc Tabên Paqijkirinê",
+    "tabsTitle": "Her hêmana Telegramê ber bi çalakiya xwe ya rast a MTProto ve tê arastekirin.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Sohbetên botên terikandî li her du aliyan jê bibe bêyî ku her sohbetê yek bi yek bitikînî."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Ji kanalên weşanê yên aboneyî derkeve û kanalên ku te afirandine jixweber derbas bike."
+      },
+      "group": {
+        "name": "Kom",
+        "summary": "Ji superkom, gigakom û komên bingehîn ên kevn ji lîsteyeke yekgirtî derkeve."
+      },
+      "restricted": {
+        "name": "Sînordarkirî",
+        "summary": "Sohbetên qedexekirî an li ser platformê sînordarkirî veqetîne û li gorî Qedexeya Hemû Platforman an Li iOS Sînordarkirî parzûn bike."
+      },
+      "contact": {
+        "name": "Têkilî",
+        "summary": "Têkiliyên tomarkirî (tevî Deleted Accounts) jê bibe û dîroka sohbeta 1-bi-1 li her du aliyan paqij bike."
+      },
+      "productivity": {
+        "name": "Kontrolên Berhemdariyê",
+        "summary": "Rêzkirina li gorî dîroka tevlîbûnê, parzûna lêgerînê ya zindî, hilbijartina rêzê bi Shift+Click li her tabê û şopandina pêşveçûnê ya zindî.",
+        "cta": "Kontrolan keşif bike →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Mîhengên ewle yên jixweber",
+        "title": "Ji bo pêşîgirtina li windabûna daneyan a bi xeletî hatiye avakirin.",
+        "items": [
+          "Kanal û superkomên ku tu xwediyê wan î (Creator == true) jixweber tên derxistin",
+          "Sohbetên taybet ên ne-têkilî û Saved Messages qet di tabên paqijkirinê de xuya nabin",
+          "Pencereya pejirandinê berî şandina RPCyan hejmar û çalakiyên rast kurt dike",
+          "Rêzên paqijkirî tavilê tên kilîtkirin da ku hêman du caran neyên şandin"
+        ]
+      },
+      {
+        "label": "MTProto ya Rasterast",
+        "title": "Bêyî serverên proxy. Bêyî giraniya Electron.",
+        "items": [
+          "UI ya sermaseyê ya xwecî bi Go ya saf bi rêya MyGo — tu runtime ya Node an Chromium di sepanê de tune",
+          "Bi gotd/td rasterast bi MTProto ve girêdayî Telegramê dibe",
+          "Nasname û teletidy.session.json tenê li ser makîneya te dimînin",
+          "Rêvebirina jixweber a FLOOD_WAIT (heta 30 çirkeyan) û dûbarekirina eksponansiyel li ser çewtiyên demkî"
+        ]
+      }
+    ],
+    "faqEyebrow": "Pirsên Pir Têne Pirsîn",
+    "faqTitle": "Pirs",
+    "faqs": [
+      {
+        "q": "Nasname û rûniştina min a Telegramê li ku tê tomarkirin?",
+        "a": "Her tişt herêmî dimîne. TeleTidy API_ID, API_HASH û PHONE yên vebijarkî ji guhêrbarên jîngehê an .env dixwîne, û rûniştina MTProto di teletidy.session.json de di peldanka daneyên bikarhêner a pergala xebitandinê de tomar dike. Tikandina Derkeve auth.logOut bang dike û pela rûniştina herêmî jê dibe."
+      },
+      {
+        "q": "Gelo TeleTidy dikare bi xeletî ji kanalek an komeke ku ez xwediyê wê me derkeve?",
+        "a": "Na. Di dema dabeşkirina diyalogan de, TeleTidy her kanal an superkoma ku Creator == true ye derbas dike, herwiha sohbetên taybet bi bikarhênerên ku di têkiliyên te de nînin."
+      },
+      {
+        "q": "Parzûna taba Sînordarkirî çawa dixebite?",
+        "a": "TeleTidy nîşana Restricted û RestrictionReasons ya Telegramê kontrol dike, paşê bişkokên parzûnê yên Hemû, Qedexeya Hemû Platforman û Li iOS Sînordarkirî nîşan dide. Hemûyan Hilbijêre, hejmar û Bixebitîne tenê li ser hêmanên parzûnkirî yên niha xuyayî tên sepandin."
+      },
+      {
+        "q": "Ez çawa dikarim bi dehan sohbetên kevn bi lez hilbijêrim?",
+        "a": "Her tabê li gorî Dîroka Tevlîbûnê ↑ (Herî Kevn) an Dîroka Tevlîbûnê ↓ (Herî Nû) rêz bike, bi qutiya Parzûn a dema rast teng bike, û Shift+Click bi kar bîne da ku rêzên li pey hev biguherînî. Dema modên rêzkirinê tên guhertin rewşa nîşankirî nayê windakirin."
+      }
+    ],
+    "bottomCtaTitle": "Telegrama xwe di du deqîqeyan de paqij bike.",
+    "bottomCtaDescription": "Berî xebitandina xwe ya yekem rêbera destpêka bilez bişopîne an çavkaniya MTProto bixwîne.",
+    "bottomCtaStart": "Dest pê bike",
+    "footerDocs": "Belge",
+    "footerInstallation": "Sazkirin",
+    "footerCleanupTabs": "Tabên Paqijkirinê",
+    "footerTelegramApi": "Telegram API"
+  }
+}

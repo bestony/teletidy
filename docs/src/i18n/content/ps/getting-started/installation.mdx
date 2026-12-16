@@ -1,0 +1,72 @@
+---
+title: "نصبول او چټک پیل"
+description: "اړتیاوې نصب کړئ، TeleTidy له سرچینې کوډ څخه چالان کړئ، یا د MyGo په مرسته اصلي ډیسکټاپ اپلیکیشن جوړ کړئ."
+sidebar:
+  order: 1
+---
+
+TeleTidy په بشپړه توګه په Go کې د `github.com/egoist/mygo/ui` او `github.com/gotd/td` په کارولو سره جوړ شوی دی. تاسو کولی شئ دا مستقیم د `go run` سره چالان کړئ یا یې د MyGo CLI په مرسته د اصلي ډیسکټاپ اپلیکیشن په توګه بسته بندي کړئ.
+
+## پرمختللې کارونه
+
+### اړتیاوې
+
+- **Go 1.27+** (له `go.mod` سره سمون خوري)
+- له [my.telegram.org](https://my.telegram.org) څخه د **Telegram API اعتبارنامې** (`API_ID` او `API_HASH`)
+- **MyGo CLI** (اختیاري، د `mygo dev`، `mygo build` او `mygo vet` لپاره اړین)
+
+### له سرچینې کوډ څخه یې چالان کړئ
+
+<Steps>
+  <Step title="ریپوزیټري کلون کړئ او فولډر ته ننوځئ">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="اختیاري: د .env فایل جوړ کړئ">
+    که غواړئ TeleTidy د پیل پر مهال ستاسو اعتبارنامې په اتومات ډول ډکې کړي، `.env.example` ته `.env` کاپي کړئ:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="اپلیکیشن پیل کړئ">
+    مستقیم د Go سره یې چالان کړئ:
+
+    ```bash
+    go run .
+    ```
+
+    یا یې د MyGo پرمختیایي وسیلې سره چالان کړئ:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### د ډیسکټاپ اپلیکیشن بنډل جوړ کړئ
+
+په `mygo.json` کې د ترتیباتو په کارولو سره د خپلواک ډیسکټاپ اپلیکیشن په توګه د TeleTidy بسته بندي کولو لپاره:
+
+```bash
+mygo build
+```
+
+د جوړولو پایله د اپلیکیشن له آیکون (`resources/icon.png`) او د اپلیکیشن پېژندونکي `com.teletidy.app` سره په `build/` فولډر کې لیکل کېږي.
+
+### جوړونه تایید کړئ
+
+د بسته بندي کولو یا بدلونونو ثبتولو دمخه، د UI جامد چیکر او د Go واحد ازموینې چالان کړئ:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

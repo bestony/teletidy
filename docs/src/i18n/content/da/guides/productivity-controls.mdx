@@ -1,0 +1,60 @@
+---
+title: Produktivitetskontroller
+description: Sortér efter tilmeldingsdato, filtrér i realtid, vælg intervaller med Shift+Klik, og overvåg fremgangen ved masseoprydning.
+sidebar:
+  order: 3
+---
+
+TeleTidy tilbyder listekontroller i desktopkvalitet, så du hurtigt kan gennemgå hundredvis af Telegram-dialoger uden at miste overblikket over dine valg.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sortering
+
+Brug det segmenterede kontrolelement **Sortér (Sort)** øverst i hovedvisningen til at skifte mellem tre tilstande:
+
+- **Standard (Default)**: Bevarer Telegrams oprindelige rækkefølge for dialoger/kontakter.
+- **Tilmeldingsdato ↑ (Ældste)**: Sorterer de ældste elementer først.
+- **Tilmeldingsdato ↓ (Nyeste)**: Sorterer de nyeste elementer først.
+
+Skift af sorteringstilstand bevarer hvert elements afkrydsningsstatus. Elementer uden et tilgængeligt tidsstempel placeres altid nederst på listen.
+
+### Tidsstempelkilde efter elementtype
+
+`cleaner.ExtractSortTimestamp` vælger det bedst tilgængelige UTC-tidsstempel for hver entitet:
+
+| Entitetstype | Tidsstempelkilde |
+| --- | --- |
+| Kanal / Supergruppe / Begrænset | `channel.Date` (tilmeldingsdato rapporteret af Telegram) |
+| Ældre basisgruppe (`Chat`) | `chat.Date` (gruppens oprettelsesdato) |
+| Bot (`User`) | `dialog.Date` (tidsstempel for seneste besked) |
+| Kontakt | Tidsstempel for seneste besked i den matchende 1-til-1-dialog, hvis der findes en dialog |
+
+## Navnefilter i realtid
+
+Skriv i søgefeltet **Filtrér…** i sidehovedet for at indsnævre de synlige rækker i den aktive fane med en delstrengssøgning uden forskel på store og små bogstaver mod elementets visningsnavn.
+
+## Shift+Klik-intervalvalg
+
+Klik på afkrydsningsfeltet for en vilkårlig række for at angive valgankeret, og brug derefter **Shift+Klik** på en anden række i samme fane for at skifte hele det sammenhængende interval mellem ankeret og målrækken til måltilstanden.
+
+- Hver fane vedligeholder sit eget uafhængige anker.
+- Deaktiverede rækker (elementer, der allerede er ryddet i den aktuelle session) springes automatisk over.
+- Ændring af sorteringstilstand eller søgeforespørgsel nulstiller Shift+Klik-ankrene, så intervalvalg altid stemmer overens med det, du ser.
+
+## Afgrænsede handlinger og bekræftelse
+
+Den nederste handlingslinje virker udelukkende på den **aktuelt aktive fane** (og i fanen **Begrænset** også på det aktuelt aktive platformsfilter):
+
+- **Vælg alle (Select All)**: Afkrydser alle synlige, ikke-deaktiverede elementer i den aktuelle visning.
+- **Fravælg alle (Unselect All)**: Fjerner markeringen fra alle synlige, ikke-deaktiverede elementer i den aktuelle visning.
+- **Udfør (Execute)**: Åbner en bekræftelsesdialog, der opsummerer, hvor mange elementer der fjernes, og hvilken handling der udføres.
+
+## Live-fremgang og fuldførelsesoversigt
+
+Under udførelsen:
+
+- Kontrolelementer i sidehovedet, sorteringslinjen og filterlinjen låses for at forhindre samtidige tilstandsændringer.
+- En fremgangslinje opdateres element for element, efterhånden som Telegram RPC-kald fuldføres.
+- Vellykket ryddede rækker markeres som deaktiverede, så de ikke ved et uheld kan indsendes igen, før du klikker på **Opdater**.
+- Hvis et enkelt element fejler, logger TeleTidy fejlen og fortsætter behandlingen af de resterende valgte elementer, hvorefter der vises en fuldførelsesoversigt med antal for hver kategori og eventuelle fejl.

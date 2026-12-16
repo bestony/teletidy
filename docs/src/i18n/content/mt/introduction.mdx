@@ -1,0 +1,48 @@
+---
+title: Introduzzjoni
+description: "Irranġa Telegram f'sekondi, mhux f'sigħat. App desktop pure-Go biex tnaddaf bil-massa bots, kanali, gruppi, chats ristretti, u kuntatti ta' Telegram."
+sidebar:
+  order: 0
+---
+
+**TeleTidy** hija applikazzjoni desktop pure-Go li tnaddaf bil-massa bots, kanali, gruppi, chats ristretti, u kuntatti ta' Telegram. Tuża [MyGo](https://mygo.run/) għall-UI desktop nattiva tagħha u [gotd/td](https://github.com/gotd/td) għal komunikazzjoni diretta fuq MTProto—mingħajr ħtieġa ta' web frontend jew browser runtime.
+
+<Aside type="note" title="Defaults siguri mid-disinn">
+  TeleTidy teskludi awtomatikament kanali u supergruppi li ħloqt int, kif ukoll chats privati ma' utenti li mhumiex fil-lista tal-kuntatti tiegħek. Kull sessjoni ta' tindif teħtieġ konferma qabel ma jintbagħtu talbiet lil Telegram.
+</Aside>
+
+## X'tista' tagħmel
+
+<CardGrid>
+  <Card title="Ħames tabs tat-tindif" href="/mt/guides/cleanup-tabs">
+    Immaniġġja Bots, Kanali, Gruppi, chats Ristretti, u Kuntatti f'tabs dedikati b'għadd ta' oġġetti f'ħin reali.
+  </Card>
+  <Card title="Filtri għal chats ristretti" href="/mt/guides/restricted-chats">
+    Iffiltra kanali u gruppi projbiti jew ristretti skont All, All-Platform Ban, jew iOS Restricted qabel ma toħroġ minnhom.
+  </Card>
+  <Card title="Għażla bil-massa malajr" href="/mt/guides/productivity-controls">
+    Issortja skont id-data tas-sħubija, iffiltra skont l-isem f'ħin reali, u uża l-għażla ta' medda b'Shift+Click fuq listi twal.
+  </Card>
+  <Card title="Klijent MTProto dirett">
+    Ikkonnettja direttament ma' Telegram b'ġestjoni awtomatika ta' `FLOOD_WAIT` u tentattivi mill-ġdid ta' RPCs temporanji.
+  </Card>
+</CardGrid>
+
+## Bidu malajr
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/mt/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## Il-passi li jmiss
+
+- Segwi [Installazzjoni u Bidu Malajr](/mt/getting-started/installation) biex tħaddem jew tibni l-pakkett tal-app desktop.
+- Aqra [Tabs tat-Tindif](/mt/guides/cleanup-tabs) biex tara l-azzjoni eżatta ta' Telegram li tmexxi kull tab.

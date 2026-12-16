@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Telegram の整理を数時間ではなく数秒で。",
+    "description": "MyGo と gotd/td で構築された純 Go 製ネイティブデスクトップアプリ。Telegram のボット、チャンネル、グループ、制限されたチャット、連絡先を一括整理します。",
+    "homeLabel": "ホーム",
+    "docsLabel": "ドキュメント",
+    "skipToContent": "本文へスキップ",
+    "languageLabel": "言語",
+    "searchLanguagePlaceholder": "言語を検索…",
+    "noLanguageMatch": "一致する言語がありません",
+    "prevLabel": "前へ",
+    "nextLabel": "次へ",
+    "feedbackLabel": "お問い合わせ・フィードバック",
+    "feedbackPrompt": "ご質問、不具合の報告、またはご提案がありますか？",
+    "feedbackAction": "フィードバックを送信"
+  },
+  "sidebar": {
+    "gettingStarted": "はじめに",
+    "guides": "ガイド",
+    "reference": "リファレンス"
+  },
+  "landing": {
+    "badge": "純 Go 製ネイティブデスクトップアプリ · MyGo + gotd/td",
+    "heroLine1": "Telegram の整理を",
+    "heroLine2": "数時間ではなく数秒で。",
+    "heroDescription": "TeleTidy は、Telegram のボット、チャンネル、グループ、制限されたチャット、連絡先を MTProto 経由で直接一括整理できる純 Go 製デスクトップアプリケーションです。安全なデフォルト設定を備え、Web ランタイムのオーバーヘッドはゼロです。",
+    "ctaReadDocs": "ドキュメントを読む",
+    "ctaQuickstart": "クイックスタート",
+    "ctaApiRef": "Telegram API リファレンス",
+    "runFromSourceTitle": "ソースから実行",
+    "stageEyebrow": "デスクトップワークスペース",
+    "stageTitle": "数百件のチャットを 1 つのネイティブウィンドウで仕分け。",
+    "stageDescription": "参加日時での並び替え、リアルタイムの名前フィルタ、プラットフォーム別の制限チャット絞り込み、Shift+Click での範囲選択を行い、確認ダイアログを経て一括整理を実行できます。",
+    "previewHeader": "削除するチャット・ボットを選択",
+    "previewFilterPlaceholder": "フィルタ…",
+    "previewRefresh": "更新",
+    "previewSignOut": "サインアウト",
+    "previewTabBot": "ボット (42)",
+    "previewTabChannel": "チャンネル (128)",
+    "previewTabGroup": "グループ (64)",
+    "previewTabRestricted": "制限済み (19)",
+    "previewTabContact": "連絡先 (31)",
+    "previewFilterLabel": "フィルタ:",
+    "previewFilterAll": "すべて (19)",
+    "previewFilterAllPlatform": "全プラットフォーム停止 (11)",
+    "previewFilterIos": "iOS 制限 (8)",
+    "previewSortLabel": "並び替え: 参加日時 ↑ (古い順)",
+    "previewFooterStatus": "表示中の 19 件中 3 件を選択中 · Shift+Click で範囲選択",
+    "previewSelectAll": "すべて選択",
+    "previewExecute": "実行 (3)",
+    "tabsEyebrow": "5 つの整理タブ",
+    "tabsTitle": "すべての Telegram エンティティを適切な MTProto アクションへ振り分け。",
+    "tabs": {
+      "bot": {
+        "name": "ボット",
+        "summary": "使わなくなったボットとの会話を、1 つずつ開くことなく双方から完全に消去します。"
+      },
+      "channel": {
+        "name": "チャンネル",
+        "summary": "自分が作成したチャンネルを自動的に除外しながら、購読中のブロードキャストチャンネルから退出します。"
+      },
+      "group": {
+        "name": "グループ",
+        "summary": "スーパーグループ、ギガグループ、従来の基本グループを 1 つの一覧からまとめて退出します。"
+      },
+      "restricted": {
+        "name": "制限済み",
+        "summary": "BAN やプラットフォーム制限を受けたチャットを抽出し、全プラットフォーム停止や iOS 制限で絞り込みます。"
+      },
+      "contact": {
+        "name": "連絡先",
+        "summary": "保存済みの連絡先（削除済みアカウントを含む）を削除し、1 対 1 のチャット履歴を双方から消去します。"
+      },
+      "productivity": {
+        "name": "効率化コントロール",
+        "summary": "参加日時での並び替え、リアルタイム検索フィルタ、タブ別の Shift+Click 範囲選択、リアルタイム進捗表示に対応。",
+        "cta": "コントロールを見る →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "安全なデフォルト",
+        "title": "意図しないデータ損失を防ぐ設計。",
+        "items": [
+          "自分が所有するチャンネルやスーパーグループ（Creator == true）は自動的に除外",
+          "連絡先以外の個人チャットや Saved Messages は整理タブに表示されません",
+          "RPC 送信前に件数と具体的な操作内容を確認ダイアログで要約表示",
+          "整理済みの行は即座にロックされ、二重送信を防止"
+        ]
+      },
+      {
+        "label": "ダイレクト MTProto",
+        "title": "プロキシサーバー不要。Electron の肥大化なし。",
+        "items": [
+          "MyGo による純 Go ネイティブデスクトップ UI — Node や Chromium ランタイムは一切不要",
+          "gotd/td を使用して MTProto 経由で Telegram へ直接接続",
+          "認証情報と teletidy.session.json は完全にローカルマシン上に保存",
+          "FLOOD_WAIT の自動待機（最大 30 秒）と一時エラー時の指数バックオフを内蔵"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "よくある質問",
+    "faqs": [
+      {
+        "q": "Telegram の認証情報とセッションはどこに保存されますか？",
+        "a": "すべてローカルに保存されます。TeleTidy は環境変数または .env から任意の API_ID、API_HASH、PHONE を読み込み、MTProto セッションを OS のユーザーデータディレクトリ内の teletidy.session.json に保存します。サインアウトをクリックすると auth.logOut を呼び出し、ローカルのセッションファイルを削除します。"
+      },
+      {
+        "q": "自分が所有するチャンネルやグループを誤って退出してしまうことはありますか？",
+        "a": "ありません。ダイアログ分類時に、Creator が true のチャンネルやスーパーグループ、および連絡先に登録されていないユーザーとの個人チャットはすべて自動的にスキップされます。"
+      },
+      {
+        "q": "「制限済み」タブのフィルタはどのように機能しますか？",
+        "a": "TeleTidy は Telegram の Restricted フラグと RestrictionReasons を解析し、「すべて」「全プラットフォーム停止」「iOS 制限」のフィルタピルを表示します。「すべて選択」、選択件数、「実行」は現在表示中の絞り込み項目にのみ適用されます。"
+      },
+      {
+        "q": "古いチャットを何十件も素早く選択するにはどうすればよいですか？",
+        "a": "任意のタブを「参加日時 ↑ (古い順)」または「参加日時 ↓ (新しい順)」で並び替え、リアルタイムのフィルタ欄で絞り込んでから、Shift+Click で連続した範囲を選択してください。並び替えモードを切り替えてもチェック状態は保持されます。"
+      }
+    ],
+    "bottomCtaTitle": "2 分で Telegram をすっきり整理。",
+    "bottomCtaDescription": "初回実行の前に、クイックスタートガイドまたは MTProto リファレンスをご覧ください。",
+    "bottomCtaStart": "はじめる",
+    "footerDocs": "ドキュメント",
+    "footerInstallation": "インストール",
+    "footerCleanupTabs": "整理タブ",
+    "footerTelegramApi": "Telegram API"
+  }
+}

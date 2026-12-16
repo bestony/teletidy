@@ -1,0 +1,72 @@
+---
+title: इन्स्टॉलेशन आणि त्वरित सुरुवात
+description: पूर्वअटी इन्स्टॉल करा, सोर्सवरून TeleTidy चालवा, किंवा MyGo वापरून नेटिव्ह डेस्कटॉप अ‍ॅप बंडल तयार करा.
+sidebar:
+  order: 1
+---
+
+TeleTidy पूर्णपणे Go मध्ये `github.com/egoist/mygo/ui` आणि `github.com/gotd/td` वापरून तयार केले आहे. तुम्ही ते थेट `go run` ने चालवू शकता किंवा MyGo CLI वापरून नेटिव्ह डेस्कटॉप अ‍ॅप्लिकेशन म्हणून पॅकेज करू शकता.
+
+## प्रगत वापर
+
+### पूर्वअटी
+
+- **Go 1.27+** (`go.mod` नुसार)
+- [my.telegram.org](https://my.telegram.org) वरून **Telegram API क्रेडेन्शियल्स** (`API_ID` आणि `API_HASH`)
+- **MyGo CLI** (पर्यायी; `mygo dev`, `mygo build`, आणि `mygo vet` साठी आवश्यक)
+
+### सोर्सवरून चालवा
+
+<Steps>
+  <Step title="रेपॉझिटरी क्लोन करा आणि डिरेक्टरीमध्ये जा">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="पर्यायी: .env फाइल तयार करा">
+    स्टार्टअपवर TeleTidy ने तुमचे क्रेडेन्शियल्स आधीच भरावेत असे वाटत असल्यास `.env.example` ची `.env` म्हणून प्रत बनवा:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="अ‍ॅप्लिकेशन सुरू करा">
+    थेट Go ने चालवा:
+
+    ```bash
+    go run .
+    ```
+
+    किंवा MyGo डेव्हलपमेंट टूलने चालवा:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### डेस्कटॉप अ‍ॅप बंडल तयार करा
+
+`mygo.json` मधील सेटिंग्ज वापरून TeleTidy ला स्वतंत्र डेस्कटॉप अ‍ॅप्लिकेशन म्हणून पॅकेज करण्यासाठी:
+
+```bash
+mygo build
+```
+
+बिल्ड आउटपुट एम्बेड केलेल्या अ‍ॅप आयकॉन (`resources/icon.png`) आणि अ‍ॅप्लिकेशन आयडेंटिफायर (`com.teletidy.app`) सह `build/` डिरेक्टरीमध्ये लिहिले जाते.
+
+### बिल्ड सत्यापित करा
+
+पॅकेज करण्यापूर्वी किंवा बदल कमिट करण्यापूर्वी, UI स्टॅटिक चेकर आणि Go युनिट टेस्ट चालवा:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

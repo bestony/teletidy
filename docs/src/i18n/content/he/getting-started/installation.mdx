@@ -1,0 +1,72 @@
+---
+title: התקנה והתחלה מהירה
+description: התקינו דרישות מוקדמות, הריצו את TeleTidy מקוד המקור או בנו חבילת אפליקציית שולחן עבודה נייטיב עם MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy בנויה כולה ב-Go באמצעות `github.com/egoist/mygo/ui` ו-`github.com/gotd/td`. ניתן להריץ אותה ישירות עם `go run` או לארוז אותה כאפליקציית שולחן עבודה נייטיב בעזרת MyGo CLI.
+
+## שימוש מתקדם
+
+### דרישות מוקדמות
+
+- **Go 1.27+** (בהתאם ל-`go.mod`)
+- **אישורי Telegram API** (`API_ID` ו-`API_HASH`) מתוך [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (אופציונלי, נדרש עבור `mygo dev`, `mygo build` ו-`mygo vet`)
+
+### הרצה מקוד המקור
+
+<Steps>
+  <Step title="שכפלו את המאגר והיכנסו לתיקייה">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="אופציונלי: צרו קובץ .env">
+    העתיקו את `.env.example` ל-`.env` אם ברצונכם ש-TeleTidy תמלא מראש את האישורים בהפעלה:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="הפעילו את האפליקציה">
+    הריצו ישירות עם Go:
+
+    ```bash
+    go run .
+    ```
+
+    או הריצו עם כלי הפיתוח של MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### בניית חבילת אפליקציית שולחן עבודה
+
+כדי לארוז את TeleTidy כאפליקציית שולחן עבודה עצמאית בהתאם להגדרות ב-`mygo.json`:
+
+```bash
+mygo build
+```
+
+פלט הבנייה נכתב לתיקיית `build/` עם סמל האפליקציה המוטמע (`resources/icon.png`) ומזהה האפליקציה `com.teletidy.app`.
+
+### אימות הבנייה
+
+לפני אריזה או שמירת שינויים ב-commit, הריצו את הבדיקה הסטטית של הממשק ואת בדיקות היחידה של Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

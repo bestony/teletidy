@@ -1,0 +1,72 @@
+---
+title: Instalación e inicio rápido
+description: Instala los requisitos previos, ejecuta TeleTidy desde el código fuente o compila un paquete de aplicación de escritorio nativa con MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy está construido íntegramente en Go utilizando `github.com/egoist/mygo/ui` y `github.com/gotd/td`. Puedes ejecutarlo directamente con `go run` o empaquetarlo como una aplicación de escritorio nativa con la CLI de MyGo.
+
+## Uso avanzado
+
+### Requisitos previos
+
+- **Go 1.27+** (según `go.mod`)
+- **Credenciales de la API de Telegram** (`API_ID` y `API_HASH`) desde [my.telegram.org](https://my.telegram.org)
+- **CLI de MyGo** (opcional, necesaria para `mygo dev`, `mygo build` y `mygo vet`)
+
+### Ejecutar desde el código fuente
+
+<Steps>
+  <Step title="Clona el repositorio y entra en el directorio">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opcional: crea un archivo .env">
+    Copia `.env.example` a `.env` si quieres que TeleTidy rellene automáticamente tus credenciales al iniciar:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Inicia la aplicación">
+    Ejecuta directamente con Go:
+
+    ```bash
+    go run .
+    ```
+
+    O ejecuta con la herramienta de desarrollo de MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Compilar un paquete de aplicación de escritorio
+
+Para empaquetar TeleTidy como una aplicación de escritorio independiente usando los ajustes de `mygo.json`:
+
+```bash
+mygo build
+```
+
+La salida de compilación se escribe en el directorio `build/` con el icono incrustado de la aplicación (`resources/icon.png`) y el identificador de aplicación `com.teletidy.app`.
+
+### Verificar la compilación
+
+Antes de empaquetar o confirmar cambios, ejecuta el verificador estático de interfaz y las pruebas unitarias de Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

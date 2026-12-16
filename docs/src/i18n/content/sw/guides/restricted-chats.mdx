@@ -1,0 +1,46 @@
+---
+title: Soga Zilizozuiwa
+description: Tambua, chuja, na uondoke kwenye chaneli na makundi ya Telegram yaliyopigwa marufuku au yaliyozuiwa kwa jukwaa.
+sidebar:
+  order: 2
+---
+
+Chaneli na makundi ambayo Telegram imezuia au kupiga marufuku mara nyingi hubaki yamekwama kwenye orodha yako ya mazungumzo. TeleTidy huyatenga kwenye kichupo cha **Zilizozuiwa** ili uweze kukagua sababu ya kuzuiwa na kuondoka kwa pamoja.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Jinsi soga zilizozuiwa zinavyogunduliwa
+
+Wakati wa kupakia mazungumzo, TeleTidy hukagua kila chaneli au kundi kubwa lisilomilikiwa nawe kwa:
+
+- `Channel.Restricted == true`
+- Maingizo yasiyo tupu ya `Channel.RestrictionReasons` (kila moja likiwa na `Platform`, `Reason`, na `Text`)
+
+Vipengele vilivyozuiwa huainishwa katika kichupo cha **Zilizozuiwa** (`CategoryRestricted`) kabla ya uainishaji wa kawaida wa chaneli/kundi, ili visirudiwe katika vichupo vya **Chaneli** au **Kundi**.
+
+## Vidonge vya kichujio cha jukwaa
+
+Kichupo cha **Zilizozuiwa** kinapokuwa hai, ukanda wa vichujio huonekana chini ya upau wa vichupo ukiwa na idadi ya moja kwa moja kwa kila kichujio:
+
+| Kidonge cha kichujio | Vinavyolingana |
+| --- | --- |
+| **Zote** | Kila chaneli au kundi lililozuiwa kwenye kichupo |
+| **Marufuku ya Majukwaa Yote** | Vipengele ambavyo upeo wao wa kizuizi uliosanifishwa unajumuisha `all` (ikiwemo marufuku ya Masharti ya Huduma) |
+| **Imezuiwa kwenye iOS** | Vipengele ambavyo upeo wao wa kizuizi uliosanifishwa unajumuisha `ios` (uliosanifishwa kutoka `ios` au `appstore`) |
+
+<Aside type="important" title="Uchaguzi na utekelezaji hufuata kichujio kinachofanya kazi">
+  Katika kichupo cha **Zilizozuiwa**, **Chagua Zote**, **Ondoa Uchaguzi Wote**, idadi zilizochaguliwa, na **Tekeleza** hutumika tu kwa vipengele vilivyochujwa vinavyoonekana kwa sasa. Kubadilisha vidonge vya kichujio hakusababishi vipengele vilivyofichwa kuondolewa bila kukusudia.
+</Aside>
+
+## Lebo za upeo
+
+Kila safu iliyozuiwa huonyesha lebo iliyosanifishwa ndani ya mabano mraba, inayozalishwa na `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Sababu ya kizuizi ni `terms` au maandishi ya kizuizi yanataja `terms of service`.
+- `All-Platform` — Jukwaa ni `all`, au chaneli imewekwa alama `Restricted` bila sababu maalum za jukwaa.
+- `iOS` — Jukwaa ni `ios` au `appstore`.
+- Vitambulishi vingine vya jukwaa (kama `android`) hupangwa kwa alfabeti na kuongezwa kwenye orodha ya lebo.
+
+## Kitendo cha usafishaji
+
+Kutekeleza usafishaji kwenye soga zilizozuiwa zilizochaguliwa huita `channels.leaveChannel` kwa kila kipengele kinachoonekana kilichochaguliwa.

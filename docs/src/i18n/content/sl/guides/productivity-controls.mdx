@@ -1,0 +1,60 @@
+---
+title: Orodja za produktivnost
+description: Razvrščajte po datumu pridružitve, filtrirajte v realnem času, izbirajte obsege s Shift+Click in spremljajte napredek množičnega čiščenja.
+sidebar:
+  order: 3
+---
+
+TeleTidy ponuja namizne kontrolnike za sezname, s katerimi lahko hitro razvrstite na stotine pogovorov Telegrama, ne da bi izgubili pregled nad izbirami.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Razvrščanje
+
+Uporabite segmentirani kontrolnik **Razvrsti** na vrhu glavnega pogleda za preklapljanje med tremi načini:
+
+- **Privzeto**: Ohrani izvirni vrstni red pogovorov/stikov iz Telegrama.
+- **Datum pridružitve ↑ (Najstarejši)**: Najprej prikaže najstarejše elemente.
+- **Datum pridružitve ↓ (Najnovejši)**: Najprej prikaže najnovejše elemente.
+
+Preklapljanje načinov razvrščanja ohrani označeno stanje vsakega elementa. Elementi brez razpoložljivega časovnega žiga so vedno postavljeni na konec seznama.
+
+### Vir časovnega žiga po vrsti elementa
+
+`cleaner.ExtractSortTimestamp` izbere najboljši razpoložljivi časovni žig UTC za vsako entiteto:
+
+| Vrsta entitete | Vir časovnega žiga |
+| --- | --- |
+| Kanal / Superskupina / Omejeni | `channel.Date` (datum pridružitve, ki ga sporoči Telegram) |
+| Starejša osnovna skupina (`Chat`) | `chat.Date` (datum ustvarjenja skupine) |
+| Bot (`User`) | `dialog.Date` (časovni žig zadnjega sporočila) |
+| Stik | Časovni žig zadnjega sporočila ustreznega pogovora 1-na-1, če pogovor obstaja |
+
+## Filter po imenu v realnem času
+
+Vnesite besedilo v iskalno polje **Filter…** v glavi, da zožite vidne vrstice v aktivnem zavihku glede na ujemanje podniza v prikaznem imenu elementa brez razlikovanja velikih in malih črk.
+
+## Izbira obsega s Shift+Click
+
+Kliknite potrditveno polje katere koli vrstice, da nastavite sidro izbire, nato uporabite **Shift+Click** na drugi vrstici v istem zavihku — celoten strnjeni obseg med sidrom in ciljno vrstico se preklopi na stanje ciljne vrstice.
+
+- Vsak zavihek ohranja svoje neodvisno sidro.
+- Onemogočene vrstice (elementi, ki so že bili očiščeni v trenutni seji) se samodejno preskočijo.
+- Sprememba načina razvrščanja ali iskalne poizvedbe ponastavi sidra Shift+Click, tako da izbira obsega vedno ustreza temu, kar vidite.
+
+## Dejanja za aktivni zavihek in potrditev
+
+Spodnja vrstica dejanj deluje izključno na **trenutno aktivnem zavihku** (v zavihku **Omejeni** pa tudi na trenutno aktivnem filtru platforme):
+
+- **Izberi vse**: Označi vse vidne, ne-onemogočene elemente v trenutnem pogledu.
+- **Prekliči izbiro**: Odstrani oznako z vseh vidnih, ne-onemogočenih elementov v trenutnem pogledu.
+- **Izvedi**: Odpre potrditveno pogovorno okno s povzetkom števila elementov za odstranitev in dejanja, ki bo izvedeno.
+
+## Napredek v živo in povzetek zaključka
+
+Med izvajanjem:
+
+- Kontrolniki v glavi, vrstici za razvrščanje in vrstici filtrov se zaklenejo, da preprečijo sočasne spremembe stanja.
+- Vrstica napredka se posodablja element za elementom ob zaključevanju klicev Telegram RPC.
+- Uspešno očiščene vrstice so označene kot onemogočene, da jih pred klikom na **Osveži** ni mogoče pomotoma oddati znova.
+- Če posamezen element spodleti, TeleTidy zabeleži napako in nadaljuje obdelavo preostalih izbranih elementov, nato prikaže povzetek zaključka s številom za vsako kategorijo in morebitnimi napakami.

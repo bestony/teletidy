@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Uredite Telegram v sekundah, ne v urah.",
+    "description": "Domorodna namizna aplikacija v čistem Go-ju, zgrajena z MyGo in gotd/td za množično čiščenje Telegram botov, kanalov, skupin, omejenih klepetov in stikov.",
+    "homeLabel": "Domov",
+    "docsLabel": "Dokumentacija",
+    "skipToContent": "Preskoči na vsebino",
+    "languageLabel": "Jezik",
+    "searchLanguagePlaceholder": "Išči jezik…",
+    "noLanguageMatch": "Ni ujemajočih jezikov",
+    "prevLabel": "Prejšnja",
+    "nextLabel": "Naslednja",
+    "feedbackLabel": "Stik in povratne informacije",
+    "feedbackPrompt": "Imate vprašanje, poročilo o napaki ali predlog?",
+    "feedbackAction": "Pošlji povratne informacije"
+  },
+  "sidebar": {
+    "gettingStarted": "Začetek",
+    "guides": "Vodniki",
+    "reference": "Referenca"
+  },
+  "landing": {
+    "badge": "Domorodna namizna aplikacija v čistem Go-ju · MyGo + gotd/td",
+    "heroLine1": "Uredite Telegram",
+    "heroLine2": "v sekundah, ne v urah.",
+    "heroDescription": "TeleTidy je namizna aplikacija v čistem Go-ju za množično čiščenje Telegram botov, kanalov, skupin, omejenih klepetov in stikov neposredno prek MTProto — z varnimi privzetimi nastavitvami in brez dodatnega bremena spletnega izvajalnega okolja.",
+    "ctaReadDocs": "Preberi dokumentacijo",
+    "ctaQuickstart": "Hitri začetek",
+    "ctaApiRef": "Referenca Telegram API",
+    "runFromSourceTitle": "Zagon iz izvorne kode",
+    "stageEyebrow": "Namizni delovni prostor",
+    "stageTitle": "Razvrstite na stotine klepetov v enem domorodnem oknu.",
+    "stageDescription": "Razvrščajte po datumu pridružitve, filtrirajte po imenu v realnem času, zožite omejene klepete po platformi in z uporabo Shift+Click izberite obsege pred potrjenim paketnim čiščenjem.",
+    "previewHeader": "Izberite klepete/bote za odstranitev",
+    "previewFilterPlaceholder": "Filter…",
+    "previewRefresh": "Osveži",
+    "previewSignOut": "Odjava",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Skupina (64)",
+    "previewTabRestricted": "Omejeni (19)",
+    "previewTabContact": "Stik (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Vsi (19)",
+    "previewFilterAllPlatform": "Prepoved na vseh platformah (11)",
+    "previewFilterIos": "Omejeno na iOS (8)",
+    "previewSortLabel": "Razvrsti: Datum pridružitve ↑ (Najstarejši)",
+    "previewFooterStatus": "Izbrani 3 od 19 vidnih · Shift+Click za obseg",
+    "previewSelectAll": "Izberi vse",
+    "previewExecute": "Izvedi (3)",
+    "tabsEyebrow": "Pet zavihkov za čiščenje",
+    "tabsTitle": "Vsaka entiteta Telegrama je usmerjena na svoje natančno dejanje MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Izbrišite opuščene pogovore z boti na obeh straneh brez ročnega klikanja po vsakem klepetu."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Zapustite naročene oddajne kanale in samodejno preskočite kanale, ki ste jih ustvarili sami."
+      },
+      "group": {
+        "name": "Skupina",
+        "summary": "Zapustite superskupine, gigaskupine in starejše osnovne skupine z enega enotnega seznama."
+      },
+      "restricted": {
+        "name": "Omejeni",
+        "summary": "Izolirajte prepovedane ali platformno omejene klepete in jih filtrirajte po «Prepoved na vseh platformah» ali «Omejeno na iOS»."
+      },
+      "contact": {
+        "name": "Stik",
+        "summary": "Izbrišite shranjene stike (vključno z izbrisanimi računi) in počistite zgodovino 1-na-1 na obeh straneh."
+      },
+      "productivity": {
+        "name": "Orodja za produktivnost",
+        "summary": "Razvrščanje po datumu pridružitve, iskalni filter v živo, izbira obsega s Shift+Click za vsak zavihek in sprotno spremljanje napredka.",
+        "cta": "Razišči kontrole →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Varne privzete nastavitve",
+        "title": "Zasnovano za preprečevanje nenamerne izgube podatkov.",
+        "items": [
+          "Vaši lastni kanali in superskupine (Creator == true) so samodejno izključeni",
+          "Zasebni klepeti z osebami zunaj stikov in Shranjena sporočila se nikoli ne prikažejo v zavihkih za čiščenje",
+          "Potrditveno pogovorno okno pred pošiljanjem RPC povzame število elementov in natančna dejanja",
+          "Očiščene vrstice se takoj zaklenejo, da elementov ni mogoče oddati dvakrat"
+        ]
+      },
+      {
+        "label": "Neposredni MTProto",
+        "title": "Brez posredniških strežnikov. Brez balasta Electrona.",
+        "items": [
+          "Domorodni namizni uporabniški vmesnik v čistem Go-ju prek MyGo — brez okolja Node ali Chromium v aplikaciji",
+          "Neposredna povezava s Telegramom prek MTProto z uporabo gotd/td",
+          "Poverilnice in teletidy.session.json ostanejo izključno na vašem računalniku",
+          "Samodejno obravnavanje FLOOD_WAIT (do 30 s) in eksponentni odmik pri začasnih napakah"
+        ]
+      }
+    ],
+    "faqEyebrow": "Pogosta vprašanja",
+    "faqTitle": "Vprašanja",
+    "faqs": [
+      {
+        "q": "Kje so shranjene moje poverilnice in seja Telegrama?",
+        "a": "Vse ostane lokalno. TeleTidy prebere izbirne API_ID, API_HASH in PHONE iz okoljskih spremenljivk ali datoteke .env ter predpomni sejo MTProto v datoteki teletidy.session.json v mapi uporabniških podatkov OS. Klik na Odjava pokliče auth.logOut in izbriše lokalno datoteko seje."
+      },
+      {
+        "q": "Ali lahko TeleTidy pomotoma zapusti kanal ali skupino, ki je v moji lasti?",
+        "a": "Ne. Med razvrščanjem pogovorov TeleTidy preskoči vsak kanal ali superskupino, kjer je Creator == true, ter zasebne klepete z uporabniki, ki jih ni na vašem seznamu stikov."
+      },
+      {
+        "q": "Kako deluje filter v zavihku Omejeni?",
+        "a": "TeleTidy preveri Telegramovo zastavico Restricted in polje RestrictionReasons, nato prikaže gumbe filtra Vsi, Prepoved na vseh platformah in Omejeno na iOS. Izberi vse, števci in Izvedi veljajo izključno za trenutno vidne filtrirane elemente."
+      },
+      {
+        "q": "Kako hitro izberem na desetine starih klepetov?",
+        "a": "Razvrstite poljuben zavihek po Datum pridružitve ↑ (Najstarejši) ali Datum pridružitve ↓ (Najnovejši), zožite seznam s poljem Filter… v realnem času in uporabite Shift+Click za preklapljanje strnjenih obsegov. Označena stanja se ohranijo pri preklapljanju načinov razvrščanja."
+      }
+    ],
+    "bottomCtaTitle": "Počistite svoj Telegram v dveh minutah.",
+    "bottomCtaDescription": "Sledite vodniku za hitri začetek ali si pred prvim zagonom preberite referenco MTProto.",
+    "bottomCtaStart": "Začni",
+    "footerDocs": "Dokumentacija",
+    "footerInstallation": "Namestitev",
+    "footerCleanupTabs": "Zavihki za čiščenje",
+    "footerTelegramApi": "Telegram API"
+  }
+}

@@ -1,0 +1,44 @@
+---
+title: Abas de limpeza
+description: Visão geral das cinco abas de limpeza do TeleTidy, exclusões automáticas de segurança e as ações exatas do Telegram que cada aba executa.
+sidebar:
+  order: 1
+---
+
+O TeleTidy classifica seus diálogos e contatos do Telegram em cinco abas fixas. Cada aba exibe uma contagem de itens em tempo real e executa seu próprio fluxo isolado de seleção e execução.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Visão geral das abas
+
+| Aba | Ícone | Itens incluídos | Ação no Telegram ao Executar |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Conversas com bots (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Canal** | 📢 | Canais de transmissão inscritos (não gigagrupo, não restrito, não criado por você) | `channels.leaveChannel` |
+| **Grupo** | 👥 | Supergrupos, gigagrupos e grupos básicos legados (não restritos, não criados por você) | `channels.leaveChannel` ou `messages.deleteChatUser` |
+| **Restrito** | 🚫 | Canais e grupos restritos ou banidos (não criados por você) | `channels.leaveChannel` |
+| **Contato** | 👤 | Contatos salvos do Telegram (excluindo você mesmo e bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Exclusões automáticas de segurança
+
+Para evitar a perda acidental de chats de sua propriedade ou conversas pessoais fora da sua lista de contatos, `cleaner.ClassifyDialog` e `cleaner.ClassifyContact` aplicam estas exclusões antes que os itens cheguem à interface:
+
+- **Canais e supergrupos próprios**: Qualquer canal ou supergrupo com `Creator == true` é ignorado.
+- **Chats privados com não contatos**: Diálogos diretos com usuários que não são bots são excluídos das abas de diálogo. Apenas usuários da sua lista de contatos do Telegram aparecem na aba **Contato**.
+- **Mensagens Salvas (`Self`) e bots nos Contatos**: Ignorados na aba **Contato** para que Mensagens Salvas nunca seja oferecido para exclusão.
+
+<Aside type="caution" title="Exclusões em Bot e Contato revogam o histórico nos dois lados">
+  Executar a limpeza na aba **Bot** ou **Contato** chama `messages.deleteHistory` com `Revoke: true` e `JustClear: false`. Na aba **Contato**, o TeleTidy exclui o contato primeiro e depois limpa o histórico do chat 1-a-1 nos dois lados.
+</Aside>
+
+## Nomenclatura de itens e datas
+
+Cada linha inclui um ícone de categoria, nome de exibição e um sufixo opcional de data UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (usa `@no_username` quando não definido)
+- **Canal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grupo**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restrito**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contato**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (contas excluídas aparecem como `Deleted Account (<ID>)`)
+
+Consulte [Controles de produtividade](/pt-br/guides/productivity-controls) para saber como o TeleTidy extrai timestamps e ordena itens.

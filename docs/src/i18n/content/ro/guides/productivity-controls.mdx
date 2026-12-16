@@ -1,0 +1,60 @@
+---
+title: Controale de productivitate
+description: Sortează după data aderării, filtrează în timp real, selectează intervale cu Shift+Click și monitorizează progresul curățării în masă.
+sidebar:
+  order: 3
+---
+
+TeleTidy oferă controale de listă la nivel de aplicație desktop, astfel încât să poți tria rapid sute de dialoguri Telegram fără să pierzi evidența selecțiilor.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sortare
+
+Folosește controlul segmentat **Sortare** din partea de sus a ferestrei principale pentru a comuta între trei moduri:
+
+- **Implicit**: Păstrează ordinea originală a dialogurilor/contactelor din Telegram.
+- **Data aderării ↑ (Cele mai vechi)**: Sortează mai întâi cele mai vechi elemente.
+- **Data aderării ↓ (Cele mai noi)**: Sortează mai întâi cele mai noi elemente.
+
+Schimbarea modului de sortare păstrează starea bifată a fiecărui element. Elementele fără marcaj de timp disponibil sunt plasate întotdeauna la sfârșitul listei.
+
+### Sursa marcajului de timp după tipul elementului
+
+`cleaner.ExtractSortTimestamp` selectează cel mai bun marcaj de timp UTC disponibil pentru fiecare entitate:
+
+| Tip entitate | Sursă marcaj de timp |
+| --- | --- |
+| Canal / Supergrup / Restricționate | `channel.Date` (data aderării raportată de Telegram) |
+| Grup de bază vechi (`Chat`) | `chat.Date` (data creării grupului) |
+| Bot (`User`) | `dialog.Date` (marcajul de timp al ultimului mesaj) |
+| Contact | Marcajul de timp al ultimului mesaj din dialogul 1-la-1 corespunzător, dacă există |
+
+## Filtru de nume în timp real
+
+Tastează în caseta de căutare **Filtrează…** din antet pentru a restrânge rândurile vizibile din fila activă prin potrivire de subșir fără a ține cont de majuscule/minuscule pe numele afișat al elementului.
+
+## Selecție de interval cu Shift+Click
+
+Fă click pe caseta de bifare a oricărui rând pentru a seta ancora de selecție, apoi fă **Shift+Click** pe un alt rând din aceeași filă pentru a comuta întregul interval contiguu dintre ancoră și rândul țintă la starea rândului țintă.
+
+- Fiecare filă își menține propria ancoră independentă.
+- Rândurile dezactivate (elemente deja curățate în sesiunea curentă) sunt omise automat.
+- Schimbarea modului de sortare sau a textului de căutare resetează ancorele Shift+Click astfel încât selecțiile de interval să corespundă întotdeauna cu ceea ce vezi.
+
+## Acțiuni în domeniul curent și confirmare
+
+Bara de acțiuni din partea de jos acționează strict asupra **filei active curente** (și, în fila **Restricționate**, asupra filtrului de platformă activ):
+
+- **Selectează tot**: Bifează toate elementele vizibile, nedezactivate din vizualizarea curentă.
+- **Deselectează tot**: Debifează toate elementele vizibile, nedezactivate din vizualizarea curentă.
+- **Execută**: Deschide un dialog de confirmare care rezumă câte elemente vor fi eliminate și ce acțiune va fi efectuată.
+
+## Progres live și rezumat final
+
+În timpul execuției:
+
+- Controalele din antet, bara de sortare și bara de filtrare sunt blocate pentru a preveni modificările concurente de stare.
+- O bară de progres se actualizează element cu element pe măsură ce RPC-urile Telegram se finalizează.
+- Rândurile curățate cu succes sunt marcate ca dezactivate, astfel încât să nu poată fi retrimise accidental înainte de a apăsa **Reîmprospătează**.
+- Dacă un element individual eșuează, TeleTidy înregistrează eroarea în jurnal și continuă procesarea celorlalte elemente selectate, apoi afișează un rezumat final cu contoarele pentru fiecare categorie și eventualele eșecuri.

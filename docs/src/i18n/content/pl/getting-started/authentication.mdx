@@ -1,0 +1,50 @@
+---
+title: Uwierzytelnianie i sesja
+description: Jak TeleTidy loguje się do Telegrama, ładuje dane uwierzytelniające, zapisuje lokalną sesję i wylogowuje użytkownika.
+sidebar:
+  order: 2
+---
+
+TeleTidy uwierzytelnia się bezpośrednio w Telegramie przez MTProto za pomocą `github.com/gotd/td`. Twoje dane uwierzytelniające i plik sesji pozostają na Twoim lokalnym komputerze.
+
+## Przebieg logowania
+
+<Steps>
+  <Step title="Wprowadź dane uwierzytelniające na ekranie połączenia">
+    Podaj `API_ID`, `API_HASH` oraz `PHONE` (w formacie międzynarodowym, np. `+1234567890`). Jeśli masz już autoryzowany lokalny plik sesji, TeleTidy pomija krok z kodem telefonicznym i od razu ładuje Twoje dialogi.
+  </Step>
+  <Step title="Wprowadź kod logowania Telegrama">
+    Przy pierwszym logowaniu Telegram wysyła kod weryfikacyjny do aktywnej aplikacji Telegram lub SMS-em. Wpisz ten kod na ekranie weryfikacji.
+  </Step>
+  <Step title="Podaj hasło chmurowe 2FA (jeśli włączone)">
+    Jeśli Twoje konto Telegram korzysta z weryfikacji dwuetapowej, TeleTidy poprosi o hasło chmurowe przed autoryzacją sesji.
+  </Step>
+</Steps>
+
+## Kolejność wyszukiwania danych uwierzytelniających
+
+Podczas uruchamiania TeleTidy funkcja `cleaner.LoadCredentialsFromEnv` odczytuje `API_ID`, `API_HASH` i `PHONE` w następującej kolejności (pierwsza niepusta wartość wygrywa dla każdego klucza):
+
+1. Zmienne środowiskowe procesu (`os.Getenv`)
+2. Plik `.env` w bieżącym katalogu roboczym
+3. Plik `.env` w katalogu danych użytkownika systemu operacyjnego (`mygo.App.Path(mygo.PathUserData)`)
+
+Zawsze możesz edytować lub wpisać dane uwierzytelniające bezpośrednio na ekranie połączenia, nawet jeśli plik `.env` nie istnieje.
+
+## Przechowywanie sesji
+
+TeleTidy zapisuje sesję MTProto lokalnie w pliku `teletidy.session.json`:
+
+- **Domyślna lokalizacja**: `<userDataDir>/teletidy.session.json`
+- **Lokalizacja zapasowa**: `<cwd>/teletidy.session.json` (gdy katalog danych użytkownika systemu operacyjnego jest niedostępny)
+
+## Wylogowywanie
+
+Kliknięcie **Wyloguj** na głównym pasku narzędzi wykonuje dwie czynności:
+
+1. Wywołuje RPC Telegrama `auth.logOut` w aktywnej sesji.
+2. Zamyka połączenie MTProto i usuwa lokalny plik `teletidy.session.json`.
+
+<Aside type="caution" title="Chroń swój plik sesji">
+  Plik `teletidy.session.json` daje dostęp do Twojego konta Telegram. Nigdy nie dodawaj plików `.env` ani `*.session.json` do systemu kontroli wersji — oba wzorce znajdują się w `.gitignore`.
+</Aside>

@@ -1,0 +1,72 @@
+---
+title: تنصیب اور فوری آغاز
+description: پیشگی ضروریات نصب کریں، TeleTidy کو سورس کوڈ سے چلائیں، یا MyGo کے ساتھ مقامی ڈیسک ٹاپ ایپ بنڈل بنائیں۔
+sidebar:
+  order: 1
+---
+
+TeleTidy مکمل طور پر Go میں `github.com/egoist/mygo/ui` اور `github.com/gotd/td` کا استعمال کرتے ہوئے بنائی گئی ہے۔ آپ اسے براہِ راست `go run` کے ساتھ چلا سکتے ہیں یا MyGo CLI کے ذریعے مقامی ڈیسک ٹاپ ایپلیکیشن کے طور پر پیکج کر سکتے ہیں۔
+
+## جدید استعمال
+
+### پیشگی ضروریات
+
+- **Go 1.27+** (`go.mod` کے مطابق)
+- **Telegram API اسناد** (`API_ID` اور `API_HASH`) [my.telegram.org](https://my.telegram.org) سے
+- **MyGo CLI** (اختیاری، `mygo dev`، `mygo build` اور `mygo vet` کے لیے درکار)
+
+### سورس کوڈ سے چلائیں
+
+<Steps>
+  <Step title="ریپوزٹری کلون کریں اور ڈائریکٹری میں داخل ہوں">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="اختیاری: .env فائل بنائیں">
+    اگر آپ چاہتے ہیں کہ TeleTidy شروع ہونے پر آپ کی اسناد خودکار طور پر بھر دے تو `.env.example` کو `.env` میں کاپی کریں:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="ایپلیکیشن لانچ کریں">
+    براہِ راست Go کے ساتھ چلائیں:
+
+    ```bash
+    go run .
+    ```
+
+    یا MyGo ڈویلپمنٹ ٹول کے ساتھ چلائیں:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### ڈیسک ٹاپ ایپ بنڈل بنائیں
+
+`mygo.json` کی ترتیبات کا استعمال کرتے ہوئے TeleTidy کو ایک آزاد ڈیسک ٹاپ ایپلیکیشن کے طور پر پیکج کرنے کے لیے:
+
+```bash
+mygo build
+```
+
+بلڈ آؤٹ پٹ `build/` ڈائریکٹری میں ایمبیڈڈ ایپ آئیکن (`resources/icon.png`) اور ایپلیکیشن شناخت کنندہ `com.teletidy.app` کے ساتھ محفوظ ہوتا ہے۔
+
+### بلڈ کی تصدیق کریں
+
+پیکجنگ یا تبدیلیاں کمٹ کرنے سے پہلے UI اسٹیٹک چیکر اور Go یونٹ ٹیسٹس چلائیں:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

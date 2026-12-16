@@ -1,0 +1,48 @@
+---
+title: పరిచయం
+description: "Telegram ను గంటల్లో కాదు, సెకన్లలో శుభ్రం చేయండి. Telegram బాట్లు, ఛానెల్‌లు, గ్రూపులు, పరిమిత చాట్‌లు మరియు కాంటాక్ట్‌లను సమూహంగా శుభ్రం చేసే స్వచ్ఛమైన-Go డెస్క్‌టాప్ యాప్."
+sidebar:
+  order: 0
+---
+
+**TeleTidy** అనేది Telegram బాట్లు, ఛానెల్‌లు, గ్రూపులు, పరిమిత చాట్‌లు మరియు కాంటాక్ట్‌లను సమూహంగా శుభ్రం చేసే స్వచ్ఛమైన-Go డెస్క్‌టాప్ అప్లికేషన్. ఇది తన నేటివ్ డెస్క్‌టాప్ UI కోసం [MyGo](https://mygo.run/) ను మరియు నేరుగా MTProto కమ్యూనికేషన్ కోసం [gotd/td](https://github.com/gotd/td) ను ఉపయోగిస్తుంది—ఎటువంటి వెబ్ ఫ్రంటెండ్ లేదా బ్రౌజర్ రన్‌టైమ్ అవసరం లేదు.
+
+<Aside type="note" title="డిజైన్ ప్రకారం సురక్షితమైన డిఫాల్ట్‌లు">
+  TeleTidy మీరు సృష్టించిన ఛానెల్‌లు మరియు సూపర్‌గ్రూపులను, అలాగే మీ కాంటాక్ట్ జాబితాలో లేని వినియోగదారులతో ప్రైవేట్ చాట్‌లను స్వయంచాలకంగా మినహాయిస్తుంది. Telegram కు అభ్యర్థనలను పంపే ముందు ప్రతి క్లీనప్ రన్‌కు నిర్ధారణ అవసరం.
+</Aside>
+
+## మీరు ఏమి చేయవచ్చు
+
+<CardGrid>
+  <Card title="ఐదు క్లీనప్ ట్యాబ్‌లు" href="/te/guides/cleanup-tabs">
+    లైవ్ ఐటెమ్ కౌంట్‌లతో ప్రత్యేక ట్యాబ్‌లలో బాట్లు, ఛానెల్‌లు, గ్రూపులు, పరిమిత చాట్‌లు మరియు కాంటాక్ట్‌లను నిర్వహించండి.
+  </Card>
+  <Card title="పరిమిత చాట్ ఫిల్టర్లు" href="/te/guides/restricted-chats">
+    నిషేధించబడిన లేదా పరిమిత ఛానెల్‌లు మరియు గ్రూపుల నుండి వైదొలిగే ముందు All, All-Platform Ban లేదా iOS Restricted ద్వారా ఫిల్టర్ చేయండి.
+  </Card>
+  <Card title="వేగవంతమైన బల్క్ ఎంపిక" href="/te/guides/productivity-controls">
+    చేరిన తేదీ ప్రకారం క్రమబద్ధీకరించండి, రియల్ టైమ్‌లో పేరు ద్వారా ఫిల్టర్ చేయండి మరియు పొడవైన జాబితాలలో Shift+Click పరిధి ఎంపికను ఉపయోగించండి.
+  </Card>
+  <Card title="నేరుగా MTProto క్లయింట్">
+    స్వయంచాలక `FLOOD_WAIT` నిర్వహణ మరియు తాత్కాలిక RPC రీట్రైలతో నేరుగా Telegram కు కనెక్ట్ అవ్వండి.
+  </Card>
+</CardGrid>
+
+## త్వరిత ప్రారంభం
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/te/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## తదుపరి దశలు
+
+- డెస్క్‌టాప్ బండిల్‌ను రన్ చేయడానికి లేదా బిల్డ్ చేయడానికి [ఇన్‌స్టాలేషన్ & త్వరిత ప్రారంభం](/te/getting-started/installation) అనుసరించండి.
+- ప్రతి ట్యాబ్ అమలు చేసే ఖచ్చితమైన Telegram చర్యను చూడటానికి [క్లీనప్ ట్యాబ్‌లు](/te/guides/cleanup-tabs) చదవండి.

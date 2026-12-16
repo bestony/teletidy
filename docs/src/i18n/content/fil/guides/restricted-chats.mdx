@@ -1,0 +1,46 @@
+---
+title: Mga Restricted na Chat
+description: "Tukuyin, i-filter, at umalis sa mga na-ban o may restriksyon sa platform na channel at group sa Telegram."
+sidebar:
+  order: 2
+---
+
+Ang mga channel at group na nilimitahan o na-ban ng Telegram ay madalas na nananatiling nakabara sa iyong listahan ng dialog. Inihihiwalay ng TeleTidy ang mga ito sa tab na **Restricted** upang masuri mo kung bakit sila nilimitahan at makaalis nang maramihan.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Paano natutukoy ang mga restricted chat
+
+Habang naglo-load ng mga dialog, sinusuri ng TeleTidy ang bawat hindi pagmamay-aring channel o supergroup para sa:
+
+- `Channel.Restricted == true`
+- Mga hindi walang lamang entry sa `Channel.RestrictionReasons` (bawat isa ay nagdadala ng `Platform`, `Reason`, at `Text`)
+
+Inuuri ang mga restricted item sa tab na **Restricted** (`CategoryRestricted`) bago ang karaniwang pag-uuri ng channel/group, kaya hindi sila nadodoble sa mga tab na **Channel** o **Group**.
+
+## Mga filter pill ng platform
+
+Kapag aktibo ang tab na **Restricted**, lumilitaw ang isang filter strip sa ibaba ng tab bar na may live na bilang bawat filter:
+
+| Filter pill | Mga tugma |
+| --- | --- |
+| **All** | Bawat restricted channel o group sa tab |
+| **All-Platform Ban** | Mga item na ang na-normalize na saklaw ng restriksyon ay may kasamang `all` (kabilang ang mga ban sa Terms of Service) |
+| **iOS Restricted** | Mga item na ang na-normalize na saklaw ng restriksyon ay may kasamang `ios` (na-normalize mula sa `ios` o `appstore`) |
+
+<Aside type="important" title="Sumusunod sa aktibong filter ang pagpili at pagpapatupad">
+  Sa tab na **Restricted**, ang **Select All**, **Unselect All**, bilang ng napili, at **Execute** ay mahigpit na inilalapat lamang sa kasalukuyang nakikitang naka-filter na mga item. Ang pagpapalit ng filter pill ay hindi magdudulot ng hindi sinasadyang pag-alis sa mga nakatagong item.
+</Aside>
+
+## Mga scope tag
+
+Bawat restricted na hilera ay nagpapakita ng na-normalize na tag sa loob ng square brackets, na nabuo ng `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Ang dahilan ng restriksyon ay `terms` o binabanggit ng teksto ng restriksyon ang `terms of service`.
+- `All-Platform` — Ang platform ay `all`, o ang channel ay minarkahang `Restricted` nang walang partikular na dahilan sa platform.
+- `iOS` — Ang platform ay `ios` o `appstore`.
+- Ang iba pang platform identifier (tulad ng `android`) ay inaayos nang paalpabeto at idinaragdag sa listahan ng tag.
+
+## Aksyon sa paglilinis
+
+Ang pagpapatupad ng paglilinis sa mga napiling restricted chat ay tumatawag sa `channels.leaveChannel` para sa bawat nakikitang napiling item.

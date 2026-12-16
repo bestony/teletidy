@@ -1,0 +1,44 @@
+---
+title: Bereinigungs-Tabs
+description: Übersicht über die fünf Bereinigungs-Tabs von TeleTidy, automatische Sicherheitsausschlüsse und die genauen Telegram-Aktionen je Tab.
+sidebar:
+  order: 1
+---
+
+TeleTidy ordnet Ihre Telegram-Dialoge und Kontakte fünf festen Tabs zu. Jeder Tab zeigt eine Live-Anzahl der Einträge und verfügt über einen eigenen Auswahl- und Ausführungsablauf.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Tab-Übersicht
+
+| Tab | Symbol | Enthaltene Einträge | Telegram-Aktion bei Ausführen |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot-Unterhaltungen (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanal** | 📢 | Abonnierte Broadcast-Kanäle (keine Gigagruppe, nicht eingeschränkt, nicht selbst erstellt) | `channels.leaveChannel` |
+| **Gruppe** | 👥 | Supergruppen, Gigagruppen und ältere Basisgruppen (nicht eingeschränkt, nicht selbst erstellt) | `channels.leaveChannel` oder `messages.deleteChatUser` |
+| **Eingeschränkt** | 🚫 | Eingeschränkte oder gesperrte Kanäle und Gruppen (nicht selbst erstellt) | `channels.leaveChannel` |
+| **Kontakt** | 👤 | Gespeicherte Telegram-Kontakte (ohne eigenes Konto und Bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatische Sicherheitsausschlüsse
+
+Um den versehentlichen Verlust eigener Chats oder persönlicher Unterhaltungen außerhalb Ihrer Kontaktliste zu verhindern, setzen `cleaner.ClassifyDialog` und `cleaner.ClassifyContact` diese Ausschlüsse durch, bevor Einträge überhaupt die Benutzeroberfläche erreichen:
+
+- **Eigene Kanäle und Supergruppen**: Jeder Kanal und jede Supergruppe mit `Creator == true` wird übersprungen.
+- **Private Chats mit Nicht-Kontakten**: Direkte Dialoge mit Nicht-Bot-Nutzern werden aus den Dialog-Tabs ausgeschlossen. Nur Nutzer aus Ihrer Telegram-Kontaktliste erscheinen im Tab **Kontakt**.
+- **Gespeicherte Nachrichten (`Self`) und Bots in Kontakten**: Werden im Tab **Kontakt** übersprungen, sodass Gespeicherte Nachrichten niemals zum Löschen angeboten werden.
+
+<Aside type="caution" title="Löschungen in Bot und Kontakt widerrufen den Verlauf auf beiden Seiten">
+  Das Ausführen der Bereinigung im Tab **Bot** oder **Kontakt** ruft `messages.deleteHistory` mit `Revoke: true` und `JustClear: false` auf. Im Tab **Kontakt** löscht TeleTidy zuerst den Kontakt und anschließend den 1-zu-1-Chatverlauf auf beiden Seiten.
+</Aside>
+
+## Benennung und Zeitstempel
+
+Jede Zeile enthält ein Kategoriesymbol, den Anzeigenamen und ein optionales UTC-Datumssuffix (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (fällt auf `@no_username` zurück, wenn kein Benutzername gesetzt ist)
+- **Kanal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Gruppe**: `👥 <Title>  (YYYY-MM-DD)`
+- **Eingeschränkt**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Kontakt**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (gelöschte Konten werden als `Deleted Account (<ID>)` angezeigt)
+
+Siehe [Produktivitätsfunktionen](/de/guides/productivity-controls), um zu erfahren, wie TeleTidy Zeitstempel extrahiert und Einträge sortiert.

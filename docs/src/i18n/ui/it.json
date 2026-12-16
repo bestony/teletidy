@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Riordina Telegram in pochi secondi, non in ore.",
+    "description": "Un'app desktop nativa interamente in Go sviluppata con MyGo e gotd/td per pulire in blocco bot, canali, gruppi, chat limitate e contatti di Telegram.",
+    "homeLabel": "Home",
+    "docsLabel": "Documentazione",
+    "skipToContent": "Vai al contenuto",
+    "languageLabel": "Lingua",
+    "searchLanguagePlaceholder": "Cerca lingua…",
+    "noLanguageMatch": "Nessuna lingua trovata",
+    "prevLabel": "Precedente",
+    "nextLabel": "Successivo",
+    "feedbackLabel": "Contatti e feedback",
+    "feedbackPrompt": "Hai una domanda, una segnalazione di bug o un suggerimento?",
+    "feedbackAction": "Invia feedback"
+  },
+  "sidebar": {
+    "gettingStarted": "Per iniziare",
+    "guides": "Guide",
+    "reference": "Riferimento"
+  },
+  "landing": {
+    "badge": "App desktop nativa in puro Go · MyGo + gotd/td",
+    "heroLine1": "Riordina Telegram",
+    "heroLine2": "in pochi secondi, non in ore.",
+    "heroDescription": "TeleTidy è un'applicazione desktop interamente in Go per pulire in blocco bot, canali, gruppi, chat limitate e contatti di Telegram direttamente tramite MTProto, con impostazioni predefinite sicure e zero sovraccarico di runtime web.",
+    "ctaReadDocs": "Leggi la documentazione",
+    "ctaQuickstart": "Avvio rapido",
+    "ctaApiRef": "Riferimento API Telegram",
+    "runFromSourceTitle": "Esegui dal codice sorgente",
+    "stageEyebrow": "Area di lavoro desktop",
+    "stageTitle": "Gestisci centinaia di chat in un'unica finestra nativa.",
+    "stageDescription": "Ordina per data di iscrizione, filtra per nome in tempo reale, restringi le chat limitate per piattaforma e seleziona intervalli con Shift+Click prima di eseguire una pulizia in blocco confermata.",
+    "previewHeader": "Seleziona chat/bot da rimuovere",
+    "previewFilterPlaceholder": "Filtra…",
+    "previewRefresh": "Aggiorna",
+    "previewSignOut": "Esci",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Canali (128)",
+    "previewTabGroup": "Gruppi (64)",
+    "previewTabRestricted": "Limitate (19)",
+    "previewTabContact": "Contatti (31)",
+    "previewFilterLabel": "Filtro:",
+    "previewFilterAll": "Tutti (19)",
+    "previewFilterAllPlatform": "Ban su tutte le piattaforme (11)",
+    "previewFilterIos": "Limitati su iOS (8)",
+    "previewSortLabel": "Ordina: Data di iscrizione ↑ (Più vecchi)",
+    "previewFooterStatus": "3 di 19 visibili selezionati · Shift+Click per intervallo",
+    "previewSelectAll": "Seleziona tutto",
+    "previewExecute": "Esegui (3)",
+    "tabsEyebrow": "Cinque schede di pulizia",
+    "tabsTitle": "Ogni entità Telegram instradata alla sua esatta azione MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Elimina le conversazioni abbandonate con i bot da entrambi i lati senza dover aprire ogni singola chat."
+      },
+      "channel": {
+        "name": "Canali",
+        "summary": "Abbandona i canali broadcast a cui sei iscritto escludendo automaticamente quelli creati da te."
+      },
+      "group": {
+        "name": "Gruppi",
+        "summary": "Esci da supergruppi, gigagruppi e gruppi base legacy da un'unica lista unificata."
+      },
+      "restricted": {
+        "name": "Limitate",
+        "summary": "Isola le chat bannate o limitate per piattaforma e filtrale per Ban su tutte le piattaforme o Limitati su iOS."
+      },
+      "contact": {
+        "name": "Contatti",
+        "summary": "Elimina i contatti salvati (inclusi gli Account eliminati) e cancella la cronologia 1-a-1 da entrambi i lati."
+      },
+      "productivity": {
+        "name": "Controlli di produttività",
+        "summary": "Ordinamento per data di iscrizione, filtro di ricerca in tempo reale, selezione a intervalli Shift+Click per scheda e avanzamento in diretta.",
+        "cta": "Esplora i controlli →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Impostazioni predefinite sicure",
+        "title": "Progettato per evitare perdite accidentali di dati.",
+        "items": [
+          "I canali e i supergruppi di tua proprietà (Creator == true) vengono esclusi automaticamente",
+          "Le chat private con non contatti e i Messaggi salvati non compaiono mai nelle schede di pulizia",
+          "La finestra di conferma riepiloga conteggi e azioni esatte prima di inviare richieste RPC",
+          "Le righe già pulite si bloccano immediatamente per evitare invii duplicati"
+        ]
+      },
+      {
+        "label": "MTProto diretto",
+        "title": "Nessun server proxy. Nessun peso di Electron.",
+        "items": [
+          "Interfaccia desktop nativa in puro Go tramite MyGo — zero runtime Node o Chromium nell'app",
+          "Si connette direttamente a Telegram tramite MTProto utilizzando gotd/td",
+          "Le credenziali e teletidy.session.json rimangono strettamente sul tuo dispositivo",
+          "Gestione automatica di FLOOD_WAIT (fino a 30s) e backoff esponenziale per errori transitori"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Domande frequenti",
+    "faqs": [
+      {
+        "q": "Dove vengono archiviate le mie credenziali Telegram e la sessione?",
+        "a": "Tutto rimane in locale. TeleTidy legge le variabili opzionali API_ID, API_HASH e PHONE dall'ambiente o da .env e salva la sessione MTProto in teletidy.session.json nella directory dati utente del sistema operativo. Cliccando su Esci viene chiamato auth.logOut ed eliminato il file di sessione locale."
+      },
+      {
+        "q": "TeleTidy può abbandonare accidentalmente un canale o un gruppo di mia proprietà?",
+        "a": "No. Durante la classificazione delle chat, TeleTidy esclude ogni canale o supergruppo in cui Creator è true, così come le chat private con utenti non presenti nei tuoi contatti."
+      },
+      {
+        "q": "Come funziona il filtro nella scheda Limitate?",
+        "a": "TeleTidy analizza il flag Restricted e RestrictionReasons di Telegram, offrendo poi i pulsanti filtro Tutti, Ban su tutte le piattaforme e Limitati su iOS. Seleziona tutto, i conteggi ed Esegui si applicano esclusivamente agli elementi filtrati attualmente visibili."
+      },
+      {
+        "q": "Come seleziono rapidamente decine di chat vecchie?",
+        "a": "Ordina qualsiasi scheda per Data di iscrizione ↑ (Più vecchi) o Data di iscrizione ↓ (Più recenti), restringi l'elenco con il campo Filtra in tempo reale e usa Shift+Click per selezionare intervalli contigui. Le caselle spuntate restano invariate quando cambi ordinamento."
+      }
+    ],
+    "bottomCtaTitle": "Pulisci il tuo Telegram in due minuti.",
+    "bottomCtaDescription": "Segui la guida di avvio rapido o consulta il riferimento MTProto prima della prima esecuzione.",
+    "bottomCtaStart": "Inizia ora",
+    "footerDocs": "Documentazione",
+    "footerInstallation": "Installazione",
+    "footerCleanupTabs": "Schede di pulizia",
+    "footerTelegramApi": "API Telegram"
+  }
+}

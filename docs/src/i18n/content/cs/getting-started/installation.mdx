@@ -1,0 +1,72 @@
+---
+title: Instalace a rychlý start
+description: Nainstalujte předpoklady, spusťte TeleTidy ze zdrojového kódu nebo sestavte nativní desktopový balíček pomocí MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy je kompletně napsán v jazyce Go pomocí `github.com/egoist/mygo/ui` a `github.com/gotd/td`. Můžete jej spustit přímo pomocí `go run` nebo jej zabalit jako nativní desktopovou aplikaci pomocí MyGo CLI.
+
+## Pokročilé použití
+
+### Předpoklady
+
+- **Go 1.27+** (v souladu s `go.mod`)
+- **Přihlašovací údaje Telegram API** (`API_ID` a `API_HASH`) z [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (volitelné, vyžadováno pro `mygo dev`, `mygo build` a `mygo vet`)
+
+### Spuštění ze zdrojového kódu
+
+<Steps>
+  <Step title="Naklonujte repozitář a přejděte do adresáře">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Volitelné: vytvořte soubor .env">
+    Zkopírujte `.env.example` do `.env`, pokud chcete, aby TeleTidy při spuštění předvyplnil vaše přihlašovací údaje:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Spusťte aplikaci">
+    Spusťte přímo pomocí Go:
+
+    ```bash
+    go run .
+    ```
+
+    Nebo spusťte pomocí vývojového nástroje MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Sestavení balíčku desktopové aplikace
+
+Chcete-li zabalit TeleTidy jako samostatnou desktopovou aplikaci podle nastavení v `mygo.json`:
+
+```bash
+mygo build
+```
+
+Výstup sestavení se zapíše do adresáře `build/` s vloženou ikonou aplikace (`resources/icon.png`) a identifikátorem aplikace `com.teletidy.app`.
+
+### Ověření sestavení
+
+Před balením nebo odesláním změn spusťte statickou kontrolu UI a jednotkové testy Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

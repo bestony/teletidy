@@ -1,0 +1,50 @@
+---
+title: "Stawing & Sessie"
+description: Hoe TeleTidy by Telegram inteken, aanmeldbesonderhede laai, jou plaaslike sessie kas en uitteken.
+sidebar:
+  order: 2
+---
+
+TeleTidy staaf direk met Telegram oor MTProto met behulp van `github.com/gotd/td`. Jou aanmeldbesonderhede en sessielêer bly op jou plaaslike masjien.
+
+## Intekenvloei
+
+<Steps>
+  <Step title="Voer aanmeldbesonderhede op die Koppel-skerm in">
+    Verskaf jou `API_ID`, `API_HASH` en `PHONE` (in internasionale formaat, soos `+1234567890`). As jy reeds 'n gemagtigde plaaslike sessielêer het, slaan TeleTidy die telefoonkode-stap oor en laai jou dialoë onmiddellik.
+  </Step>
+  <Step title="Dien die Telegram-aanmeldkode in">
+    By die eerste intekening stuur Telegram 'n verifikasiekode na jou aktiewe Telegram-toepassing of SMS. Voer die kode op die verifikasieskerm in.
+  </Step>
+  <Step title="Voltooi 2FA-wolkwagwoord (indien geaktiveer)">
+    As jou Telegram-rekening Twee-stap-verifikasie gebruik, vra TeleTidy vir jou wolkwagwoord voordat die sessie gemagtig word.
+  </Step>
+</Steps>
+
+## Opsoekvolgorde vir aanmeldbesonderhede
+
+Wanneer TeleTidy begin, los `cleaner.LoadCredentialsFromEnv` `API_ID`, `API_HASH` en `PHONE` in die volgende volgorde op (eerste nie-leë waarde wen per sleutel):
+
+1. Proses-omgewingsveranderlikes (`os.Getenv`)
+2. `.env` in die huidige werkgids
+3. `.env` in die bedryfstelsel se gebruikersdatagids (`mygo.App.Path(mygo.PathUserData)`)
+
+Jy kan altyd aanmeldbesonderhede direk op die Koppel-skerm wysig of invoer selfs al bestaan daar geen `.env`-lêer nie.
+
+## Sessieberging
+
+TeleTidy stoor jou MTProto-sessie plaaslik in `teletidy.session.json`:
+
+- **Verstekligging**: `<userDataDir>/teletidy.session.json`
+- **Terugvalligging**: `<cwd>/teletidy.session.json` (wanneer die bedryfstelsel se gebruikersdatagids nie beskikbaar is nie)
+
+## Uitteken
+
+Om op **Teken uit** in die hoofnutsbalk te klik voer twee aksies uit:
+
+1. Roep Telegram se `auth.logOut`-RPC op die aktiewe sessie op.
+2. Sluit die MTProto-verbinding en skrap die plaaslike `teletidy.session.json`-lêer.
+
+<Aside type="caution" title="Beskerm jou sessielêer">
+  `teletidy.session.json` verleen toegang tot jou Telegram-rekening. Moet nooit `.env`- of `*.session.json`-lêers na weergawebeheer commit nie—albei patrone is in `.gitignore` gelys.
+</Aside>

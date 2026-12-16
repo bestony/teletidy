@@ -1,0 +1,50 @@
+---
+title: Autentifikācija un sesija
+description: "Kā TeleTidy pierakstās Telegram, ielādē akreditācijas datus, kešo lokālo sesiju un izrakstās."
+sidebar:
+  order: 2
+---
+
+TeleTidy autentificējas tieši ar Telegram caur MTProto, izmantojot `github.com/gotd/td`. Jūsu akreditācijas dati un sesijas fails paliek jūsu lokālajā datorā.
+
+## Pierakstīšanās plūsma
+
+<Steps>
+  <Step title="Ievadiet akreditācijas datus Connect ekrānā">
+    Norādiet savu `API_ID`, `API_HASH` un `PHONE` (starptautiskā formātā, piemēram, `+1234567890`). Ja jums jau ir autorizēts lokāls sesijas fails, TeleTidy izlaiž tālruņa koda soli un nekavējoties ielādē jūsu dialogus.
+  </Step>
+  <Step title="Iesniedziet Telegram pieteikšanās kodu">
+    Pirmajā pierakstīšanās reizē Telegram nosūta verifikācijas kodu uz jūsu aktīvo Telegram lietotni vai SMS. Ievadiet kodu verifikācijas ekrānā.
+  </Step>
+  <Step title="Ievadiet 2FA mākoņa paroli (ja iespējota)">
+    Ja jūsu Telegram kontā tiek izmantota divpakāpju verifikācija, TeleTidy pirms sesijas autorizācijas pieprasīs jūsu mākoņa paroli.
+  </Step>
+</Steps>
+
+## Akreditācijas datu meklēšanas secība
+
+Kad TeleTidy startē, `cleaner.LoadCredentialsFromEnv` nosaka `API_ID`, `API_HASH` un `PHONE` šādā secībā (katrai atslēgai tiek izmantota pirmā netukšā vērtība):
+
+1. Procesa vides mainīgie (`os.Getenv`)
+2. `.env` pašreizējā darba direktorijā
+3. `.env` OS lietotāja datu direktorijā (`mygo.App.Path(mygo.PathUserData)`)
+
+Jūs vienmēr varat rediģēt vai ievadīt akreditācijas datus tieši Connect ekrānā pat tad, ja `.env` fails nepastāv.
+
+## Sesijas glabāšana
+
+TeleTidy glabā jūsu MTProto sesiju lokāli failā `teletidy.session.json`:
+
+- **Noklusējuma atrašanās vieta**: `<userDataDir>/teletidy.session.json`
+- **Rezerves atrašanās vieta**: `<cwd>/teletidy.session.json` (kad OS lietotāja datu direktorijs nav pieejams)
+
+## Izrakstīšanās
+
+Noklikšķinot uz **Sign Out** galvenajā rīkjoslā, tiek veiktas divas darbības:
+
+1. Aktīvajā sesijā tiek izsaukts Telegram `auth.logOut` RPC.
+2. Tiek aizvērts MTProto savienojums un izdzēsts lokālais `teletidy.session.json` fails.
+
+<Aside type="caution" title="Aizsargājiet savu sesijas failu">
+  `teletidy.session.json` nodrošina piekļuvi jūsu Telegram kontam. Nekad neiesniedziet `.env` vai `*.session.json` failus versiju kontrolē — abi paraugi ir iekļauti failā `.gitignore`.
+</Aside>

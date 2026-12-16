@@ -1,0 +1,44 @@
+---
+title: Tabs tat-Tindif
+description: Ħarsa ġenerali lejn il-ħames tabs tat-tindif ta' TeleTidy, l-esklużjonijiet awtomatiċi ta' sigurtà, u l-azzjonijiet eżatti ta' Telegram li tesegwixxi kull tab.
+sidebar:
+  order: 1
+---
+
+TeleTidy tikklassifika d-djalogi u l-kuntatti tiegħek ta' Telegram f'ħames tabs fissi. Kull tab turi għadd ta' oġġetti f'ħin reali u tmexxi l-fluss tagħha ta' għażla u eżekuzzjoni.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Ħarsa ġenerali lejn it-tabs
+
+| Tab | Ikona | Oġġetti inklużi | Azzjoni ta' Telegram ma' Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Konversazzjonijiet ta' bots (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Kanali tax-xandir abbonati (mhux gigagrupp, mhux ristretti, mhux maħluqa minnek) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergruppi, gigagruppi, u gruppi bażiċi antiki (mhux ristretti, mhux maħluqa minnek) | `channels.leaveChannel` jew `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Kanali u gruppi ristretti jew projbiti (mhux maħluqa minnek) | `channels.leaveChannel` |
+| **Contact** | 👤 | Kuntatti ssejvjati ta' Telegram (minbarra int stess u l-bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Esklużjonijiet awtomatiċi ta' sigurtà
+
+Biex jiġi evitat telf aċċidentali ta' chats li int is-sid tagħhom jew konversazzjonijiet personali barra mil-lista tal-kuntatti tiegħek, `cleaner.ClassifyDialog` u `cleaner.ClassifyContact` japplikaw dawn l-esklużjonijiet qabel ma l-oġġetti jaslu sal-UI:
+
+- **Kanali u supergruppi tiegħek**: Kull kanal jew supergrupp fejn `Creator == true` jinqabeż.
+- **Chats privati ma' persuni li mhumiex kuntatti**: Djalogi diretti ma' utenti li mhumiex bots huma esklużi mit-tabs tad-djalogi. Utenti fil-lista tal-kuntatti tiegħek ta' Telegram biss jidhru fit-tab **Contact**.
+- **Saved Messages (`Self`) u bots fil-Kuntatti**: Jinqabżu fit-tab **Contact** sabiex Saved Messages qatt ma jiġi offrut għat-tħassir.
+
+<Aside type="caution" title="It-tħassir f'Bot u Contact iħassar l-istorja miż-żewġ naħat">
+  L-eżekuzzjoni tat-tindif fit-tab **Bot** jew **Contact** issejjaħ `messages.deleteHistory` b'`Revoke: true` u `JustClear: false`. Fit-tab **Contact**, TeleTidy l-ewwel tħassar il-kuntatt u mbagħad tħassar l-istorja taċ-chat 1-on-1 miż-żewġ naħat.
+</Aside>
+
+## Ismijiet tal-oġġetti u timestamps
+
+Kull ringiela tinkludi ikona tal-kategorija, isem li jidher, u suffiss fakultattiv tad-data UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (juża `@no_username` meta mhux issettjat)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (kontijiet imħassra jidhru bħala `Deleted Account (<ID>)`)
+
+Ara [Kontrolli tal-Produttività](/mt/guides/productivity-controls) għal kif TeleTidy tiġbed it-timestamps u tissortja l-oġġetti.

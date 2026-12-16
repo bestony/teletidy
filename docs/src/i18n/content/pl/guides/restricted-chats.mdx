@@ -1,0 +1,46 @@
+---
+title: Czaty z ograniczeniami
+description: Identyfikuj, filtruj i opuszczaj zablokowane lub ograniczone platformowo kanały i grupy na Telegramie.
+sidebar:
+  order: 2
+---
+
+Kanały i grupy ograniczone lub zablokowane przez Telegram często pozostają na Twojej liście dialogów. TeleTidy wyodrębnia je do karty **Ograniczone**, dzięki czemu możesz sprawdzić przyczynę ograniczenia i opuścić je masowo.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Jak wykrywane są czaty z ograniczeniami
+
+Podczas ładowania dialogów TeleTidy sprawdza każdy niebędący Twoją własnością kanał lub supergrupę pod kątem:
+
+- `Channel.Restricted == true`
+- Niepustych wpisów `Channel.RestrictionReasons` (każdy zawiera pola `Platform`, `Reason` i `Text`)
+
+Elementy z ograniczeniami są klasyfikowane do karty **Ograniczone** (`CategoryRestricted`) przed standardową klasyfikacją kanałów i grup, więc nie duplikują się w kartach **Kanał** ani **Grupa**.
+
+## Filtry platformowe
+
+Gdy aktywna jest karta **Ograniczone**, pod paskiem kart pojawia się pasek filtrów z bieżącymi licznikami dla każdego filtra:
+
+| Filtr | Dopasowanie |
+| --- | --- |
+| **Wszystkie** | Każdy ograniczony kanał lub grupa w karcie |
+| **Blokada na wszystkich platformach** | Elementy, których znormalizowane zakresy ograniczeń obejmują `all` (w tym blokady za naruszenie regulaminu) |
+| **Ograniczone na iOS** | Elementy, których znormalizowane zakresy ograniczeń obejmują `ios` (znormalizowane z `ios` lub `appstore`) |
+
+<Aside type="important" title="Zaznaczanie i wykonywanie akcji zależy od aktywnego filtra">
+  W karcie **Ograniczone** przyciski **Zaznacz wszystko**, **Odznacz wszystko**, liczniki zaznaczeń oraz **Wykonaj** działają wyłącznie na aktualnie widocznych przefiltrowanych elementach. Przełączenie filtra nie powoduje przypadkowego opuszczenia ukrytych elementów.
+</Aside>
+
+## Etykiety zakresu
+
+Każdy wiersz z ograniczeniami wyświetla znormalizowaną etykietę w nawiasach kwadratowych generowaną przez `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Przyczyną ograniczenia jest `terms` lub treść ograniczenia zawiera frazę `terms of service`.
+- `All-Platform` — Platformą jest `all` lub kanał ma flagę `Restricted` bez wskazanych przyczyn dla konkretnej platformy.
+- `iOS` — Platformą jest `ios` lub `appstore`.
+- Inne identyfikatory platform (np. `android`) są sortowane alfabetycznie i dopisywane do listy etykiet.
+
+## Akcja czyszczenia
+
+Wykonanie czyszczenia dla zaznaczonych czatów z ograniczeniami wywołuje `channels.leaveChannel` dla każdego widocznego zaznaczonego elementu.

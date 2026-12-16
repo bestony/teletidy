@@ -1,0 +1,50 @@
+---
+title: "Pagpapatotoo at Session"
+description: "Paano nag-sign in ang TeleTidy sa Telegram, naglo-load ng mga kredensyal, nag-iimbak ng lokal na session, at nag-sign out."
+sidebar:
+  order: 2
+---
+
+Direktang nagpapatotoo ang TeleTidy sa Telegram sa pamamagitan ng MTProto gamit ang `github.com/gotd/td`. Nananatili sa iyong lokal na makina ang iyong mga kredensyal at session file.
+
+## Daloy ng pag-sign in
+
+<Steps>
+  <Step title="Ilagay ang mga kredensyal sa screen ng Connect">
+    Ibigay ang iyong `API_ID`, `API_HASH`, at `PHONE` (sa internasyonal na format, gaya ng `+1234567890`). Kung mayroon ka nang awtorisadong lokal na session file, nilalaktawan ng TeleTidy ang hakbang sa phone code at agad na nilo-load ang iyong mga dialog.
+  </Step>
+  <Step title="Isumite ang Telegram login code">
+    Sa unang pag-sign in, nagpapadala ang Telegram ng verification code sa iyong aktibong Telegram app o sa SMS. Ilagay ang code sa verification screen.
+  </Step>
+  <Step title="Kumpletuhin ang 2FA cloud password (kung naka-enable)">
+    Kung gumagamit ng Two-Step Verification ang iyong Telegram account, hihingin ng TeleTidy ang iyong cloud password bago pahintulutan ang session.
+  </Step>
+</Steps>
+
+## Pagkakasunod-sunod ng paghahanap ng kredensyal
+
+Kapag nagsimula ang TeleTidy, nilulutas ng `cleaner.LoadCredentialsFromEnv` ang `API_ID`, `API_HASH`, at `PHONE` sa sumusunod na pagkakasunod-sunod (ang unang hindi walang lamang halaga ang mananalo bawat key):
+
+1. Mga environment variable ng proseso (`os.Getenv`)
+2. `.env` sa kasalukuyang working directory
+3. `.env` sa user data directory ng OS (`mygo.App.Path(mygo.PathUserData)`)
+
+Maaari mong palaging i-edit o ilagay ang mga kredensyal nang direkta sa screen ng Connect kahit walang `.env` file.
+
+## Imbakan ng session
+
+Lokal na iniimbak ng TeleTidy ang iyong MTProto session sa `teletidy.session.json`:
+
+- **Default na lokasyon**: `<userDataDir>/teletidy.session.json`
+- **Fallback na lokasyon**: `<cwd>/teletidy.session.json` (kapag hindi magagamit ang user data directory ng OS)
+
+## Pag-sign out
+
+Ang pag-click sa **Sign Out** sa pangunahing toolbar ay nagsasagawa ng dalawang aksyon:
+
+1. Tinatawag ang `auth.logOut` RPC ng Telegram sa aktibong session.
+2. Isinasara ang koneksyon sa MTProto at binubura ang lokal na file na `teletidy.session.json`.
+
+<Aside type="caution" title="Protektahan ang iyong session file">
+  Nagbibigay ng access sa iyong Telegram account ang `teletidy.session.json`. Huwag kailanman i-commit ang mga `.env` o `*.session.json` file sa version control—parehong nakalista ang mga pattern na ito sa `.gitignore`.
+</Aside>

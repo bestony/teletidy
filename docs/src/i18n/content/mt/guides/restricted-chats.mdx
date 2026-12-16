@@ -1,0 +1,46 @@
+---
+title: Chats Ristretti
+description: Identifika, iffiltra, u oħroġ minn kanali u gruppi ta' Telegram projbiti jew ristretti skont il-pjattaforma.
+sidebar:
+  order: 2
+---
+
+Kanali u gruppi li Telegram irristrinġiet jew projbiet spiss jibqgħu mwaħħlin fil-lista tad-djalogi tiegħek. TeleTidy tiżolahom fit-tab **Restricted** sabiex tkun tista' tara għaliex ġew ristretti u toħroġ minnhom bil-massa.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Kif jinstabu chats ristretti
+
+Waqt it-tagħbija tad-djalogi, TeleTidy tiċċekkja kull kanal jew supergrupp li mhux tiegħek għal:
+
+- `Channel.Restricted == true`
+- Daħliet mhux vojta ta' `Channel.RestrictionReasons` (kull waħda b'`Platform`, `Reason`, u `Text`)
+
+Oġġetti ristretti jiġu kklassifikati fit-tab **Restricted** (`CategoryRestricted`) qabel il-klassifikazzjoni normali tal-kanali/gruppi, sabiex ma jiġux duplikati fit-tabs **Channel** jew **Group**.
+
+## Buttuni tal-filtru tal-pjattaforma
+
+Meta t-tab **Restricted** tkun attiva, tidher strixxa ta' filtri taħt it-tab bar b'għadd f'ħin reali għal kull filtru:
+
+| Buttuna tal-filtru | Taqbila |
+| --- | --- |
+| **All** | Kull kanal jew grupp ristrett fit-tab |
+| **All-Platform Ban** | Oġġetti li l-ambiti normalizzati tagħhom ta' restrizzjoni jinkludu `all` (inklużi projbizzjonijiet Terms of Service) |
+| **iOS Restricted** | Oġġetti li l-ambiti normalizzati tagħhom ta' restrizzjoni jinkludu `ios` (normalizzati minn `ios` jew `appstore`) |
+
+<Aside type="important" title="L-għażla u l-eżekuzzjoni jsegwu l-filtru attiv">
+  Fit-tab **Restricted**, **Select All**, **Unselect All**, l-għadd magħżul, u **Execute** japplikaw strettament għall-oġġetti ffiltrati li jidhru bħalissa. Il-bdil tal-buttuni tal-filtru ma jikkawżax li toħroġ minn oġġetti moħbija bi żball.
+</Aside>
+
+## Tikketti tal-ambitu
+
+Kull ringiela ristretta turi tikketta normalizzata f'parentesi kwadri, iġġenerata minn `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Ir-raġuni tar-restrizzjoni hija `terms` jew it-test tar-restrizzjoni jsemmi `terms of service`.
+- `All-Platform` — Il-pjattaforma hija `all`, jew il-kanal huwa mmarkat `Restricted` mingħajr raġunijiet speċifiċi ta' pjattaforma.
+- `iOS` — Il-pjattaforma hija `ios` jew `appstore`.
+- Identifikaturi oħra ta' pjattaformi (bħal `android`) jiġu ordnati alfabetikament u miżjuda mal-lista tat-tikketti.
+
+## Azzjoni tat-tindif
+
+L-eżekuzzjoni tat-tindif fuq chats ristretti magħżula ssejjaħ `channels.leaveChannel` għal kull oġġett viżibbli magħżul.

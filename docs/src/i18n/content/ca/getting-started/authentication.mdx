@@ -1,0 +1,50 @@
+---
+title: Autenticació i sessió
+description: Com TeleTidy inicia sessió a Telegram, carrega les credencials, desa la sessió local a la memòria cau i tanca la sessió.
+sidebar:
+  order: 2
+---
+
+TeleTidy s'autentica directament amb Telegram sobre MTProto mitjançant `github.com/gotd/td`. Les teves credencials i el fitxer de sessió es mantenen al teu equip local.
+
+## Flux d'inici de sessió
+
+<Steps>
+  <Step title="Introdueix les credencials a la pantalla de connexió">
+    Proporciona el teu `API_ID`, `API_HASH` i `PHONE` (en format internacional, com ara `+1234567890`). Si ja tens un fitxer de sessió local autoritzat, TeleTidy omet el pas del codi telefònic i carrega els teus diàlegs immediatament.
+  </Step>
+  <Step title="Envia el codi d'inici de sessió de Telegram">
+    En el primer inici de sessió, Telegram envia un codi de verificació a la teva aplicació activa de Telegram o per SMS. Introdueix el codi a la pantalla de verificació.
+  </Step>
+  <Step title="Completa la contrasenya al núvol 2FA (si està activada)">
+    Si el teu compte de Telegram utilitza la verificació en dos passos, TeleTidy et demanarà la contrasenya al núvol abans d'autoritzar la sessió.
+  </Step>
+</Steps>
+
+## Ordre de cerca de credencials
+
+Quan TeleTidy s'inicia, `cleaner.LoadCredentialsFromEnv` resol `API_ID`, `API_HASH` i `PHONE` en l'ordre següent (el primer valor no buit té prioritat per a cada clau):
+
+1. Variables d'entorn del procés (`os.Getenv`)
+2. `.env` al directori de treball actual
+3. `.env` al directori de dades d'usuari del sistema operatiu (`mygo.App.Path(mygo.PathUserData)`)
+
+Sempre pots editar o introduir les credencials directament a la pantalla de connexió encara que no existeixi cap fitxer `.env`.
+
+## Emmagatzematge de la sessió
+
+TeleTidy desa la sessió MTProto localment a `teletidy.session.json`:
+
+- **Ubicació predeterminada**: `<userDataDir>/teletidy.session.json`
+- **Ubicació alternativa**: `<cwd>/teletidy.session.json` (quan el directori de dades d'usuari del sistema operatiu no està disponible)
+
+## Tancament de sessió
+
+Clicar **Tanca la sessió** a la barra d'eines principal duu a terme dues accions:
+
+1. Crida la RPC `auth.logOut` de Telegram sobre la sessió activa.
+2. Tanca la connexió MTProto i elimina el fitxer local `teletidy.session.json`.
+
+<Aside type="caution" title="Protegeix el fitxer de sessió">
+  `teletidy.session.json` dona accés al teu compte de Telegram. No facis mai commit de fitxers `.env` o `*.session.json` al control de versions — ambdós patrons estan inclosos a `.gitignore`.
+</Aside>

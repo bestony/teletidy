@@ -1,0 +1,44 @@
+---
+title: Tozalash yorliqlari
+description: "TeleTidy’ning beshta tozalash yorlig‘i, avtomatik xavfsizlik istisnolari va har bir yorliq bajaradigan aniq Telegram amallari haqida umumiy ma’lumot."
+sidebar:
+  order: 1
+---
+
+TeleTidy Telegram dialoglaringiz va kontaktlaringizni beshta doimiy yorliqqa tasniflaydi. Har bir yorliq jonli elementlar sonini ko‘rsatadi va o‘zining alohida tanlash hamda bajarish jarayoniga ega.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Yorliqlar sharhi
+
+| Yorliq | Belgi | Kiritilgan elementlar | Execute bosilgandagi Telegram amali |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot suhbatlari (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Obuna bo‘lingan translyatsiya kanallari (gigaguruh emas, cheklanmagan, siz yaratmagan) | `channels.leaveChannel` |
+| **Group** | 👥 | Superguruhlar, gigaguruhlar va eski oddiy guruhlar (cheklanmagan, siz yaratmagan) | `channels.leaveChannel` yoki `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Cheklangan yoki bloklangan kanallar va guruhlar (siz yaratmagan) | `channels.leaveChannel` |
+| **Contact** | 👤 | Saqlangan Telegram kontaktlari (o‘zingiz va botlardan tashqari) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Avtomatik xavfsizlik istisnolari
+
+O‘zingizga tegishli chatlar yoki kontaktlar ro‘yxatidan tashqaridagi shaxsiy suhbatlarni tasodifan yo‘qotmaslik uchun `cleaner.ClassifyDialog` va `cleaner.ClassifyContact` elementlar interfeysga yetib borishidan oldin quyidagi istisnolarni qo‘llaydi:
+
+- **O‘zingizga tegishli kanallar va superguruhlar**: `Creator == true` bo‘lgan har qanday kanal yoki superguruh o‘tkazib yuboriladi.
+- **Kontakt bo‘lmagan shaxsiy chatlar**: bot bo‘lmagan foydalanuvchilar bilan to‘g‘ridan-to‘g‘ri dialoglar dialog yorliqlaridan chiqarib tashlanadi. Faqat Telegram kontaktlaringiz ro‘yxatidagi foydalanuvchilar **Contact** yorlig‘ida ko‘rinadi.
+- **Saved Messages (`Self`) va kontaktlardagi botlar**: **Contact** yorlig‘ida o‘tkazib yuboriladi, shuning uchun Saved Messages hech qachon o‘chirishga taklif qilinmaydi.
+
+<Aside type="caution" title="Bot va Kontakt o‘chirish tarixni ikki tomondan ham o‘chiradi">
+  **Bot** yoki **Contact** yorlig‘ida tozalashni bajarish `messages.deleteHistory` metodini `Revoke: true` va `JustClear: false` parametrlari bilan chaqiradi. **Contact** yorlig‘ida TeleTidy avval kontaktni o‘chiradi, so‘ngra yakkama-yakka chat tarixini ikki tomondan tozalaydi.
+</Aside>
+
+## Elementlarni nomlash va vaqt belgilari
+
+Har bir qator toifa belgisi, ko‘rsatiladigan nom va ixtiyoriy UTC sana qo‘shimchasini (`YYYY-MM-DD`) o‘z ichiga oladi:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (foydalanuvchi nomi bo‘lmasa `@no_username` ko‘rsatiladi)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (o‘chirilgan akkauntlar `Deleted Account (<ID>)` tarzida ko‘rsatiladi)
+
+TeleTidy vaqt belgilarini qanday ajratib olishi va elementlarni qanday saralashini bilish uchun [Samaradorlik vositalari](/uz/guides/productivity-controls) sahifasiga qarang.

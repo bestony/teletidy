@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Siivoa Telegram sekunneissa, älä tunneissa.",
+    "description": "Puhdas Go-natiivityöpöytäsovellus, joka on rakennettu MyGo- ja gotd/td-kirjastoilla Telegram-bottien, kanavien, ryhmien, rajoitettujen keskustelujen ja yhteystietojen massasiivoukseen.",
+    "homeLabel": "Etusivu",
+    "docsLabel": "Dokumentaatio",
+    "skipToContent": "Siirry sisältöön",
+    "languageLabel": "Kieli",
+    "searchLanguagePlaceholder": "Hae kieltä…",
+    "noLanguageMatch": "Ei vastaavia kieliä",
+    "prevLabel": "Edellinen",
+    "nextLabel": "Seuraava",
+    "feedbackLabel": "Yhteydenotto ja palaute",
+    "feedbackPrompt": "Onko sinulla kysymys, vikailmoitus tai ehdotus?",
+    "feedbackAction": "Lähetä palautetta"
+  },
+  "sidebar": {
+    "gettingStarted": "Aloitus",
+    "guides": "Oppaat",
+    "reference": "Viite"
+  },
+  "landing": {
+    "badge": "Puhdas Go-natiivityöpöytäsovellus · MyGo + gotd/td",
+    "heroLine1": "Siivoa Telegram",
+    "heroLine2": "sekunneissa, älä tunneissa.",
+    "heroDescription": "TeleTidy on puhdas Go-työpöytäsovellus Telegram-bottien, kanavien, ryhmien, rajoitettujen keskustelujen ja yhteystietojen massasiivoukseen suoraan MTProto-protokollan yli — turvallisilla oletusasetuksilla ja ilman selainajoympäristön kuormaa.",
+    "ctaReadDocs": "Lue dokumentaatio",
+    "ctaQuickstart": "Pika-aloitus",
+    "ctaApiRef": "Telegram API -viite",
+    "runFromSourceTitle": "Suorita lähdekoodista",
+    "stageEyebrow": "Työpöytätyötila",
+    "stageTitle": "Käy läpi satoja keskusteluja yhdessä natiivi-ikkunassa.",
+    "stageDescription": "Lajittele liittymispäivän mukaan, suodata nimen perusteella reaaliajassa, rajaa rajoitetut keskustelut alustan mukaan ja valitse alueita Shift+Click-yhdistelmällä ennen vahvistetun eräsiivouksen suorittamista.",
+    "previewHeader": "Valitse poistettavat keskustelut/botit",
+    "previewFilterPlaceholder": "Suodata…",
+    "previewRefresh": "Päivitä",
+    "previewSignOut": "Kirjaudu ulos",
+    "previewTabBot": "Botti (42)",
+    "previewTabChannel": "Kanava (128)",
+    "previewTabGroup": "Ryhmä (64)",
+    "previewTabRestricted": "Rajoitetut (19)",
+    "previewTabContact": "Yhteystieto (31)",
+    "previewFilterLabel": "Suodatin:",
+    "previewFilterAll": "Kaikki (19)",
+    "previewFilterAllPlatform": "Kaikkien alustojen esto (11)",
+    "previewFilterIos": "iOS-rajoitettu (8)",
+    "previewSortLabel": "Lajittelu: Liittymispäivä ↑ (Vanhimmat)",
+    "previewFooterStatus": "3 / 19 näkyvästä valittu · Shift+Click aluevalintaan",
+    "previewSelectAll": "Valitse kaikki",
+    "previewExecute": "Suorita (3)",
+    "tabsEyebrow": "Viisi siivousvälilehteä",
+    "tabsTitle": "Jokainen Telegram-kohde ohjataan juuri oikeaan MTProto-toimintoon.",
+    "tabs": {
+      "bot": {
+        "name": "Botti",
+        "summary": "Tyhjennä hylätyt bottikeskustelut molemmilta osapuolilta ilman yksittäisten keskustelujen läpiklikkailua."
+      },
+      "channel": {
+        "name": "Kanava",
+        "summary": "Poistu tilatuilta lähetyskanavilta ja ohita luomasi kanavat automaattisesti."
+      },
+      "group": {
+        "name": "Ryhmä",
+        "summary": "Poistu superryhmistä, gigaryhmistä ja perinteisistä perusryhmistä yhdestä yhtenäisestä luettelosta."
+      },
+      "restricted": {
+        "name": "Rajoitetut",
+        "summary": "Eristä estetyt tai alustarajoitetut keskustelut ja suodata ne Kaikkien alustojen esto- tai iOS-rajoitettu-suodattimella."
+      },
+      "contact": {
+        "name": "Yhteystieto",
+        "summary": "Poista tallennetut yhteystiedot (mukaan lukien poistetut tilit) ja tyhjennä kahdenkeskinen historia molemmilta osapuolilta."
+      },
+      "productivity": {
+        "name": "Tuottavuustyökalut",
+        "summary": "Liittymispäivän mukainen lajittelu, reaaliaikainen hakusuodatin, välilehtikohtainen Shift+Click-aluevalinta ja reaaliaikainen edistymisen seuranta.",
+        "cta": "Tutustu työkaluihin →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Turvalliset oletukset",
+        "title": "Suunniteltu estämään vahingossa tapahtuva tietojen menetys.",
+        "items": [
+          "Omistamasi kanavat ja superryhmät (Creator == true) jätetään pois automaattisesti",
+          "Muiden kuin yhteystietojen yksityiskeskustelut ja Tallennetut viestit eivät koskaan näy siivousvälilehdillä",
+          "Vahvistusikkuna esittää määrät ja tarkat toiminnot ennen RPC-kutsujen lähettämistä",
+          "Siivotut rivit lukitaan heti, jotta samoja kohteita ei voi lähettää kahdesti"
+        ]
+      },
+      {
+        "label": "Suora MTProto",
+        "title": "Ei välityspalvelimia. Ei Electron-painolastia.",
+        "items": [
+          "Puhdas Go-natiivityöpöytäkäyttöliittymä MyGo:lla — ei Node- eikä Chromium-ajoympäristöä sovelluksessa",
+          "Yhdistää suoraan Telegramiin MTProto-protokollalla käyttäen gotd/td-kirjastoa",
+          "Tunnukset ja teletidy.session.json pysyvät tiukasti omalla koneellasi",
+          "Automaattinen FLOOD_WAIT-käsittely (enintään 30 s) ja eksponentiaalinen viive tilapäisissä virheissä"
+        ]
+      }
+    ],
+    "faqEyebrow": "UKK",
+    "faqTitle": "Usein kysytyt kysymykset",
+    "faqs": [
+      {
+        "q": "Missä Telegram-tunnukseni ja istuntoni säilytetään?",
+        "a": "Kaikki pysyy paikallisesti koneellasi. TeleTidy lukee valinnaiset API_ID-, API_HASH- ja PHONE-arvot ympäristömuuttujista tai .env-tiedostosta ja tallentaa MTProto-istunnon teletidy.session.json-tiedostoon käyttöjärjestelmän käyttäjätietohakemistoon. Kirjaudu ulos -painike kutsuu auth.logOut-metodia ja poistaa paikallisen istuntotiedoston."
+      },
+      {
+        "q": "Voiko TeleTidy vahingossa poistua omistamaltani kanavalta tai ryhmästä?",
+        "a": "Ei. Keskustelujen luokittelun aikana TeleTidy ohittaa kaikki kanavat ja superryhmät, joissa Creator on true, sekä yksityiskeskustelut käyttäjien kanssa, jotka eivät ole yhteystiedoissasi."
+      },
+      {
+        "q": "Miten Rajoitetut-välilehden suodatin toimii?",
+        "a": "TeleTidy tarkistaa Telegramin Restricted-lipun ja RestrictionReasons-merkinnät ja näyttää suodatinpainikkeet Kaikki, Kaikkien alustojen esto ja iOS-rajoitettu. Valitse kaikki, laskurit ja Suorita koskevat tiukasti vain parhaillaan näkyviä suodatettuja kohteita."
+      },
+      {
+        "q": "Miten valitsen kymmeniä vanhoja keskusteluja nopeasti?",
+        "a": "Lajittele mikä tahansa välilehti valinnalla Liittymispäivä ↑ (Vanhimmat) tai Liittymispäivä ↓ (Uusimmat), rajaa näkymää reaaliaikaisella Suodata-kentällä ja käytä Shift+Click-yhdistelmää yhtenäisten alueiden valintaan. Valintatilat säilyvät lajittelutilaa vaihdettaessa."
+      }
+    ],
+    "bottomCtaTitle": "Siivoa Telegram kahdessa minuutissa.",
+    "bottomCtaDescription": "Seuraa pika-aloitusopasta tai lue MTProto-viite ennen ensimmäistä ajokertaa.",
+    "bottomCtaStart": "Aloita",
+    "footerDocs": "Dokumentaatio",
+    "footerInstallation": "Asennus",
+    "footerCleanupTabs": "Siivousvälilehdet",
+    "footerTelegramApi": "Telegram API"
+  }
+}

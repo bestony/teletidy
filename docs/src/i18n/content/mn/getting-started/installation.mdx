@@ -1,0 +1,72 @@
+---
+title: Суулгах ба Түргэн эхлэх
+description: Шаардлагатай хэрэгслүүдийг суулгах, TeleTidy-г эх кодоос ажиллуулах эсвэл MyGo ашиглан десктоп апп багц угсрах.
+sidebar:
+  order: 1
+---
+
+TeleTidy нь `github.com/egoist/mygo/ui` болон `github.com/gotd/td` ашиглан бүрэн Go хэл дээр бүтээгдсэн. Та үүнийг `go run`-аар шууд ажиллуулах эсвэл MyGo CLI ашиглан десктоп програм болгон багцалж болно.
+
+## Нарийвчилсан хэрэглээ
+
+### Урьдчилсан шаардлага
+
+- **Go 1.27+** (`go.mod`-д тохирох)
+- [my.telegram.org](https://my.telegram.org)-оос авсан **Telegram API түлхүүр** (`API_ID` болон `API_HASH`)
+- **MyGo CLI** (заавал биш; `mygo dev`, `mygo build`, `mygo vet` ажиллуулахад шаардлагатай)
+
+### Эх кодоос ажиллуулах
+
+<Steps>
+  <Step title="Репозиторийг хуулж хавтас руу орох">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Сонголтоор: .env файл үүсгэх">
+    Програм асах үед TeleTidy таны нэвтрэх мэдээллийг автоматаар бөглөдөг байлгахыг хүсвэл `.env.example`-ийг `.env` болгон хуулна уу:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Програмыг ажиллуулах">
+    Go-оор шууд ажиллуулах:
+
+    ```bash
+    go run .
+    ```
+
+    Эсвэл MyGo хөгжүүлэлтийн хэрэгслээр ажиллуулах:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Десктоп апп багц угсрах
+
+`mygo.json` дахь тохиргоог ашиглан TeleTidy-г бие даасан десктоп програм болгон багцлахын тулд:
+
+```bash
+mygo build
+```
+
+Угсарсан гаралт нь шигтгэсэн апп дүрс (`resources/icon.png`) болон програмын танигч (`com.teletidy.app`)-тай хамт `build/` хавтаст бичигдэнэ.
+
+### Угсралтыг шалгах
+
+Багцлах эсвэл өөрчлөлтөө commit хийхийн өмнө UI статик шалгагч болон Go нэгжийн тестүүдийг ажиллуулна уу:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

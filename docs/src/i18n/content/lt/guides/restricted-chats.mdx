@@ -1,0 +1,46 @@
+---
+title: Apriboti pokalbiai
+description: "Atpažinkite, filtruokite ir palikite užblokuotus ar platformoje apribotus Telegram kanalus ir grupes."
+sidebar:
+  order: 2
+---
+
+Kanalai ir grupės, kuriuos Telegram apribojo ar užblokavo, dažnai lieka įstrigę jūsų dialogų sąraše. TeleTidy juos išskiria į kortelę **Restricted**, kad galėtumėte peržiūrėti apribojimo priežastį ir masiškai juos palikti.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Kaip aptinkami apriboti pokalbiai
+
+Įkeldama dialogus, TeleTidy tikrina kiekvieną jums nepriklausantį kanalą ar supergrupę dėl:
+
+- `Channel.Restricted == true`
+- Netuščių `Channel.RestrictionReasons` įrašų (kiekvienas turi `Platform`, `Reason` ir `Text`)
+
+Apriboti elementai klasifikuojami į kortelę **Restricted** (`CategoryRestricted`) prieš įprastą kanalų/grupių klasifikavimą, todėl jie nesidubliuoja kortelėse **Channel** ar **Group**.
+
+## Platformos filtro mygtukai
+
+Kai aktyvi kortelė **Restricted**, po kortelių juosta pasirodo filtro juosta su realiuoju laiku atnaujinamais kiekiais kiekvienam filtrui:
+
+| Filtro mygtukas | Atitinka |
+| --- | --- |
+| **All** | Kiekvieną apribotą kanalą ar grupę kortelėje |
+| **All-Platform Ban** | Elementus, kurių normalizuotos apribojimo sritys apima `all` (įskaitant Paslaugų teikimo sąlygų blokavimus) |
+| **iOS Restricted** | Elementus, kurių normalizuotos apribojimo sritys apima `ios` (normalizuota iš `ios` arba `appstore`) |
+
+<Aside type="important" title="Pasirinkimas ir vykdymas priklauso nuo aktyvaus filtro">
+  Kortelėje **Restricted** veiksmai **Select All**, **Unselect All**, pasirinktų elementų kiekiai ir **Execute** taikomi tik šiuo metu matomiems filtruotiems elementams. Perjungus filtro mygtukus, paslėpti elementai nebus netyčia palikti.
+</Aside>
+
+## Sričių žymės
+
+Kiekvienoje apribotos eilutės dalyje rodoma normalizuota žymė laužtiniuose skliaustuose, kurią generuoja `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Apribojimo priežastis yra `terms` arba apribojimo tekste minimas `terms of service`.
+- `All-Platform` — Platforma yra `all`, arba kanalas pažymėtas kaip `Restricted` be konkrečių platformos priežasčių.
+- `iOS` — Platforma yra `ios` arba `appstore`.
+- Kiti platformos identifikatoriai (pvz., `android`) surikiuojami abėcėlės tvarka ir pridedami prie žymių sąrašo.
+
+## Valymo veiksmas
+
+Vykdant pasirinktų apribotų pokalbių valymą, kiekvienam matomam pasirinktam elementui iškviečiama `channels.leaveChannel`.

@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Städa upp i Telegram på sekunder, inte timmar.",
+    "description": "En ren Go-baserad inbyggd skrivbordsapp byggd med MyGo och gotd/td för att massrensa Telegram-bottar, kanaler, grupper, begränsade chattar och kontakter.",
+    "homeLabel": "Hem",
+    "docsLabel": "Dokumentation",
+    "skipToContent": "Hoppa till innehåll",
+    "languageLabel": "Språk",
+    "searchLanguagePlaceholder": "Sök språk…",
+    "noLanguageMatch": "Inga matchande språk",
+    "prevLabel": "Föregående",
+    "nextLabel": "Nästa",
+    "feedbackLabel": "Kontakt och feedback",
+    "feedbackPrompt": "Har du en fråga, felrapport eller ett förslag?",
+    "feedbackAction": "Skicka feedback"
+  },
+  "sidebar": {
+    "gettingStarted": "Kom igång",
+    "guides": "Guider",
+    "reference": "Referens"
+  },
+  "landing": {
+    "badge": "Ren Go-skrivbordsapp · MyGo + gotd/td",
+    "heroLine1": "Städa upp i Telegram",
+    "heroLine2": "på sekunder, inte timmar.",
+    "heroDescription": "TeleTidy är en ren Go-skrivbordsapp för att massrensa Telegram-bottar, kanaler, grupper, begränsade chattar och kontakter direkt över MTProto – med säkra standardinställningar och noll webbläsar-overhead.",
+    "ctaReadDocs": "Läs dokumentationen",
+    "ctaQuickstart": "Snabbstart",
+    "ctaApiRef": "Referens för Telegram API",
+    "runFromSourceTitle": "Kör från källkod",
+    "stageEyebrow": "Skrivbordsarbetsyta",
+    "stageTitle": "Sortera hundratals chattar i ett enda inbyggt fönster.",
+    "stageDescription": "Sortera efter anslutningsdatum, filtrera efter namn i realtid, avgränsa begränsade chattar per plattform och använd Shift+Klick för intervall innan du kör en bekräftad massrensning.",
+    "previewHeader": "Välj chattar/bottar att ta bort",
+    "previewFilterPlaceholder": "Filtrera…",
+    "previewRefresh": "Uppdatera",
+    "previewSignOut": "Logga ut",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Grupp (64)",
+    "previewTabRestricted": "Begränsad (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Alla (19)",
+    "previewFilterAllPlatform": "Spärrad på alla plattformar (11)",
+    "previewFilterIos": "Begränsad på iOS (8)",
+    "previewSortLabel": "Sortera: Anslutningsdatum ↑ (Äldst)",
+    "previewFooterStatus": "3 av 19 synliga markerade · Shift+Klick för intervall",
+    "previewSelectAll": "Markera alla",
+    "previewExecute": "Kör (3)",
+    "tabsEyebrow": "Fem rensningsflikar",
+    "tabsTitle": "Varje Telegram-entitet dirigeras till sin exakta MTProto-åtgärd.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Radera övergivna botkonversationer på båda sidor utan att klicka igenom varje chatt."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Lämna prenumererade sändningskanaler och hoppa automatiskt över kanaler du själv har skapat."
+      },
+      "group": {
+        "name": "Grupp",
+        "summary": "Lämna supergrupper, gigagrupper och äldre basgrupper från en enda samlad lista."
+      },
+      "restricted": {
+        "name": "Begränsad",
+        "summary": "Isolera spärrade eller plattformsbegränsade chattar och filtrera på Spärrad på alla plattformar eller Begränsad på iOS."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Ta bort sparade kontakter (inklusive raderade konton) och rensa 1-till-1-historik på båda sidor."
+      },
+      "productivity": {
+        "name": "Produktivitetskontroller",
+        "summary": "Sortering efter anslutningsdatum, direktsökning, intervallmarkering med Shift+Klick per flik och förloppsvisning i realtid.",
+        "cta": "Utforska kontroller →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Säkra standardvärden",
+        "title": "Byggd för att förhindra oavsiktlig dataförlust.",
+        "items": [
+          "Egna kanaler och supergrupper (Creator == true) exkluderas automatiskt",
+          "Privata chattar med icke-kontakter och Sparade meddelanden visas aldrig i rensningsflikarna",
+          "Bekräftelsedialogen sammanfattar antal och exakta åtgärder innan RPC-anrop skickas",
+          "Rensade rader låses omedelbart så att objekt inte kan skickas in två gånger"
+        ]
+      },
+      {
+        "label": "Direkt MTProto",
+        "title": "Inga proxyservrar. Ingen Electron-tyngd.",
+        "items": [
+          "Inbyggt skrivbordsgränssnitt i ren Go via MyGo – ingen Node- eller Chromium-körtid i appen",
+          "Ansluter direkt till Telegram över MTProto med gotd/td",
+          "Inloggningsuppgifter och teletidy.session.json stannar strikt på din dator",
+          "Automatisk hantering av FLOOD_WAIT (upp till 30 s) och exponentiell backoff vid tillfälliga fel"
+        ]
+      }
+    ],
+    "faqEyebrow": "Vanliga frågor",
+    "faqTitle": "Frågor",
+    "faqs": [
+      {
+        "q": "Var lagras mina Telegram-uppgifter och min session?",
+        "a": "Allt stannar lokalt. TeleTidy läser valfria API_ID, API_HASH och PHONE från miljövariabler eller .env och cachar MTProto-sessionen i teletidy.session.json i operativsystemets användardatakatalog. När du klickar på Logga ut anropas auth.logOut och den lokala sessionsfilen tas bort."
+      },
+      {
+        "q": "Kan TeleTidy av misstag lämna en kanal eller grupp som jag äger?",
+        "a": "Nej. Under klassificeringen av dialoger hoppar TeleTidy över alla kanaler och supergrupper där Creator är true, samt privata chattar med användare som inte finns i dina kontakter."
+      },
+      {
+        "q": "Hur fungerar filtret i fliken Begränsad?",
+        "a": "TeleTidy kontrollerar Telegrams flagga Restricted och RestrictionReasons och visar sedan filterknapparna Alla, Spärrad på alla plattformar och Begränsad på iOS. Markera alla, antal och Kör gäller strikt för de filtrerade objekt som för närvarande visas."
+      },
+      {
+        "q": "Hur markerar jag snabbt dussintals gamla chattar?",
+        "a": "Sortera valfri flik efter Anslutningsdatum ↑ (Äldst) eller Anslutningsdatum ↓ (Nyast), avgränsa med realtidsfältet Filtrera och använd Shift+Klick för att växla sammanhängande intervall. Markeringsstatusen bevaras när du byter sorteringsläge."
+      }
+    ],
+    "bottomCtaTitle": "Städa upp i ditt Telegram på två minuter.",
+    "bottomCtaDescription": "Följ snabbstartsguiden eller läs MTProto-referensen före din första körning.",
+    "bottomCtaStart": "Kom igång",
+    "footerDocs": "Dokumentation",
+    "footerInstallation": "Installation",
+    "footerCleanupTabs": "Rensningsflikar",
+    "footerTelegramApi": "Telegram API"
+  }
+}

@@ -1,0 +1,72 @@
+---
+title: Инсталација и брзи почетак
+description: Инсталирајте предуслове, покрените TeleTidy из изворног кода или направите нативни десктоп пакет помоћу MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy је у потпуности написан у Go-у користећи `github.com/egoist/mygo/ui` и `github.com/gotd/td`. Можете га покренути директно помоћу `go run` или га запаковати као нативну десктоп апликацију помоћу MyGo CLI алата.
+
+## Напредна употреба
+
+### Предуслови
+
+- **Go 1.27+** (у складу са `go.mod`)
+- **Telegram API акредитиви** (`API_ID` и `API_HASH`) са [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (опционо, потребно за `mygo dev`, `mygo build` и `mygo vet`)
+
+### Покретање из изворног кода
+
+<Steps>
+  <Step title="Клонирајте репозиторијум и уђите у директоријум">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Опционо: направите .env фајл">
+    Копирајте `.env.example` у `.env` ако желите да TeleTidy унапред попуни ваше акредитиве при покретању:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Покрените апликацију">
+    Покрените директно помоћу Go-а:
+
+    ```bash
+    go run .
+    ```
+
+    Или покрените помоћу MyGo развојног алата:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Изградња десктоп пакета апликације
+
+Да запакујете TeleTidy као самосталну десктоп апликацију користећи подешавања у `mygo.json`:
+
+```bash
+mygo build
+```
+
+Излаз изградње се уписује у директоријум `build/` са уграђеном иконицом апликације (`resources/icon.png`) и идентификатором апликације `com.teletidy.app`.
+
+### Провера изградње
+
+Пре паковања или комитовања измена, покрените статичку проверу UI-ја и Go јединичне тестове:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

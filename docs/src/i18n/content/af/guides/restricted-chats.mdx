@@ -1,0 +1,46 @@
+---
+title: Beperkte kletse
+description: Identifiseer, filtreer en verlaat verbanne of platformbeperkte Telegram-kanale en groepe.
+sidebar:
+  order: 2
+---
+
+Kanale en groepe wat Telegram beperk of verban het, bly dikwels in jou dialooglys vassteek. TeleTidy isoleer hulle in die **Beperk**-oortjie sodat jy kan inspekteer hoekom hulle beperk is en hulle in grootmaat kan verlaat.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Hoe beperkte kletse opgespoor word
+
+Tydens dialooglaai kontroleer TeleTidy elke nie-besitte kanaal of supergroep vir:
+
+- `Channel.Restricted == true`
+- Nie-leë `Channel.RestrictionReasons`-inskrywings (elk met `Platform`, `Reason` en `Text`)
+
+Beperkte items word in die **Beperk**-oortjie (`CategoryRestricted`) geklassifiseer voor normale kanaal-/groepklassifikasie, sodat hulle nie in die **Kanaal**- of **Groep**-oortjies dupliseer nie.
+
+## Platform-filterpille
+
+Wanneer die **Beperk**-oortjie aktief is, verskyn 'n filterstrook onder die oortjiebalk met regstreekse tellings per filter:
+
+| Filterpil | Passings |
+| --- | --- |
+| **Alles** | Elke beperkte kanaal of groep in die oortjie |
+| **Alle-platform-verbod** | Items wie se genormaliseerde beperkingsomvang `all` insluit (insluitend Diensbepalings-verbanning) |
+| **iOS-beperk** | Items wie se genormaliseerde beperkingsomvang `ios` insluit (genormaliseer vanaf `ios` of `appstore`) |
+
+<Aside type="important" title="Seleksie en uitvoering volg die aktiewe filter">
+  In die **Beperk**-oortjie geld **Kies alles**, **Ontkies alles**, geselekteerde tellings en **Voer uit** streng vir die tans sigbare gefiltreerde items. Om filterpille te wissel veroorsaak nie dat versteekte items per ongeluk verlaat word nie.
+</Aside>
+
+## Omvang-etikette
+
+Elke beperkte ry vertoon 'n genormaliseerde etiket in vierkantige hakies, gegenereer deur `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Beperkingsrede is `terms` of die beperkingsteks noem `terms of service`.
+- `All-Platform` — Platform is `all`, of die kanaal is gemerk as `Restricted` sonder spesifieke platformredes.
+- `iOS` — Platform is `ios` of `appstore`.
+- Ander platformidentifiseerders (soos `android`) word alfabeties gesorteer en by die etiketlys gevoeg.
+
+## Skoonmaakaksie
+
+Die uitvoering van skoonmaak op geselekteerde beperkte kletse roep `channels.leaveChannel` op vir elke sigbare geselekteerde item.

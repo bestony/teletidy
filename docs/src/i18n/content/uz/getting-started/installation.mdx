@@ -1,0 +1,72 @@
+---
+title: O‘rnatish va tezkor start
+description: "Talab qilinadigan vositalarni o‘rnating, TeleTidy’ni manba koddan ishga tushiring yoki MyGo bilan nativ desktop ilova paketini yig‘ing."
+sidebar:
+  order: 1
+---
+
+TeleTidy to‘liq Go tilida `github.com/egoist/mygo/ui` va `github.com/gotd/td` yordamida yaratilgan. Uni bevosita `go run` orqali ishga tushirishingiz yoki MyGo CLI bilan nativ desktop ilovasi sifatida qadoqlashingiz mumkin.
+
+## Kengaytirilgan foydalanish
+
+### Talablar
+
+- **Go 1.27+** (`go.mod` ga mos)
+- [my.telegram.org](https://my.telegram.org) dan olingan **Telegram API ma’lumotlari** (`API_ID` va `API_HASH`)
+- **MyGo CLI** (ixtiyoriy; `mygo dev`, `mygo build` va `mygo vet` uchun kerak)
+
+### Manba koddan ishga tushirish
+
+<Steps>
+  <Step title="Repozitoriyni klonlang va katalogga kiring">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Ixtiyoriy: .env faylini yarating">
+    TeleTidy ishga tushganda hisob ma’lumotlaringizni avtomatik to‘ldirishi uchun `.env.example` faylini `.env` ga nusxalang:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Ilovani ishga tushiring">
+    Bevosita Go bilan ishga tushiring:
+
+    ```bash
+    go run .
+    ```
+
+    Yoki MyGo ishlab chiqish vositasi bilan ishga tushiring:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Desktop ilova paketini yig‘ish
+
+`mygo.json` sozlamalari asosida TeleTidy’ni mustaqil desktop ilova sifatida qadoqlash uchun:
+
+```bash
+mygo build
+```
+
+Yig‘ish natijasi `build/` katalogiga ichki ilova belgisi (`resources/icon.png`) va `com.teletidy.app` identifikatori bilan yoziladi.
+
+### Yig‘ishni tekshirish
+
+Qadoqlash yoki o‘zgarishlarni commit qilishdan oldin UI statik tekshiruvchisi va Go birlik testlarini ishga tushiring:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

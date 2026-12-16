@@ -1,0 +1,46 @@
+---
+title: Korlátozott csevegések
+description: "Azonosítsd, szűrd és hagyd el a tiltott vagy platformon korlátozott Telegram csatornákat és csoportokat."
+sidebar:
+  order: 2
+---
+
+A Telegram által korlátozott vagy tiltott csatornák és csoportok gyakran beragadnak a csevegéslistádban. A TeleTidy elkülöníti őket a **Restricted** lapon, így megvizsgálhatod a korlátozás okát, és tömegesen kiléphetsz belőlük.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## A korlátozott csevegések felismerése
+
+Párbeszédek betöltésekor a TeleTidy minden nem saját tulajdonú csatornánál és szupercsoportnál ellenőrzi az alábbiakat:
+
+- `Channel.Restricted == true`
+- Nem üres `Channel.RestrictionReasons` bejegyzések (mindegyik tartalmazza a `Platform`, `Reason` és `Text` mezőket)
+
+A korlátozott elemek a normál csatorna/csoport besorolás előtt kerülnek a **Restricted** lapra (`CategoryRestricted`), így nem jelennek meg duplán a **Channel** vagy **Group** lapokon.
+
+## Platformszűrő gombok
+
+Amikor a **Restricted** lap aktív, a lapsáv alatt megjelenik egy szűrősáv, amely szűrőnként élő darabszámot mutat:
+
+| Szűrőgomb | Találatok |
+| --- | --- |
+| **All** | Minden korlátozott csatorna vagy csoport a lapon |
+| **All-Platform Ban** | Olyan elemek, amelyek normalizált korlátozási hatóköre tartalmazza az `all` értéket (beleértve a szolgáltatási feltételek miatti tiltásokat) |
+| **iOS Restricted** | Olyan elemek, amelyek normalizált korlátozási hatóköre tartalmazza az `ios` értéket (`ios` vagy `appstore` értékből normalizálva) |
+
+<Aside type="important" title="A kijelölés és a végrehajtás követi az aktív szűrőt">
+  A **Restricted** lapon a **Select All**, **Unselect All**, a kijelölt darabszám és az **Execute** szigorúan az aktuálisan látható, szűrt elemekre vonatkozik. A szűrőgombok közötti váltás nem eredményezi rejtett elemek véletlen elhagyását.
+</Aside>
+
+## Hatókör címkék
+
+Minden korlátozott sor szögletes zárójelben jelenít meg egy normalizált címkét, amelyet a `cleaner.ExtractRestrictionInfo` generál:
+
+- `All-Platform · ToS` — A korlátozás oka `terms`, vagy a szöveg tartalmazza a `terms of service` kifejezést.
+- `All-Platform` — A platform `all`, vagy a csatorna konkrét platform-okok nélkül van `Restricted` jelöléssel ellátva.
+- `iOS` — A platform `ios` vagy `appstore`.
+- Más platformazonosítók (például `android`) ábécérendbe rendezve kerülnek a címkelista végére.
+
+## Takarítási művelet
+
+A kijelölt korlátozott csevegések takarítása minden látható, kijelölt elemre meghívja a `channels.leaveChannel` műveletet.

@@ -1,0 +1,44 @@
+---
+title: "د پاکولو ټبونه"
+description: "د TeleTidy پنځه د پاکولو ټبونه، اتوماتیک خوندي استثناوې او هغه دقیق Telegram عملونه چې هر ټب یې ترسره کوي."
+sidebar:
+  order: 1
+---
+
+TeleTidy ستاسو د Telegram ډیالوګونه او اړیکې په پنځو ثابتو ټبونو کې طبقه بندي کوي. هر ټب د توکو ژوندۍ شمېره ښيي او خپل محدود شوی ټاکنه او پلي کولو بهیر لري.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## د ټبونو لنډیز
+
+| ټب | آیکون | شامل توکي | د Execute پر مهال د Telegram عمل |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | د بوټ خبرې اترې (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | ګډون شوي خپرنیز چینلونه (غیر ګیګاګروپ، غیر محدود، ستاسو لخوا نه وي جوړ شوي) | `channels.leaveChannel` |
+| **Group** | 👥 | سوپرګروپونه، ګیګاګروپونه او پخواني ساده ګروپونه (غیر محدود، ستاسو لخوا نه وي جوړ شوي) | `channels.leaveChannel` یا `messages.deleteChatUser` |
+| **Restricted** | 🚫 | محدود شوي یا بند شوي چینلونه او ګروپونه (ستاسو لخوا نه وي جوړ شوي) | `channels.leaveChannel` |
+| **Contact** | 👤 | ثبت شوې د Telegram اړیکې (پرته له ځان او بوټونو) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## اتوماتیک خوندي استثناوې
+
+د دې لپاره چې ستاسو د ملکیت چټونه یا ستاسو د اړیکو له لیست بهر شخصي خبرې اترې په ناڅاپي ډول له لاسه لاړې نشي، `cleaner.ClassifyDialog` او `cleaner.ClassifyContact` دا استثناوې مخکې له دې چې توکي UI ته ورسېږي پلي کوي:
+
+- **د ملکیت چینلونه او سوپرګروپونه**: هر هغه چینل یا سوپرګروپ چې `Creator == true` وي، پرېښودل کېږي.
+- **له غیر اړیکو سره شخصي چټونه**: له غیر بوټ کاروونکو سره مستقیم ډیالوګونه د ډیالوګ ټبونو څخه خارجېږي. یوازې هغه کاروونکي چې ستاسو د Telegram اړیکو لیست کې دي د **Contact** ټب لاندې ښکاري.
+- **په اړیکو کې Saved Messages (`Self`) او بوټونه**: په **Contact** ټب کې پرېښودل کېږي ترڅو Saved Messages هیڅکله د ړنګولو لپاره وړاندیز نشي.
+
+<Aside type="caution" title="د Bot او Contact ړنګول له دواړو خواوو تاریخچه پاکوي">
+  په **Bot** یا **Contact** ټب کې د پاکولو پلي کول د `Revoke: true` او `JustClear: false` سره `messages.deleteHistory` غږوي. په **Contact** ټب کې TeleTidy لومړی اړیکه حذف کوي او بیا د ۱-پر-۱ چټ تاریخچه له دواړو خواوو پاکوي.
+</Aside>
+
+## د توکو نومول او وخت‌نښې
+
+هره کرښه د کټګورۍ آیکون، د ښودلو نوم او اختیاري UTC نېټې وروستاړی (`YYYY-MM-DD`) لري:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (که نه وي تنظیم شوی نو `@no_username` ښيي)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (ړنګ شوي حسابونه د `Deleted Account (<ID>)` په بڼه ښکاري)
+
+د دې لیدلو لپاره چې TeleTidy څنګه وخت‌نښې راوباسي او توکي ترتیبوي، [د تولیداتو کنټرولونه](/ps/guides/productivity-controls) وګورئ.

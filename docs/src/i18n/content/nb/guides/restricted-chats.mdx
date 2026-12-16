@@ -1,0 +1,46 @@
+---
+title: "Begrensede chatter"
+description: "Identifiser, filtrer og forlat utestengte eller plattformbegrensede Telegram-kanaler og -grupper."
+sidebar:
+  order: 2
+---
+
+Kanaler og grupper som Telegram har begrenset eller utestengt blir ofte liggende igjen i dialoglisten din. TeleTidy isolerer dem i fanen **Restricted** slik at du kan se hvorfor de ble begrenset og forlate dem samlet.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Hvordan begrensede chatter oppdages
+
+Under lasting av dialoger sjekker TeleTidy hver ikke-eid kanal eller supergruppe for:
+
+- `Channel.Restricted == true`
+- Ikke-tomme oppføringer i `Channel.RestrictionReasons` (hver med `Platform`, `Reason` og `Text`)
+
+Begrensede elementer klassifiseres i fanen **Restricted** (`CategoryRestricted`) før vanlig kanal-/gruppeklassifisering, slik at de ikke dupliseres i fanene **Channel** eller **Group**.
+
+## Plattformfilterknapper
+
+Når fanen **Restricted** er aktiv, vises en filterlinje under fanelinjen med sanntidstelling per filter:
+
+| Filterknapp | Samsvarer med |
+| --- | --- |
+| **All** | Hver begrenset kanal eller gruppe i fanen |
+| **All-Platform Ban** | Elementer hvis normaliserte begrensningsomfang inkluderer `all` (inkludert brudd på tjenestevilkår) |
+| **iOS Restricted** | Elementer hvis normaliserte begrensningsomfang inkluderer `ios` (normalisert fra `ios` eller `appstore`) |
+
+<Aside type="important" title="Valg og utførelse følger det aktive filteret">
+  I fanen **Restricted** gjelder **Select All**, **Unselect All**, valgte antall og **Execute** utelukkende for de synlige filtrerte elementene. Bytte av filterknapp fører ikke til at skjulte elementer forlates ved et uhell.
+</Aside>
+
+## Omfangsetiketter
+
+Hver begrenset rad viser en normalisert etikett i hakeparenteser, generert av `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Begrensningsårsaken er `terms`, eller begrensningsteksten nevner `terms of service`.
+- `All-Platform` — Plattformen er `all`, eller kanalen er merket `Restricted` uten spesifikke plattformårsaker.
+- `iOS` — Plattformen er `ios` eller `appstore`.
+- Andre plattformidentifikatorer (som `android`) sorteres alfabetisk og legges til i etikettlisten.
+
+## Ryddehandling
+
+Når du kjører rydding på valgte begrensede chatter, kalles `channels.leaveChannel` for hvert synlig valgt element.

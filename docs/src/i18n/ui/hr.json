@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Uredite Telegram u nekoliko sekundi, a ne sati.",
+    "description": "Izvorna desktop aplikacija u čistom Go jeziku izrađena s MyGo i gotd/td za skupno čišćenje Telegram botova, kanala, grupa, ograničenih razgovora i kontakata.",
+    "homeLabel": "Početna",
+    "docsLabel": "Dokumentacija",
+    "skipToContent": "Preskoči na sadržaj",
+    "languageLabel": "Jezik",
+    "searchLanguagePlaceholder": "Pretraži jezik…",
+    "noLanguageMatch": "Nema podudarnih jezika",
+    "prevLabel": "Prethodna",
+    "nextLabel": "Sljedeća",
+    "feedbackLabel": "Kontakt i povratne informacije",
+    "feedbackPrompt": "Imate pitanje, prijavu pogreške ili prijedlog?",
+    "feedbackAction": "Pošalji povratne informacije"
+  },
+  "sidebar": {
+    "gettingStarted": "Početak rada",
+    "guides": "Vodiči",
+    "reference": "Referenca"
+  },
+  "landing": {
+    "badge": "Izvorna desktop aplikacija u čistom Go jeziku · MyGo + gotd/td",
+    "heroLine1": "Uredite Telegram",
+    "heroLine2": "u sekundama, ne satima.",
+    "heroDescription": "TeleTidy je desktop aplikacija u čistom Go jeziku za skupno čišćenje Telegram botova, kanala, grupa, ograničenih razgovora i kontakata izravno putem MTProto protokola — sa sigurnim zadanim postavkama i bez web runtime opterećenja.",
+    "ctaReadDocs": "Pročitaj dokumentaciju",
+    "ctaQuickstart": "Brzi početak",
+    "ctaApiRef": "Telegram API referenca",
+    "runFromSourceTitle": "Pokreni iz izvornog koda",
+    "stageEyebrow": "Desktop radni prostor",
+    "stageTitle": "Razvrstajte stotine razgovora u jednom izvornom prozoru.",
+    "stageDescription": "Sortirajte prema datumu pridruživanja, filtrirajte po nazivu u stvarnom vremenu, suzite ograničene razgovore po platformi i koristite Shift+Klik za odabir raspona prije pokretanja potvrđenog skupnog čišćenja.",
+    "previewHeader": "Odaberite razgovore/botove za uklanjanje",
+    "previewFilterPlaceholder": "Filtriraj…",
+    "previewRefresh": "Osvježi",
+    "previewSignOut": "Odjava",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Grupa (64)",
+    "previewTabRestricted": "Ograničeno (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filtar:",
+    "previewFilterAll": "Sve (19)",
+    "previewFilterAllPlatform": "Zabrana na svim platformama (11)",
+    "previewFilterIos": "Ograničeno na iOS-u (8)",
+    "previewSortLabel": "Sortiranje: Datum pridruživanja ↑ (Najstarije)",
+    "previewFooterStatus": "Odabrano 3 od 19 vidljivih · Shift+Klik za raspon",
+    "previewSelectAll": "Odaberi sve",
+    "previewExecute": "Izvrši (3)",
+    "tabsEyebrow": "Pet kartica za čišćenje",
+    "tabsTitle": "Svaki Telegram entitet usmjeren je na svoju točnu MTProto radnju.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Obrišite napuštene razgovore s botovima na objema stranama bez ručnog otvaranja svakog razgovora."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Napustite pretplaćene kanale emitiranja uz automatsko preskakanje kanala koje ste sami izradili."
+      },
+      "group": {
+        "name": "Grupa",
+        "summary": "Napustite supergrupe, gigagrupe i starije osnovne grupe s jednog objedinjenog popisa."
+      },
+      "restricted": {
+        "name": "Ograničeno",
+        "summary": "Izdvojite zabranjene ili platformski ograničene razgovore i filtrirajte po zabrani na svim platformama ili iOS ograničenju."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Izbrišite spremljene kontakte (uključujući izbrisane račune) i očistite 1-na-1 povijest na objema stranama."
+      },
+      "productivity": {
+        "name": "Kontrole produktivnosti",
+        "summary": "Sortiranje prema datumu pridruživanja, pretraživanje u stvarnom vremenu, Shift+Klik odabir raspona po kartici i praćenje napretka uživo.",
+        "cta": "Istraži kontrole →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Sigurne zadane postavke",
+        "title": "Izrađeno za sprječavanje slučajnog gubitka podataka.",
+        "items": [
+          "Kanali i supergrupe u vašem vlasništvu (Creator == true) automatski se isključuju",
+          "Privatni razgovori s osobama izvan kontakata i Spremljene poruke nikada se ne pojavljuju u karticama za čišćenje",
+          "Dijalog potvrde sažima broj stavki i točne radnje prije slanja RPC poziva",
+          "Očišćeni retci odmah se zaključavaju kako se stavke ne bi mogle poslati dvaput"
+        ]
+      },
+      {
+        "label": "Izravni MTProto",
+        "title": "Bez proxy poslužitelja. Bez Electron opterećenja.",
+        "items": [
+          "Izvorno desktop sučelje u čistom Go jeziku putem MyGo — bez Node ili Chromium runtimea u aplikaciji",
+          "Povezuje se izravno s Telegramom putem MTProto protokola koristeći gotd/td",
+          "Vjerodajnice i teletidy.session.json ostaju isključivo na vašem računalu",
+          "Automatska obrada FLOOD_WAIT ograničenja (do 30 s) i eksponencijalno odgađanje kod privremenih pogrešaka"
+        ]
+      }
+    ],
+    "faqEyebrow": "Česta pitanja",
+    "faqTitle": "Pitanja",
+    "faqs": [
+      {
+        "q": "Gdje se pohranjuju moje Telegram vjerodajnice i sesija?",
+        "a": "Sve ostaje lokalno. TeleTidy čita neobavezne varijable API_ID, API_HASH i PHONE iz varijabli okruženja ili datoteke .env, a MTProto sesiju predmemorira u datoteci teletidy.session.json unutar korisničkog podatkovnog direktorija vašeg OS-a. Klikom na Odjava poziva se auth.logOut i briše se lokalna datoteka sesije."
+      },
+      {
+        "q": "Može li TeleTidy slučajno napustiti kanal ili grupu u mom vlasništvu?",
+        "a": "Ne. Tijekom klasifikacije dijaloga, TeleTidy preskače svaki kanal ili supergrupu gdje je Creator jednak true, kao i privatne razgovore s korisnicima koji nisu u vašim kontaktima."
+      },
+      {
+        "q": "Kako radi filtar u kartici Ograničeno?",
+        "a": "TeleTidy provjerava Telegramovu oznaku Restricted i RestrictionReasons te prikazuje oznake filtra Sve, Zabrana na svim platformama i Ograničeno na iOS-u. Odaberi sve, brojači i Izvrši primjenjuju se isključivo na trenutačno vidljive filtrirane stavke."
+      },
+      {
+        "q": "Kako brzo odabrati desetke starih razgovora?",
+        "a": "Sortirajte bilo koju karticu prema Datum pridruživanja ↑ (Najstarije) ili Datum pridruživanja ↓ (Najnovije), suzite prikaz pomoću polja Filtriraj u stvarnom vremenu i upotrijebite Shift+Klik za odabir uzastopnih raspona. Označena stanja ostaju sačuvana pri promjeni načina sortiranja."
+      }
+    ],
+    "bottomCtaTitle": "Očistite svoj Telegram u dvije minute.",
+    "bottomCtaDescription": "Slijedite vodič za brzi početak ili pročitajte MTProto referencu prije prvog pokretanja.",
+    "bottomCtaStart": "Započni",
+    "footerDocs": "Dokumentacija",
+    "footerInstallation": "Instalacija",
+    "footerCleanupTabs": "Kartice za čišćenje",
+    "footerTelegramApi": "Telegram API"
+  }
+}

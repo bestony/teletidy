@@ -1,0 +1,72 @@
+---
+title: Installation och snabbstart
+description: Installera förutsättningar, kör TeleTidy från källkod eller bygg ett inbyggt skrivbordspaket med MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy är helt byggt i Go med `github.com/egoist/mygo/ui` och `github.com/gotd/td`. Du kan köra det direkt med `go run` eller paketera det som en inbyggd skrivbordsapp med MyGo CLI.
+
+## Avancerad användning
+
+### Förutsättningar
+
+- **Go 1.27+** (enligt `go.mod`)
+- **Telegram API-uppgifter** (`API_ID` och `API_HASH`) från [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (valfritt, krävs för `mygo dev`, `mygo build` och `mygo vet`)
+
+### Kör från källkod
+
+<Steps>
+  <Step title="Klona arkivet och gå in i katalogen">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Valfritt: skapa en .env-fil">
+    Kopiera `.env.example` till `.env` om du vill att TeleTidy ska förifylla dina inloggningsuppgifter vid start:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Starta applikationen">
+    Kör direkt med Go:
+
+    ```bash
+    go run .
+    ```
+
+    Eller kör med MyGos utvecklingsverktyg:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Bygg ett skrivbordsapp-paket
+
+För att paketera TeleTidy som en fristående skrivbordsapplikation med inställningarna i `mygo.json`:
+
+```bash
+mygo build
+```
+
+Byggresultatet skrivs till katalogen `build/` med den inbäddade appikonen (`resources/icon.png`) och applikationsidentifieraren `com.teletidy.app`.
+
+### Verifiera bygget
+
+Innan du paketerar eller checkar in ändringar bör du köra den statiska UI-kontrollen och Go-enhetstesterna:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

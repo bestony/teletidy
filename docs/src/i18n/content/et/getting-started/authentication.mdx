@@ -1,0 +1,50 @@
+---
+title: "Autentimine ja seanss"
+description: "Kuidas TeleTidy logib Telegrami sisse, laadib mandaate, salvestab kohaliku seansi ja logib välja."
+sidebar:
+  order: 2
+---
+
+TeleTidy autendib otse Telegramiga üle MTProto, kasutades teeki `github.com/gotd/td`. Sinu mandaadid ja seansifail jäävad sinu kohalikku seadmesse.
+
+## Sisselogimise kulg
+
+<Steps>
+  <Step title="Sisesta mandaadid ühenduskuval">
+    Sisesta oma `API_ID`, `API_HASH` ja `PHONE` (rahvusvahelises vormingus, näiteks `+1234567890`). Kui sul on juba autoriseeritud kohalik seansifail, jätab TeleTidy telefonikoodi sammu vahele ja laadib kohe sinu dialoogid.
+  </Step>
+  <Step title="Sisesta Telegrami sisselogimiskood">
+    Esmasel sisselogimisel saadab Telegram kinnituskoodi sinu aktiivsesse Telegrami rakendusse või SMS-iga. Sisesta kood kinnituskuval.
+  </Step>
+  <Step title="Sisesta 2FA pilveparool (kui see on lubatud)">
+    Kui sinu Telegrami konto kasutab kaheastmelist kinnitamist, küsib TeleTidy enne seansi autoriseerimist sinu pilveparooli.
+  </Step>
+</Steps>
+
+## Mandaatide otsingujärjekord
+
+TeleTidy käivitumisel lahendab `cleaner.LoadCredentialsFromEnv` muutujad `API_ID`, `API_HASH` ja `PHONE` järgmises järjekorras (iga võtme puhul kehtib esimene mittetühi väärtus):
+
+1. Protsessi keskkonnamuutujad (`os.Getenv`)
+2. `.env` praeguses töökataloogis
+3. `.env` operatsioonisüsteemi kasutajaandmete kataloogis (`mygo.App.Path(mygo.PathUserData)`)
+
+Saad mandaate alati otse ühenduskuval muuta või sisestada, isegi kui `.env` faili ei ole.
+
+## Seansi salvestamine
+
+TeleTidy salvestab sinu MTProto seansi kohalikult faili `teletidy.session.json`:
+
+- **Vaikeasukoht**: `<userDataDir>/teletidy.session.json`
+- **Varuasukoht**: `<cwd>/teletidy.session.json` (kui operatsioonisüsteemi kasutajaandmete kataloog ei ole saadaval)
+
+## Väljalogimine
+
+Peamisel tööriistaribal nupul **Sign Out** klõpsamine teeb kaks toimingut:
+
+1. Kutsub aktiivsel seansil Telegrami RPC `auth.logOut`.
+2. Sulgeb MTProto ühenduse ja kustutab kohaliku faili `teletidy.session.json`.
+
+<Aside type="caution" title="Kaitse oma seansifaili">
+  `teletidy.session.json` annab ligipääsu sinu Telegrami kontole. Ära kunagi lisa `.env` ega `*.session.json` faile versioonihaldusse—mõlemad mustrid on kirjas failis `.gitignore`.
+</Aside>

@@ -1,0 +1,60 @@
+---
+title: Məhsuldarlıq idarəetməsi
+description: "Qoşulma tarixinə görə sıralayın, real vaxtda filtrləyin, Shift+Click ilə aralıqlar seçin və toplu təmizləmə gedişatını izləyin."
+sidebar:
+  order: 3
+---
+
+TeleTidy yüzlərlə Telegram dialoqunu seçimləri itirmədən sürətlə çeşidləmək üçün masaüstü səviyyəli siyahı idarəetmələri təqdim edir.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sıralama
+
+Üç rejim arasında keçid etmək üçün əsas görünüşün yuxarısındakı **Sort** seqmentli idarəetməsindən istifadə edin:
+
+- **Default**: Telegram-ın orijinal dialoq/kontakt sırasını qoruyur.
+- **Join Date ↑ (Oldest)**: Ən köhnə elementləri əvvəl sıralayır.
+- **Join Date ↓ (Newest)**: Ən yeni elementləri əvvəl sıralayır.
+
+Sıralama rejimlərini dəyişdirmək hər elementin seçilmiş vəziyyətini qoruyur. Mövcud vaxt damğası olmayan elementlər həmişə siyahının sonuna yerləşdirilir.
+
+### Element növünə görə vaxt damğası mənbəyi
+
+`cleaner.ExtractSortTimestamp` hər obyekt üçün ən yaxşı mövcud UTC vaxt damğasını seçir:
+
+| Obyekt növü | Vaxt damğası mənbəyi |
+| --- | --- |
+| Kanal / Superqrup / Məhdudlaşdırılmış | `channel.Date` (Telegram tərəfindən bildirilən qoşulma tarixi) |
+| Köhnə əsas qrup (`Chat`) | `chat.Date` (qrupun yaradılma tarixi) |
+| Bot (`User`) | `dialog.Date` (son mesaj vaxt damğası) |
+| Kontakt | Uyğun təkbətək dialoqun son mesaj vaxt damğası (dialoq mövcuddursa) |
+
+## Real vaxtda ad filtri
+
+Aktiv nişandakı görünən sətirləri elementin görünən adına qarşı böyük-kiçik hərfə həssas olmayan alt-sətir uyğunluğu ilə daraltmaq üçün başlıqdakı **Filter…** axtarış qutusuna yazın.
+
+## Shift+Click aralıq seçimi
+
+Seçim lövbərini təyin etmək üçün istənilən sətir onay qutusuna klikləyin, sonra lövbər ilə hədəf sətir arasındakı bütün ardıcıl aralığı hədəf vəziyyətinə uyğunlaşdırmaq üçün eyni nişandakı başqa sətrə **Shift+Click** edin.
+
+- Hər nişan öz müstəqil lövbərini saxlayır.
+- Deaktiv edilmiş sətirlər (cari sessiyada artıq təmizlənmiş elementlər) avtomatik ötürülür.
+- Sıralama rejimini və ya axtarış sorğusunu dəyişdirmək Shift+Click lövbərlərini sıfırlayır ki, aralıq seçimləri həmişə gördüyünüz siyahıya uyğun olsun.
+
+## Əhatəli əməliyyatlar və təsdiq
+
+Aşağı əməliyyat paneli yalnız **hazırda aktiv nişan** (və **Restricted** nişanında hazırda aktiv platforma filtri) üzərində işləyir:
+
+- **Select All**: Cari görünüşdə bütün görünən, deaktiv edilməmiş elementləri seçir.
+- **Unselect All**: Cari görünüşdə bütün görünən, deaktiv edilməmiş elementlərin seçimini ləğv edir.
+- **Execute**: Neçə elementin silinəcəyini və hansı əməliyyatın aparılacağını ümumiləşdirən təsdiq dialoqunu açır.
+
+## Canlı gedişat və tamamlama xülasəsi
+
+İcra zamanı:
+
+- Eyni vaxtda vəziyyət dəyişikliklərinin qarşısını almaq üçün başlıq, sıralama paneli və filtr panelindəki idarəetmələr kilidlənir.
+- Telegram RPC-ləri tamamlandıqca gedişat zolağı element-element yenilənir.
+- Uğurla təmizlənmiş sətirlər deaktiv kimi işarələnir ki, **Refresh** düyməsinə klikləməzdən əvvəl təsadüfən yenidən göndərilməsin.
+- Ayrı bir element uğursuz olarsa, TeleTidy xətanı qeydə alır və qalan seçilmiş elementləri emal etməyə davam edir, sonra hər kateqoriya üzrə sayları və varsa xətaları göstərən tamamlama xülasəsini təqdim edir.

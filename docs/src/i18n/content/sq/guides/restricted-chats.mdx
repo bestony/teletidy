@@ -1,0 +1,46 @@
+---
+title: Bisedat e Kufizuara
+description: Identifikoni, filtroni dhe largohuni nga kanalet dhe grupet e Telegram të bllokuara ose të kufizuara sipas platformës.
+sidebar:
+  order: 2
+---
+
+Kanalet dhe grupet që Telegram i ka kufizuar ose bllokuar shpesh mbeten të bllokuara në listën tuaj të dialogëve. TeleTidy i izolon ato në skedën **Të kufizuara** në mënyrë që të inspektoni arsyen e kufizimit dhe të largoheni prej tyre në masë.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Si zbulohen bisedat e kufizuara
+
+Gjatë ngarkimit të dialogëve, TeleTidy kontrollon çdo kanal ose supergrup që nuk është në pronësinë tuaj për:
+
+- `Channel.Restricted == true`
+- Hyrje jo boshe `Channel.RestrictionReasons` (secila me `Platform`, `Reason` dhe `Text`)
+
+Elementet e kufizuara klasifikohen në skedën **Të kufizuara** (`CategoryRestricted`) përpara klasifikimit normal të kanaleve/grupeve, kështu që ato nuk dublikohen në skedat **Kanal** ose **Grup**.
+
+## Filtrat e platformës
+
+Kur skeda **Të kufizuara** është aktive, një shirit filtrash shfaqet poshtë shiritit të skedave me numërues në kohë reale për secilin filtër:
+
+| Filtri | Përputhjet |
+| --- | --- |
+| **Të gjitha** | Çdo kanal ose grup i kufizuar në skedë |
+| **Ndalim në të gjitha platformat** | Elementet, objektet e kufizimit të normalizuara të të cilave përfshijnë `all` (përfshirë ndalimet e Kushteve të Shërbimit) |
+| **E kufizuar në iOS** | Elementet, objektet e kufizimit të normalizuara të të cilave përfshijnë `ios` (të normalizuara nga `ios` ose `appstore`) |
+
+<Aside type="important" title="Zgjedhja dhe ekzekutimi ndjekin filtrin aktiv">
+  Në skedën **Të kufizuara**, **Zgjidh të gjitha**, **Çzgjidh të gjitha**, numëruesit e zgjedhur dhe **Ekzekuto** zbatohen rreptësisht për elementet e filtruara aktualisht të dukshme. Ndërrimi i filtrave nuk shkakton largimin e paqëllimshëm nga elementet e fshehura.
+</Aside>
+
+## Etiketat e shtrirjes
+
+Çdo rresht i kufizuar shfaq një etiketë të normalizuar brenda kllapave katrore, të gjeneruar nga `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Arsyeja e kufizimit është `terms` ose teksti i kufizimit përmend `terms of service`.
+- `All-Platform` — Platforma është `all`, ose kanali është shënuar `Restricted` pa arsye specifike të platformës.
+- `iOS` — Platforma është `ios` ose `appstore`.
+- Identifikuesit e tjerë të platformave (si `android`) renditen alfabetikisht dhe shtohen në listën e etiketave.
+
+## Veprimi i pastrimit
+
+Ekzekutimi i pastrimit mbi bisedat e kufizuara të zgjedhura thërret `channels.leaveChannel` për çdo element të dukshëm të zgjedhur.

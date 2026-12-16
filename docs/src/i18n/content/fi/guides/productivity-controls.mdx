@@ -1,0 +1,60 @@
+---
+title: Tuottavuustyökalut
+description: Lajittele liittymispäivän mukaan, suodata reaaliajassa, valitse alueita Shift+Click-yhdistelmällä ja seuraa massasiivouksen edistymistä.
+sidebar:
+  order: 3
+---
+
+TeleTidy tarjoaa työpöytätason luettelotyökalut, joiden avulla voit käydä läpi satoja Telegram-keskusteluja nopeasti menettämättä valintojesi hallintaa.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Lajittelu
+
+Käytä päänäkymän yläreunan **Lajittelu**-valitsinta vaihtaaksesi kolmen tilan välillä:
+
+- **Oletus**: Säilyttää Telegramin alkuperäisen keskustelu-/yhteystietojärjestyksen.
+- **Liittymispäivä ↑ (Vanhimmat)**: Lajittelee vanhimmat kohteet ensin.
+- **Liittymispäivä ↓ (Uusimmat)**: Lajittelee uusimmat kohteet ensin.
+
+Lajittelutilan vaihtaminen säilyttää jokaisen kohteen valintatilan. Kohteet, joilla ei ole saatavilla olevaa aikaleimaa, sijoitetaan aina luettelon loppuun.
+
+### Aikaleiman lähde kohdetyypeittäin
+
+`cleaner.ExtractSortTimestamp` valitsee kullekin kohteelle parhaan saatavilla olevan UTC-aikaleiman:
+
+| Kohdetyyppi | Aikaleiman lähde |
+| --- | --- |
+| Kanava / Superryhmä / Rajoitettu | `channel.Date` (Telegramin ilmoittama liittymispäivä) |
+| Perinteinen perusryhmä (`Chat`) | `chat.Date` (ryhmän luontipäivä) |
+| Botti (`User`) | `dialog.Date` (viimeisimmän viestin aikaleima) |
+| Yhteystieto | Vastaavan kahdenkeskisen keskustelun viimeisimmän viestin aikaleima, jos keskustelu on olemassa |
+
+## Reaaliaikainen nimisuodatin
+
+Kirjoita otsikkorivin **Suodata…**-hakukenttään rajataksesi aktiivisen välilehden näkyviä rivejä kirjainkoosta riippumattomalla osamerkkijonohaulla kohteen näyttönimeen.
+
+## Shift+Click-aluevalinta
+
+Napsauta minkä tahansa rivin valintaruutua asettaaksesi valinta-ankkurin, ja valitse sitten **Shift+Click**-yhdistelmällä toinen rivi samassa välilehdessä asettaaksesi koko yhtenäisen välin ankkurin ja kohderivin välillä vastaamaan kohderivin tilaa.
+
+- Jokaisella välilehdellä on oma itsenäinen ankkurinsa.
+- Pois käytöstä olevat rivit (nykyisen istunnon aikana jo siivotut kohteet) ohitetaan automaattisesti.
+- Lajittelutilan tai hakulausekkeen muuttaminen nollaa Shift+Click-ankkurit, jotta aluevalinnat vastaavat aina näkemääsi järjestystä.
+
+## Rajatut toiminnot ja vahvistus
+
+Alareunan toimintopalkki kohdistuu tiukasti **parhaillaan aktiiviseen välilehteen** (ja **Rajoitetut**-välilehdellä parhaillaan aktiiviseen alustasuodattimeen):
+
+- **Valitse kaikki**: Valitsee kaikki näkyvät, käytössä olevat kohteet nykyisessä näkymässä.
+- **Poista valinnat**: Poistaa valinnan kaikista näkyvistä, käytössä olevista kohteista nykyisessä näkymässä.
+- **Suorita**: Avaa vahvistusikkunan, joka tiivistää poistettavien kohteiden määrän ja suoritettavan toiminnon.
+
+## Reaaliaikainen edistyminen ja yhteenveto
+
+Suorituksen aikana:
+
+- Otsikkorivin, lajittelupalkin ja suodatinpalkin säätimet lukitaan samanaikaisten tilamuutosten estämiseksi.
+- Edistymispalkki päivittyy kohde kerrallaan Telegram-RPC-kutsujen valmistuessa.
+- Onnistuneesti siivotut rivit merkitään pois käytöstä, jotta niitä ei voi vahingossa lähettää uudelleen ennen kuin napsautat **Päivitä**.
+- Jos yksittäinen kohde epäonnistuu, TeleTidy kirjaa virheen lokiin ja jatkaa muiden valittujen kohteiden käsittelyä, ja näyttää lopuksi yhteenvedon kunkin luokan määristä ja mahdollisista virheistä.

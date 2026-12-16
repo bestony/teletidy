@@ -1,0 +1,44 @@
+---
+title: Pestañas de limpieza
+description: Resumen de las cinco pestañas de limpieza de TeleTidy, exclusiones automáticas de seguridad y las acciones exactas de Telegram que ejecuta cada pestaña.
+sidebar:
+  order: 1
+---
+
+TeleTidy clasifica tus diálogos y contactos de Telegram en cinco pestañas fijas. Cada pestaña muestra un contador en vivo y ejecuta su propio flujo de selección y ejecución acotado.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Resumen de pestañas
+
+| Pestaña | Icono | Elementos incluidos | Acción de Telegram al ejecutar |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Conversaciones con bots (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Canal** | 📢 | Canales de difusión suscritos (no gigagrupos, no restringidos, no creados por ti) | `channels.leaveChannel` |
+| **Grupo** | 👥 | Supergrupos, gigagrupos y grupos básicos heredados (no restringidos, no creados por ti) | `channels.leaveChannel` o `messages.deleteChatUser` |
+| **Restringido** | 🚫 | Canales y grupos restringidos o bloqueados (no creados por ti) | `channels.leaveChannel` |
+| **Contacto** | 👤 | Contactos guardados de Telegram (excluyéndote a ti mismo y a los bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Exclusiones automáticas de seguridad
+
+Para evitar la pérdida accidental de chats que te pertenecen o conversaciones personales fuera de tu lista de contactos, `cleaner.ClassifyDialog` y `cleaner.ClassifyContact` aplican estas exclusiones antes de que los elementos lleguen a la interfaz:
+
+- **Canales y supergrupos propios**: Se omite cualquier canal o supergrupo donde `Creator == true`.
+- **Chats privados con no contactos**: Los diálogos directos con usuarios que no son bots se excluyen de las pestañas de diálogos. Solo los usuarios de tu lista de contactos de Telegram aparecen en la pestaña **Contacto**.
+- **Mensajes guardados (`Self`) y bots en Contactos**: Se omiten en la pestaña **Contacto** para que Mensajes guardados nunca se ofrezca para su eliminación.
+
+<Aside type="caution" title="Las eliminaciones de Bot y Contacto revocan el historial en ambos lados">
+  Ejecutar la limpieza en la pestaña **Bot** o **Contacto** llama a `messages.deleteHistory` con `Revoke: true` y `JustClear: false`. En la pestaña **Contacto**, TeleTidy primero elimina el contacto y luego borra el historial del chat 1 a 1 en ambos lados.
+</Aside>
+
+## Nombres de elementos y marcas de tiempo
+
+Cada fila incluye un icono de categoría, nombre para mostrar y un sufijo opcional de fecha UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (usa `@no_username` cuando no está definido)
+- **Canal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grupo**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restringido**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contacto**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (las cuentas eliminadas se muestran como `Deleted Account (<ID>)`)
+
+Consulta [Controles de productividad](/es/guides/productivity-controls) para ver cómo TeleTidy extrae las marcas de tiempo y ordena los elementos.

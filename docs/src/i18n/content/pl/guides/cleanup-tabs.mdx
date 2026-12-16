@@ -1,0 +1,44 @@
+---
+title: Karty czyszczenia
+description: Przegląd pięciu kart czyszczenia TeleTidy, automatycznych wykluczeń bezpieczeństwa oraz dokładnych akcji Telegrama wykonywanych przez każdą kartę.
+sidebar:
+  order: 1
+---
+
+TeleTidy klasyfikuje Twoje dialogi i kontakty na Telegramie do pięciu stałych kart. Każda karta wyświetla bieżącą liczbę elementów oraz ma własny, niezależny przepływ zaznaczania i wykonywania akcji.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Przegląd kart
+
+| Karta | Ikona | Uwzględnione elementy | Akcja Telegrama po kliknięciu Wykonaj |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Konwersacje z botami (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanał** | 📢 | Subskrybowane kanały nadawcze (niebędące gigagrupami, bez ograniczeń, nieutworzone przez Ciebie) | `channels.leaveChannel` |
+| **Grupa** | 👥 | Supergrupy, gigagrupy i starsze grupy podstawowe (bez ograniczeń, nieutworzone przez Ciebie) | `channels.leaveChannel` lub `messages.deleteChatUser` |
+| **Ograniczone** | 🚫 | Ograniczone lub zablokowane kanały i grupy (nieutworzone przez Ciebie) | `channels.leaveChannel` |
+| **Kontakt** | 👤 | Zapisane kontakty na Telegramie (bez samego siebie i botów) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatyczne wykluczenia bezpieczeństwa
+
+Aby zapobiec przypadkowej utracie własnych czatów lub prywatnych rozmów spoza listy kontaktów, funkcje `cleaner.ClassifyDialog` i `cleaner.ClassifyContact` stosują poniższe wykluczenia jeszcze przed przekazaniem elementów do interfejsu:
+
+- **Własne kanały i supergrupy**: Każdy kanał i każda supergrupa z `Creator == true` są pomijane.
+- **Prywatne czaty spoza kontaktów**: Bezpośrednie dialogi z użytkownikami niebędącymi botami są wykluczane z kart dialogów. W karcie **Kontakt** pojawiają się wyłącznie użytkownicy z Twojej listy kontaktów na Telegramie.
+- **Zapisane wiadomości (`Self`) i boty w Kontaktach**: Pomijane w karcie **Kontakt**, dzięki czemu Zapisane wiadomości nigdy nie trafiają na listę do usunięcia.
+
+<Aside type="caution" title="Usuwanie Botów i Kontaktów kasuje historię po obu stronach">
+  Wykonanie czyszczenia w karcie **Bot** lub **Kontakt** wywołuje `messages.deleteHistory` z parametrami `Revoke: true` oraz `JustClear: false`. W karcie **Kontakt** TeleTidy najpierw usuwa kontakt, a następnie czyści historię czatu 1-na-1 po obu stronach.
+</Aside>
+
+## Nazewnictwo elementów i znaczniki czasu
+
+Każdy wiersz zawiera ikonę kategorii, nazwę wyświetlaną oraz opcjonalny sufiks daty UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (gdy brak nazwy użytkownika, używane jest `@no_username`)
+- **Kanał**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grupa**: `👥 <Title>  (YYYY-MM-DD)`
+- **Ograniczone**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Kontakt**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (usunięte konta wyświetlają się jako `Deleted Account (<ID>)`)
+
+Zobacz [Narzędzia produktywności](/pl/guides/productivity-controls), aby dowiedzieć się, jak TeleTidy pobiera znaczniki czasu i sortuje elementy.

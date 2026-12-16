@@ -1,0 +1,72 @@
+---
+title: Diegimas ir greita pradžia
+description: "Įdiekite būtinas priemones, paleiskite TeleTidy iš pirminio kodo arba sukurkite natūralios darbalaukio programos paketą su MyGo."
+sidebar:
+  order: 1
+---
+
+TeleTidy yra visiškai parašyta Go kalba naudojant `github.com/egoist/mygo/ui` ir `github.com/gotd/td`. Galite ją paleisti tiesiogiai su `go run` arba supakuoti kaip natūralią darbalaukio programą su MyGo CLI.
+
+## Išplėstinis naudojimas
+
+### Būtinos sąlygos
+
+- **Go 1.27+** (atitinkantis `go.mod`)
+- **Telegram API prisijungimo duomenys** (`API_ID` ir `API_HASH`) iš [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (neprivalomas, reikalingas `mygo dev`, `mygo build` ir `mygo vet`)
+
+### Paleisti iš pirminio kodo
+
+<Steps>
+  <Step title="Klonuokite saugyklą ir įeikite į katalogą">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Neprivaloma: sukurkite .env failą">
+    Nukopijuokite `.env.example` į `.env`, jei norite, kad TeleTidy paleidimo metu iš anksto užpildytų jūsų prisijungimo duomenis:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Paleiskite programą">
+    Paleiskite tiesiogiai su Go:
+
+    ```bash
+    go run .
+    ```
+
+    Arba paleiskite su MyGo kūrimo įrankiu:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Sukurti darbalaukio programos paketą
+
+Norėdami supakuoti TeleTidy kaip savarankišką darbalaukio programą naudojant nustatymus faile `mygo.json`:
+
+```bash
+mygo build
+```
+
+Kūrimo rezultatas įrašomas į `build/` katalogą su įterpta programos piktograma (`resources/icon.png`) ir programos identifikatoriumi `com.teletidy.app`.
+
+### Patikrinti kūrimą
+
+Prieš pakuodami ar įrašydami pakeitimus, paleiskite UI statinį tikrintuvą ir Go vienetinius testus:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

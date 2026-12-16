@@ -1,0 +1,48 @@
+---
+title: መግቢያ
+description: "Telegram ን በሰከንዶች ውስጥ ያጽዱ፣ በሰዓታት ሳይሆን። የTelegram ቦቶችን፣ ቻናሎችን፣ ቡድኖችን፣ የተገደቡ ውይይቶችን እና እውቂያዎችን በጅምላ ለማጽዳት ንጹህ-Go ዴስክቶፕ መተግበሪያ።"
+sidebar:
+  order: 0
+---
+
+**TeleTidy** የTelegram ቦቶችን፣ ቻናሎችን፣ ቡድኖችን፣ የተገደቡ ውይይቶችን እና እውቂያዎችን በጅምላ የሚያጸዳ ንጹህ-Go ዴስክቶፕ መተግበሪያ ነው። ለዴስክቶፕ UI [MyGo](https://mygo.run/) ን እና ለቀጥታ MTProto ግንኙነት [gotd/td](https://github.com/gotd/td) ን ይጠቀማል—ምንም የድር ፊት-ለፊት ወይም የአሳሽ runtime አያስፈልግም።
+
+<Aside type="note" title="በንድፍ ደህንነቱ የተጠበቀ ነባሪዎች">
+  TeleTidy እርስዎ የፈጠሯቸውን ቻናሎች እና ሱፐርግሩፖች፣ እንዲሁም በእውቂያ ዝርዝርዎ ውስጥ ከሌሉ ተጠቃሚዎች ጋር ያሉ የግል ውይይቶችን በራስ-ሰር ያገላል። እያንዳንዱ የጽዳት ሂደት ጥያቄዎችን ወደ Telegram ከመላኩ በፊት ማረጋገጫ ይጠይቃል።
+</Aside>
+
+## ምን ማድረግ ይችላሉ
+
+<CardGrid>
+  <Card title="አምስት የጽዳት ትሮች" href="/am/guides/cleanup-tabs">
+    ቦቶችን፣ ቻናሎችን፣ ቡድኖችን፣ የተገደቡ ውይይቶችን እና እውቂያዎችን በቀጥታ የእቃ ብዛት በተዘጋጁ ትሮች ውስጥ ያስተዳድሩ።
+  </Card>
+  <Card title="የተገደቡ ውይይቶች ማጣሪያዎች" href="/am/guides/restricted-chats">
+    ከመልቀቅዎ በፊት የታገዱ ወይም የተገደቡ ቻናሎችን እና ቡድኖችን በሁሉም፣ በሁሉም መድረኮች የታገደ ወይም በiOS የተገደበ ያጣሩ።
+  </Card>
+  <Card title="ፈጣን የጅምላ ምርጫ" href="/am/guides/productivity-controls">
+    በመቀላቀያ ቀን ይደርድሩ፣ በስም በቅጽበት ያጣሩ እና በረጅም ዝርዝሮች ላይ የShift+Click ክልል ምርጫን ይጠቀሙ።
+  </Card>
+  <Card title="ቀጥታ MTProto ደንበኛ">
+    በራስ-ሰር `FLOOD_WAIT` አያያዝ እና ጊዜያዊ RPC ድጋሚ ሙከራዎች በቀጥታ ወደ Telegram ይገናኙ።
+  </Card>
+</CardGrid>
+
+## ፈጣን ጅምር
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/am/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## ቀጣይ እርምጃዎች
+
+- የዴስክቶፕ ጥቅሉን ለማሄድ ወይም ለመገንባት [መጫኛ እና ፈጣን ጅምር](/am/getting-started/installation) ን ይከተሉ።
+- እያንዳንዱ ትር የሚያከናውነውን ትክክለኛ የTelegram እርምጃ ለማየት [የጽዳት ትሮች](/am/guides/cleanup-tabs) ን ያንብቡ።

@@ -1,0 +1,60 @@
+---
+title: Kontrol Produktivitas
+description: "Urutkan berdasarkan tanggal bergabung, saring secara real-time, pilih rentang dengan Shift+Click, dan pantau progres pembersihan massal."
+sidebar:
+  order: 3
+---
+
+TeleTidy menyediakan kontrol daftar tingkat desktop sehingga Anda dapat memilah ratusan dialog Telegram dengan cepat tanpa kehilangan status pilihan Anda.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Pengurutan
+
+Gunakan kontrol bersegmen **Sort** di bagian atas tampilan utama untuk beralih di antara tiga mode:
+
+- **Default**: Mempertahankan urutan dialog/kontak asli dari Telegram.
+- **Join Date ↑ (Oldest)**: Mengurutkan item terlama terlebih dahulu.
+- **Join Date ↓ (Newest)**: Mengurutkan item terbaru terlebih dahulu.
+
+Mengganti mode urutan tetap mempertahankan status centang setiap item. Item yang tidak memiliki stempel waktu selalu ditempatkan di bagian akhir daftar.
+
+### Sumber stempel waktu menurut jenis item
+
+`cleaner.ExtractSortTimestamp` memilih stempel waktu UTC terbaik yang tersedia untuk setiap entitas:
+
+| Jenis entitas | Sumber stempel waktu |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (tanggal bergabung yang dilaporkan Telegram) |
+| Grup dasar lama (`Chat`) | `chat.Date` (tanggal pembuatan grup) |
+| Bot (`User`) | `dialog.Date` (stempel waktu pesan terakhir) |
+| Contact | Stempel waktu pesan terakhir dari dialog 1-lawan-1 yang cocok, jika dialog ada |
+
+## Filter nama real-time
+
+Ketik di kotak pencarian **Filter…** pada header untuk mempersempit baris yang terlihat di tab aktif berdasarkan pencocokan substring tanpa membedakan huruf besar/kecil terhadap nama tampilan item.
+
+## Pemilihan rentang Shift+Click
+
+Klik kotak centang baris mana pun untuk menetapkan jangkar pilihan, lalu **Shift+Click** baris lain di tab yang sama untuk mengubah seluruh rentang berurutan antara jangkar dan baris target agar sesuai dengan status target.
+
+- Setiap tab mempertahankan jangkarnya sendiri secara independen.
+- Baris yang dinonaktifkan (item yang sudah dibersihkan selama sesi saat ini) dilewati secara otomatis.
+- Mengubah mode urutan atau kueri pencarian akan mereset jangkar Shift+Click agar pemilihan rentang selalu sesuai dengan apa yang Anda lihat.
+
+## Tindakan terbatas cakupan dan konfirmasi
+
+Bilah tindakan bawah beroperasi ketat pada **tab yang sedang aktif** (dan, di tab **Restricted**, filter platform yang sedang aktif):
+
+- **Select All**: Mencentang semua item yang terlihat dan tidak dinonaktifkan pada tampilan saat ini.
+- **Unselect All**: Menghapus centang semua item yang terlihat dan tidak dinonaktifkan pada tampilan saat ini.
+- **Execute**: Membuka dialog konfirmasi yang merangkum berapa banyak item yang akan dihapus dan tindakan apa yang akan dilakukan.
+
+## Progres langsung dan ringkasan penyelesaian
+
+Selama eksekusi:
+
+- Kontrol di header, bilah urutan, dan bilah filter dikunci untuk mencegah perubahan status bersamaan.
+- Bilah progres diperbarui item demi item seiring selesainya RPC Telegram.
+- Baris yang berhasil dibersihkan ditandai dinonaktifkan agar tidak dapat dikirim ulang secara tidak sengaja sebelum Anda mengeklik **Refresh**.
+- Jika satu item gagal, TeleTidy mencatat error dan melanjutkan pemrosesan item terpilih lainnya, lalu menampilkan ringkasan penyelesaian dengan jumlah untuk setiap kategori beserta kegagalan yang terjadi.

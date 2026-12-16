@@ -1,0 +1,50 @@
+---
+title: "Autentifikimi & Sesioni"
+description: Si hyn TeleTidy në Telegram, si i ngarkon kredencialet, si e ruan sesionin lokal dhe si del nga llogaria.
+sidebar:
+  order: 2
+---
+
+TeleTidy autentifikohet drejtpërdrejt me Telegram përmes MTProto duke përdorur `github.com/gotd/td`. Kredencialet dhe skedari juaj i sesionit qëndrojnë në kompjuterin tuaj lokal.
+
+## Procesi i hyrjes
+
+<Steps>
+  <Step title="Vendosni kredencialet në ekranin e Lidhjes">
+    Jepni `API_ID`, `API_HASH` dhe `PHONE` (në format ndërkombëtar, si `+1234567890`). Nëse tashmë keni një skedar sesioni lokal të autorizuar, TeleTidy anashkalon hapin e kodit telefonik dhe ngarkon dialogët tuaj menjëherë.
+  </Step>
+  <Step title="Dërgoni kodin e hyrjes së Telegram">
+    Në hyrjen e parë, Telegram dërgon një kod verifikimi në aplikacionin tuaj aktiv Telegram ose me SMS. Futni kodin në ekranin e verifikimit.
+  </Step>
+  <Step title="Plotësoni fjalëkalimin 2FA të cloud-it (nëse është aktivizuar)">
+    Nëse llogaria juaj Telegram përdor Verifikimin me Dy Hapa, TeleTidy kërkon fjalëkalimin tuaj të cloud-it përpara se të autorizojë sesionin.
+  </Step>
+</Steps>
+
+## Rendi i kërkimit të kredencialeve
+
+Kur TeleTidy nis, `cleaner.LoadCredentialsFromEnv` zgjidh `API_ID`, `API_HASH` dhe `PHONE` sipas rendit të mëposhtëm (vlera e parë jo boshe fiton për secilin çelës):
+
+1. Variablat e mjedisit të procesit (`os.Getenv`)
+2. `.env` në direktorinë aktuale të punës
+3. `.env` në direktorinë e të dhënave të përdoruesit të sistemit operativ (`mygo.App.Path(mygo.PathUserData)`)
+
+Gjithmonë mund t'i modifikoni ose futni kredencialet drejtpërdrejt në ekranin e Lidhjes edhe nëse nuk ekziston asnjë skedar `.env`.
+
+## Ruajtja e sesionit
+
+TeleTidy ruan sesionin tuaj MTProto lokalisht në `teletidy.session.json`:
+
+- **Vendndodhja e parazgjedhur**: `<userDataDir>/teletidy.session.json`
+- **Vendndodhja rezervë**: `<cwd>/teletidy.session.json` (kur direktoria e të dhënave të përdoruesit e OS nuk është e disponueshme)
+
+## Dalja nga llogaria
+
+Klikimi i **Dil** në shiritin kryesor të veglave kryen dy veprime:
+
+1. Thërret RPC-në `auth.logOut` të Telegram në sesionin aktiv.
+2. Mbyll lidhjen MTProto dhe fshin skedarin lokal `teletidy.session.json`.
+
+<Aside type="caution" title="Mbroni skedarin tuaj të sesionit">
+  `teletidy.session.json` jep qasje në llogarinë tuaj Telegram. Mos bëni kurrë commit skedarët `.env` ose `*.session.json` në kontrollin e versioneve—të dy modelet janë të listuara në `.gitignore`.
+</Aside>

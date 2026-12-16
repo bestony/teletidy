@@ -1,0 +1,48 @@
+---
+title: សេចក្ដីណែនាំ
+description: សម្អាត Telegram ក្នុងរយៈពេលប៉ុន្មានវិនាទី មិនមែនរាប់ម៉ោងទេ។ កម្មវិធីកុំព្យូទ័រ Go សុទ្ធសម្រាប់សម្អាត bot, channel, ក្រុម, ការជជែកដែលត្រូវបានរឹតត្បិត និងទំនាក់ទំនង Telegram ជាដុំ។
+sidebar:
+  order: 0
+---
+
+**TeleTidy** គឺជាកម្មវិធីកុំព្យូទ័រ Go សុទ្ធដែលសម្អាត bot, channel, ក្រុម, ការជជែកដែលត្រូវបានរឹតត្បិត និងទំនាក់ទំនង Telegram ជាដុំ។ វាប្រើ [MyGo](https://mygo.run/) សម្រាប់ UI កុំព្យូទ័រដើម និង [gotd/td](https://github.com/gotd/td) សម្រាប់ការទំនាក់ទំនង MTProto ដោយផ្ទាល់ ដោយមិនចាំបាច់មាន web frontend ឬ browser runtime ឡើយ។
+
+<Aside type="note" title="ការកំណត់លំនាំដើមមានសុវត្ថិភាពតាមការរចនា">
+  TeleTidy ដកចេញដោយស្វ័យប្រវត្តិនូវ channel និង supergroup ដែលអ្នកបានបង្កើត ក៏ដូចជាការជជែកឯកជនជាមួយអ្នកប្រើប្រាស់ដែលមិននៅក្នុងបញ្ជីទំនាក់ទំនងរបស់អ្នក។ រាល់ការសម្អាតតម្រូវឱ្យមានការបញ្ជាក់មុនពេលផ្ញើសំណើទៅ Telegram។
+</Aside>
+
+## អ្វីដែលអ្នកអាចធ្វើបាន
+
+<CardGrid>
+  <Card title="ផ្ទាំងសម្អាតទាំងប្រាំ" href="/km/guides/cleanup-tabs">
+    គ្រប់គ្រង Bot, Channel, ក្រុម, ការជជែកដែលត្រូវបានរឹតត្បិត និងទំនាក់ទំនងក្នុងផ្ទាំងដាច់ដោយឡែក ជាមួយចំនួនធាតុផ្ទាល់។
+  </Card>
+  <Card title="តម្រងការជជែកដែលត្រូវបានរឹតត្បិត" href="/km/guides/restricted-chats">
+    ច្រោះ channel និងក្រុមដែលត្រូវបានហាមឃាត់ ឬរឹតត្បិតតាម ទាំងអស់, ហាមឃាត់គ្រប់វេទិកា ឬ រឹតត្បិតលើ iOS មុនពេលចាកចេញ។
+  </Card>
+  <Card title="ការជ្រើសរើសជាដុំរហ័ស" href="/km/guides/productivity-controls">
+    តម្រៀបតាមថ្ងៃចូលរួម ច្រោះតាមឈ្មោះក្នុងពេលជាក់ស្ដែង និងប្រើ Shift+Click ដើម្បីជ្រើសរើសជួរលើបញ្ជីវែងៗ។
+  </Card>
+  <Card title="កម្មវិធីភ្ញៀវ MTProto ដោយផ្ទាល់">
+    ភ្ជាប់ដោយផ្ទាល់ទៅ Telegram ជាមួយការដោះស្រាយ `FLOOD_WAIT` ដោយស្វ័យប្រវត្តិ និងការសាកល្បង RPC បណ្ដោះអាសន្នឡើងវិញ។
+  </Card>
+</CardGrid>
+
+## ចាប់ផ្ដើមរហ័ស
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/km/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## ជំហានបន្ទាប់
+
+- អនុវត្តតាម [ការដំឡើង និងការចាប់ផ្ដើមរហ័ស](/km/getting-started/installation) ដើម្បីដំណើរការ ឬបង្កើតកញ្ចប់កម្មវិធីកុំព្យូទ័រ។
+- អាន [ផ្ទាំងសម្អាត](/km/guides/cleanup-tabs) ដើម្បីមើលសកម្មភាព Telegram ពិតប្រាកដដែលផ្ទាំងនីមួយៗដំណើរការ។

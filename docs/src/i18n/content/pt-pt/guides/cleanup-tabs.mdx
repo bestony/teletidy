@@ -1,0 +1,44 @@
+---
+title: Separadores de limpeza
+description: Visão geral dos cinco separadores de limpeza do TeleTidy, exclusões automáticas de segurança e as ações exatas do Telegram que cada separador executa.
+sidebar:
+  order: 1
+---
+
+O TeleTidy classifica os seus diálogos e contactos do Telegram em cinco separadores fixos. Cada separador apresenta uma contagem de itens em tempo real e executa o seu próprio fluxo isolado de seleção e execução.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Visão geral dos separadores
+
+| Separador | Ícone | Itens incluídos | Ação do Telegram ao Executar |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Conversas com bots (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Canal** | 📢 | Canais de difusão subscritos (não gigagrupo, não restrito, não criado por si) | `channels.leaveChannel` |
+| **Grupo** | 👥 | Supergrupos, gigagrupos e grupos básicos legados (não restritos, não criados por si) | `channels.leaveChannel` ou `messages.deleteChatUser` |
+| **Restritas** | 🚫 | Canais e grupos restritos ou banidos (não criados por si) | `channels.leaveChannel` |
+| **Contacto** | 👤 | Contactos guardados do Telegram (excluindo o próprio utilizador e bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Exclusões automáticas de segurança
+
+Para evitar a perda acidental de conversas de que é proprietário ou conversas pessoais fora da sua lista de contactos, `cleaner.ClassifyDialog` e `cleaner.ClassifyContact` aplicam estas exclusões antes de os itens chegarem à interface:
+
+- **Canais e supergrupos próprios**: Qualquer canal ou supergrupo com `Creator == true` é ignorado.
+- **Conversas privadas com não contactos**: Diálogos diretos com utilizadores que não são bots são excluídos dos separadores de diálogos. Apenas utilizadores da sua lista de contactos do Telegram aparecem no separador **Contacto**.
+- **Mensagens Guardadas (`Self`) e bots em Contactos**: Ignorados no separador **Contacto** para que Mensagens Guardadas nunca sejam apresentadas para eliminação.
+
+<Aside type="caution" title="Eliminações em Bot e Contacto revogam o histórico em ambos os lados">
+  Executar a limpeza no separador **Bot** ou **Contacto** chama `messages.deleteHistory` com `Revoke: true` e `JustClear: false`. No separador **Contacto**, o TeleTidy elimina primeiro o contacto e depois limpa o histórico da conversa 1-a-1 em ambos os lados.
+</Aside>
+
+## Nomenclatura de itens e datas
+
+Cada linha inclui um ícone de categoria, nome de apresentação e um sufixo opcional de data UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (usa `@no_username` quando não definido)
+- **Canal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grupo**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restritas**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contacto**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (contas eliminadas aparecem como `Deleted Account (<ID>)`)
+
+Consulte [Controlos de produtividade](/pt-pt/guides/productivity-controls) para saber como o TeleTidy extrai timestamps e ordena itens.

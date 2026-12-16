@@ -1,0 +1,49 @@
+---
+title: 简介
+description: 几秒整理 Telegram，而不是几小时。用于批量清理 Telegram 机器人、频道、群组、受限对话与联系人的纯 Go 桌面应用。
+sidebar:
+  order: 0
+---
+
+**TeleTidy** 是一款纯 Go 桌面应用，用于批量清理 Telegram 机器人、频道、群组、受限对话和联系人。它使用 [MyGo](https://mygo.run/) 构建原生桌面界面，并通过 [gotd/td](https://github.com/gotd/td) 直接进行 MTProto 通信，无需 Web 前端或浏览器运行时。
+
+<Aside type="note" title="默认安全设计">
+  TeleTidy 会自动排除你自己创建的频道和超级群组，以及与非联系人用户的私聊对话。每次清理执行前都需要你确认，确认后才会向 Telegram 发送请求。
+</Aside>
+
+## 核心功能
+
+<CardGrid>
+  <Card title="五大清理标签页" href="/zh-hans/guides/cleanup-tabs">
+    在独立标签页中管理机器人、频道、群组、受限对话和联系人，并实时显示数量。
+  </Card>
+  <Card title="受限对话筛选" href="/zh-hans/guides/restricted-chats">
+    在批量退出前，按全部、全平台封禁或 iOS 受限筛选被封禁或受限的频道和群组。
+  </Card>
+  <Card title="高效批量选择" href="/zh-hans/guides/productivity-controls">
+    支持按加入时间排序、按名称实时筛选，并在长列表中使用 Shift+Click 范围选择。
+  </Card>
+  <Card title="MTProto 直连客户端">
+    直接连接 Telegram，内置 `FLOOD_WAIT` 自动处理和瞬时 RPC 重试。
+  </Card>
+</CardGrid>
+
+## 快速开始
+
+<Steps>
+  <Step title="下载并安装 TeleTidy">
+    前往 [安装与快速开始](/zh-hans/getting-started/installation) 或 [GitHub Releases](https://github.com/bestony/teletidy/releases) 下载对应系统的安装包（macOS `.dmg`、Windows `.exe` / `.zip`、Linux `.deb` / `.rpm` / `.tar.gz`），安装后打开 TeleTidy。
+  </Step>
+  <Step title="登录 Telegram 账号">
+    输入手机号（也可选填自己在 [my.telegram.org](https://my.telegram.org) 申请的 `API_ID` 与 `API_HASH`），填写 Telegram 验证码及可选的两步验证云密码即可登录。登录后会自动加载你的对话和联系人到五个清理标签页。
+  </Step>
+  <Step title="勾选并批量清理">
+    在 **机器人**、**频道**、**群组**、**受限** 和 **联系人** 标签页中按名称筛选或按加入时间排序，勾选要移除的项目，点击 **执行** 确认后即可开始批量清理。
+  </Step>
+</Steps>
+
+## 下一步
+
+- 前往 [安装与快速开始](/zh-hans/getting-started/installation) 下载适用于你系统的安装包。
+- 阅读 [隐私与安全](/zh-hans/getting-started/privacy)，了解 TeleTidy 如何保障你的账号隐私。
+- 阅读 [清理标签页](/zh-hans/guides/cleanup-tabs)，查看每个标签页对应的具体 Telegram 操作。

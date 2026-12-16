@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Pune ordine în Telegram în secunde, nu în ore.",
+    "description": "O aplicație desktop nativă în Go pur construită cu MyGo și gotd/td pentru curățarea în masă a boților, canalelor, grupurilor, chat-urilor restricționate și contactelor Telegram.",
+    "homeLabel": "Acasă",
+    "docsLabel": "Documentație",
+    "skipToContent": "Sari la conținut",
+    "languageLabel": "Limbă",
+    "searchLanguagePlaceholder": "Caută limbă…",
+    "noLanguageMatch": "Nicio limbă potrivită",
+    "prevLabel": "Anterior",
+    "nextLabel": "Următor",
+    "feedbackLabel": "Contact și feedback",
+    "feedbackPrompt": "Ai o întrebare, un raport de eroare sau o sugestie?",
+    "feedbackAction": "Trimite feedback"
+  },
+  "sidebar": {
+    "gettingStarted": "Primii pași",
+    "guides": "Ghiduri",
+    "reference": "Referință"
+  },
+  "landing": {
+    "badge": "Aplicație desktop nativă în Go pur · MyGo + gotd/td",
+    "heroLine1": "Pune ordine în Telegram",
+    "heroLine2": "în secunde, nu în ore.",
+    "heroDescription": "TeleTidy este o aplicație desktop în Go pur pentru curățarea în masă a boților, canalelor, grupurilor, chat-urilor restricționate și contactelor Telegram direct prin MTProto — cu setări implicite sigure și zero overhead de runtime web.",
+    "ctaReadDocs": "Citește documentația",
+    "ctaQuickstart": "Pornire rapidă",
+    "ctaApiRef": "Referință API Telegram",
+    "runFromSourceTitle": "Rulează din surse",
+    "stageEyebrow": "Spațiu de lucru desktop",
+    "stageTitle": "Triază sute de chat-uri într-o singură fereastră nativă.",
+    "stageDescription": "Sortează după data aderării, filtrează după nume în timp real, restrânge chat-urile restricționate după platformă și folosește Shift+Click pentru intervale înainte de a rula o curățare în lot confirmată.",
+    "previewHeader": "Selectează chat-urile/boții de eliminat",
+    "previewFilterPlaceholder": "Filtrează…",
+    "previewRefresh": "Reîmprospătează",
+    "previewSignOut": "Deconectare",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Canal (128)",
+    "previewTabGroup": "Grup (64)",
+    "previewTabRestricted": "Restricționate (19)",
+    "previewTabContact": "Contact (31)",
+    "previewFilterLabel": "Filtru:",
+    "previewFilterAll": "Toate (19)",
+    "previewFilterAllPlatform": "Interdicție pe toate platformele (11)",
+    "previewFilterIos": "Restricționat pe iOS (8)",
+    "previewSortLabel": "Sortare: Data aderării ↑ (Cele mai vechi)",
+    "previewFooterStatus": "3 din 19 vizibile selectate · Shift+Click pentru interval",
+    "previewSelectAll": "Selectează tot",
+    "previewExecute": "Execută (3)",
+    "tabsEyebrow": "Cinci file de curățare",
+    "tabsTitle": "Fiecare entitate Telegram direcționată către acțiunea sa MTProto exactă.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Șterge conversațiile abandonate cu boți pe ambele părți fără să dai click pe fiecare chat."
+      },
+      "channel": {
+        "name": "Canal",
+        "summary": "Părăsește canalele de difuzare la care ești abonat, omițând automat canalele create de tine."
+      },
+      "group": {
+        "name": "Grup",
+        "summary": "Părăsește supergrupurile, gigagrupurile și grupurile de bază vechi dintr-o singură listă unificată."
+      },
+      "restricted": {
+        "name": "Restricționate",
+        "summary": "Izolează chat-urile interzise sau restricționate pe platformă și filtrează după Interdicție pe toate platformele sau Restricționat pe iOS."
+      },
+      "contact": {
+        "name": "Contact",
+        "summary": "Șterge contactele salvate (inclusiv conturile șterse) și curăță istoricul 1-la-1 pe ambele părți."
+      },
+      "productivity": {
+        "name": "Controale de productivitate",
+        "summary": "Sortare după data aderării, filtru de căutare live, selecție de interval cu Shift+Click per filă și urmărire în timp real a progresului.",
+        "cta": "Explorează controalele →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Setări implicite sigure",
+        "title": "Construit pentru a evita pierderea accidentală a datelor.",
+        "items": [
+          "Canalele și supergrupurile proprii (Creator == true) sunt excluse automat",
+          "Chat-urile private cu persoane care nu sunt contacte și Mesajele salvate nu apar niciodată în filele de curățare",
+          "Dialogul de confirmare rezumă numărul de elemente și acțiunile exacte înainte de trimiterea RPC-urilor",
+          "Rândurile curățate se blochează imediat pentru a nu putea fi trimise de două ori"
+        ]
+      },
+      {
+        "label": "MTProto direct",
+        "title": "Fără servere proxy. Fără overhead Electron.",
+        "items": [
+          "Interfață desktop nativă în Go pur prin MyGo — zero runtime Node sau Chromium în aplicație",
+          "Se conectează direct la Telegram prin MTProto folosind gotd/td",
+          "Datele de autentificare și teletidy.session.json rămân strict pe mașina ta",
+          "Gestionare automată FLOOD_WAIT (până la 30s) și backoff exponențial la erori tranzitorii"
+        ]
+      }
+    ],
+    "faqEyebrow": "Întrebări frecvente",
+    "faqTitle": "Întrebări",
+    "faqs": [
+      {
+        "q": "Unde sunt stocate datele mele de autentificare și sesiunea Telegram?",
+        "a": "Totul rămâne local. TeleTidy citește variabilele opționale API_ID, API_HASH și PHONE din variabilele de mediu sau din .env și salvează sesiunea MTProto în teletidy.session.json din directorul de date al utilizatorului sistemului de operare. Apăsarea pe Deconectare apelează auth.logOut și șterge fișierul local de sesiune."
+      },
+      {
+        "q": "Poate TeleTidy să părăsească accidental un canal sau un grup pe care îl dețin?",
+        "a": "Nu. În timpul clasificării dialogurilor, TeleTidy omite fiecare canal sau supergrup în care Creator este true, precum și chat-urile private cu utilizatori care nu se află în contactele tale."
+      },
+      {
+        "q": "Cum funcționează filtrul din fila Restricționate?",
+        "a": "TeleTidy inspectează flag-ul Restricted și RestrictionReasons din Telegram, apoi afișează filtrele Toate, Interdicție pe toate platformele și Restricționat pe iOS. Selectează tot, contoarele și Execută se aplică strict elementelor filtrate vizibile în acel moment."
+      },
+      {
+        "q": "Cum pot selecta rapid zeci de chat-uri vechi?",
+        "a": "Sortează orice filă după Data aderării ↑ (Cele mai vechi) sau Data aderării ↓ (Cele mai noi), restrânge lista cu caseta Filtrează în timp real și folosește Shift+Click pentru a comuta intervale contigue. Stările bifate rămân intacte la schimbarea modului de sortare."
+      }
+    ],
+    "bottomCtaTitle": "Curăță-ți Telegramul în două minute.",
+    "bottomCtaDescription": "Urmează ghidul de pornire rapidă sau citește referința MTProto înainte de prima rulare.",
+    "bottomCtaStart": "Începe",
+    "footerDocs": "Documentație",
+    "footerInstallation": "Instalare",
+    "footerCleanupTabs": "File de curățare",
+    "footerTelegramApi": "Telegram API"
+  }
+}

@@ -1,0 +1,73 @@
+---
+title: Productivity Controls
+description: Sort by join date, filter in real time, select ranges with Shift+Click, and monitor bulk cleanup progress.
+sidebar:
+  order: 3
+---
+
+TeleTidy provides desktop-grade list controls so you can triage hundreds of Telegram dialogs quickly without losing track of selections.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sorting
+
+Use the **Sort** segmented control at the top of the main view to switch between three modes:
+
+- **Default**: Preserves Telegram's original dialog/contact order.
+- **Join Date ↑ (Oldest)**: Sorts oldest items first.
+- **Join Date ↓ (Newest)**: Sorts newest items first.
+
+Switching sort modes preserves every item's checked state. Items that have no available timestamp are always placed at the end of the list.
+
+### Timestamp source by item type
+
+`cleaner.ExtractSortTimestamp` selects the best available UTC timestamp for each entity:
+
+| Entity type | Timestamp source |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (join date reported by Telegram) |
+| Legacy basic group (`Chat`) | `chat.Date` (group creation date) |
+| Bot (`User`) | `dialog.Date` (last message timestamp) |
+| Contact | Matching 1-on-1 dialog's last message timestamp, if a dialog exists |
+
+## Real-time name filter
+
+Type into the **Filter…** search box in the header to narrow the visible rows in the active tab by case-insensitive substring match against the item's display name.
+
+## Shift+Click range selection
+
+Click any row checkbox to set the selection anchor, then **Shift+Click** another row in the same tab to toggle the entire contiguous range between the anchor and the target row to match the target state.
+
+- Each tab maintains its own independent anchor.
+- Disabled rows (items already cleaned during the current session) are skipped automatically.
+- Changing the sort mode or search query resets the Shift+Click anchors so range selections always match what you see.
+
+## Scoped actions and confirmation
+
+The bottom action bar operates strictly on the **currently active tab** (and, in the **Restricted** tab, the currently active platform filter):
+
+- **Select All**: Checks all visible, non-disabled items in the current view.
+- **Unselect All**: Unchecks all visible, non-disabled items in the current view.
+- **Execute**: Opens a confirmation dialog summarizing how many items will be removed and what action will be taken.
+
+## Live progress and completion summary
+
+During execution:
+
+- Controls in the header, sort bar, and filter bar lock to prevent concurrent state mutations.
+- A progress bar updates item by item as Telegram RPCs complete.
+- Successfully cleaned rows are marked disabled so they cannot be accidentally re-submitted before you click **Refresh**.
+- If an individual item fails, TeleTidy logs the error and continues processing the remaining selected items, then shows a completion summary with counts for each category and any failures.
+
+## System tray and completion notifications
+
+For large cleanups that span multiple `FLOOD_WAIT` pauses, you can keep TeleTidy running quietly in the background:
+
+- Check **Hide to tray after starting** in the bottom footer bar (or in **Settings**) so TeleTidy automatically minimizes to the system tray as soon as a cleanup task begins.
+- You can also click **Hide to Tray** inside the active progress card while a run is already underway.
+- Open the tray icon menu at any time to check live progress, restore the main window, open **Settings** or **View Logs…**, or check for updates.
+- When the run finishes, TeleTidy sends a native desktop notification; clicking it restores the window directly to the completion summary.
+
+## Built-in log viewer
+
+Open **Help → View Logs…** (`Cmd+Shift+L` on macOS, `Ctrl+Shift+L` on Windows and Linux) or choose **View Logs…** from the system tray menu to inspect structured session logs. You can switch between recent runs, filter by text or **Errors & warnings only**, and copy filtered output to the clipboard.

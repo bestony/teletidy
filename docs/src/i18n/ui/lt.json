@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Sutvarkykite Telegram per kelias sekundes, o ne valandas.",
+    "description": "Gryna Go kalba sukurta natūrali darbalaukio programa su MyGo ir gotd/td, skirta masiniam Telegram botų, kanalų, grupių, apribotų pokalbių ir kontaktų valymui.",
+    "homeLabel": "Pradžia",
+    "docsLabel": "Dokumentacija",
+    "skipToContent": "Pereiti prie turinio",
+    "languageLabel": "Kalba",
+    "searchLanguagePlaceholder": "Ieškoti kalbos…",
+    "noLanguageMatch": "Atitinkančių kalbų nerasta",
+    "prevLabel": "Ankstesnis",
+    "nextLabel": "Kitas",
+    "feedbackLabel": "Kontaktai ir atsiliepimai",
+    "feedbackPrompt": "Turite klausimą, pranešimą apie klaidą ar pasiūlymą?",
+    "feedbackAction": "Siųsti atsiliepimą"
+  },
+  "sidebar": {
+    "gettingStarted": "Darbo pradžia",
+    "guides": "Vadovai",
+    "reference": "Žinynas"
+  },
+  "landing": {
+    "badge": "Gryna Go natūrali darbalaukio programa · MyGo + gotd/td",
+    "heroLine1": "Sutvarkykite Telegram",
+    "heroLine2": "per kelias sekundes, o ne valandas.",
+    "heroDescription": "TeleTidy yra gryna Go darbalaukio programa, skirta masiškai valyti Telegram botus, kanalus, grupes, apribotus pokalbius ir kontaktus tiesiogiai per MTProto — su saugiais numatytaisiais nustatymais ir be jokios žiniatinklio vykdymo aplinkos apkrovos.",
+    "ctaReadDocs": "Skaityti dokumentaciją",
+    "ctaQuickstart": "Greita pradžia",
+    "ctaApiRef": "Telegram API žinynas",
+    "runFromSourceTitle": "Paleisti iš pirminio kodo",
+    "stageEyebrow": "Darbalaukio darbo erdvė",
+    "stageTitle": "Rūšiuokite šimtus pokalbių viename natūraliame lange.",
+    "stageDescription": "Rikiuokite pagal prisijungimo datą, filtruokite pagal pavadinimą realiuoju laiku, siaurinkite apribotus pokalbius pagal platformą ir žymėkite intervalus su Shift+Click prieš patvirtintą masinį valymą.",
+    "previewHeader": "Pasirinkite šalinamus pokalbius/botus",
+    "previewFilterPlaceholder": "Filtruoti…",
+    "previewRefresh": "Atnaujinti",
+    "previewSignOut": "Atsijungti",
+    "previewTabBot": "Botai (42)",
+    "previewTabChannel": "Kanalai (128)",
+    "previewTabGroup": "Grupės (64)",
+    "previewTabRestricted": "Apriboti (19)",
+    "previewTabContact": "Kontaktai (31)",
+    "previewFilterLabel": "Filtras:",
+    "previewFilterAll": "Visi (19)",
+    "previewFilterAllPlatform": "Visų platformų blokavimas (11)",
+    "previewFilterIos": "Apribota iOS (8)",
+    "previewSortLabel": "Rikiuoti: Prisijungimo data ↑ (Seniausi)",
+    "previewFooterStatus": "Pasirinkti 3 iš 19 matomų · Shift+Click intervalui",
+    "previewSelectAll": "Pasirinkti visus",
+    "previewExecute": "Vykdyti (3)",
+    "tabsEyebrow": "Penkios valymo kortelės",
+    "tabsTitle": "Kiekvienas Telegram objektas nukreipiamas į tikslų MTProto veiksmą.",
+    "tabs": {
+      "bot": {
+        "name": "Botai",
+        "summary": "Ištrinkite apleistus pokalbius su botais abiejose pusėse nespausdami kiekvieno pokalbio atskirai."
+      },
+      "channel": {
+        "name": "Kanalai",
+        "summary": "Palikite prenumeruotus transliacijos kanalus, automatiškai praleisdami jūsų sukurtus kanalus."
+      },
+      "group": {
+        "name": "Grupės",
+        "summary": "Išeikite iš supergrupių, gigagrupių ir senųjų bazinių grupių iš vieno bendro sąrašo."
+      },
+      "restricted": {
+        "name": "Apriboti",
+        "summary": "Išskirkite užblokuotus ar platformoje apribotus pokalbius ir filtruokite pagal Visų platformų blokavimą arba Apribota iOS."
+      },
+      "contact": {
+        "name": "Kontaktai",
+        "summary": "Ištrinkite išsaugotus kontaktus (įskaitant Deleted Accounts) ir išvalykite 1-su-1 istoriją abiejose pusėse."
+      },
+      "productivity": {
+        "name": "Produktyvumo valdikliai",
+        "summary": "Rikiavimas pagal prisijungimo datą, tiesioginis paieškos filtras, kiekvienos kortelės Shift+Click intervalų žymėjimas ir tiesioginis eigos stebėjimas.",
+        "cta": "Peržiūrėti valdiklius →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Saugūs numatytieji nustatymai",
+        "title": "Sukurta siekiant išvengti netyčinio duomenų praradimo.",
+        "items": [
+          "Jums priklausantys kanalai ir supergrupės (Creator == true) automatiškai neįtraukiami",
+          "Privatūs pokalbiai su ne kontaktais ir Saved Messages niekada nerodomi valymo kortelėse",
+          "Patvirtinimo dialogas apibendrina kiekius ir tikslius veiksmus prieš siunčiant RPC",
+          "Išvalytos eilutės iškart užrakinamos, kad elementai nebūtų pateikti du kartus"
+        ]
+      },
+      {
+        "label": "Tiesioginis MTProto",
+        "title": "Jokių tarpinių serverių. Jokio Electron pertekliaus.",
+        "items": [
+          "Gryna Go natūrali darbalaukio sąsaja per MyGo — programoje nėra Node ar Chromium vykdymo aplinkos",
+          "Jungiasi tiesiogiai prie Telegram per MTProto naudojant gotd/td",
+          "Prisijungimo duomenys ir teletidy.session.json lieka tik jūsų kompiuteryje",
+          "Automatinis FLOOD_WAIT apdorojimas (iki 30s) ir eksponentinis atidėjimas laikinosioms klaidoms"
+        ]
+      }
+    ],
+    "faqEyebrow": "DUK",
+    "faqTitle": "Klausimai",
+    "faqs": [
+      {
+        "q": "Kur saugomi mano Telegram prisijungimo duomenys ir sesija?",
+        "a": "Viskas lieka lokaliai. TeleTidy nuskaito neprivalomus API_ID, API_HASH ir PHONE iš aplinkos kintamųjų arba .env ir išsaugo MTProto sesiją faile teletidy.session.json jūsų OS naudotojo duomenų kataloge. Paspaudus Sign Out iškviečiamas auth.logOut ir ištrinamas vietinis sesijos failas."
+      },
+      {
+        "q": "Ar TeleTidy gali netyčia palikti man priklausantį kanalą ar grupę?",
+        "a": "Ne. Dialogų klasifikavimo metu TeleTidy praleidžia kiekvieną kanalą ar supergrupę, kurioje Creator yra true, taip pat privačius pokalbius su naudotojais, kurių nėra jūsų kontaktuose."
+      },
+      {
+        "q": "Kaip veikia kortelės Apriboti filtras?",
+        "a": "TeleTidy tikrina Telegram žymę Restricted ir RestrictionReasons, tada pateikia filtro mygtukus All, All-Platform Ban ir iOS Restricted. Select All, kiekiai ir Execute taikomi tik šiuo metu matomiems filtruotiems elementams."
+      },
+      {
+        "q": "Kaip greitai pasirinkti dešimtis senų pokalbių?",
+        "a": "Surikiuokite bet kurią kortelę pagal Join Date ↑ (Oldest) arba Join Date ↓ (Newest), susiaurinkite sąrašą realiuoju laiku lauke Filter ir naudokite Shift+Click nuosekliems intervalams žymėti. Pažymėtos būsenos išlieka keičiant rikiavimo režimus."
+      }
+    ],
+    "bottomCtaTitle": "Sutvarkykite savo Telegram per dvi minutes.",
+    "bottomCtaDescription": "Prieš pirmą paleidimą peržiūrėkite greitos pradžios vadovą arba MTProto žinyną.",
+    "bottomCtaStart": "Pradėti",
+    "footerDocs": "Dokumentacija",
+    "footerInstallation": "Diegimas",
+    "footerCleanupTabs": "Valymo kortelės",
+    "footerTelegramApi": "Telegram API"
+  }
+}

@@ -1,0 +1,50 @@
+---
+title: Godkendelse og session
+description: Hvordan TeleTidy logger ind på Telegram, indlæser legitimationsoplysninger, cacher din lokale session og logger ud.
+sidebar:
+  order: 2
+---
+
+TeleTidy godkender direkte over for Telegram via MTProto med `github.com/gotd/td`. Dine legitimationsoplysninger og din sessionsfil forbliver på din lokale maskine.
+
+## Login-flow
+
+<Steps>
+  <Step title="Indtast legitimationsoplysninger på forbindelsesskærmen">
+    Angiv dit `API_ID`, `API_HASH` og `PHONE` (i internationalt format, f.eks. `+1234567890`). Hvis du allerede har en godkendt lokal sessionsfil, springer TeleTidy telefonkodetrinnet over og indlæser straks dine dialoger.
+  </Step>
+  <Step title="Indsend Telegram-loginkoden">
+    Ved første login sender Telegram en bekræftelseskode til din aktive Telegram-app eller via SMS. Indtast koden på bekræftelsesskærmen.
+  </Step>
+  <Step title="Fuldfør 2FA-skyadgangskode (hvis aktiveret)">
+    Hvis din Telegram-konto bruger totrinsbekræftelse, beder TeleTidy om din skyadgangskode, før sessionen godkendes.
+  </Step>
+</Steps>
+
+## Opslagsrækkefølge for legitimationsoplysninger
+
+Når TeleTidy starter, opløser `cleaner.LoadCredentialsFromEnv` variablerne `API_ID`, `API_HASH` og `PHONE` i følgende rækkefølge (første ikke-tomme værdi vinder pr. nøgle):
+
+1. Procesmiljøvariabler (`os.Getenv`)
+2. `.env` i den aktuelle arbejdsmappe
+3. `.env` i operativsystemets brugerdatamappe (`mygo.App.Path(mygo.PathUserData)`)
+
+Du kan altid redigere eller indtaste legitimationsoplysninger direkte på forbindelsesskærmen, selvom der ikke findes nogen `.env`-fil.
+
+## Sessionslagring
+
+TeleTidy gemmer din MTProto-session lokalt i `teletidy.session.json`:
+
+- **Standardplacering**: `<userDataDir>/teletidy.session.json`
+- **Fallback-placering**: `<cwd>/teletidy.session.json` (når operativsystemets brugerdatamappe ikke er tilgængelig)
+
+## Log ud
+
+Klik på **Log ud (Sign Out)** i hovedværktøjslinjen udfører to handlinger:
+
+1. Kalder Telegrams `auth.logOut` RPC på den aktive session.
+2. Lukker MTProto-forbindelsen og sletter den lokale fil `teletidy.session.json`.
+
+<Aside type="caution" title="Beskyt din sessionsfil">
+  `teletidy.session.json` giver adgang til din Telegram-konto. Commit aldrig `.env`- eller `*.session.json`-filer til versionsstyring — begge mønstre er opført i `.gitignore`.
+</Aside>

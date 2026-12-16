@@ -1,0 +1,72 @@
+---
+title: Instalare și pornire rapidă
+description: Instalează cerințele preliminare, rulează TeleTidy din surse sau construiește un pachet nativ de aplicație desktop cu MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy este scris integral în Go folosind `github.com/egoist/mygo/ui` și `github.com/gotd/td`. Îl poți rula direct cu `go run` sau îl poți împacheta ca aplicație desktop nativă cu MyGo CLI.
+
+## Utilizare avansată
+
+### Cerințe preliminare
+
+- **Go 1.27+** (conform `go.mod`)
+- **Date de autentificare Telegram API** (`API_ID` și `API_HASH`) de la [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (opțional, necesar pentru `mygo dev`, `mygo build` și `mygo vet`)
+
+### Rulare din surse
+
+<Steps>
+  <Step title="Clonează depozitul și intră în director">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opțional: creează un fișier .env">
+    Copiază `.env.example` în `.env` dacă dorești ca TeleTidy să precompleteze datele tale de autentificare la pornire:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Lansează aplicația">
+    Rulează direct cu Go:
+
+    ```bash
+    go run .
+    ```
+
+    Sau rulează cu instrumentul de dezvoltare MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Construirea unui pachet de aplicație desktop
+
+Pentru a împacheta TeleTidy ca aplicație desktop autonomă folosind setările din `mygo.json`:
+
+```bash
+mygo build
+```
+
+Rezultatul construirii este scris în directorul `build/` cu pictograma încorporată (`resources/icon.png`) și identificatorul de aplicație `com.teletidy.app`.
+
+### Verificarea construirii
+
+Înainte de împachetare sau de a face commit cu modificări, rulează verificatorul static de UI și testele unitare Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

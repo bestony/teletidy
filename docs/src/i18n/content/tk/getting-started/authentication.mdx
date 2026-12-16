@@ -1,0 +1,50 @@
+---
+title: Autentifikasiýa we Sessiýa
+description: "TeleTidy-nyň Telegram-a nähili girýändigi, giriş maglumatlaryny nähili ýükleýändigi, ýerli sessiýaňyzy nähili keşleýändigi we nähili çykýandygy."
+sidebar:
+  order: 2
+---
+
+TeleTidy `github.com/gotd/td` ulanyp MTProto arkaly göni Telegram bilen autentifikasiýa geçýär. Giriş maglumatlaryňyz we sessiýa faýlyňyz ýerli enjamyňyzda saklanýar.
+
+## Ulgama giriş yzygiderliligi
+
+<Steps>
+  <Step title="Connect ekranynda giriş maglumatlaryny giriziň">
+    Öz `API_ID`, `API_HASH` we `PHONE` (halkara formatda, mysal üçin `+1234567890`) bahalaryňyzy görkeziň. Eýýäm ygtyýarly ýerli sessiýa faýlyňyz bar bolsa, TeleTidy telefon kody ädimini geçirýär we dialoglaryňyzy derrew ýükleýär.
+  </Step>
+  <Step title="Telegram giriş koduny iberiň">
+    Ilkinji gezek gireniňizde Telegram işjeň Telegram programmaňyza ýa-da SMS arkaly tassyklama koduny iberýär. Kody tassyklama ekranynda giriziň.
+  </Step>
+  <Step title="2FA bulut parolyny tamamlaň (işledilen bolsa)">
+    Telegram hasabyňyz iki basgançakly tassyklamany ulanýan bolsa, TeleTidy sessiýany ygtyýarlandyrmazdan öň bulut parolyňyzy soraýar.
+  </Step>
+</Steps>
+
+## Giriş maglumatlaryny gözlemek tertibi
+
+TeleTidy işe başlanda `cleaner.LoadCredentialsFromEnv` `API_ID`, `API_HASH` we `PHONE` bahalaryny aşakdaky tertipde çözýär (her açar üçin ilkinji boş däl baha kabul edilýär):
+
+1. Prosessiň gurşaw üýtgeýänleri (`os.Getenv`)
+2. Häzirki iş katalogyndaky `.env`
+3. Operasion ulgamyň ulanyjy maglumatlar katalogyndaky `.env` (`mygo.App.Path(mygo.PathUserData)`)
+
+`.env` faýly bolmasa-da, giriş maglumatlaryny hemişe göni Connect ekranynda üýtgedip ýa-da girizip bilersiňiz.
+
+## Sessiýany saklamak
+
+TeleTidy MTProto sessiýaňyzy ýerli `teletidy.session.json` faýlynda saklaýar:
+
+- **Başlangyç ýerleşişi**: `<userDataDir>/teletidy.session.json`
+- **Ätiýaçlyk ýerleşişi**: `<cwd>/teletidy.session.json` (OS ulanyjy maglumatlar katalogy elýeterli bolmadyk ýagdaýynda)
+
+## Ulgamdan çykmak
+
+Esasy gurallar panelinde **Sign Out** düwmesine basmak iki hereketi ýerine ýetirýär:
+
+1. Işjeň sessiýada Telegram-yň `auth.logOut` RPC çagyryşyny ýerine ýetirýär.
+2. MTProto birikmesini ýapýar we ýerli `teletidy.session.json` faýlyny pozýar.
+
+<Aside type="caution" title="Sessiýa faýlyňyzy goraň">
+  `teletidy.session.json` Telegram hasabyňyza giriş mümkinçiligini berýär. `.env` ýa-da `*.session.json` faýllaryny hiç haçan wersiýa dolandyryşyna goşmaň—iki şablon hem `.gitignore` sanawyna girizilendir.
+</Aside>

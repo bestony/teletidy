@@ -1,0 +1,46 @@
+---
+title: Cheklangan chatlar
+description: "Bloklangan yoki platformada cheklangan Telegram kanallari va guruhlarini aniqlang, filtrlang va tark eting."
+sidebar:
+  order: 2
+---
+
+Telegram tomonidan cheklangan yoki bloklangan kanallar va guruhlar ko‘pincha dialoglar ro‘yxatingizda qolib ketadi. TeleTidy ularni **Restricted** yorlig‘iga ajratadi, shunda cheklash sababini ko‘rishingiz va ulardan ommaviy chiqishingiz mumkin.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Cheklangan chatlar qanday aniqlanadi
+
+Dialoglarni yuklash vaqtida TeleTidy sizga tegishli bo‘lmagan har bir kanal yoki superguruhda quyidagilarni tekshiradi:
+
+- `Channel.Restricted == true`
+- Bo‘sh bo‘lmagan `Channel.RestrictionReasons` yozuvlari (har biri `Platform`, `Reason` va `Text` maydonlariga ega)
+
+Cheklangan elementlar oddiy kanal/guruh tasnifidan oldin **Restricted** yorlig‘iga (`CategoryRestricted`) kiritiladi, shuning uchun ular **Channel** yoki **Group** yorliqlarida takrorlanmaydi.
+
+## Platforma filtr tugmalari
+
+**Restricted** yorlig‘i faol bo‘lganda, yorliqlar paneli ostida har bir filtr uchun jonli sanagichlar bilan filtr qatori paydo bo‘ladi:
+
+| Filtr tugmasi | Mos keladigan elementlar |
+| --- | --- |
+| **All** | Yorliqdagi barcha cheklangan kanallar va guruhlar |
+| **All-Platform Ban** | Normallashtirilgan cheklash doirasida `all` mavjud elementlar (Foydalanish shartlari bo‘yicha bloklashlar ham kiradi) |
+| **iOS Restricted** | Normallashtirilgan cheklash doirasida `ios` mavjud elementlar (`ios` yoki `appstore` dan normallashtirilgan) |
+
+<Aside type="important" title="Tanlash va bajarish faol filtrga bog‘liq">
+  **Restricted** yorlig‘ida **Select All**, **Unselect All**, tanlanganlar soni va **Execute** faqat ayni paytda ko‘rinib turgan filtrlangan elementlarga tatbiq etiladi. Filtr tugmalarini almashtirish yashirin elementlardan bexosdan chiqib ketishga olib kelmaydi.
+</Aside>
+
+## Doira teglari
+
+Har bir cheklangan qator `cleaner.ExtractRestrictionInfo` tomonidan yaratilgan kvadrat qavslar ichidagi normallashtirilgan tegni ko‘rsatadi:
+
+- `All-Platform · ToS` — cheklash sababi `terms` bo‘lsa yoki cheklash matnida `terms of service` eslatilgan bo‘lsa.
+- `All-Platform` — platforma `all` bo‘lsa yoki kanal muayyan platforma sabablarisiz `Restricted` deb belgilangan bo‘lsa.
+- `iOS` — platforma `ios` yoki `appstore` bo‘lsa.
+- Boshqa platforma identifikatorlari (masalan, `android`) alifbo tartibida saralanadi va teglar ro‘yxatiga qo‘shiladi.
+
+## Tozalash amali
+
+Tanlangan cheklangan chatlarda tozalashni bajarish har bir ko‘rinayotgan tanlangan element uchun `channels.leaveChannel` metodini chaqiradi.

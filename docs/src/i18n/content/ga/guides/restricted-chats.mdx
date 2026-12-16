@@ -1,0 +1,46 @@
+---
+title: Comhráite Srianta
+description: "Aithin, scag agus fág cainéil agus grúpaí Telegram atá toirmiscthe nó srianta ar ardán."
+sidebar:
+  order: 2
+---
+
+Is minic a fhanann cainéil agus grúpaí atá srianta nó toirmiscthe ag Telegram sáinnithe i do liosta dialóg. Scarann TeleTidy iad isteach sa chluaisín **Restricted** ionas gur féidir leat scrúdú a dhéanamh ar an gcúis gur srianadh iad agus iad a fhágáil ar an mórchóir.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Conas a bhraitear comhráite srianta
+
+Le linn lódála dialóg, seiceálann TeleTidy gach cainéal nó sárghrúpa nach leat féin le haghaidh:
+
+- `Channel.Restricted == true`
+- Iontrálacha neamhfholmha `Channel.RestrictionReasons` (gach ceann acu le `Platform`, `Reason`, agus `Text`)
+
+Aicmítear míreanna srianta isteach sa chluaisín **Restricted** (`CategoryRestricted`) roimh ghnáthaicmiú cainéal/grúpaí, ionas nach mbíonn siad dúbláilte sna cluaisíní **Channel** ná **Group**.
+
+## Pillíní scagaire ardáin
+
+Nuair a bhíonn an cluaisín **Restricted** gníomhach, taispeántar stiall scagaire faoin mbarra cluaisíní le comhaireamh beo in aghaidh an scagaire:
+
+| Pillín scagaire | Meaitseálann |
+| --- | --- |
+| **All** | Gach cainéal nó grúpa srianta sa chluaisín |
+| **All-Platform Ban** | Míreanna a n-áirítear `all` ina raonta srianta normalaithe (toirmisc Téarmaí Seirbhíse san áireamh) |
+| **iOS Restricted** | Míreanna a n-áirítear `ios` ina raonta srianta normalaithe (normalaithe ó `ios` nó `appstore`) |
+
+<Aside type="important" title="Leanann roghnú agus forghníomhú an scagaire gníomhach">
+  Sa chluaisín **Restricted**, baineann **Select All**, **Unselect All**, comhaireamh roghnaithe, agus **Execute** go docht leis na míreanna scagtha atá infheicthe faoi láthair. Ní chuireann athrú pillíní scagaire faoi deara go bhfágtar míreanna ceilte gan chuimhneamh.
+</Aside>
+
+## Clibeanna raoin
+
+Taispeánann gach ró srianta clib normalaithe i lúibíní cearnacha, ginte ag `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Is é `terms` cúis an tsrianta nó luann an téacs srianta `terms of service`.
+- `All-Platform` — Is é `all` an t-ardán, nó tá an cainéal marcáilte mar `Restricted` gan chúiseanna ardáin ar leith.
+- `iOS` — Is é `ios` nó `appstore` an t-ardán.
+- Sórtáiltear aitheantóirí ardáin eile (amhail `android`) in ord aibítre agus cuirtear iad le liosta na gclibeanna.
+
+## Gníomh glanta
+
+Glaonn rith glanta ar chomhráite srianta roghnaithe ar `channels.leaveChannel` do gach mír infheicthe roghnaithe.

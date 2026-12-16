@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Telegram-ı saatlarla deyil, saniyələr içində səliqəyə salın.",
+    "description": "Telegram botlarını, kanallarını, qruplarını, məhdudlaşdırılmış söhbətlərini və kontaktlarını toplu şəkildə təmizləmək üçün MyGo və gotd/td ilə yazılmış saf Go yerli masaüstü tətbiqi.",
+    "homeLabel": "Ana səhifə",
+    "docsLabel": "Sənədlər",
+    "skipToContent": "Məzmuna keç",
+    "languageLabel": "Dil",
+    "searchLanguagePlaceholder": "Dil axtar…",
+    "noLanguageMatch": "Uyğun dil tapılmadı",
+    "prevLabel": "Əvvəlki",
+    "nextLabel": "Növbəti",
+    "feedbackLabel": "Əlaqə və rəy",
+    "feedbackPrompt": "Sualınız, xəta bildirişiniz və ya təklifiniz var?",
+    "feedbackAction": "Rəy göndər"
+  },
+  "sidebar": {
+    "gettingStarted": "Başlanğıc",
+    "guides": "Bələdçilər",
+    "reference": "İstinad"
+  },
+  "landing": {
+    "badge": "Saf Go Yerli Masaüstü Tətbiqi · MyGo + gotd/td",
+    "heroLine1": "Telegram-ı səliqəyə salın",
+    "heroLine2": "saatlarla deyil, saniyələrlə.",
+    "heroDescription": "TeleTidy birbaşa MTProto üzərindən Telegram botlarını, kanallarını, qruplarını, məhdudlaşdırılmış söhbətlərini və kontaktlarını toplu təmizləmək üçün təhlükəsiz standartlara malik və veb mühiti yükü olmayan saf Go masaüstü tətbiqidir.",
+    "ctaReadDocs": "Sənədləri oxu",
+    "ctaQuickstart": "Sürətli başlanğıc",
+    "ctaApiRef": "Telegram API istinadı",
+    "runFromSourceTitle": "Mənbədən işə sal",
+    "stageEyebrow": "Masaüstü iş sahəsi",
+    "stageTitle": "Yüzlərlə söhbəti bir yerli pəncərədə çeşidləyin.",
+    "stageDescription": "Qoşulma tarixinə görə sıralayın, real vaxtda ada görə filtrləyin, məhdudlaşdırılmış söhbətləri platformaya görə daraldın və təsdiqlənmiş toplu təmizləmədən əvvəl Shift+Click ilə aralıqlar seçin.",
+    "previewHeader": "Silinəcək söhbətləri/botları seçin",
+    "previewFilterPlaceholder": "Filtr…",
+    "previewRefresh": "Yenilə",
+    "previewSignOut": "Çıxış",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Qrup (64)",
+    "previewTabRestricted": "Məhdudlaşdırılmış (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filtr:",
+    "previewFilterAll": "Hamısı (19)",
+    "previewFilterAllPlatform": "Bütün platformalarda qadağa (11)",
+    "previewFilterIos": "iOS məhdudiyyəti (8)",
+    "previewSortLabel": "Sıralama: Qoşulma tarixi ↑ (Ən köhnə)",
+    "previewFooterStatus": "Görünən 19 elementdən 3-ü seçilib · Aralıq üçün Shift+Click",
+    "previewSelectAll": "Hamısını seç",
+    "previewExecute": "İcra et (3)",
+    "tabsEyebrow": "Beş təmizləmə nişanı",
+    "tabsTitle": "Hər Telegram obyekti öz dəqiq MTProto əməliyyatına yönləndirilir.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Hər söhbətə tək-tək klikləmədən tərk edilmiş bot yazışmalarını hər iki tərəfdən silin."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Öz yaratdığınız kanalları avtomatik keçərək abunə olduğunuz yayım kanallarından çıxın."
+      },
+      "group": {
+        "name": "Qrup",
+        "summary": "Superqruplardan, giqaqruplardan və köhnə əsas qruplardan vahid siyahıdan çıxın."
+      },
+      "restricted": {
+        "name": "Məhdudlaşdırılmış",
+        "summary": "Qadağan olunmuş və ya platforma məhdudiyyətli söhbətləri ayırın və Bütün platformalarda qadağa və ya iOS məhdudiyyəti üzrə filtrləyin."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Yadda saxlanmış kontaktları (silinmiş hesablar daxil olmaqla) silin və təkbətək söhbət tarixçəsini hər iki tərəfdən təmizləyin."
+      },
+      "productivity": {
+        "name": "Məhsuldarlıq idarəetməsi",
+        "summary": "Qoşulma tarixinə görə sıralama, canlı axtarış filtri, nişan üzrə Shift+Click aralıq seçimi və canlı gedişat izləməsi.",
+        "cta": "İdarəetmələri araşdır →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Təhlükəsiz standartlar",
+        "title": "Təsadüfi məlumat itkisinin qarşısını almaq üçün hazırlanıb.",
+        "items": [
+          "Sahib olduğunuz kanallar və superqruplar (Creator == true) avtomatik istisna edilir",
+          "Kontakt olmayan şəxsi söhbətlər və Saxlanılmış Mesajlar təmizləmə nişanlarında heç vaxt görünmür",
+          "Təsdiq dialoqu RPC-ləri göndərməzdən əvvəl sayları və dəqiq əməliyyatları ümumiləşdirir",
+          "Təmizlənmiş sətirlər dərhal kilidlənir ki, elementlər iki dəfə göndərilməsin"
+        ]
+      },
+      {
+        "label": "Birbaşa MTProto",
+        "title": "Proksi server yoxdur. Electron yükü yoxdur.",
+        "items": [
+          "MyGo vasitəsilə saf Go yerli masaüstü interfeysi — tətbiqdə Node və ya Chromium mühiti yoxdur",
+          "gotd/td istifadə edərək MTProto üzərindən birbaşa Telegram-a qoşulur",
+          "Giriş məlumatları və teletidy.session.json yalnız sizin cihazınızda qalır",
+          "Avtomatik FLOOD_WAIT idarəetməsi (30 saniyəyə qədər) və müvəqqəti xətalarda eksponensial gözləmə"
+        ]
+      }
+    ],
+    "faqEyebrow": "Tez-tez verilən suallar",
+    "faqTitle": "Suallar",
+    "faqs": [
+      {
+        "q": "Telegram giriş məlumatlarım və sessiyam harada saxlanılır?",
+        "a": "Hər şey lokal olaraq qalır. TeleTidy istəyə bağlı API_ID, API_HASH və PHONE dəyərlərini mühit dəyişənlərindən və ya .env faylından oxuyur və MTProto sessiyasını ƏS-in istifadəçi məlumatları qovluğundakı teletidy.session.json faylında keşləyir. Çıxış düyməsinə klikləmək auth.logOut çağırır və lokal sessiya faylını silir."
+      },
+      {
+        "q": "TeleTidy təsadüfən sahib olduğum kanaldan və ya qrupdan çıxa bilərmi?",
+        "a": "Xeyr. Dialoqların təsnifatı zamanı TeleTidy Creator dəyəri true olan bütün kanal və superqrupları, həmçinin kontaktlarınızda olmayan istifadəçilərlə şəxsi söhbətləri avtomatik keçir."
+      },
+      {
+        "q": "Məhdudlaşdırılmış nişan filtri necə işləyir?",
+        "a": "TeleTidy Telegram-ın Restricted bayrağını və RestrictionReasons sahələrini yoxlayır, sonra Hamısı, Bütün platformalarda qadağa və iOS məhdudiyyəti filtr düymələrini təqdim edir. Hamısını seç, saylar və İcra et yalnız hazırda görünən filtrlənmiş elementlərə şamil edilir."
+      },
+      {
+        "q": "Onlarla köhnə söhbəti necə tez seçə bilərəm?",
+        "a": "İstənilən nişanı Qoşulma tarixi ↑ (Ən köhnə) və ya Qoşulma tarixi ↓ (Ən yeni) üzrə sıralayın, real vaxt Filtr qutusu ilə daraldın və ardıcıl aralıqları seçmək üçün Shift+Click istifadə edin. Sıralama rejimi dəyişdirildikdə seçilmiş vəziyyətlər qorunur."
+      }
+    ],
+    "bottomCtaTitle": "Telegram-ınızı iki dəqiqəyə təmizləyin.",
+    "bottomCtaDescription": "İlk işə salmadan əvvəl sürətli başlanğıc bələdçisinə əməl edin və ya MTProto istinadını oxuyun.",
+    "bottomCtaStart": "Başla",
+    "footerDocs": "Sənədlər",
+    "footerInstallation": "Quraşdırma",
+    "footerCleanupTabs": "Təmizləmə nişanları",
+    "footerTelegramApi": "Telegram API"
+  }
+}

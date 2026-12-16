@@ -1,0 +1,46 @@
+---
+title: Sohbetên Sînordarkirî
+description: Kanal û komên Telegramê yên qedexekirî an li ser platformê sînordarkirî nas bike, parzûn bike û jê derkeve.
+sidebar:
+  order: 2
+---
+
+Kanal û komên ku Telegramê sînordar kirine an qedexe kirine pir caran di lîsteya diyalogên te de asê dimînin. TeleTidy wan di taba **Restricted** de vediqetîne da ku tu bikarî sedema sînordarkirina wan bibînî û bi komî jê derkevî.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Sohbetên sînordarkirî çawa tên tespîtkirin
+
+Di dema barkirina diyalogan de, TeleTidy her kanal an superkoma ku ne ya te ye ji bo van kontrol dike:
+
+- `Channel.Restricted == true`
+- Têketinên `Channel.RestrictionReasons` ên ne-vala (her yek `Platform`, `Reason` û `Text` hildigire)
+
+Hêmanên sînordarkirî berî dabeşkirina kanal/komên asayî di taba **Restricted** (`CategoryRestricted`) de tên dabeşkirin, lewma di tabên **Channel** an **Group** de dubare nabin.
+
+## Bişkokên parzûna platformê
+
+Dema taba **Restricted** çalak e, şerîteke parzûnê li bin barê taban bi hejmarên zindî ji bo her parzûnê xuya dibe:
+
+| Bişkoka parzûnê | Lihevhatî |
+| --- | --- |
+| **All** | Her kanal an koma sînordarkirî di tabê de |
+| **All-Platform Ban** | Hêmanên ku çarçoveyên sînordarkirina wan ên normalîzekirî `all` vedihewînin (tevî qedexeyên Mercên Karûbarê) |
+| **iOS Restricted** | Hêmanên ku çarçoveyên sînordarkirina wan ên normalîzekirî `ios` vedihewînin (ji `ios` an `appstore` hatiye normalîzekirin) |
+
+<Aside type="important" title="Hilbijartin û xebitandin li gorî parzûna çalak dimeşin">
+  Di taba **Restricted** de, **Select All**, **Unselect All**, hejmarên hilbijartî û **Execute** tenê li ser hêmanên parzûnkirî yên niha xuyayî tên sepandin. Guhertina bişkokên parzûnê nahêle hêmanên veşartî bi xeletî bên derxistin.
+</Aside>
+
+## Etîketên çarçoveyê
+
+Her rêza sînordarkirî etîketeke normalîzekirî di kevanên çargoşe de nîşan dide, ku ji aliyê `cleaner.ExtractRestrictionInfo` ve tê çêkirin:
+
+- `All-Platform · ToS` — Sedema sînordarkirinê `terms` e an nivîsa sînordarkirinê behsa `terms of service` dike.
+- `All-Platform` — Platform `all` e, an kanal bêyî sedemên platformê yên taybet wekî `Restricted` hatiye nîşankirin.
+- `iOS` — Platform `ios` an `appstore` e.
+- Nasnameyên platformên din (wek `android`) bi rêza alfabetîk tên rêzkirin û li lîsteya etîketan tên zêdekirin.
+
+## Çalakiya paqijkirinê
+
+Xebitandina paqijkirinê li ser sohbetên sînordarkirî yên hilbijartî ji bo her hêmana xuyayî ya hilbijartî `channels.leaveChannel` bang dike.

@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Ruim Telegram op in seconden, niet in uren.",
+    "description": "Een native desktop-app in puur Go, gebouwd met MyGo en gotd/td voor het in bulk opschonen van Telegram-bots, kanalen, groepen, beperkte chats en contacten.",
+    "homeLabel": "Home",
+    "docsLabel": "Documentatie",
+    "skipToContent": "Naar inhoud",
+    "languageLabel": "Taal",
+    "searchLanguagePlaceholder": "Taal zoeken…",
+    "noLanguageMatch": "Geen overeenkomende talen",
+    "prevLabel": "Vorige",
+    "nextLabel": "Volgende",
+    "feedbackLabel": "Contact & Feedback",
+    "feedbackPrompt": "Heb je een vraag, bugmelding of suggestie?",
+    "feedbackAction": "Feedback versturen"
+  },
+  "sidebar": {
+    "gettingStarted": "Aan de slag",
+    "guides": "Handleidingen",
+    "reference": "Referentie"
+  },
+  "landing": {
+    "badge": "Native desktop-app in puur Go · MyGo + gotd/td",
+    "heroLine1": "Ruim Telegram op",
+    "heroLine2": "in seconden, niet in uren.",
+    "heroDescription": "TeleTidy is een desktopapplicatie in puur Go voor het in bulk opschonen van Telegram-bots, kanalen, groepen, beperkte chats en contacten rechtstreeks via MTProto—met veilige standaardinstellingen en zonder web-runtime-overhead.",
+    "ctaReadDocs": "Lees de documentatie",
+    "ctaQuickstart": "Snelstart",
+    "ctaApiRef": "Telegram API-referentie",
+    "runFromSourceTitle": "Uitvoeren vanuit broncode",
+    "stageEyebrow": "Desktop-werkruimte",
+    "stageTitle": "Beoordeel honderden chats in één native venster.",
+    "stageDescription": "Sorteer op aanmelddatum, filter realtime op naam, verfijn beperkte chats per platform en gebruik Shift+Click voor reeksselecties voordat je een bevestigde batch-opruiming uitvoert.",
+    "previewHeader": "Selecteer chats/bots om te verwijderen",
+    "previewFilterPlaceholder": "Filteren…",
+    "previewRefresh": "Vernieuwen",
+    "previewSignOut": "Uitloggen",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanaal (128)",
+    "previewTabGroup": "Groep (64)",
+    "previewTabRestricted": "Beperkt (19)",
+    "previewTabContact": "Contact (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Alle (19)",
+    "previewFilterAllPlatform": "Ban op alle platforms (11)",
+    "previewFilterIos": "Beperkt op iOS (8)",
+    "previewSortLabel": "Sorteren: Aanmelddatum ↑ (Oudste)",
+    "previewFooterStatus": "3 van 19 zichtbare geselecteerd · Shift+Click voor reeks",
+    "previewSelectAll": "Alles selecteren",
+    "previewExecute": "Uitvoeren (3)",
+    "tabsEyebrow": "Vijf opruimtabbladen",
+    "tabsTitle": "Elke Telegram-entiteit gekoppeld aan de exacte MTProto-actie.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Wis verlaten botgesprekken aan beide kanten zonder elke chat apart aan te klikken."
+      },
+      "channel": {
+        "name": "Kanaal",
+        "summary": "Verlaat geabonneerde uitzendkanalen terwijl je eigen kanalen automatisch worden overgeslagen."
+      },
+      "group": {
+        "name": "Groep",
+        "summary": "Verlaat supergroepen, gigagroepen en oude basisgroepen vanuit één overzichtelijke lijst."
+      },
+      "restricted": {
+        "name": "Beperkt",
+        "summary": "Isoleer geblokkeerde of platformbeperkte chats en filter op Ban op alle platforms of Beperkt op iOS."
+      },
+      "contact": {
+        "name": "Contact",
+        "summary": "Verwijder opgeslagen contacten (inclusief verwijderde accounts) en wis 1-op-1-geschiedenis aan beide kanten."
+      },
+      "productivity": {
+        "name": "Productiviteitsfuncties",
+        "summary": "Sorteren op aanmelddatum, live zoekfilter, Shift+Click-reeksselectie per tabblad en live voortgangsbewaking.",
+        "cta": "Bekijk functies →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Veilige standaardinstellingen",
+        "title": "Ontworpen om onbedoeld gegevensverlies te voorkomen.",
+        "items": [
+          "Eigen kanalen en supergroepen (Creator == true) worden automatisch uitgesloten",
+          "Privéchats met niet-contacten en Opgeslagen berichten verschijnen nooit in opruimtabbladen",
+          "Bevestigingsvenster toont aantallen en exacte acties voordat RPC's worden verzonden",
+          "Opgeruimde rijen worden direct vergrendeld zodat items niet twee keer kunnen worden verstuurd"
+        ]
+      },
+      {
+        "label": "Directe MTProto",
+        "title": "Geen proxyservers. Geen Electron-ballast.",
+        "items": [
+          "Native desktop-UI in puur Go via MyGo — geen Node- of Chromium-runtime in de app",
+          "Verbindt rechtstreeks met Telegram via MTProto met behulp van gotd/td",
+          "Inloggegevens en teletidy.session.json blijven strikt op je eigen machine",
+          "Automatische FLOOD_WAIT-afhandeling (tot 30s) en exponentiële backoff bij tijdelijke fouten"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Veelgestelde vragen",
+    "faqs": [
+      {
+        "q": "Waar worden mijn Telegram-inloggegevens en sessie opgeslagen?",
+        "a": "Alles blijft lokaal. TeleTidy leest optionele API_ID, API_HASH en PHONE uit omgevingsvariabelen of .env, en slaat de MTProto-sessie op in teletidy.session.json in de gebruikersgegevensmap van je besturingssysteem. Klikken op Uitloggen roept auth.logOut aan en verwijdert het lokale sessiebestand."
+      },
+      {
+        "q": "Kan TeleTidy per ongeluk een kanaal of groep verlaten waarvan ik eigenaar ben?",
+        "a": "Nee. Tijdens de dialoogclassificatie slaat TeleTidy elk kanaal en elke supergroep over waarvoor Creator true is, evenals privéchats met gebruikers die niet in je contacten staan."
+      },
+      {
+        "q": "Hoe werkt het filter op het tabblad Beperkt?",
+        "a": "TeleTidy controleert Telegrams Restricted-vlag en RestrictionReasons en biedt vervolgens de filterknoppen Alle, Ban op alle platforms en Beperkt op iOS. Alles selecteren, aantallen en Uitvoeren gelden strikt voor de momenteel zichtbare gefilterde items."
+      },
+      {
+        "q": "Hoe selecteer ik snel tientallen oude chats?",
+        "a": "Sorteer een tabblad op Aanmelddatum ↑ (Oudste) of Aanmelddatum ↓ (Nieuwste), verfijn met het realtime filterveld en gebruik Shift+Click om aaneengesloten reeksen te selecteren. Aangevinkte statussen blijven behouden bij het wisselen van sorteermodus."
+      }
+    ],
+    "bottomCtaTitle": "Ruim je Telegram op in twee minuten.",
+    "bottomCtaDescription": "Volg de snelstartgids of lees de MTProto-referentie voor je eerste uitvoering.",
+    "bottomCtaStart": "Aan de slag",
+    "footerDocs": "Documentatie",
+    "footerInstallation": "Installatie",
+    "footerCleanupTabs": "Opruimtabbladen",
+    "footerTelegramApi": "Telegram API"
+  }
+}

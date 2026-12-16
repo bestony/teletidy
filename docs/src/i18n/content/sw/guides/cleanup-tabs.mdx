@@ -1,0 +1,44 @@
+---
+title: Vichupo vya Usafishaji
+description: Muhtasari wa vichupo vitano vya usafishaji vya TeleTidy, kutengwa kwa usalama kiotomatiki, na vitendo halisi vya Telegram ambavyo kila kichupo hutekeleza.
+sidebar:
+  order: 1
+---
+
+TeleTidy huainisha mazungumzo na anwani zako za Telegram katika vichupo vitano vilivyowekwa. Kila kichupo huonyesha idadi ya vipengele moja kwa moja na kuendesha mtiririko wake wa uchaguzi na utekelezaji.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Muhtasari wa vichupo
+
+| Kichupo | Aikoni | Vipengele vilivyojumuishwa | Kitendo cha Telegram wakati wa Tekeleza |
+| --- | --- | --- | --- |
+| **Boti** | 🤖 | Mazungumzo ya boti (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Chaneli** | 📢 | Chaneli za matangazo ulizojisajili (sio gigagroup, sio zilizozuiwa, hazikuundwa nawe) | `channels.leaveChannel` |
+| **Kundi** | 👥 | Makundi makubwa, gigagroups, na makundi ya msingi ya zamani (sio zilizozuiwa, hayakuundwa nawe) | `channels.leaveChannel` au `messages.deleteChatUser` |
+| **Zilizozuiwa** | 🚫 | Chaneli na makundi yaliyozuiwa au yaliyopigwa marufuku (hayakuundwa nawe) | `channels.leaveChannel` |
+| **Anwani** | 👤 | Anwani zilizohifadhiwa za Telegram (bila wewe mwenyewe na boti) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Kutengwa kwa usalama kiotomatiki
+
+Ili kuzuia upotevu wa bahati mbaya wa soga unazomiliki au mazungumzo ya kibinafsi nje ya orodha yako ya anwani, `cleaner.ClassifyDialog` na `cleaner.ClassifyContact` hutekeleza kutengwa huku kabla vipengele havijafika kwenye kiolesura:
+
+- **Chaneli na makundi makubwa unayomiliki**: Chaneli au kundi kubwa lolote ambapo `Creator == true` hurukwa.
+- **Soga za faragha za wasio anwani**: Mazungumzo ya moja kwa moja na watumiaji wasio boti hutengwa kutoka vichupo vya mazungumzo. Watumiaji walio kwenye orodha yako ya anwani za Telegram pekee ndio huonekana chini ya kichupo cha **Anwani**.
+- **Ujumbe Uliohifadhiwa (`Self`) na boti kwenye Anwani**: Hurukwa katika kichupo cha **Anwani** ili Ujumbe Uliohifadhiwa usitolewe kamwe kwa ufutaji.
+
+<Aside type="caution" title="Ufutaji wa Boti na Anwani hufuta historia pande zote mbili">
+  Kutekeleza usafishaji katika kichupo cha **Boti** au **Anwani** huita `messages.deleteHistory` ikiwa na `Revoke: true` na `JustClear: false`. Katika kichupo cha **Anwani**, TeleTidy hufuta anwani kwanza kisha husafisha historia ya soga ya 1-kwa-1 pande zote mbili.
+</Aside>
+
+## Majina ya vipengele na mihuri ya muda
+
+Kila safu inajumuisha aikoni ya kategoria, jina la kuonyesha, na kiambishi tamati cha tarehe ya UTC cha hiari (`YYYY-MM-DD`):
+
+- **Boti**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (hutumia `@no_username` isipowekwa)
+- **Chaneli**: `📢 <Title>  (YYYY-MM-DD)`
+- **Kundi**: `👥 <Title>  (YYYY-MM-DD)`
+- **Zilizozuiwa**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Anwani**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (akaunti zilizofutwa huonyeshwa kama `Deleted Account (<ID>)`)
+
+Tazama [Vidhibiti vya Tija](/sw/guides/productivity-controls) kwa jinsi TeleTidy inavyotoa mihuri ya muda na kupanga vipengele.

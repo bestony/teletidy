@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Ruim Telegram binne sekondes op, nie ure nie.",
+    "description": "'n Suiwer-Go inheemse lessenaartoepassing gebou met MyGo en gotd/td vir die grootmaat-skoonmaak van Telegram-botte, kanale, groepe, beperkte kletse en kontakte.",
+    "homeLabel": "Tuis",
+    "docsLabel": "Dokumentasie",
+    "skipToContent": "Slaan oor na inhoud",
+    "languageLabel": "Taal",
+    "searchLanguagePlaceholder": "Soek taal…",
+    "noLanguageMatch": "Geen bypassende tale nie",
+    "prevLabel": "Vorige",
+    "nextLabel": "Volgende",
+    "feedbackLabel": "Kontak en terugvoer",
+    "feedbackPrompt": "Het jy 'n vraag, foutverslag of voorstel?",
+    "feedbackAction": "Stuur terugvoer"
+  },
+  "sidebar": {
+    "gettingStarted": "Aan die slag",
+    "guides": "Gidse",
+    "reference": "Verwysing"
+  },
+  "landing": {
+    "badge": "Suiwer-Go Inheemse Lessenaartoepassing · MyGo + gotd/td",
+    "heroLine1": "Ruim Telegram op",
+    "heroLine2": "binne sekondes, nie ure nie.",
+    "heroDescription": "TeleTidy is 'n suiwer-Go lessenaartoepassing vir die grootmaat-skoonmaak van Telegram-botte, kanale, groepe, beperkte kletse en kontakte direk oor MTProto—met veilige verstekinstellings en geen web-looptyd-oorhoofse las nie.",
+    "ctaReadDocs": "Lees die dokumentasie",
+    "ctaQuickstart": "Vinnige begin",
+    "ctaApiRef": "Telegram API-verwysing",
+    "runFromSourceTitle": "Loop vanaf bronkode",
+    "stageEyebrow": "Lessenaarwerkspasie",
+    "stageTitle": "Sorteer honderde kletse in een inheemse venster.",
+    "stageDescription": "Sorteer volgens aansluitingsdatum, filtreer volgens naam intyds, vernou beperkte kletse volgens platform, en gebruik Shift+Click-reekse voordat jy 'n bevestigde bondelskoonmaak uitvoer.",
+    "previewHeader": "Kies kletse/botte om te verwyder",
+    "previewFilterPlaceholder": "Filtreer…",
+    "previewRefresh": "Verfris",
+    "previewSignOut": "Teken uit",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanaal (128)",
+    "previewTabGroup": "Groep (64)",
+    "previewTabRestricted": "Beperk (19)",
+    "previewTabContact": "Kontak (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Alles (19)",
+    "previewFilterAllPlatform": "Alle-platform-verbod (11)",
+    "previewFilterIos": "iOS-beperk (8)",
+    "previewSortLabel": "Sorteer: Aansluitingsdatum ↑ (Oudste)",
+    "previewFooterStatus": "3 van 19 sigbaar gekies · Shift+Click vir reeks",
+    "previewSelectAll": "Kies alles",
+    "previewExecute": "Voer uit (3)",
+    "tabsEyebrow": "Vyf skoonmaakoortjies",
+    "tabsTitle": "Elke Telegram-entiteit word na sy presiese MTProto-aksie gestuur.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Vee verlate bot-gesprekke aan albei kante uit sonder om deur elke klets te klik."
+      },
+      "channel": {
+        "name": "Kanaal",
+        "summary": "Verlaat ingeteken uitsaaikanale terwyl kanale wat jy geskep het outomaties oorgeslaan word."
+      },
+      "group": {
+        "name": "Groep",
+        "summary": "Verlaat supergroepe, gigagroepe en verouderde basiese groepe vanaf een verenigde lys."
+      },
+      "restricted": {
+        "name": "Beperk",
+        "summary": "Isoleer verbanne of platformbeperkte kletse en filtreer volgens Alle-platform-verbod of iOS-beperk."
+      },
+      "contact": {
+        "name": "Kontak",
+        "summary": "Skrap gestoorde kontakte (insluitend Geskrapte Rekeninge) en maak 1-op-1-geskiedenis aan albei kante skoon."
+      },
+      "productivity": {
+        "name": "Produktiwiteitskontroles",
+        "summary": "Aansluitingsdatum-sortering, regstreekse soekfilter, Shift+Click-reeksseleksie per oortjie en regstreekse vorderingsnasporing.",
+        "cta": "Verken kontroles →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Veilige verstekinstellings",
+        "title": "Gebou om toevallige dataverlies te voorkom.",
+        "items": [
+          "Kanale en supergroepe wat jy besit (Creator == true) word outomaties uitgesluit",
+          "Nie-kontak privaatkletse en Gestoorde Boodskappe verskyn nooit in skoonmaakoortjies nie",
+          "Bevestigingsdialoog som tellings en presiese aksies op voordat RPC's gestuur word",
+          "Skoongeveegde rye sluit onmiddellik sodat items nie twee keer ingedien kan word nie"
+        ]
+      },
+      {
+        "label": "Direkte MTProto",
+        "title": "Geen instaanbedieners. Geen Electron-opswelling.",
+        "items": [
+          "Suiwer-Go inheemse lessenaar-UI via MyGo — geen Node- of Chromium-looptyd in die toepassing nie",
+          "Koppel direk aan Telegram oor MTProto met behulp van gotd/td",
+          "Aanmeldbesonderhede en teletidy.session.json bly streng op jou masjien",
+          "Outomatiese FLOOD_WAIT-hantering (tot 30s) en eksponensiële terugval by tydelike foute"
+        ]
+      }
+    ],
+    "faqEyebrow": "Gereelde vrae",
+    "faqTitle": "Vrae",
+    "faqs": [
+      {
+        "q": "Waar word my Telegram-aanmeldbesonderhede en sessie gestoor?",
+        "a": "Alles bly plaaslik. TeleTidy lees opsionele API_ID, API_HASH en PHONE uit omgewingsveranderlikes of .env, en kas die MTProto-sessie in teletidy.session.json binne jou bedryfstelsel se gebruikersdatagids. Om op Teken uit te klik roep auth.logOut op en skrap die plaaslike sessielêer."
+      },
+      {
+        "q": "Kan TeleTidy per ongeluk 'n kanaal of groep wat ek besit verlaat?",
+        "a": "Nee. Tydens dialoogklassifikasie slaan TeleTidy elke kanaal of supergroep oor waar Creator waar is, sowel as privaatkletse met gebruikers wat nie in jou kontakte is nie."
+      },
+      {
+        "q": "Hoe werk die Beperk-oortjie se filter?",
+        "a": "TeleTidy inspekteer Telegram se Restricted-vlag en RestrictionReasons, en bied dan Alles, Alle-platform-verbod en iOS-beperk filterpille aan. Kies alles, tellings en Voer uit geld streng vir die tans sigbare gefiltreerde items."
+      },
+      {
+        "q": "Hoe kies ek vinnig dosyne ou kletse?",
+        "a": "Sorteer enige oortjie volgens Aansluitingsdatum ↑ (Oudste) of Aansluitingsdatum ↓ (Nuutste), vernou met die intydse Filter-kassie, en gebruik Shift+Click om aaneenlopende reekse te wissel. Gemerkte statusse bly behoue wanneer sorteermodusse gewissel word."
+      }
+    ],
+    "bottomCtaTitle": "Maak jou Telegram binne twee minute skoon.",
+    "bottomCtaDescription": "Volg die vinnige begingids of lees die MTProto-verwysing voor jou eerste lopie.",
+    "bottomCtaStart": "Begin nou",
+    "footerDocs": "Dokumentasie",
+    "footerInstallation": "Installasie",
+    "footerCleanupTabs": "Skoonmaakoortjies",
+    "footerTelegramApi": "Telegram API"
+  }
+}

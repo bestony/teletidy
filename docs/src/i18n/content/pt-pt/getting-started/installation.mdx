@@ -1,0 +1,72 @@
+---
+title: Instalação e início rápido
+description: Instale os pré-requisitos, execute o TeleTidy a partir do código-fonte ou compile um pacote de aplicação desktop nativo com o MyGo.
+sidebar:
+  order: 1
+---
+
+O TeleTidy é desenvolvido inteiramente em Go utilizando `github.com/egoist/mygo/ui` e `github.com/gotd/td`. Pode executá-lo diretamente com `go run` ou empacotá-lo como uma aplicação desktop nativa com a CLI do MyGo.
+
+## Utilização avançada
+
+### Pré-requisitos
+
+- **Go 1.27+** (compatível com `go.mod`)
+- **Credenciais da API do Telegram** (`API_ID` e `API_HASH`) obtidas em [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (opcional, necessária para `mygo dev`, `mygo build` e `mygo vet`)
+
+### Executar a partir do código-fonte
+
+<Steps>
+  <Step title="Clone o repositório e aceda ao diretório">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opcional: crie um ficheiro .env">
+    Copie `.env.example` para `.env` se pretender que o TeleTidy preencha automaticamente as suas credenciais no arranque:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Inicie a aplicação">
+    Execute diretamente com Go:
+
+    ```bash
+    go run .
+    ```
+
+    Ou execute com a ferramenta de desenvolvimento MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Compilar um pacote de aplicação desktop
+
+Para empacotar o TeleTidy como uma aplicação desktop autónoma utilizando as definições em `mygo.json`:
+
+```bash
+mygo build
+```
+
+O resultado da compilação é guardado no diretório `build/` com o ícone incorporado da aplicação (`resources/icon.png`) e o identificador `com.teletidy.app`.
+
+### Verificar a compilação
+
+Antes de empacotar ou submeter alterações, execute o verificador estático de UI e os testes unitários em Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

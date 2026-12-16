@@ -1,0 +1,60 @@
+---
+title: Produktibitate-kontrolak
+description: "Ordenatu sartze-dataren arabera, iragazi denbora errealean, hautatu tarteak Shift+Click erabiliz eta jarraitu multzo-garbiketaren aurrerapena."
+sidebar:
+  order: 3
+---
+
+TeleTidyk mahaigaineko mailako zerrenda-kontrolak eskaintzen ditu ehunka Telegram elkarrizketa azkar sailkatzeko hautaketak galdu gabe.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Ordenaketa
+
+Erabili ikuspegi nagusiaren goialdeko **Sort** kontrol segmentatua hiru moduren artean aldatzeko:
+
+- **Default**: Telegramen jatorrizko elkarrizketa/kontaktu ordena mantentzen du.
+- **Join Date ↑ (Oldest)**: Elementu zaharrenak lehenik ordenatzen ditu.
+- **Join Date ↓ (Newest)**: Elementu berrienak lehenik ordenatzen ditu.
+
+Ordenatzeko modua aldatzeak elementu bakoitzaren hautatutako egoera mantentzen du. Denbora-zigilurik ez duten elementuak beti zerrendaren amaieran jartzen dira.
+
+### Denbora-zigiluaren iturria elementu motaren arabera
+
+`cleaner.ExtractSortTimestamp` funtzioak entitate bakoitzerako erabilgarri dagoen UTC denbora-zigilurik onena hautatzen du:
+
+| Entitate mota | Denbora-zigiluaren iturria |
+| --- | --- |
+| Kanala / Supertaldea / Murriztua | `channel.Date` (Telegramek jakinarazitako sartze-data) |
+| Oinarrizko talde zaharra (`Chat`) | `chat.Date` (taldearen sorrera-data) |
+| Bota (`User`) | `dialog.Date` (azken mezuaren denbora-zigilua) |
+| Kontaktua | Bat datorren 1-era-1 elkarrizketaren azken mezuaren denbora-zigilua, elkarrizketa badago |
+
+## Denbora errealeko izen-iragazkia
+
+Idatzi goiburuko **Filter…** bilaketa-koadroan fitxa aktiboko errenkada ikusgaiak murrizteko, elementuaren bistaratzeko izenarekin maiuskula/minuskulak bereizten ez dituen azpikate-bilaketaren bidez.
+
+## Shift+Click tarte-hautaketa
+
+Egin klik edozein errenkadako kontrol-laukian hautaketa-aingura ezartzeko, eta ondoren egin **Shift+Click** fitxa bereko beste errenkada batean ainguraren eta helburuko errenkadaren arteko tarte jarraitu osoa helburuko egoerara egokitzeko.
+
+- Fitxa bakoitzak bere aingura independentea mantentzen du.
+- Desgaitutako errenkadak (uneko saioan dagoeneko garbitutako elementuak) automatikoki saltatzen dira.
+- Ordenatzeko modua edo bilaketa-kontsulta aldatzeak Shift+Click aingurak berrezartzen ditu, tarte-hautaketek beti ikusten duzunarekin bat egin dezaten.
+
+## Ekintza mugatuak eta berrespena
+
+Beheko ekintza-barrak **unean aktibo dagoen fitxan** soilik jarduten du (eta **Restricted** fitxan, unean aktibo dagoen plataforma-iragazkian):
+
+- **Select All**: Uneko ikuspegian ikusgai eta desgaitu gabe dauden elementu guztiak hautatzen ditu.
+- **Unselect All**: Uneko ikuspegian ikusgai eta desgaitu gabe dauden elementu guztien hautaketa kentzen du.
+- **Execute**: Zenbat elementu kenduko diren eta zer ekintza egingo den laburbiltzen duen berrespen-elkarrizketa irekitzen du.
+
+## Zuzeneko aurrerapena eta amaierako laburpena
+
+Exekuzioan zehar:
+
+- Goiburuko, ordena-barrako eta iragazki-barrako kontrolak blokeatzen dira aldibereko egoera-aldaketak saihesteko.
+- Aurrerapen-barra elementuz elementu eguneratzen da Telegram RPCak osatu ahala.
+- Arrakastaz garbitutako errenkadak desgaitu gisa markatzen dira, **Refresh** sakatu aurretik ustekabean berriro bidal ez daitezen.
+- Elementu jakin batek huts egiten badu, TeleTidyk errorea erregistratzen du eta hautatutako gainerako elementuak prozesatzen jarraitzen du; ondoren, amaierako laburpena erakusten du kategoria bakoitzeko kopuruekin eta hutsegiteekin.

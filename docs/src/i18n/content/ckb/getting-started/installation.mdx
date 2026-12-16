@@ -1,0 +1,72 @@
+---
+title: دامەزراندن و دەستپێکردنی خێرا
+description: پێداویستییە پێشینەکان دابمەزرێنە، TeleTidy لە کۆدی سەرچاوەوە کارپێبکە یان پاکێجی ئەپی دیسکتۆپی خۆماڵی بە MyGo دروست بکە.
+sidebar:
+  order: 1
+---
+
+TeleTidy بە تەواوی بە Go بە بەکارهێنانی `github.com/egoist/mygo/ui` و `github.com/gotd/td` دروستکراوە. دەتوانیت ڕاستەوخۆ بە `go run` کاری پێ بکەیت یان بە MyGo CLI وەک ئەپێکی دیسکتۆپی خۆماڵی پاکێجی بکەیت.
+
+## بەکارهێنانی پێشکەوتوو
+
+### پێداویستییە پێشینەکان
+
+- **Go 1.27+** (هاوتای `go.mod`)
+- **زانیارییەکانی Telegram API** (`API_ID` و `API_HASH`) لە [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (ئارەزوومەندانە، پێویستە بۆ `mygo dev` و `mygo build` و `mygo vet`)
+
+### کارپێکردن لە کۆدی سەرچاوەوە
+
+<Steps>
+  <Step title="کۆپیکردنی کۆگا و چوونە ناو فۆڵدەرەکە">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="ئارەزوومەندانە: دروستکردنی فایلی .env">
+    ئەگەر دەتەوێت TeleTidy لە کاتی دەستپێکردندا زانیارییەکانت پێشوەختە پڕ بکاتەوە، `.env.example` کۆپی بکە بۆ `.env`:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="کارپێکردنی ئەپەکە">
+    کارپێکردنی ڕاستەوخۆ بە Go:
+
+    ```bash
+    go run .
+    ```
+
+    یان کارپێکردن بە ئامرازی گەشەپێدانی MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### دروستکردنی پاکێجی ئەپی دیسکتۆپ
+
+بۆ پاکێجکردنی TeleTidy وەک ئەپێکی دیسکتۆپی سەربەخۆ بە بەکارهێنانی ڕێکخستنەکانی ناو `mygo.json`:
+
+```bash
+mygo build
+```
+
+دەرئەنجامی بنیاتنانەکە لە فۆڵدەری `build/` دەنووسرێت لەگەڵ ئایکۆنی ئەپەکە (`resources/icon.png`) و ناسێنەری ئەپی `com.teletidy.app`.
+
+### پشتڕاستکردنەوەی بنیاتنان
+
+پێش پاکێجکردن یان commit کردنی گۆڕانکارییەکان، پشکنەری ستاتیکی ڕووکار و تاقیکردنەوە یەکەییەکانی Go کارپێبکە:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

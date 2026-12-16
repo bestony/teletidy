@@ -1,0 +1,44 @@
+---
+title: Skedat e Pastrimit
+description: Përmbledhje e pesë skedave të pastrimit të TeleTidy, përjashtimeve automatike të sigurisë dhe veprimeve të sakta të Telegram që ekzekuton secila skedë.
+sidebar:
+  order: 1
+---
+
+TeleTidy klasifikon dialogët dhe kontaktet tuaja të Telegram në pesë skeda fikse. Secila skedë shfaq një numërues në kohë reale dhe ekzekuton rrjedhën e vet të izoluar të zgjedhjes dhe ekzekutimit.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Përmbledhja e skedave
+
+| Skeda | Ikona | Elementet e përfshira | Veprimi i Telegram në Ekzekuto |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Biseda me botë (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanal** | 📢 | Kanale transmetimi ku jeni abonuar (jo-gigagrup, jo të kufizuara, jo të krijuara nga ju) | `channels.leaveChannel` |
+| **Grup** | 👥 | Supergrupe, gigagrupe dhe grupe bazë të vjetra (jo të kufizuara, jo të krijuara nga ju) | `channels.leaveChannel` ose `messages.deleteChatUser` |
+| **Të kufizuara** | 🚫 | Kanale dhe grupe të kufizuara ose të bllokuara (jo të krijuara nga ju) | `channels.leaveChannel` |
+| **Kontakt** | 👤 | Kontakte të ruajtura në Telegram (duke përjashtuar veten dhe botët) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Përjashtimet automatike të sigurisë
+
+Për të parandaluar humbjen aksidentale të bisedave që zotëroni ose bisedave personale jashtë listës suaj të kontakteve, `cleaner.ClassifyDialog` dhe `cleaner.ClassifyContact` zbatojnë këto përjashtime përpara se elementet të arrijnë në UI:
+
+- **Kanalet dhe supergrupet në pronësinë tuaj**: Çdo kanal ose supergrup ku `Creator == true` anashkalohet.
+- **Bisedat private me jo-kontakte**: Dialogët e drejtpërdrejtë me përdorues që nuk janë botë përjashtohen nga skedat e dialogëve. Vetëm përdoruesit në listën tuaj të kontakteve në Telegram shfaqen në skedën **Kontakt**.
+- **Mesazhet e Ruajtura (`Self`) dhe botët në Kontakte**: Anashkalohen në skedën **Kontakt** në mënyrë që Mesazhet e Ruajtura të mos ofrohen kurrë për fshirje.
+
+<Aside type="caution" title="Fshirjet e Botëve dhe Kontakteve fshijnë historikun në të dyja palët">
+  Ekzekutimi i pastrimit në skedën **Bot** ose **Kontakt** thërret `messages.deleteHistory` me `Revoke: true` dhe `JustClear: false`. Në skedën **Kontakt**, TeleTidy fshin fillimisht kontaktin dhe më pas fshin historikun e bisedës 1-me-1 në të dyja palët.
+</Aside>
+
+## Emërtimi i elementeve dhe vulat kohore
+
+Çdo rresht përfshin një ikonë kategorie, emrin e shfaqur dhe një prapashtesë opsionale të datës UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (kthehet te `@no_username` kur nuk është vendosur)
+- **Kanal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grup**: `👥 <Title>  (YYYY-MM-DD)`
+- **Të kufizuara**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Kontakt**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (llogaritë e fshira shfaqen si `Deleted Account (<ID>)`)
+
+Shihni [Kontrollet e Produktivitetit](/sq/guides/productivity-controls) për mënyrën se si TeleTidy nxjerr vulat kohore dhe rendit elementet.

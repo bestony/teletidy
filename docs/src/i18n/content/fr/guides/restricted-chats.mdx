@@ -1,0 +1,46 @@
+---
+title: Discussions restreintes
+description: Identifiez, filtrez et quittez les chaînes et groupes Telegram bannis ou restreints par plateforme.
+sidebar:
+  order: 2
+---
+
+Les chaînes et groupes que Telegram a restreints ou bannis restent souvent bloqués dans votre liste de dialogues. TeleTidy les isole dans l'onglet **Restreint** afin que vous puissiez voir la raison de leur restriction et les quitter en masse.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Détection des discussions restreintes
+
+Lors du chargement des dialogues, TeleTidy vérifie pour chaque chaîne ou supergroupe qui ne vous appartient pas :
+
+- `Channel.Restricted == true`
+- Des entrées `Channel.RestrictionReasons` non vides (chacune portant `Platform`, `Reason` et `Text`)
+
+Les éléments restreints sont classés dans l'onglet **Restreint** (`CategoryRestricted`) avant la classification normale des chaînes/groupes, afin qu'ils ne soient pas dupliqués dans les onglets **Chaîne** ou **Groupe**.
+
+## Pastilles de filtre par plateforme
+
+Lorsque l'onglet **Restreint** est actif, une barre de filtres apparaît sous la barre d'onglets avec des compteurs en direct pour chaque filtre :
+
+| Pastille de filtre | Correspondances |
+| --- | --- |
+| **Tout** | Toutes les chaînes et tous les groupes restreints de l'onglet |
+| **Banni sur toutes les plateformes** | Éléments dont les portées de restriction normalisées incluent `all` (y compris les bannissements pour violation des conditions d'utilisation) |
+| **Restreint iOS** | Éléments dont les portées de restriction normalisées incluent `ios` (normalisé depuis `ios` ou `appstore`) |
+
+<Aside type="important" title="La sélection et l'exécution suivent le filtre actif">
+  Dans l'onglet **Restreint**, **Tout sélectionner**, **Tout désélectionner**, les compteurs de sélection et **Exécuter** s'appliquent strictement aux éléments filtrés actuellement visibles. Changer de filtre ne provoque jamais le départ involontaire d'éléments masqués.
+</Aside>
+
+## Étiquettes de portée
+
+Chaque ligne restreinte affiche entre crochets une étiquette normalisée générée par `cleaner.ExtractRestrictionInfo` :
+
+- `All-Platform · ToS` — La raison de restriction est `terms` ou le texte de restriction mentionne `terms of service`.
+- `All-Platform` — La plateforme est `all`, ou la chaîne est marquée `Restricted` sans raison spécifique de plateforme.
+- `iOS` — La plateforme est `ios` ou `appstore`.
+- Les autres identifiants de plateforme (tels que `android`) sont triés par ordre alphabétique et ajoutés à la liste d'étiquettes.
+
+## Action de nettoyage
+
+L'exécution du nettoyage sur les discussions restreintes sélectionnées appelle `channels.leaveChannel` pour chaque élément visible sélectionné.

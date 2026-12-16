@@ -1,0 +1,44 @@
+---
+title: Garbiketa-fitxak
+description: "TeleTidyren bost garbiketa-fitxen, segurtasun-bazterketa automatikoen eta fitxa bakoitzak exekutatzen dituen Telegram ekintza zehatzen ikuspegi orokorra."
+sidebar:
+  order: 1
+---
+
+TeleTidyk zure Telegram elkarrizketak eta kontaktuak bost fitxa finkotan sailkatzen ditu. Fitxa bakoitzak zuzeneko elementu-kopurua erakusten du eta bere hautaketa- eta exekuzio-fluxu mugatua du.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Fitxen ikuspegi orokorra
+
+| Fitxa | Ikonoa | Barne hartutako elementuak | Telegram ekintza exekutatzean |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot-elkarrizketak (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Harpidetutako difusio-kanalak (ez gigatalde, ez murriztuak, ez zuk sortuak) | `channels.leaveChannel` |
+| **Group** | 👥 | Supertaldeak, gigataldeak eta oinarrizko talde zaharrak (ez murriztuak, ez zuk sortuak) | `channels.leaveChannel` edo `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Murriztutako edo debekatutako kanal eta taldeak (ez zuk sortuak) | `channels.leaveChannel` |
+| **Contact** | 👤 | Gordetako Telegram kontaktuak (zu zeu eta botak baztertuta) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Segurtasun-bazterketa automatikoak
+
+Zure jabetzako txatak edo kontaktu-zerrendatik kanpoko elkarrizketa pertsonalak ustekabean galtzea saihesteko, `cleaner.ClassifyDialog` eta `cleaner.ClassifyContact` funtzioek bazterketa hauek aplikatzen dituzte elementuak UIra iritsi aurretik:
+
+- **Zure jabetzako kanalak eta supertaldeak**: `Creator == true` duen edozein kanal edo supertalde saltatzen da.
+- **Kontaktu ez diren txat pribatuak**: Bot ez diren erabiltzaileekiko zuzeneko elkarrizketak baztertzen dira elkarrizketa-fitxetatik. Zure Telegram kontaktu-zerrendan dauden erabiltzaileak soilik agertzen dira **Contact** fitxan.
+- **Gordetako mezuak (`Self`) eta kontaktuetako botak**: **Contact** fitxan saltatzen dira, Gordetako mezuak inoiz ezabatzeko eskain ez daitezen.
+
+<Aside type="caution" title="Bot eta Kontaktu ezabaketek bi aldeetako historia baliogabetzen dute">
+  **Bot** edo **Contact** fitxan garbiketa exekutatzean `messages.deleteHistory` deitzen da `Revoke: true` eta `JustClear: false` parametroekin. **Contact** fitxan, TeleTidyk kontaktua ezabatzen du lehenik eta ondoren 1-era-1 txat-historia bi aldeetan garbitzen du.
+</Aside>
+
+## Elementuen izendapena eta denbora-zigiluak
+
+Errenkada bakoitzak kategoria-ikonoa, bistaratzeko izena eta aukerako UTC data-atzizkia (`YYYY-MM-DD`) ditu:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (ezarrita ez badago `@no_username` erabiltzen du)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (ezabatutako kontuak `Deleted Account (<ID>)` gisa agertzen dira)
+
+Ikusi [Produktibitate-kontrolak](/eu/guides/productivity-controls) TeleTidyk denbora-zigiluak nola ateratzen dituen eta elementuak nola ordenatzen dituen jakiteko.

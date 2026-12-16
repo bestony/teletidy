@@ -1,0 +1,44 @@
+---
+title: Lapelas de limpeza
+description: Resumo das cinco lapelas de limpeza de TeleTidy, as exclusións automáticas de seguridade e as accións exactas de Telegram que executa cada lapela.
+sidebar:
+  order: 1
+---
+
+TeleTidy clasifica os teus diálogos e contactos de Telegram en cinco lapelas fixas. Cada lapela mostra un contador de elementos en tempo real e executa o seu propio fluxo illado de selección e execución.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Resumo das lapelas
+
+| Lapela | Icona | Elementos incluídos | Acción de Telegram ao executar |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Conversas con bots (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Canle** | 📢 | Canles de difusión subscritas (non gigagrupo, non restrinxidas, non creadas por ti) | `channels.leaveChannel` |
+| **Grupo** | 👥 | Supergrupos, gigagrupos e grupos básicos antigos (non restrinxidos, non creados por ti) | `channels.leaveChannel` ou `messages.deleteChatUser` |
+| **Restrinxido** | 🚫 | Canles e grupos restrinxidos ou bloqueados (non creados por ti) | `channels.leaveChannel` |
+| **Contacto** | 👤 | Contactos gardados de Telegram (excluíndo a ti mesmo e os bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Exclusións automáticas de seguridade
+
+Para evitar a perda accidental de chats da túa propiedade ou conversas persoais fóra da túa lista de contactos, `cleaner.ClassifyDialog` e `cleaner.ClassifyContact` aplican estas exclusións antes de que os elementos cheguen á interface:
+
+- **Canles e supergrupos propios**: omítese calquera canle ou supergrupo onde `Creator == true`.
+- **Chats privados con non contactos**: os diálogos directos con usuarios que non son bots exclúense das lapelas de diálogos. Só os usuarios da túa lista de contactos de Telegram aparecen na lapela **Contacto**.
+- **Mensaxes gardadas (`Self`) e bots en Contactos**: omítense na lapela **Contacto** para que Mensaxes gardadas nunca se propoña para eliminar.
+
+<Aside type="caution" title="As eliminacións de Bots e Contactos revogan o historial en ambos os lados">
+  Executar a limpeza na lapela **Bot** ou **Contacto** chama a `messages.deleteHistory` con `Revoke: true` e `JustClear: false`. Na lapela **Contacto**, TeleTidy elimina primeiro o contacto e despois borra o historial do chat privado en ambos os extremos.
+</Aside>
+
+## Nomeamento de elementos e marcas de tempo
+
+Cada fila inclúe unha icona de categoría, un nome visible e un sufixo opcional de data UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (usa `@no_username` cando non está definido)
+- **Canle**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grupo**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restrinxido**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contacto**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (as contas eliminadas móstranse como `Deleted Account (<ID>)`)
+
+Consulta [Controis de produtividade](/gl/guides/productivity-controls) para ver como TeleTidy extrae as marcas de tempo e ordena os elementos.

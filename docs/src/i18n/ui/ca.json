@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Endreça Telegram en segons, no en hores.",
+    "description": "Una aplicació d'escriptori nativa en Go pur creada amb MyGo i gotd/td per netejar en bloc bots, canals, grups, xats restringits i contactes de Telegram.",
+    "homeLabel": "Inici",
+    "docsLabel": "Documentació",
+    "skipToContent": "Vés al contingut",
+    "languageLabel": "Idioma",
+    "searchLanguagePlaceholder": "Cerca un idioma…",
+    "noLanguageMatch": "Cap idioma coincident",
+    "prevLabel": "Anterior",
+    "nextLabel": "Següent",
+    "feedbackLabel": "Contacte i comentaris",
+    "feedbackPrompt": "Tens cap pregunta, informe d'error o suggeriment?",
+    "feedbackAction": "Envia comentaris"
+  },
+  "sidebar": {
+    "gettingStarted": "Primers passos",
+    "guides": "Guies",
+    "reference": "Referència"
+  },
+  "landing": {
+    "badge": "Aplicació d'escriptori nativa en Go pur · MyGo + gotd/td",
+    "heroLine1": "Endreça Telegram",
+    "heroLine2": "en segons, no en hores.",
+    "heroDescription": "TeleTidy és una aplicació d'escriptori en Go pur per netejar en bloc bots, canals, grups, xats restringits i contactes de Telegram directament sobre MTProto, amb valors predeterminats segurs i sense sobrecàrrega d'entorn web.",
+    "ctaReadDocs": "Llegeix la documentació",
+    "ctaQuickstart": "Inici ràpid",
+    "ctaApiRef": "Referència de l'API de Telegram",
+    "runFromSourceTitle": "Executa des del codi font",
+    "stageEyebrow": "Espai de treball d'escriptori",
+    "stageTitle": "Classifica centenars de xats en una sola finestra nativa.",
+    "stageDescription": "Ordena per data d'unió, filtra per nom en temps real, acota els xats restringits per plataforma i selecciona intervals amb Maj+Clic abans d'executar una neteja en bloc confirmada.",
+    "previewHeader": "Selecciona els xats/bots per eliminar",
+    "previewFilterPlaceholder": "Filtra…",
+    "previewRefresh": "Actualitza",
+    "previewSignOut": "Tanca la sessió",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Canal (128)",
+    "previewTabGroup": "Grup (64)",
+    "previewTabRestricted": "Restringits (19)",
+    "previewTabContact": "Contactes (31)",
+    "previewFilterLabel": "Filtre:",
+    "previewFilterAll": "Tots (19)",
+    "previewFilterAllPlatform": "Bloqueig a totes les plataformes (11)",
+    "previewFilterIos": "Restringit a iOS (8)",
+    "previewSortLabel": "Ordre: Data d'unió ↑ (Més antics)",
+    "previewFooterStatus": "3 de 19 visibles seleccionats · Maj+Clic per a un interval",
+    "previewSelectAll": "Selecciona-ho tot",
+    "previewExecute": "Executa (3)",
+    "tabsEyebrow": "Cinc pestanyes de neteja",
+    "tabsTitle": "Cada entitat de Telegram s'adreça a la seva acció MTProto exacta.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Esborra converses abandonades amb bots a ambdós costats sense haver de clicar xat per xat."
+      },
+      "channel": {
+        "name": "Canal",
+        "summary": "Surt dels canals de difusió subscrits mentre s'ometen automàticament els canals que has creat tu."
+      },
+      "group": {
+        "name": "Grup",
+        "summary": "Surt de supergrups, gigagrups i grups bàsics antics des d'una única llista unificada."
+      },
+      "restricted": {
+        "name": "Restringits",
+        "summary": "Aïlla xats bloquejats o restringits per plataforma i filtra per Bloqueig a totes les plataformes o Restringit a iOS."
+      },
+      "contact": {
+        "name": "Contactes",
+        "summary": "Suprimeix contactes desats (inclosos els comptes eliminats) i esborra l'historial 1 a 1 a ambdós costats."
+      },
+      "productivity": {
+        "name": "Controls de productivitat",
+        "summary": "Ordenació per data d'unió, filtre de cerca en directe, selecció d'intervals amb Maj+Clic per pestanya i seguiment del progrés en temps real.",
+        "cta": "Explora els controls →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Valors predeterminats segurs",
+        "title": "Dissenyat per evitar pèrdues accidentals de dades.",
+        "items": [
+          "Els canals i supergrups de la teva propietat (Creator == true) s'exclouen automàticament",
+          "Els xats privats amb persones fora dels contactes i els Missatges desats no apareixen mai a les pestanyes de neteja",
+          "El diàleg de confirmació resumeix el recompte i les accions exactes abans d'enviar les RPC",
+          "Les files netejades es bloquegen immediatament per evitar que es tornin a enviar dues vegades"
+        ]
+      },
+      {
+        "label": "MTProto directe",
+        "title": "Sense servidors proxy. Sense el pes d'Electron.",
+        "items": [
+          "Interfície d'escriptori nativa en Go pur mitjançant MyGo — sense entorn d'execució Node ni Chromium a l'aplicació",
+          "Es connecta directament a Telegram per MTProto utilitzant gotd/td",
+          "Les credencials i teletidy.session.json romanen estrictament al teu equip",
+          "Gestió automàtica de FLOOD_WAIT (fins a 30s) i espera exponencial davant errors transitoris"
+        ]
+      }
+    ],
+    "faqEyebrow": "Preguntes freqüents",
+    "faqTitle": "Preguntes",
+    "faqs": [
+      {
+        "q": "On es desen les meves credencials i la sessió de Telegram?",
+        "a": "Tot queda en local. TeleTidy llegeix les variables opcionals API_ID, API_HASH i PHONE des de l'entorn o .env, i desa la sessió MTProto a teletidy.session.json dins del directori de dades d'usuari del sistema operatiu. En clicar Tanca la sessió es crida auth.logOut i s'elimina el fitxer de sessió local."
+      },
+      {
+        "q": "Pot TeleTidy sortir accidentalment d'un canal o grup que és meu?",
+        "a": "No. Durant la classificació de diàlegs, TeleTidy omet qualsevol canal o supergrup on Creator sigui true, així com els xats privats amb usuaris que no són als teus contactes."
+      },
+      {
+        "q": "Com funciona el filtre de la pestanya Restringits?",
+        "a": "TeleTidy inspecciona l'indicador Restricted i RestrictionReasons de Telegram, i mostra els botons de filtre Tots, Bloqueig a totes les plataformes i Restringit a iOS. Selecciona-ho tot, els recomptes i Executa s'apliquen estrictament als elements filtrats visibles en aquell moment."
+      },
+      {
+        "q": "Com puc seleccionar ràpidament desenes de xats antics?",
+        "a": "Ordena qualsevol pestanya per Data d'unió ↑ (Més antics) o Data d'unió ↓ (Més recents), acota amb el quadre Filtra en temps real i utilitza Maj+Clic per alternar intervals contigus. Les seleccions marcades es mantenen intactes en canviar el mode d'ordenació."
+      }
+    ],
+    "bottomCtaTitle": "Neteja el teu Telegram en dos minuts.",
+    "bottomCtaDescription": "Segueix la guia d'inici ràpid o llegeix la referència d'MTProto abans de la primera execució.",
+    "bottomCtaStart": "Comença",
+    "footerDocs": "Documentació",
+    "footerInstallation": "Instal·lació",
+    "footerCleanupTabs": "Pestanyes de neteja",
+    "footerTelegramApi": "API de Telegram"
+  }
+}

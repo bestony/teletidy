@@ -1,0 +1,46 @@
+---
+title: Ierobežotie čati
+description: "Identificējiet, filtrējiet un pametiet bloķētos vai platformā ierobežotos Telegram kanālus un grupas."
+sidebar:
+  order: 2
+---
+
+Kanāli un grupas, kurus Telegram ir ierobežojis vai bloķējis, bieži paliek iestrēguši jūsu dialogu sarakstā. TeleTidy tos izolē cilnē **Restricted**, lai jūs varētu pārbaudīt ierobežojuma iemeslu un pamest tos masveidā.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Kā tiek atklāti ierobežotie čati
+
+Dialogu ielādes laikā TeleTidy pārbauda katru kanālu vai supergrupu, kas nepieder jums, pēc šādiem kritērijiem:
+
+- `Channel.Restricted == true`
+- Netukši `Channel.RestrictionReasons` ieraksti (katrs satur `Platform`, `Reason` un `Text`)
+
+Ierobežotie vienumi tiek klasificēti cilnē **Restricted** (`CategoryRestricted`) pirms parastās kanālu/grupu klasifikācijas, tāpēc tie nedublējas cilnēs **Channel** vai **Group**.
+
+## Platformas filtra pogas
+
+Kad cilne **Restricted** ir aktīva, zem cilņu joslas parādās filtra josla ar tiešraides skaitu katram filtram:
+
+| Filtra poga | Atbilst |
+| --- | --- |
+| **All** | Katram ierobežotajam kanālam vai grupai cilnē |
+| **All-Platform Ban** | Vienumiem, kuru normalizētie ierobežojumu apgabali ietver `all` (tostarp Pakalpojumu sniegšanas noteikumu bloķēšanu) |
+| **iOS Restricted** | Vienumiem, kuru normalizētie ierobežojumu apgabali ietver `ios` (normalizēts no `ios` vai `appstore`) |
+
+<Aside type="important" title="Atlase un izpilde seko aktīvajam filtram">
+  Cilnē **Restricted** darbības **Select All**, **Unselect All**, atlasīto skaits un **Execute** attiecas tikai uz pašlaik redzamajiem filtrētajiem vienumiem. Pārslēdzot filtra pogas, paslēptie vienumi netiks nejauši pamesti.
+</Aside>
+
+## Apgabala birkas
+
+Katra ierobežotā rinda parāda normalizētu birku kvadrātiekavās, ko ģenerē `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Ierobežojuma iemesls ir `terms` vai ierobežojuma tekstā ir minēts `terms of service`.
+- `All-Platform` — Platforma ir `all`, vai kanāls ir atzīmēts kā `Restricted` bez konkrētiem platformas iemesliem.
+- `iOS` — Platforma ir `ios` vai `appstore`.
+- Citi platformas identifikatori (piemēram, `android`) tiek sakārtoti alfabētiskā secībā un pievienoti birku sarakstam.
+
+## Tīrīšanas darbība
+
+Izpildot tīrīšanu atlasītajiem ierobežotajiem čatiem, katram redzamajam atlasītajam vienumam tiek izsaukts `channels.leaveChannel`.

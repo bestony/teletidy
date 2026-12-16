@@ -1,0 +1,44 @@
+---
+title: Onglets de nettoyage
+description: Vue d'ensemble des cinq onglets de nettoyage de TeleTidy, des exclusions automatiques de sécurité et des actions Telegram exactes exécutées par chaque onglet.
+sidebar:
+  order: 1
+---
+
+TeleTidy classe vos dialogues et contacts Telegram dans cinq onglets fixes. Chaque onglet affiche un compteur d'éléments en direct et dispose de son propre flux de sélection et d'exécution isolé.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Vue d'ensemble des onglets
+
+| Onglet | Icône | Éléments inclus | Action Telegram lors de l'exécution |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Conversations avec des bots (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Chaîne** | 📢 | Chaînes de diffusion suivies (non-gigagroupe, non restreintes, non créées par vous) | `channels.leaveChannel` |
+| **Groupe** | 👥 | Supergroupes, gigagroupes et anciens groupes basiques (non restreints, non créés par vous) | `channels.leaveChannel` ou `messages.deleteChatUser` |
+| **Restreint** | 🚫 | Chaînes et groupes restreints ou bannis (non créés par vous) | `channels.leaveChannel` |
+| **Contact** | 👤 | Contacts Telegram enregistrés (hors vous-même et bots) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Exclusions automatiques de sécurité
+
+Pour éviter la perte accidentelle de discussions dont vous êtes propriétaire ou de conversations personnelles hors de votre carnet de contacts, `cleaner.ClassifyDialog` et `cleaner.ClassifyContact` appliquent ces exclusions avant même que les éléments n'atteignent l'interface :
+
+- **Chaînes et supergroupes possédés** : toute chaîne ou tout supergroupe où `Creator == true` est ignoré.
+- **Discussions privées hors contacts** : les dialogues directs avec des utilisateurs qui ne sont pas des bots sont exclus des onglets de dialogues. Seuls les utilisateurs présents dans votre liste de contacts Telegram apparaissent dans l'onglet **Contact**.
+- **Messages enregistrés (`Self`) et bots dans les contacts** : ignorés dans l'onglet **Contact** afin que Messages enregistrés ne soit jamais proposé à la suppression.
+
+<Aside type="caution" title="Les suppressions de Bots et Contacts révoquent l'historique des deux côtés">
+  L'exécution du nettoyage dans l'onglet **Bot** ou **Contact** appelle `messages.deleteHistory` avec `Revoke: true` et `JustClear: false`. Dans l'onglet **Contact**, TeleTidy supprime d'abord le contact, puis efface l'historique de la discussion privée des deux côtés.
+</Aside>
+
+## Nommage des éléments et horodatages
+
+Chaque ligne comporte une icône de catégorie, un nom d'affichage et un suffixe de date UTC optionnel (`YYYY-MM-DD`) :
+
+- **Bot** : `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (utilise `@no_username` par défaut s'il n'est pas défini)
+- **Chaîne** : `📢 <Title>  (YYYY-MM-DD)`
+- **Groupe** : `👥 <Title>  (YYYY-MM-DD)`
+- **Restreint** : `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact** : `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (les comptes supprimés s'affichent comme `Deleted Account (<ID>)`)
+
+Consultez [Contrôles de productivité](/fr/guides/productivity-controls) pour savoir comment TeleTidy extrait les horodatages et trie les éléments.

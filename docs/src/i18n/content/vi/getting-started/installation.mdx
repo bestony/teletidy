@@ -1,0 +1,72 @@
+---
+title: Cài đặt & Bắt đầu nhanh
+description: Cài đặt các thành phần tiên quyết, chạy TeleTidy từ mã nguồn hoặc đóng gói ứng dụng desktop gốc bằng MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy được viết hoàn toàn bằng Go sử dụng `github.com/egoist/mygo/ui` và `github.com/gotd/td`. Bạn có thể chạy trực tiếp bằng `go run` hoặc đóng gói thành ứng dụng desktop gốc bằng MyGo CLI.
+
+## Sử dụng nâng cao
+
+### Yêu cầu tiên quyết
+
+- **Go 1.27+** (khớp với `go.mod`)
+- **Thông tin xác thực Telegram API** (`API_ID` và `API_HASH`) từ [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (tùy chọn, cần cho `mygo dev`, `mygo build` và `mygo vet`)
+
+### Chạy từ mã nguồn
+
+<Steps>
+  <Step title="Clone kho mã nguồn và vào thư mục dự án">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Tùy chọn: tạo tệp .env">
+    Sao chép `.env.example` thành `.env` nếu bạn muốn TeleTidy tự điền sẵn thông tin xác thực khi khởi động:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Khởi chạy ứng dụng">
+    Chạy trực tiếp bằng Go:
+
+    ```bash
+    go run .
+    ```
+
+    Hoặc chạy bằng công cụ phát triển MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Đóng gói ứng dụng desktop
+
+Để đóng gói TeleTidy thành ứng dụng desktop độc lập sử dụng cấu hình trong `mygo.json`:
+
+```bash
+mygo build
+```
+
+Sản phẩm build được ghi vào thư mục `build/` kèm biểu tượng ứng dụng nhúng sẵn (`resources/icon.png`) và định danh ứng dụng `com.teletidy.app`.
+
+### Kiểm tra bản build
+
+Trước khi đóng gói hoặc commit thay đổi, hãy chạy trình kiểm tra tĩnh giao diện và kiểm thử đơn vị Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

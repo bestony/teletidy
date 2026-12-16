@@ -1,0 +1,72 @@
+---
+title: Instalēšana un ātrā sākšana
+description: "Instalējiet priekšnosacījumus, palaidiet TeleTidy no pirmkoda vai uzbūvējiet natīvu darbvirsmas lietotnes pakotni ar MyGo."
+sidebar:
+  order: 1
+---
+
+TeleTidy ir pilnībā izstrādāts Go valodā, izmantojot `github.com/egoist/mygo/ui` un `github.com/gotd/td`. Varat to palaist tieši ar `go run` vai iepakot kā natīvu darbvirsmas lietotni ar MyGo CLI.
+
+## Paplašināta lietošana
+
+### Priekšnosacījumi
+
+- **Go 1.27+** (atbilstoši `go.mod`)
+- **Telegram API akreditācijas dati** (`API_ID` un `API_HASH`) no [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (neobligāts, nepieciešams `mygo dev`, `mygo build` un `mygo vet`)
+
+### Palaist no pirmkoda
+
+<Steps>
+  <Step title="Klonējiet repozitoriju un atveriet direktoriju">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Neobligāti: izveidojiet .env failu">
+    Nokopējiet `.env.example` uz `.env`, ja vēlaties, lai TeleTidy startēšanas brīdī iepriekš aizpildītu jūsu akreditācijas datus:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Palaidiet lietotni">
+    Palaidiet tieši ar Go:
+
+    ```bash
+    go run .
+    ```
+
+    Vai palaidiet ar MyGo izstrādes rīku:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Uzbūvēt darbvirsmas lietotnes pakotni
+
+Lai iepakotu TeleTidy kā savrupu darbvirsmas lietotni, izmantojot iestatījumus failā `mygo.json`:
+
+```bash
+mygo build
+```
+
+Būvējuma izvade tiek ierakstīta direktorijā `build/` ar iegulto lietotnes ikonu (`resources/icon.png`) un lietotnes identifikatoru `com.teletidy.app`.
+
+### Pārbaudīt būvējumu
+
+Pirms pakošanas vai izmaiņu iesniegšanas palaidiet UI statisko pārbaudītāju un Go vienībtestus:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

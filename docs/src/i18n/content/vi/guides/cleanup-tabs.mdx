@@ -1,0 +1,44 @@
+---
+title: Các tab dọn dẹp
+description: Tổng quan về năm tab dọn dẹp của TeleTidy, các quy tắc loại trừ an toàn tự động và hành động Telegram chính xác của từng tab.
+sidebar:
+  order: 1
+---
+
+TeleTidy phân loại các hội thoại và danh bạ Telegram của bạn vào năm tab cố định. Mỗi tab hiển thị số lượng mục trực tiếp và có quy trình chọn cũng như thực thi độc lập.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Tổng quan các tab
+
+| Tab | Biểu tượng | Các mục được đưa vào | Hành động Telegram khi nhấn Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Cuộc trò chuyện với bot (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Kênh phát sóng đã đăng ký (không phải gigagroup, không bị hạn chế, không do bạn tạo) | `channels.leaveChannel` |
+| **Group** | 👥 | Siêu nhóm, gigagroup và nhóm cơ bản cũ (không bị hạn chế, không do bạn tạo) | `channels.leaveChannel` hoặc `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Các kênh và nhóm bị hạn chế hoặc bị cấm (không do bạn tạo) | `channels.leaveChannel` |
+| **Contact** | 👤 | Danh bạ Telegram đã lưu (loại trừ chính bạn và bot) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Loại trừ an toàn tự động
+
+Để ngăn việc vô tình mất các đoạn chat bạn sở hữu hoặc cuộc trò chuyện cá nhân ngoài danh bạ, `cleaner.ClassifyDialog` và `cleaner.ClassifyContact` áp dụng các quy tắc loại trừ này trước khi mục nào kịp hiển thị lên giao diện:
+
+- **Kênh và siêu nhóm bạn sở hữu**: Mọi kênh hoặc siêu nhóm có `Creator == true` đều bị bỏ qua.
+- **Đoạn chat riêng không trong danh bạ**: Hội thoại trực tiếp với người dùng không phải bot bị loại khỏi các tab hội thoại. Chỉ người dùng trong danh bạ Telegram của bạn mới xuất hiện ở tab **Contact**.
+- **Saved Messages (`Self`) và bot trong Danh bạ**: Bị bỏ qua trong tab **Contact** để Saved Messages không bao giờ bị đưa vào danh sách xóa.
+
+<Aside type="caution" title="Xóa Bot và Contact sẽ thu hồi lịch sử ở cả hai phía">
+  Thực thi dọn dẹp trong tab **Bot** hoặc **Contact** sẽ gọi `messages.deleteHistory` với `Revoke: true` và `JustClear: false`. Trong tab **Contact**, TeleTidy xóa liên hệ trước rồi xóa sạch lịch sử chat 1-1 ở cả hai phía.
+</Aside>
+
+## Cách đặt tên mục và dấu thời gian
+
+Mỗi hàng bao gồm biểu tượng danh mục, tên hiển thị và hậu tố ngày UTC tùy chọn (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (dùng `@no_username` nếu không có username)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (tài khoản đã xóa hiển thị là `Deleted Account (<ID>)`)
+
+Xem [Công cụ nâng cao hiệu suất](/vi/guides/productivity-controls) để biết cách TeleTidy trích xuất dấu thời gian và sắp xếp các mục.

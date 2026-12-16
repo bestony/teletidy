@@ -1,0 +1,48 @@
+---
+title: پێشەکی
+description: Telegram لە چەند چرکەیەکدا پاک بکەرەوە، نەک لە چەند کاتژمێرێکدا. ئەپی دیسکتۆپی تەواو بە Go بۆ پاککردنەوەی بەکۆمەڵی بۆت، کەناڵ، گرووپ، چاتە سنووردارکراوەکان و پەیوەندییەکانی Telegram.
+sidebar:
+  order: 0
+---
+
+**TeleTidy** ئەپێکی دیسکتۆپی تەواو بە Goـە کە بۆت، کەناڵ، گرووپ، چاتە سنووردارکراوەکان و پەیوەندییەکانی Telegram بەکۆمەڵ پاک دەکاتەوە. [MyGo](https://mygo.run/) بۆ ڕووکاری دیسکتۆپی خۆماڵی و [gotd/td](https://github.com/gotd/td) بۆ پەیوەندیی ڕاستەوخۆی MTProto بەکاردەهێنێت—بەبێ هیچ پێویستییەک بە web frontend یان browser runtime.
+
+<Aside type="note" title="بنەڕەتە سەلامەتەکان بە دیزاین">
+  TeleTidy بە شێوەیەکی خۆکار ئەو کەناڵ و سوپەرگرووپانە لادەبات کە خۆت دروستت کردوون، هەروەها چاتە تایبەتەکان لەگەڵ ئەو بەکارهێنەرانەی لە لیستی پەیوەندییەکانتدا نین. هەموو کارێکی پاککردنەوە پێش ناردنی داواکارییەکان بۆ Telegram پێویستی بە پشتڕاستکردنەوە هەیە.
+</Aside>
+
+## چی دەتوانیت بکەیت
+
+<CardGrid>
+  <Card title="پێنج تابی پاککردنەوە" href="/ckb/guides/cleanup-tabs">
+    بۆت، کەناڵ، گرووپ، چاتە سنووردارکراوەکان و پەیوەندییەکان لە تابی تایبەتدا بە ژمارەی زیندووی بڕگەکان بەڕێوەببە.
+  </Card>
+  <Card title="فلتەرەکانی چاتە سنووردارکراوەکان" href="/ckb/guides/restricted-chats">
+    پێش چوونەدەرەوە، کەناڵ و گرووپە قەدەغەکراو یان سنووردارکراوەکان بەپێی هەموو، قەدەغەکردنی هەموو پلاتفۆرمەکان، یان سنووردارکراو لە iOS فلتەر بکە.
+  </Card>
+  <Card title="هەڵبژاردنی بەکۆمەڵی خێرا" href="/ckb/guides/productivity-controls">
+    بەپێی بەرواری بەشداریکردن ڕیز بکە، لە کاتی ڕاستەقینەدا بەپێی ناو فلتەر بکە و لەسەر لیستە درێژەکان هەڵبژاردنی مەودا بە Shift+Click بەکاربهێنە.
+  </Card>
+  <Card title="کڕیاری ڕاستەوخۆی MTProto">
+    بە چارەسەرکردنی خۆکاری `FLOOD_WAIT` و دووبارەهەوڵدانەوەی RPCـە کاتییەکان ڕاستەوخۆ بە Telegramـەوە پەیوەست بە.
+  </Card>
+</CardGrid>
+
+## دەستپێکردنی خێرا
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/ckb/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## هەنگاوەکانی داهاتوو
+
+- شوێن [دامەزراندن و دەستپێکردنی خێرا](/ckb/getting-started/installation) بکەوە بۆ کارپێکردن یان دروستکردنی پاکێجی دیسکتۆپ.
+- [تابەکانی پاککردنەوە](/ckb/guides/cleanup-tabs) بخوێنەرەوە بۆ بینینی کردارە وردەکەی Telegram کە هەر تابێک جێبەجێی دەکات.

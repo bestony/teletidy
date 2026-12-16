@@ -1,0 +1,44 @@
+---
+title: Valymo kortelės
+description: "TeleTidy penkių valymo kortelių, automatinių saugos išimčių ir tikslių Telegram veiksmų, kuriuos vykdo kiekviena kortelė, apžvalga."
+sidebar:
+  order: 1
+---
+
+TeleTidy suskirsto jūsų Telegram dialogus ir kontaktus į penkias fiksuotas korteles. Kiekviena kortelė rodo realiuoju laiku atnaujinamą elementų kiekį ir turi atskirą pasirinkimo bei vykdymo eigą.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Kortelių apžvalga
+
+| Kortelė | Piktograma | Įtraukti elementai | Telegram veiksmas paspaudus Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Pokalbiai su botais (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Prenumeruoti transliacijos kanalai (ne gigagrupė, neapriboti, ne jūsų sukurti) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergrupės, gigagrupės ir senosios bazinės grupės (neapribotos, ne jūsų sukurtos) | `channels.leaveChannel` arba `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Apriboti arba užblokuoti kanalai ir grupės (ne jūsų sukurti) | `channels.leaveChannel` |
+| **Contact** | 👤 | Išsaugoti Telegram kontaktai (išskyrus save ir botus) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatinės saugos išimtys
+
+Siekiant išvengti netyčinio jums priklausančių pokalbių ar asmeninių pokalbių už kontaktų sąrašo ribų praradimo, `cleaner.ClassifyDialog` ir `cleaner.ClassifyContact` pritaiko šias išimtis dar prieš elementams pasiekiant naudotojo sąsają:
+
+- **Jums priklausantys kanalai ir supergrupės**: Kiekvienas kanalas ar supergrupė, kurioje `Creator == true`, yra praleidžiama.
+- **Privatūs pokalbiai ne su kontaktais**: Tiesioginiai dialogai su ne botų naudotojais neįtraukiami į dialogų korteles. Kortelėje **Contact** rodomi tik naudotojai iš jūsų Telegram kontaktų sąrašo.
+- **Saved Messages (`Self`) ir botai kontaktuose**: Praleidžiami kortelėje **Contact**, kad Saved Messages niekada nebūtų siūloma ištrinti.
+
+<Aside type="caution" title="Botų ir kontaktų šalinimas panaikina istoriją abiejose pusėse">
+  Vykdant valymą kortelėje **Bot** arba **Contact** iškviečiamas `messages.deleteHistory` su `Revoke: true` ir `JustClear: false`. Kortelėje **Contact** TeleTidy pirmiausia ištrina kontaktą, o tada išvalo 1-su-1 pokalbio istoriją abiejose pusėse.
+</Aside>
+
+## Elementų pavadinimai ir laiko žymės
+
+Kiekvienoje eilutėje pateikiama kategorijos piktograma, rodomas pavadinimas ir neprivaloma UTC datos priesaga (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (kai nenustatyta, naudojama `@no_username`)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (ištrintos paskyros rodomos kaip `Deleted Account (<ID>)`)
+
+Žr. [Produktyvumo valdikliai](/lt/guides/productivity-controls), kad sužinotumėte, kaip TeleTidy išgauna laiko žymes ir rikiuoja elementus.

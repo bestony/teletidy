@@ -1,0 +1,50 @@
+---
+title: Xác thực & Phiên đăng nhập
+description: Cách TeleTidy đăng nhập Telegram, tải thông tin xác thực, lưu bộ nhớ đệm phiên cục bộ và đăng xuất.
+sidebar:
+  order: 2
+---
+
+TeleTidy xác thực trực tiếp với Telegram qua MTProto bằng `github.com/gotd/td`. Thông tin xác thực và tệp phiên đăng nhập chỉ được lưu trên máy cục bộ của bạn.
+
+## Quy trình đăng nhập
+
+<Steps>
+  <Step title="Nhập thông tin xác thực trên màn hình Connect">
+    Cung cấp `API_ID`, `API_HASH` và `PHONE` (theo định dạng quốc tế, ví dụ `+1234567890`). Nếu bạn đã có tệp phiên cục bộ hợp lệ, TeleTidy sẽ bỏ qua bước nhập mã điện thoại và tải ngay các hội thoại của bạn.
+  </Step>
+  <Step title="Gửi mã đăng nhập Telegram">
+    Trong lần đăng nhập đầu tiên, Telegram gửi mã xác minh tới ứng dụng Telegram đang hoạt động hoặc qua SMS. Nhập mã này trên màn hình xác minh.
+  </Step>
+  <Step title="Nhập mật khẩu đám mây 2FA (nếu đã bật)">
+    Nếu tài khoản Telegram của bạn bật Xác minh hai bước, TeleTidy sẽ yêu cầu nhập mật khẩu đám mây trước khi cấp quyền cho phiên.
+  </Step>
+</Steps>
+
+## Thứ tự tìm kiếm thông tin xác thực
+
+Khi TeleTidy khởi động, `cleaner.LoadCredentialsFromEnv` phân giải `API_ID`, `API_HASH` và `PHONE` theo thứ tự sau (giá trị không rỗng đầu tiên sẽ được dùng cho từng khóa):
+
+1. Biến môi trường của tiến trình (`os.Getenv`)
+2. Tệp `.env` trong thư mục làm việc hiện tại
+3. Tệp `.env` trong thư mục dữ liệu người dùng của hệ điều hành (`mygo.App.Path(mygo.PathUserData)`)
+
+Bạn luôn có thể chỉnh sửa hoặc nhập thông tin xác thực trực tiếp trên màn hình Connect ngay cả khi không có tệp `.env`.
+
+## Lưu trữ phiên
+
+TeleTidy lưu phiên MTProto cục bộ trong tệp `teletidy.session.json`:
+
+- **Vị trí mặc định**: `<userDataDir>/teletidy.session.json`
+- **Vị trí dự phòng**: `<cwd>/teletidy.session.json` (khi thư mục dữ liệu người dùng của hệ điều hành không khả dụng)
+
+## Đăng xuất
+
+Nhấn **Sign Out** trên thanh công cụ chính sẽ thực hiện hai hành động:
+
+1. Gọi RPC `auth.logOut` của Telegram trên phiên đang hoạt động.
+2. Đóng kết nối MTProto và xóa tệp `teletidy.session.json` cục bộ.
+
+<Aside type="caution" title="Bảo vệ tệp phiên của bạn">
+  `teletidy.session.json` cấp quyền truy cập vào tài khoản Telegram của bạn. Tuyệt đối không commit tệp `.env` hoặc `*.session.json` vào hệ thống quản lý phiên bản—cả hai mẫu đều đã có trong `.gitignore`.
+</Aside>

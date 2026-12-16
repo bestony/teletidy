@@ -1,0 +1,44 @@
+---
+title: Zavihki za čiščenje
+description: Pregled petih zavihkov za čiščenje v TeleTidy, samodejnih varnostnih izključitev in natančnih dejanj Telegrama, ki jih izvede vsak zavihek.
+sidebar:
+  order: 1
+---
+
+TeleTidy razvrsti vaše pogovore in stike iz Telegrama v pet stalnih zavihkov. Vsak zavihek prikazuje sprotno število elementov in izvaja svoj ločen potek izbire in izvajanja.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Pregled zavihkov
+
+| Zavihek | Ikona | Vključeni elementi | Dejanje Telegrama ob izvedbi |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Pogovori z boti (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanal** | 📢 | Naročeni oddajni kanali (ne gigaskupine, ne omejeni, niste jih ustvarili vi) | `channels.leaveChannel` |
+| **Skupina** | 👥 | Superskupine, gigaskupine in starejše osnovne skupine (ne omejene, niste jih ustvarili vi) | `channels.leaveChannel` ali `messages.deleteChatUser` |
+| **Omejeni** | 🚫 | Omejeni ali prepovedani kanali in skupine (niste jih ustvarili vi) | `channels.leaveChannel` |
+| **Stik** | 👤 | Shranjeni stiki Telegrama (razen sebe in botov) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Samodejne varnostne izključitve
+
+Da bi preprečili nenamerno izgubo klepetov v vaši lasti ali osebnih pogovorov zunaj seznama stikov, `cleaner.ClassifyDialog` in `cleaner.ClassifyContact` uveljavljata te izključitve še preden elementi dosežejo uporabniški vmesnik:
+
+- **Vaši kanali in superskupine**: Vsak kanal ali superskupina s `Creator == true` se preskoči.
+- **Zasebni klepeti zunaj stikov**: Neposredni pogovori z uporabniki, ki niso boti, so izključeni iz zavihkov pogovorov. V zavihku **Stik** se prikažejo samo uporabniki na vašem seznamu stikov Telegrama.
+- **Shranjena sporočila (`Self`) in boti med stiki**: Preskočeni so v zavihku **Stik**, zato Shranjena sporočila nikoli niso ponujena za brisanje.
+
+<Aside type="caution" title="Brisanje botov in stikov izbriše zgodovino na obeh straneh">
+  Izvedba čiščenja v zavihku **Bot** ali **Stik** pokliče `messages.deleteHistory` z `Revoke: true` in `JustClear: false`. V zavihku **Stik** TeleTidy najprej izbriše stik in nato na obeh straneh izbriše zgodovino klepeta 1-na-1.
+</Aside>
+
+## Poimenovanje elementov in časovni žigi
+
+Vsaka vrstica vsebuje ikono kategorije, prikazno ime in izbirno pripono datuma UTC (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (kadar uporabniško ime ni nastavljeno, uporabi `@no_username`)
+- **Kanal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Skupina**: `👥 <Title>  (YYYY-MM-DD)`
+- **Omejeni**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Stik**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (izbrisani računi se prikažejo kot `Deleted Account (<ID>)`)
+
+Za podrobnosti o tem, kako TeleTidy pridobiva časovne žige in razvršča elemente, glejte [Orodja za produktivnost](/sl/guides/productivity-controls).

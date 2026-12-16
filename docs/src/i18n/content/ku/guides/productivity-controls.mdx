@@ -1,0 +1,60 @@
+---
+title: Kontrolên Berhemdariyê
+description: Li gorî dîroka tevlîbûnê rêz bike, di dema rast de parzûn bike, bi Shift+Click rêzan hilbijêre û pêşveçûna paqijkirina bi komî bişopîne.
+sidebar:
+  order: 3
+---
+
+TeleTidy kontrolên lîsteyê yên asta sermaseyê peyda dike da ku tu bikarî bi sedan diyalogên Telegramê bi lez birêve bibî bêyî ku şopa hilbijartinan winda bikî.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Rêzkirin
+
+Kontrola dabeşkirî ya **Sort** li jora dîtina sereke bi kar bîne da ku di navbera sê modan de biguherînî:
+
+- **Default**: Rêza orîjînal a diyalog/têkiliyên Telegramê diparêze.
+- **Join Date ↑ (Oldest)**: Hêmanên herî kevn pêşî rêz dike.
+- **Join Date ↓ (Newest)**: Hêmanên herî nû pêşî rêz dike.
+
+Guhertina modên rêzkirinê rewşa nîşankirî ya her hêmanê diparêze. Hêmanên ku tu mohra demê ya berdest ji bo wan tune ye her tim li dawiya lîsteyê tên danîn.
+
+### Çavkaniya mohra demê li gorî cureyê hêmanê
+
+`cleaner.ExtractSortTimestamp` ji bo her hêmanê mohra demê ya UTC ya herî baş a berdest hildibijêre:
+
+| Cureyê hêmanê | Çavkaniya mohra demê |
+| --- | --- |
+| Channel / Supergroup / Restricted | `channel.Date` (dîroka tevlîbûnê ya ku Telegram radigihîne) |
+| Koma bingehîn a kevn (`Chat`) | `chat.Date` (dîroka afirandina komê) |
+| Bot (`User`) | `dialog.Date` (mohra demê ya peyama dawîn) |
+| Contact | Mohra demê ya peyama dawîn a diyaloga 1-bi-1 a lihevhatî, heke diyalog hebe |
+
+## Parzûna navê ya dema rast
+
+Di qutiya lêgerînê ya **Filter…** li sernavê de binivîse da ku rêzên xuyayî di taba çalak de bi lihevhatina binnivîsê ya bê-hesasiyeta tîpên mezin/biçûk li hember navê nîşandanê yê hêmanê teng bikî.
+
+## Hilbijartina rêzê bi Shift+Click
+
+Qutiya nîşankirinê ya her rêzekê bitikîne da ku xala bingehîn a hilbijartinê diyar bikî, paşê li ser rêzeke din di heman tabê de **Shift+Click** bike da ku tevahiya rêza li pey hev di navbera xala bingehîn û rêza armanc de li gorî rewşa armanc biguherînî.
+
+- Her tab xala xwe ya bingehîn a serbixwe diparêze.
+- Rêzên neçalak (hêmanên ku di rûniştina niha de jixwe hatine paqijkirin) jixweber tên derbaskirin.
+- Guhertina moda rêzkirinê an pirsa lêgerînê xalên bingehîn ên Shift+Click ji nû ve saz dike da ku hilbijartinên rêzê her tim li gorî tiştê ku tu dibînî bin.
+
+## Çalakiyên çarçovekirî û pejirandin
+
+Barê çalakiyê yê jêrîn tenê li ser **taba niha çalak** (û di taba **Restricted** de, parzûna platformê ya niha çalak) dixebite:
+
+- **Select All**: Hemû hêmanên xuyayî û ne-neçalak di dîtina niha de nîşan dike.
+- **Unselect All**: Nîşankirina hemû hêmanên xuyayî û ne-neçalak di dîtina niha de radike.
+- **Execute**: Pencereyeke pejirandinê vedike ku kurt dike ka çend hêman dê bên jêbirin û kîjan çalakî dê bê kirin.
+
+## Pêşveçûna zindî û kurteya qedandinê
+
+Di dema xebitandinê de:
+
+- Kontrolên di sernav, barê rêzkirinê û barê parzûnê de tên kilîtkirin da ku guhertinên rewşê yên hevdem bên astengkirin.
+- Barê pêşveçûnê her ku RPCyên Telegramê temam dibin hêman bi hêman nû dibe.
+- Rêzên ku bi serkeftî hatine paqijkirin wekî neçalak tên nîşankirin da ku berî tikandina **Refresh** bi xeletî dîsa neyên şandin.
+- Heke hêmaneke takekesî bi ser nekeve, TeleTidy çewtiyê tomar dike û pêvajokirina hêmanên hilbijartî yên mayî didomîne, paşê kurteyeke qedandinê bi hejmarên her kategoriyê û her têkçûnê nîşan dide.

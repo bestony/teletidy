@@ -1,0 +1,72 @@
+---
+title: インストールとクイックスタート
+description: 前提条件のインストール、ソースからの TeleTidy 実行、MyGo によるネイティブデスクトップアプリバンドルのビルド方法。
+sidebar:
+  order: 1
+---
+
+TeleTidy は `github.com/egoist/mygo/ui` と `github.com/gotd/td` を用いて完全に Go で構築されています。`go run` で直接実行することも、MyGo CLI を使ってネイティブデスクトップアプリケーションとしてパッケージ化することもできます。
+
+## 高度な使い方
+
+### 前提条件
+
+- **Go 1.27+**（`go.mod` に一致）
+- **Telegram API 認証情報**（[my.telegram.org](https://my.telegram.org) で取得する `API_ID` と `API_HASH`）
+- **MyGo CLI**（任意。`mygo dev`、`mygo build`、`mygo vet` に必要）
+
+### ソースから実行
+
+<Steps>
+  <Step title="リポジトリをクローンしてディレクトリに移動する">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="任意: .env ファイルを作成する">
+    起動時に認証情報を自動入力したい場合は、`.env.example` を `.env` にコピーします。
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="アプリケーションを起動する">
+    Go で直接実行する場合:
+
+    ```bash
+    go run .
+    ```
+
+    または MyGo 開発ツールで実行する場合:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### デスクトップアプリバンドルのビルド
+
+`mygo.json` の設定を使用して TeleTidy をスタンドアロンのデスクトップアプリケーションとしてパッケージ化するには、以下を実行します。
+
+```bash
+mygo build
+```
+
+ビルド成果物は埋め込みアプリアイコン（`resources/icon.png`）およびアプリケーション識別子 `com.teletidy.app` とともに `build/` ディレクトリに出力されます。
+
+### ビルドの検証
+
+パッケージ化や変更のコミットを行う前に、UI 静的チェッカーと Go ユニットテストを実行してください。
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

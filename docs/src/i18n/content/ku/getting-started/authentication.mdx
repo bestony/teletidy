@@ -1,0 +1,50 @@
+---
+title: Piştrastkirin û Rûniştin
+description: TeleTidy çawa têkeve Telegramê, nasnameyan bar dike, rûniştina te ya herêmî tomar dike û derdikeve.
+sidebar:
+  order: 2
+---
+
+TeleTidy bi kar anîna `github.com/gotd/td` rasterast bi MTProto bi Telegramê re piştrastkirinê dike. Nasname û pela rûniştina te li ser makîneya te ya herêmî dimînin.
+
+## Herikîna têketinê
+
+<Steps>
+  <Step title="Nasnameyan li ser ekrana Connect binivîse">
+    `API_ID`, `API_HASH` û `PHONE` (bi formata navneteweyî, wek `+1234567890`) peyda bike. Heke pela te ya rûniştina herêmî ya destûrdayî jixwe hebe, TeleTidy gava koda telefonê derbas dike û diyalogên te tavilê bar dike.
+  </Step>
+  <Step title="Koda têketina Telegramê bişîne">
+    Di têketina yekem de, Telegram kodeke piştrastkirinê ji sepana te ya çalak a Telegramê re an bi SMS dişîne. Kodê li ser ekrana piştrastkirinê binivîse.
+  </Step>
+  <Step title="Şîfreya ewrê ya 2FA temam bike (heke çalak be)">
+    Heke hesabê te yê Telegramê Piştrastkirina Du-Gavî bi kar tîne, TeleTidy berî pejirandina rûniştinê şîfreya te ya ewrê dixwaze.
+  </Step>
+</Steps>
+
+## Rêza lêgerîna nasnameyan
+
+Dema TeleTidy dest pê dike, `cleaner.LoadCredentialsFromEnv` nirxên `API_ID`, `API_HASH` û `PHONE` bi vê rêzê çareser dike (ji bo her mifteyê nirxa yekem a ne-vala ser dikeve):
+
+1. Guhêrbarên jîngehê yên pêvajoyê (`os.Getenv`)
+2. `.env` di peldanka xebata niha de
+3. `.env` di peldanka daneyên bikarhêner a pergala xebitandinê de (`mygo.App.Path(mygo.PathUserData)`)
+
+Tu her tim dikarî nasnameyan rasterast di ekrana Connect de biguherînî an binivîsî, her çend tu pela `.env` tune be jî.
+
+## Tomarkirina rûniştinê
+
+TeleTidy rûniştina te ya MTProto herêmî di `teletidy.session.json` de tomar dike:
+
+- **Cihê jixweber**: `<userDataDir>/teletidy.session.json`
+- **Cihê yedek**: `<cwd>/teletidy.session.json` (dema peldanka daneyên bikarhêner a pergala xebitandinê berdest nebe)
+
+## Derketin
+
+Tikandina **Sign Out** li ser barê amûran ê sereke du çalakiyan pêk tîne:
+
+1. RPC ya `auth.logOut` a Telegramê li ser rûniştina çalak bang dike.
+2. Girêdana MTProto digire û pela herêmî ya `teletidy.session.json` jê dibe.
+
+<Aside type="caution" title="Pela rûniştina xwe biparêze">
+  `teletidy.session.json` destûra gihîştina hesabê te yê Telegramê dide. Tu carî pelên `.env` an `*.session.json` neşîne kontrola guhertoyê—her du şablon di `.gitignore` de hatine lîstekirin.
+</Aside>

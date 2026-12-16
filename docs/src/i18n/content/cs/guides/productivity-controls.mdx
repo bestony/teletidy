@@ -1,0 +1,60 @@
+---
+title: Ovládání produktivity
+description: Řaďte podle data připojení, filtrujte v reálném čase, vybírejte rozsahy pomocí Shift+Klik a sledujte průběh hromadného čištění.
+sidebar:
+  order: 3
+---
+
+TeleTidy poskytuje desktopové ovládání seznamů, díky kterému můžete rychle roztřídit stovky dialogů Telegramu bez ztráty přehledu o vybraných položkách.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Řazení
+
+Pomocí segmentového přepínače **Řazení (Sort)** v horní části hlavního zobrazení můžete přepínat mezi třemi režimy:
+
+- **Výchozí (Default)**: Zachovává původní pořadí dialogů/kontaktů z Telegramu.
+- **Datum připojení ↑ (Nejstarší)**: Řadí nejstarší položky jako první.
+- **Datum připojení ↓ (Nejnovější)**: Řadí nejnovější položky jako první.
+
+Přepnutí režimu řazení zachovává stav zaškrtnutí každé položky. Položky bez dostupného časového razítka se vždy řadí na konec seznamu.
+
+### Zdroj časového razítka podle typu položky
+
+Funkce `cleaner.ExtractSortTimestamp` vybere nejlepší dostupné časové razítko UTC pro každou entitu:
+
+| Typ entity | Zdroj časového razítka |
+| --- | --- |
+| Kanál / Superskupina / Omezené | `channel.Date` (datum připojení hlášené Telegramem) |
+| Starší základní skupina (`Chat`) | `chat.Date` (datum vytvoření skupiny) |
+| Bot (`User`) | `dialog.Date` (časové razítko poslední zprávy) |
+| Kontakt | Časové razítko poslední zprávy odpovídajícího 1-na-1 dialogu, pokud dialog existuje |
+
+## Filtrování názvu v reálném čase
+
+Pište do vyhledávacího pole **Filtrovat…** v záhlaví, abyste zúžili viditelné řádky na aktivní kartě pomocí podřetězcového vyhledávání bez rozlišení velikosti písmen vůči zobrazovanému názvu položky.
+
+## Výběr rozsahu pomocí Shift+Klik
+
+Klikněte na zaškrtávací políčko libovolného řádku pro nastavení kotvy výběru a poté stiskněte **Shift+Klik** na jiný řádek ve stejné kartě, čímž přepnete celý souvislý rozsah mezi kotvou a cílovým řádkem na cílový stav.
+
+- Každá karta udržuje svou vlastní nezávislou kotvu.
+- Zakázané řádky (položky již vyčištěné během aktuální relace) jsou automaticky přeskočeny.
+- Změna režimu řazení nebo vyhledávacího dotazu resetuje kotvy Shift+Klik, aby výběry rozsahů vždy odpovídaly tomu, co vidíte.
+
+## Omezené akce a potvrzení
+
+Spodní lišta akcí působí výhradně na **aktuálně aktivní kartu** (a v kartě **Omezené** také na aktuálně aktivní filtr platformy):
+
+- **Vybrat vše (Select All)**: Zaškrtne všechny viditelné, nezakázané položky v aktuálním zobrazení.
+- **Zrušit výběr (Unselect All)**: Odškrtne všechny viditelné, nezakázané položky v aktuálním zobrazení.
+- **Spustit (Execute)**: Otevře potvrzovací dialog shrnující, kolik položek bude odstraněno a jaká akce bude provedena.
+
+## Živý průběh a souhrn dokončení
+
+Během provádění:
+
+- Ovládací prvky v záhlaví, liště řazení a liště filtrů se uzamknou, aby nedocházelo k souběžným změnám stavu.
+- Ukazatel průběhu se aktualizuje položku po položce podle toho, jak se dokončují volání Telegram RPC.
+- Úspěšně vyčištěné řádky jsou označeny jako zakázané, aby nemohly být omylem znovu odeslány před kliknutím na **Obnovit**.
+- Pokud jednotlivá položka selže, TeleTidy chybu zaloguje a pokračuje ve zpracování zbývajících vybraných položek, poté zobrazí souhrn dokončení s počty pro každou kategorii a případnými selháními.

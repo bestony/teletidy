@@ -1,0 +1,44 @@
+---
+title: Rensningsflikar
+description: Översikt över TeleTidys fem rensningsflikar, automatiska säkerhetsundantag och de exakta Telegram-åtgärder varje flik utför.
+sidebar:
+  order: 1
+---
+
+TeleTidy klassificerar dina Telegram-dialoger och kontakter i fem fasta flikar. Varje flik visar ett aktuellt antal objekt och kör sitt eget avgränsade markerings- och körningsflöde.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Fliköversikt
+
+| Flik | Ikon | Inkluderade objekt | Telegram-åtgärd vid Kör |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Botkonversationer (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanal** | 📢 | Prenumererade sändningskanaler (ej gigagrupp, ej begränsad, ej skapad av dig) | `channels.leaveChannel` |
+| **Grupp** | 👥 | Supergrupper, gigagrupper och äldre basgrupper (ej begränsade, ej skapade av dig) | `channels.leaveChannel` eller `messages.deleteChatUser` |
+| **Begränsad** | 🚫 | Begränsade eller spärrade kanaler och grupper (ej skapade av dig) | `channels.leaveChannel` |
+| **Kontakt** | 👤 | Sparade Telegram-kontakter (exklusive dig själv och bottar) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatiska säkerhetsundantag
+
+För att förhindra oavsiktlig förlust av chattar du äger eller personliga konversationer utanför din kontaktlista tillämpar `cleaner.ClassifyDialog` och `cleaner.ClassifyContact` dessa undantag innan objekt når gränssnittet:
+
+- **Egna kanaler och supergrupper**: Alla kanaler och supergrupper där `Creator == true` hoppas över.
+- **Privata chattar med icke-kontakter**: Direktdialoger med användare som inte är bottar exkluderas från dialogflikarna. Endast användare i din Telegram-kontaktlista visas under fliken **Kontakt**.
+- **Sparade meddelanden (`Self`) och bottar i Kontakter**: Hoppas över i fliken **Kontakt** så att Sparade meddelanden aldrig föreslås för radering.
+
+<Aside type="caution" title="Radering av bottar och kontakter återkallar historiken på båda sidor">
+  När du kör rensning i fliken **Bot** eller **Kontakt** anropas `messages.deleteHistory` med `Revoke: true` och `JustClear: false`. I fliken **Kontakt** tar TeleTidy först bort kontakten och raderar därefter 1-till-1-chatthistoriken på båda sidor.
+</Aside>
+
+## Objektnamn och tidsstämplar
+
+Varje rad innehåller en kategoriikon, ett visningsnamn och ett valfritt UTC-datumsuffix (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (faller tillbaka på `@no_username` om inget anges)
+- **Kanal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grupp**: `👥 <Title>  (YYYY-MM-DD)`
+- **Begränsad**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Kontakt**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (raderade konton visas som `Deleted Account (<ID>)`)
+
+Se [Produktivitetskontroller](/sv/guides/productivity-controls) för hur TeleTidy hämtar tidsstämplar och sorterar objekt.

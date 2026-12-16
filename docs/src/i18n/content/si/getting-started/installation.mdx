@@ -1,0 +1,72 @@
+---
+title: ස්ථාපනය සහ ඉක්මන් ආරම්භය
+description: පූර්ව අවශ්‍යතා ස්ථාපනය කරන්න, මූලාශ්‍ර කේතයෙන් TeleTidy ධාවනය කරන්න, හෝ MyGo සමඟ දේශීය ඩෙස්ක්ටොප් යෙදුම් පැකේජයක් තනන්න.
+sidebar:
+  order: 1
+---
+
+TeleTidy සම්පූර්ණයෙන්ම Go භාෂාවෙන් `github.com/egoist/mygo/ui` සහ `github.com/gotd/td` භාවිතයෙන් තනා ඇත. ඔබට එය `go run` මගින් සෘජුවම ධාවනය කළ හැකි අතර, MyGo CLI භාවිතයෙන් දේශීය ඩෙස්ක්ටොප් යෙදුමක් ලෙස ඇසුරුම් කළ හැකිය.
+
+## උසස් භාවිතය
+
+### පූර්ව අවශ්‍යතා
+
+- **Go 1.27+** (`go.mod` වෙත ගැළපෙන)
+- **Telegram API අක්තපත්‍ර** ([my.telegram.org](https://my.telegram.org) වෙතින් `API_ID` සහ `API_HASH`)
+- **MyGo CLI** (විකල්ප, `mygo dev`, `mygo build` සහ `mygo vet` සඳහා අවශ්‍ය වේ)
+
+### මූලාශ්‍ර කේතයෙන් ධාවනය කරන්න
+
+<Steps>
+  <Step title="ගබඩාව ක්ලෝන් කර නාමාවලියට පිවිසෙන්න">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="විකල්ප: .env ගොනුවක් සාදන්න">
+    ආරම්භයේදී TeleTidy ඔබේ අක්තපත්‍ර පෙර-පිරවීමට අවශ්‍ය නම් `.env.example` ගොනුව `.env` වෙත පිටපත් කරන්න:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="යෙදුම දියත් කරන්න">
+    Go සමඟ සෘජුවම ධාවනය කරන්න:
+
+    ```bash
+    go run .
+    ```
+
+    නැතහොත් MyGo සංවර්ධන මෙවලම සමඟ ධාවනය කරන්න:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### ඩෙස්ක්ටොප් යෙදුම් පැකේජයක් තනන්න
+
+`mygo.json` හි සැකසුම් භාවිතයෙන් TeleTidy ස්වාධීන ඩෙස්ක්ටොප් යෙදුමක් ලෙස ඇසුරුම් කිරීමට:
+
+```bash
+mygo build
+```
+
+ගොඩනැගීමේ ප්‍රතිදානය කාවැද්දූ යෙදුම් නිරූපකය (`resources/icon.png`) සහ `com.teletidy.app` යෙදුම් හඳුනාගැනීම සමඟ `build/` නාමාවලියට ලියනු ලැබේ.
+
+### ගොඩනැගීම සත්‍යාපනය කරන්න
+
+ඇසුරුම් කිරීමට හෝ වෙනස්කම් කමිට් කිරීමට පෙර, UI ස්ථිතික පරීක්ෂකය සහ Go ඒකක පරීක්ෂණ ධාවනය කරන්න:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

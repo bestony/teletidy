@@ -1,0 +1,208 @@
+---
+import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+import { stripBase, withBase } from "@cloudflare/nimbus-docs/runtime";
+import {
+  LOCALES,
+  getLocaleInfo,
+  localizePath,
+  stripLocaleFromPath,
+} from "@/i18n/locales";
+import { getUiStrings } from "@/i18n/ui";
+
+interface Props {
+  locale?: string;
+}
+
+const pathname = stripBase(Astro.url.pathname, import.meta.env.BASE_URL);
+const detected = stripLocaleFromPath(pathname);
+const currentLocale = getLocaleInfo(Astro.props.locale ?? detected.locale);
+const pathWithoutLocale = detected.pathWithoutLocale;
+const ui = getUiStrings(currentLocale.code);
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<div class="relative" data-nb-lang-switcher data-current-locale={currentLocale.code}>
+  <button
+    type="button"
+    data-nb-lang-trigger
+    aria-label={ui.site.languageLabel}
+    aria-haspopup="true"
+    aria-expanded="false"
+    class="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+  >
+    <Icon name="ph:globe" class="size-3.5 shrink-0" />
+    <span class="hidden sm:inline max-w-[7.5rem] truncate">{currentLocale.nativeName}</span>
+    <span class="sm:hidden uppercase">{currentLocale.code}</span>
+    <Icon name="ph:caret-down" class="size-3 shrink-0 opacity-70" />
+  </button>
+
+  <div
+    data-nb-lang-panel
+    hidden
+    class="absolute end-0 top-full z-50 mt-1.5 w-72 overflow-hidden rounded-xl border border-border bg-card shadow-lg"
+  >
+    <div class="border-b border-border p-2">
+      <div class="relative">
+        <Icon
+          name="ph:magnifying-glass"
+          class="pointer-events-none absolute start-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+        />
+        <input
+          type="search"
+          data-nb-lang-search
+          placeholder={ui.site.searchLanguagePlaceholder}
+          aria-label={ui.site.searchLanguagePlaceholder}
+          autocomplete="off"
+          spellcheck="false"
+          class="w-full rounded-md border border-border bg-background py-1.5 ps-8 pe-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-border-strong focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div
+      data-nb-lang-list
+      class="max-h-72 overflow-y-auto overscroll-contain p-1.5"
+      role="list"
+    >
+      {LOCALES.map((loc) => {
+        const isCurrent = loc.code === currentLocale.code;
+        const href = withBase(localizePath(pathWithoutLocale, loc.code), baseUrl);
+        return (
+          <a
+            href={href}
+            lang={loc.htmlLang}
+            hreflang={loc.htmlLang}
+            dir={loc.dir}
+            aria-current={isCurrent ? "true" : undefined}
+            data-nb-lang-item
+            data-locale-code={loc.code}
+            data-search={`${loc.nativeName} ${loc.englishName} ${loc.code}`.toLowerCase()}
+            class:list={[
+              "flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-xs no-underline transition-colors",
+              isCurrent
+                ? "bg-accent font-medium text-foreground"
+                : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+            ]}
+          >
+            <span class="truncate">{loc.nativeName}</span>
+            <span class="flex shrink-0 items-center gap-1.5 font-mono text-[10px] uppercase opacity-70">
+              <span>{loc.code}</span>
+              {isCurrent && <Icon name="ph:check" class="size-3.5 text-foreground opacity-100" />}
+            </span>
+          </a>
+        );
+      })}
+      <p
+        data-nb-lang-empty
+        hidden
+        class="px-2.5 py-4 text-center text-xs text-muted-foreground"
+      >
+        {ui.site.noLanguageMatch}
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { mount } from "@cloudflare/nimbus-docs/client";
+  import { trackEvent } from "@/lib/analytics";
+
+  mount("[data-nb-lang-switcher]", (root) => {
+    const trigger = root.querySelector<HTMLButtonElement>("[data-nb-lang-trigger]");
+    const panel = root.querySelector<HTMLElement>("[data-nb-lang-panel]");
+    const search = root.querySelector<HTMLInputElement>("[data-nb-lang-search]");
+    const empty = root.querySelector<HTMLElement>("[data-nb-lang-empty]");
+    const items = Array.from(root.querySelectorAll<HTMLAnchorElement>("[data-nb-lang-item]"));
+    if (!trigger || !panel) return () => {};
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const filterItems = (query: string) => {
+      const q = query.trim().toLowerCase();
+      let visibleCount = 0;
+      for (const item of items) {
+        const hay = item.dataset.search ?? "";
+        const match = q.length === 0 || hay.includes(q);
+        item.hidden = !match;
+        if (match) visibleCount++;
+      }
+      if (empty) empty.hidden = visibleCount > 0;
+    };
+
+    const close = () => {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+    };
+
+    const open = () => {
+      panel.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      if (search) {
+        search.value = "";
+        filterItems("");
+        search.focus();
+      }
+      const current = panel.querySelector<HTMLElement>("[aria-current='true']");
+      current?.scrollIntoView({ block: "nearest" });
+    };
+
+    trigger.addEventListener(
+      "click",
+      (e) => {
+        e.stopPropagation();
+        if (panel.hidden) open();
+        else close();
+      },
+      { signal },
+    );
+
+    search?.addEventListener(
+      "input",
+      () => filterItems(search.value),
+      { signal },
+    );
+
+    const currentLocaleCode = root.dataset.currentLocale ?? "en";
+    for (const item of items) {
+      item.addEventListener(
+        "click",
+        () => {
+          const targetLocale = item.dataset.localeCode;
+          if (targetLocale && targetLocale !== currentLocaleCode) {
+            trackEvent("language_switch", {
+              from_locale: currentLocaleCode,
+              to_locale: targetLocale,
+            });
+          }
+        },
+        { signal },
+      );
+    }
+
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (!panel.hidden && !root.contains(e.target as Node)) close();
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape" && !panel.hidden) {
+          close();
+          trigger.focus();
+        }
+      },
+      { signal },
+    );
+
+    return () => {
+      controller.abort();
+      close();
+    };
+  });
+</script>

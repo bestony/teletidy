@@ -1,0 +1,44 @@
+---
+title: Tab Pembersihan
+description: "Gambaran keseluruhan lima tab pembersihan TeleTidy, pengecualian keselamatan automatik dan tindakan Telegram tepat yang dilaksanakan setiap tab."
+sidebar:
+  order: 1
+---
+
+TeleTidy mengelaskan dialog dan kenalan Telegram anda kepada lima tab tetap. Setiap tab memaparkan bilangan item langsung dan menjalankan aliran kerja pemilihan serta pelaksanaan berskop tersendiri.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Gambaran keseluruhan tab
+
+| Tab | Ikon | Item disertakan | Tindakan Telegram semasa Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Perbualan bot (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Saluran siaran dilanggan (bukan kumpulan giga, tidak terhad, bukan dicipta oleh anda) | `channels.leaveChannel` |
+| **Group** | 👥 | Kumpulan super, kumpulan giga dan kumpulan asas legasi (tidak terhad, bukan dicipta oleh anda) | `channels.leaveChannel` atau `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Saluran dan kumpulan terhad atau disekat (bukan dicipta oleh anda) | `channels.leaveChannel` |
+| **Contact** | 👤 | Kenalan Telegram disimpan (tidak termasuk diri sendiri dan bot) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Pengecualian keselamatan automatik
+
+Untuk mengelakkan kehilangan tidak sengaja sembang milik anda atau perbualan peribadi di luar senarai kenalan anda, `cleaner.ClassifyDialog` dan `cleaner.ClassifyContact` menguatkuasakan pengecualian ini sebelum item sampai ke UI:
+
+- **Saluran dan kumpulan super milik anda**: Mana-mana saluran atau kumpulan super yang mempunyai `Creator == true` dilangkau.
+- **Sembang peribadi bukan kenalan**: Dialog langsung dengan pengguna bukan bot dikecualikan daripada tab dialog. Hanya pengguna dalam senarai kenalan Telegram anda muncul di bawah tab **Contact**.
+- **Saved Messages (`Self`) dan bot dalam Kenalan**: Dilangkau dalam tab **Contact** supaya Saved Messages tidak pernah ditawarkan untuk dipadam.
+
+<Aside type="caution" title="Pemadaman Bot dan Kenalan membatalkan sejarah pada kedua-dua pihak">
+  Melaksanakan pembersihan dalam tab **Bot** atau **Contact** memanggil `messages.deleteHistory` dengan `Revoke: true` dan `JustClear: false`. Dalam tab **Contact**, TeleTidy memadam kenalan terlebih dahulu dan kemudian mengosongkan sejarah sembang 1-lawan-1 pada kedua-dua pihak.
+</Aside>
+
+## Penamaan item dan cap masa
+
+Setiap baris merangkumi ikon kategori, nama paparan dan akhiran tarikh UTC pilihan (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (kembali kepada `@no_username` apabila tidak ditetapkan)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (akaun yang dipadam dipaparkan sebagai `Deleted Account (<ID>)`)
+
+Lihat [Kawalan Produktiviti](/ms/guides/productivity-controls) untuk cara TeleTidy mengekstrak cap masa dan mengisih item.

@@ -1,0 +1,36 @@
+---
+title: 隐私与安全
+description: 了解 TeleTidy 如何通过代码开源、支持自定义 API ID 与 API Hash 以及客户端无统计来保障你的 Telegram 账号与隐私安全。
+sidebar:
+  order: 3
+---
+
+TeleTidy 完全运行在你的本地电脑上，并通过 MTProto 直接与 Telegram 官方服务器通信。你的设备与 Telegram 之间没有任何 TeleTidy 中转后端，所有账号数据始终由你掌控。
+
+## 1. 代码开源
+
+TeleTidy 的全部源代码均公开托管在 [github.com/bestony/teletidy](https://github.com/bestony/teletidy)。
+
+- **极简直接依赖**：桌面客户端使用纯 Go 编写，`go.mod` 中仅有两个直接模块依赖——用于原生界面的 `github.com/egoist/mygo` 与用于 Telegram MTProto 通信的 `github.com/gotd/td`。
+- **全程可审计**：你可以在登录前自行审查凭据加载方式、对话分类逻辑以及每次清理所调用的具体 Telegram RPC。
+- **支持自行构建**：如果你不希望运行预构建安装包，可以直接从源码自行编译运行，详见 [安装与快速开始](/zh-hans/getting-started/installation)。
+
+## 2. 支持自定义 API ID 和 API Hash
+
+TeleTidy 支持你使用自己在 [my.telegram.org](https://my.telegram.org) 申请的专属 Telegram 开发者凭据（`API_ID` 与 `API_HASH`）。
+
+- **自主配置**：你可以直接在连接界面输入自己的 `API_ID` 和 `API_HASH`，也可以通过环境变量或本地 `.env` 文件传入。
+- **会话仅存本地**：MTProto 会话文件（`teletidy.session.json`）仅保存在本地磁盘，且仅用于直连 Telegram 官方服务器，不会经过任何第三方中转。
+- **彻底退出清理**：点击 **退出登录** 会调用 Telegram 的 `auth.logOut` RPC 并删除本地的 `teletidy.session.json` 文件。详见 [身份认证与会话](/zh-hans/getting-started/authentication)。
+
+## 3. 客户端无统计
+
+TeleTidy 桌面客户端**不包含任何统计分析、遥测上报或用户追踪代码**。
+
+- **无统计 SDK**：客户端未集成 Google Analytics、Mixpanel、Sentry 或任何遥测采集组件。
+- **不上报任何使用数据**：你的手机号、对话列表、联系人、筛选关键字以及清理操作，都不会发送到任何外部统计或日志服务器。
+- **诊断日志仅留本地**：运行日志仅保存在本机并可通过内置日志查看器查阅，不会自动上传。
+
+<Aside type="note" title="自行校验每次发布">
+  [GitHub Releases](https://github.com/bestony/teletidy/releases) 上的官方安装包均通过 `.github/workflows/release.yml` 公开构建，并随附 `SHA256SUMS` 校验文件，你可以在运行前自行核对文件完整性。
+</Aside>

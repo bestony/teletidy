@@ -1,0 +1,72 @@
+---
+title: التثبيت والبدء السريع
+description: ثبّت المتطلبات الأساسية، وشغّل TeleTidy من الشيفرة المصدرية، أو ابنِ حزمة تطبيق سطح مكتب أصلية باستخدام MyGo.
+sidebar:
+  order: 1
+---
+
+بُني TeleTidy بالكامل بلغة Go باستخدام `github.com/egoist/mygo/ui` و`github.com/gotd/td`. يمكنك تشغيله مباشرةً عبر `go run` أو تحزيمه كتطبيق سطح مكتب أصلي باستخدام أداة MyGo CLI.
+
+## الاستخدام المتقدم
+
+### المتطلبات الأساسية
+
+- **Go 1.27+** (بما يتطابق مع `go.mod`)
+- **بيانات اعتماد Telegram API** (`API_ID` و`API_HASH`) من [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (اختيارية، مطلوبة لأوامر `mygo dev` و`mygo build` و`mygo vet`)
+
+### التشغيل من الشيفرة المصدرية
+
+<Steps>
+  <Step title="استنسخ المستودع وانتقل إلى مجلده">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="اختياري: أنشئ ملف .env">
+    انسخ `.env.example` إلى `.env` إذا أردت أن يعبّئ TeleTidy بيانات اعتمادك مسبقًا عند التشغيل:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="شغّل التطبيق">
+    شغّله مباشرةً باستخدام Go:
+
+    ```bash
+    go run .
+    ```
+
+    أو شغّله باستخدام أداة التطوير MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### بناء حزمة تطبيق سطح المكتب
+
+لتحزيم TeleTidy كتطبيق سطح مكتب مستقل باستخدام الإعدادات الموجودة في `mygo.json`:
+
+```bash
+mygo build
+```
+
+تُكتب مخرجات البناء في المجلد `build/` مع أيقونة التطبيق المضمّنة (`resources/icon.png`) ومعرّف التطبيق `com.teletidy.app`.
+
+### التحقق من البناء
+
+قبل التحزيم أو اعتماد التغييرات، شغّل المدقق الساكن للواجهة واختبارات الوحدة بلغة Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

@@ -1,0 +1,46 @@
+---
+title: Chats restrinxidos
+description: Identifica, filtra e abandona canles e grupos de Telegram bloqueados ou restrinxidos por plataforma.
+sidebar:
+  order: 2
+---
+
+As canles e grupos que Telegram restrinxiu ou bloqueou adoitan quedar bloqueados na túa lista de diálogos. TeleTidy íllaos na lapela **Restrinxido** para que poidas ver por que foron restrinxidos e abandonalos en masa.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Como se detectan os chats restrinxidos
+
+Durante a carga de diálogos, TeleTidy comproba en cada canle ou supergrupo que non é da túa propiedade:
+
+- `Channel.Restricted == true`
+- Entradas non baleiras en `Channel.RestrictionReasons` (cada unha con `Platform`, `Reason` e `Text`)
+
+Os elementos restrinxidos clasifícanse na lapela **Restrinxido** (`CategoryRestricted`) antes da clasificación normal de canles/grupos, de modo que non se duplican nas lapelas **Canle** ou **Grupo**.
+
+## Filtros por plataforma
+
+Cando a lapela **Restrinxido** está activa, aparece unha franxa de filtros debaixo da barra de lapelas con contadores en directo para cada filtro:
+
+| Filtro | Coincidencias |
+| --- | --- |
+| **Todos** | Todas as canles e grupos restrinxidos da lapela |
+| **Bloqueo en todas as plataformas** | Elementos cuxos ámbitos de restrición normalizados inclúen `all` (incluídos bloqueos por condicións de servizo) |
+| **Restrinxido en iOS** | Elementos cuxos ámbitos de restrición normalizados inclúen `ios` (normalizado desde `ios` ou `appstore`) |
+
+<Aside type="important" title="A selección e a execución seguen o filtro activo">
+  Na lapela **Restrinxido**, **Seleccionar todo**, **Deseleccionar todo**, os contadores de seleccionados e **Executar** aplícanse estritamente aos elementos filtrados visibles nese momento. Cambiar de filtro nunca fai que se abandonen elementos ocultos por erro.
+</Aside>
+
+## Etiquetas de ámbito
+
+Cada fila restrinxida mostra entre corchetes unha etiqueta normalizada xerada por `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — O motivo da restrición é `terms` ou o texto da restrición menciona `terms of service`.
+- `All-Platform` — A plataforma é `all`, ou a canle está marcada como `Restricted` sen motivos específicos de plataforma.
+- `iOS` — A plataforma é `ios` ou `appstore`.
+- Outros identificadores de plataforma (como `android`) ordénanse alfabeticamente e engádense á lista de etiquetas.
+
+## Acción de limpeza
+
+Executar a limpeza nos chats restrinxidos seleccionados chama a `channels.leaveChannel` para cada elemento visible seleccionado.

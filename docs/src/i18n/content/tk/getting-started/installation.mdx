@@ -1,0 +1,72 @@
+---
+title: Gurnama we Çalt Başlangyç
+description: "Başlangyç talaplary gurnaň, TeleTidy-ny çeşme kodundan işlediň ýa-da MyGo bilen ýerli iş stoly programma toplumyny guruň."
+sidebar:
+  order: 1
+---
+
+TeleTidy `github.com/egoist/mygo/ui` we `github.com/gotd/td` ulanylyp doly Go dilinde gurlan. Ony göni `go run` bilen işledip ýa-da MyGo CLI arkaly ýerli iş stoly programmasy hökmünde gaplap bilersiňiz.
+
+## Giňişleýin ulanyş
+
+### Başlangyç talaplar
+
+- **Go 1.27+** (`go.mod` bilen gabat gelýän)
+- [my.telegram.org](https://my.telegram.org) sahypasyndan **Telegram API giriş maglumatlary** (`API_ID` we `API_HASH`)
+- **MyGo CLI** (hökmany däl; `mygo dev`, `mygo build` we `mygo vet` üçin zerur)
+
+### Çeşme kodundan işletmek
+
+<Steps>
+  <Step title="Repozitoriýany klonlaň we kataloga giriň">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Hökmany däl: .env faýlyny dörediň">
+    TeleTidy işe girizilende giriş maglumatlaryňyzy öňünden doldurmagyny isleseňiz, `.env.example` faýlyny `.env` hökmünde göçüriň:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Programmany işe giriziň">
+    Göni Go bilen işlediň:
+
+    ```bash
+    go run .
+    ```
+
+    Ýa-da MyGo işläp taýýarlaýyş guraly bilen işlediň:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Iş stoly programma toplumyny gurmak
+
+`mygo.json` içindäki sazlamalary ulanyp TeleTidy-ny özbaşdak iş stoly programmasy hökmünde gaplamak üçin:
+
+```bash
+mygo build
+```
+
+Gurma netijesi goşulan programma nyşany (`resources/icon.png`) we `com.teletidy.app` programma kesgitleýjisi bilen `build/` katalogyna ýazylýar.
+
+### Gurmany barlamak
+
+Gaplamazdan ýa-da üýtgeşmeleri ýazmazdan öň UI statiki barlaýjysyny we Go birlik synaglaryny işlediň:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

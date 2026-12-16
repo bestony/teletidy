@@ -1,0 +1,72 @@
+---
+title: 설치 및 빠른 시작
+description: 사전 요구 사항을 설치하고 소스에서 TeleTidy를 실행하거나 MyGo로 네이티브 데스크톱 앱 번들을 빌드합니다.
+sidebar:
+  order: 1
+---
+
+TeleTidy는 `github.com/egoist/mygo/ui`와 `github.com/gotd/td`를 사용해 전체가 Go로 작성되었습니다. `go run`으로 직접 실행하거나 MyGo CLI로 네이티브 데스크톱 애플리케이션으로 패키징할 수 있습니다.
+
+## 고급 사용법
+
+### 사전 요구 사항
+
+- **Go 1.27+** (`go.mod`와 일치)
+- **Telegram API 자격 증명** ([my.telegram.org](https://my.telegram.org)에서 발급받은 `API_ID` 및 `API_HASH`)
+- **MyGo CLI** (선택 사항, `mygo dev`, `mygo build`, `mygo vet` 실행에 필요)
+
+### 소스에서 실행
+
+<Steps>
+  <Step title="저장소를 복제하고 디렉터리로 이동">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="선택 사항: .env 파일 생성">
+    시작 시 TeleTidy가 자격 증명을 미리 채우도록 하려면 `.env.example`을 `.env`로 복사하세요:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="애플리케이션 실행">
+    Go로 직접 실행:
+
+    ```bash
+    go run .
+    ```
+
+    또는 MyGo 개발 도구로 실행:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### 데스크톱 앱 번들 빌드
+
+`mygo.json`의 설정을 사용해 TeleTidy를 독립 실행형 데스크톱 애플리케이션으로 패키징하려면 다음을 실행하세요:
+
+```bash
+mygo build
+```
+
+빌드 결과물은 임베드된 앱 아이콘(`resources/icon.png`)과 애플리케이션 식별자 `com.teletidy.app`을 포함해 `build/` 디렉터리에 출력됩니다.
+
+### 빌드 검증
+
+패키징하거나 변경 사항을 커밋하기 전에 UI 정적 검사기와 Go 단위 테스트를 실행하세요:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

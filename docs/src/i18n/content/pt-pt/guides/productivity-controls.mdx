@@ -1,0 +1,60 @@
+---
+title: Controlos de produtividade
+description: Ordene por data de entrada, filtre em tempo real, selecione intervalos com Shift+Clique e acompanhe o progresso da limpeza em massa.
+sidebar:
+  order: 3
+---
+
+O TeleTidy disponibiliza controlos de lista de nível desktop para fazer a triagem de centenas de diálogos do Telegram rapidamente sem perder o controlo das seleções.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Ordenação
+
+Utilize o controlo segmentado **Ordenar** no topo da vista principal para alternar entre três modos:
+
+- **Predefinida**: Mantém a ordem original de diálogos/contactos do Telegram.
+- **Data de entrada ↑ (Mais antigas)**: Ordena primeiro os itens mais antigos.
+- **Data de entrada ↓ (Mais recentes)**: Ordena primeiro os itens mais recentes.
+
+Alternar os modos de ordenação preserva o estado marcado de cada item. Os itens sem timestamp disponível são sempre colocados no final da lista.
+
+### Origem do timestamp por tipo de item
+
+`cleaner.ExtractSortTimestamp` seleciona o melhor timestamp UTC disponível para cada entidade:
+
+| Tipo de entidade | Origem do timestamp |
+| --- | --- |
+| Canal / Supergrupo / Restritas | `channel.Date` (data de entrada comunicada pelo Telegram) |
+| Grupo básico legado (`Chat`) | `chat.Date` (data de criação do grupo) |
+| Bot (`User`) | `dialog.Date` (timestamp da última mensagem) |
+| Contacto | Timestamp da última mensagem do diálogo 1-a-1 correspondente, se existir |
+
+## Filtro de nome em tempo real
+
+Escreva na caixa de pesquisa **Filtrar…** no cabeçalho para restringir as linhas visíveis no separador ativo através de correspondência de subcadeia sem distinção entre maiúsculas e minúsculas no nome de apresentação do item.
+
+## Seleção de intervalo com Shift+Clique
+
+Clique na caixa de seleção de qualquer linha para definir a âncora de seleção e, em seguida, faça **Shift+Clique** noutra linha do mesmo separador para alternar todo o intervalo contíguo entre a âncora e a linha de destino para o estado da linha de destino.
+
+- Cada separador mantém a sua própria âncora independente.
+- As linhas desativadas (itens já limpos durante a sessão atual) são ignoradas automaticamente.
+- Alterar o modo de ordenação ou o termo de pesquisa repõe as âncoras de Shift+Clique para que as seleções de intervalo correspondam sempre ao que está visível.
+
+## Ações no âmbito atual e confirmação
+
+A barra de ações inferior atua estritamente no **separador ativo atual** (e, no separador **Restritas**, no filtro de plataforma ativo atual):
+
+- **Selecionar tudo**: Marca todos os itens visíveis e não desativados na vista atual.
+- **Desselecionar tudo**: Desmarca todos os itens visíveis e não desativados na vista atual.
+- **Executar**: Abre uma caixa de confirmação que resume quantos itens serão removidos e qual a ação a executar.
+
+## Progresso em direto e resumo final
+
+Durante a execução:
+
+- Os controlos no cabeçalho, na barra de ordenação e na barra de filtro ficam bloqueados para evitar mutações concorrentes de estado.
+- Uma barra de progresso atualiza item a item à medida que as RPCs do Telegram terminam.
+- As linhas limpas com sucesso ficam marcadas como desativadas para não poderem ser submetidas novamente por engano antes de clicar em **Atualizar**.
+- Se um item individual falhar, o TeleTidy regista o erro e continua a processar os restantes itens selecionados, apresentando no final um resumo com as contagens de cada categoria e eventuais falhas.

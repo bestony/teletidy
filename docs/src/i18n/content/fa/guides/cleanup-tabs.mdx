@@ -1,0 +1,44 @@
+---
+title: "تب‌های پاک‌سازی"
+description: "نمای کلی پنج تب پاک‌سازی TeleTidy، استثناهای ایمنی خودکار و اقدامات دقیق Telegram که هر تب اجرا می‌کند."
+sidebar:
+  order: 1
+---
+
+TeleTidy گفتگوها و مخاطبین Telegram شما را در پنج تب ثابت دسته‌بندی می‌کند. هر تب شمارنده زنده موارد را نمایش می‌دهد و جریان انتخاب و اجرای مستقل خود را دارد.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## نمای کلی تب‌ها
+
+| تب | آیکون | موارد شامل‌شده | اقدام Telegram هنگام Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | گفتگوهای ربات (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | کانال‌های اطلاع‌رسانی عضو شده (غیر گیگاگروه، غیر محدودشده، ساخته‌نشده توسط شما) | `channels.leaveChannel` |
+| **Group** | 👥 | سوپرگروه‌ها، گیگاگروه‌ها و گروه‌های ساده قدیمی (غیر محدودشده، ساخته‌نشده توسط شما) | `channels.leaveChannel` یا `messages.deleteChatUser` |
+| **Restricted** | 🚫 | کانال‌ها و گروه‌های محدودشده یا مسدودشده (ساخته‌نشده توسط شما) | `channels.leaveChannel` |
+| **Contact** | 👤 | مخاطبین ذخیره‌شده Telegram (به‌جز خودتان و ربات‌ها) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## استثناهای ایمنی خودکار
+
+برای جلوگیری از حذف تصادفی چت‌هایی که مالک آن‌ها هستید یا گفتگوهای شخصی خارج از فهرست مخاطبین، توابع `cleaner.ClassifyDialog` و `cleaner.ClassifyContact` این استثناها را پیش از رسیدن موارد به رابط کاربری اعمال می‌کنند:
+
+- **کانال‌ها و سوپرگروه‌های متعلق به شما**: هر کانال یا سوپرگروهی که `Creator == true` باشد نادیده گرفته می‌شود.
+- **چت‌های خصوصی با غیرمخاطبین**: گفتگوهای مستقیم با کاربران غیرربات از تب‌های گفتگو حذف می‌شوند. فقط کاربرانی که در فهرست مخاطبین Telegram شما هستند در تب **Contact** نمایش داده می‌شوند.
+- **Saved Messages (`Self`) و ربات‌ها در مخاطبین**: در تب **Contact** نادیده گرفته می‌شوند تا Saved Messages هرگز برای حذف پیشنهاد نشود.
+
+<Aside type="caution" title="حذف در تب‌های Bot و Contact تاریخچه را از هر دو طرف پاک می‌کند">
+  اجرای پاک‌سازی در تب **Bot** یا **Contact** متد `messages.deleteHistory` را با `Revoke: true` و `JustClear: false` فراخوانی می‌کند. در تب **Contact**، TeleTidy ابتدا مخاطب را حذف کرده و سپس تاریخچه چت دونفره را از هر دو طرف پاک می‌کند.
+</Aside>
+
+## نام‌گذاری موارد و برچسب‌های زمانی
+
+هر ردیف شامل آیکون دسته، نام نمایشی و پسوند اختیاری تاریخ UTC (`YYYY-MM-DD`) است:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (در صورت تنظیم نبودن نام کاربری، `@no_username` نمایش داده می‌شود)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (حساب‌های حذف‌شده به‌صورت `Deleted Account (<ID>)` نمایش داده می‌شوند)
+
+برای اطلاع از نحوه استخراج برچسب‌های زمانی و مرتب‌سازی موارد در TeleTidy، [ابزارهای بهره‌وری](/fa/guides/productivity-controls) را ببینید.

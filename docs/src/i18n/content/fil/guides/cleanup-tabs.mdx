@@ -1,0 +1,44 @@
+---
+title: Mga Tab ng Paglilinis
+description: "Pangkalahatang-ideya ng limang tab ng paglilinis ng TeleTidy, awtomatikong mga pagbubukod para sa kaligtasan, at eksaktong mga aksyon sa Telegram na isinasagawa ng bawat tab."
+sidebar:
+  order: 1
+---
+
+Inuuri ng TeleTidy ang iyong mga Telegram dialog at contact sa limang nakapirming tab. Bawat tab ay nagpapakita ng live na bilang ng item at nagpapatakbo ng sarili nitong saklaw ng pagpili at pagpapatupad.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Pangkalahatang-ideya ng tab
+
+| Tab | Icon | Mga kasamang item | Aksyon sa Telegram sa Pagpapatupad |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Mga usapan sa bot (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Mga naka-subscribe na broadcast channel (hindi gigagroup, hindi restricted, hindi ikaw ang gumawa) | `channels.leaveChannel` |
+| **Group** | 👥 | Mga supergroup, gigagroup, at lumang basic group (hindi restricted, hindi ikaw ang gumawa) | `channels.leaveChannel` o `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Mga restricted o na-ban na channel at group (hindi ikaw ang gumawa) | `channels.leaveChannel` |
+| **Contact** | 👤 | Mga naka-save na Telegram contact (hindi kasama ang sarili at mga bot) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Mga awtomatikong pagbubukod para sa kaligtasan
+
+Upang maiwasan ang aksidenteng pagkawala ng mga chat na pagmamay-ari mo o mga personal na usapan sa labas ng iyong listahan ng contact, ipinapatupad ng `cleaner.ClassifyDialog` at `cleaner.ClassifyContact` ang mga pagbubukod na ito bago pa man makarating sa UI ang mga item:
+
+- **Mga pagmamay-aring channel at supergroup**: Nilalaktawan ang anumang channel o supergroup kung saan `Creator == true`.
+- **Mga pribadong chat sa hindi contact**: Ibinubukod ang direktang dialog sa mga hindi bot na user mula sa mga dialog tab. Tanging ang mga user na nasa iyong listahan ng Telegram contact ang lumalabas sa ilalim ng tab na **Contact**.
+- **Saved Messages (`Self`) at mga bot sa Contacts**: Nilalaktawan sa tab na **Contact** upang hindi kailanman ialok ang Saved Messages para burahin.
+
+<Aside type="caution" title="Binubura ng pagtanggal sa Bot at Contact ang history sa magkabilang panig">
+  Ang pagpapatupad ng paglilinis sa tab na **Bot** o **Contact** ay tumatawag sa `messages.deleteHistory` na may `Revoke: true` at `JustClear: false`. Sa tab na **Contact**, unang binubura ng TeleTidy ang contact at pagkatapos ay nililinis ang 1-on-1 chat history sa magkabilang panig.
+</Aside>
+
+## Pagpapangalan ng item at mga timestamp
+
+Bawat hilera ay may kasamang icon ng kategorya, display name, at opsyonal na UTC date suffix (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (gumagamit ng `@no_username` kapag walang nakatakda)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (ang mga naburang account ay ipinapakita bilang `Deleted Account (<ID>)`)
+
+Tingnan ang [Mga Kontrol sa Produktibidad](/fil/guides/productivity-controls) para sa kung paano kinukuha ng TeleTidy ang mga timestamp at inaayos ang mga item.

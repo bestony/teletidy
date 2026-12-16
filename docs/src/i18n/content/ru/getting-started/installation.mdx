@@ -1,0 +1,72 @@
+---
+title: Установка и быстрый старт
+description: Установите необходимые зависимости, запустите TeleTidy из исходников или соберите нативный пакет приложения с MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy полностью написан на Go с использованием `github.com/egoist/mygo/ui` и `github.com/gotd/td`. Вы можете запускать его напрямую через `go run` или собрать как нативное настольное приложение с помощью MyGo CLI.
+
+## Расширенное использование
+
+### Требования
+
+- **Go 1.27+** (в соответствии с `go.mod`)
+- **Учётные данные Telegram API** (`API_ID` и `API_HASH`) с [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (необязательно, требуется для `mygo dev`, `mygo build` и `mygo vet`)
+
+### Запуск из исходников
+
+<Steps>
+  <Step title="Клонируйте репозиторий и перейдите в каталог">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Необязательно: создайте файл .env">
+    Скопируйте `.env.example` в `.env`, если хотите, чтобы TeleTidy подставлял ваши учётные данные при запуске:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Запустите приложение">
+    Запустите напрямую через Go:
+
+    ```bash
+    go run .
+    ```
+
+    Или с помощью инструмента разработки MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Сборка пакета настольного приложения
+
+Чтобы упаковать TeleTidy как автономное настольное приложение с настройками из `mygo.json`:
+
+```bash
+mygo build
+```
+
+Результат сборки записывается в каталог `build/` со встроенной иконкой приложения (`resources/icon.png`) и идентификатором `com.teletidy.app`.
+
+### Проверка сборки
+
+Перед упаковкой или фиксацией изменений запустите статическую проверку UI и модульные тесты Go:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

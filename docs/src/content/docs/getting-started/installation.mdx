@@ -1,0 +1,83 @@
+---
+title: Installation & Quickstart
+description: Download prebuilt TeleTidy installers for macOS, Windows, and Linux, or build from source with Go and MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy is built entirely in Go using `github.com/egoist/mygo/ui` and `github.com/gotd/td`. You can download a prebuilt native package from [GitHub Releases (`bestony/teletidy`)](https://github.com/bestony/teletidy/releases), install via the one-line script, or build directly from source.
+
+## Download prebuilt binaries
+
+The download button below automatically detects your operating system and CPU architecture and links directly to the latest published package on GitHub Releases. You can also switch platforms or pick a specific archive manually.
+
+<DownloadMatrix />
+
+<Aside type="note">
+  All release artifacts are built automatically by `.github/workflows/release.yml` for **macOS** (`arm64`, `amd64` `.dmg`), **Windows** (`amd64`, `arm64` NSIS `.exe` installer and portable `.zip`), and **Linux** (`amd64`, `arm64` `.deb`, `.rpm`, and `.tar.gz`), alongside signed in-app update manifests and `SHA256SUMS`.
+</Aside>
+
+## Advanced usage
+
+### Prerequisites (building from source)
+
+- **Go 1.27+** (matching `go.mod`)
+- **Telegram API credentials** (`API_ID` and `API_HASH`) from [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (optional, required for `mygo dev`, `mygo build`, and `mygo vet`)
+
+### Run from source
+
+<Steps>
+  <Step title="Clone the repository and enter the directory">
+    ```bash
+    git clone https://github.com/bestony/teletidy.git
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Optional: create a .env file">
+    Copy `.env.example` to `.env` if you want TeleTidy to pre-fill your credentials on startup:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Launch the application">
+    Run directly with Go:
+
+    ```bash
+    go run .
+    ```
+
+    Or run with the MyGo development tool:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Build a desktop app bundle
+
+To package TeleTidy as a standalone desktop application using the settings in `mygo.json`:
+
+```bash
+mygo build
+```
+
+The build output is written to the `build/` directory with the embedded app icon (`resources/icon.png`) and application identifier `com.teletidy.app`.
+
+### Verify the build
+
+Before packaging or committing changes, run the UI static checker and Go unit tests:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Glan Telegram i soicindí, ní in uaireanta.",
+    "description": "Aip deisce dúchasach i Go amháin tógtha le MyGo agus gotd/td chun botaí, cainéil, grúpaí, comhráite srianta agus teagmhálaithe Telegram a ghlanadh ar an mórchóir.",
+    "homeLabel": "Baile",
+    "docsLabel": "Doiciméid",
+    "skipToContent": "Léim go dtí an t-ábhar",
+    "languageLabel": "Teanga",
+    "searchLanguagePlaceholder": "Cuardaigh teanga…",
+    "noLanguageMatch": "Níl aon teanga chomhoiriúnach",
+    "prevLabel": "Roimhe seo",
+    "nextLabel": "Ar aghaidh",
+    "feedbackLabel": "Teagmháil & Aiseolas",
+    "feedbackPrompt": "An bhfuil ceist, tuairisc fhabht, nó moladh agat?",
+    "feedbackAction": "Seol aiseolas"
+  },
+  "sidebar": {
+    "gettingStarted": "Ag Tosú",
+    "guides": "Treoracha",
+    "reference": "Tagairt"
+  },
+  "landing": {
+    "badge": "Aip Deisce Dúchasach i Go Amháin · MyGo + gotd/td",
+    "heroLine1": "Glan Telegram",
+    "heroLine2": "i soicindí, ní in uaireanta.",
+    "heroDescription": "Is aip deisce i Go amháin í TeleTidy chun botaí, cainéil, grúpaí, comhráite srianta agus teagmhálaithe Telegram a ghlanadh ar an mórchóir go díreach thar MTProto—le réamhshocruithe sábháilte agus gan aon am rite gréasáin.",
+    "ctaReadDocs": "Léigh na doiciméid",
+    "ctaQuickstart": "Tús tapa",
+    "ctaApiRef": "Tagairt Telegram API",
+    "runFromSourceTitle": "Rith ón bhfoinse",
+    "stageEyebrow": "Spás Oibre Deisce",
+    "stageTitle": "Sórtáil na céadta comhrá in aon fhuinneog dúchasach amháin.",
+    "stageDescription": "Sórtáil de réir dáta ballraíochta, scag de réir ainm i bhfíor-am, cúngaigh comhráite srianta de réir ardáin, agus roghnaigh raonta le Shift+Click sula ritheann tú glanadh baisce deimhnithe.",
+    "previewHeader": "Roghnaigh comhráite/botaí le baint",
+    "previewFilterPlaceholder": "Scag…",
+    "previewRefresh": "Athnuaigh",
+    "previewSignOut": "Sínigh Amach",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Cainéal (128)",
+    "previewTabGroup": "Grúpa (64)",
+    "previewTabRestricted": "Srianta (19)",
+    "previewTabContact": "Teagmhálaí (31)",
+    "previewFilterLabel": "Scagaire:",
+    "previewFilterAll": "Gach Ceann (19)",
+    "previewFilterAllPlatform": "Toirmeasc Gach Ardáin (11)",
+    "previewFilterIos": "Srianta ar iOS (8)",
+    "previewSortLabel": "Sórtáil: Dáta Ballraíochta ↑ (Is Sine)",
+    "previewFooterStatus": "3 as 19 infheicthe roghnaithe · Shift+Click le haghaidh raoin",
+    "previewSelectAll": "Roghnaigh Uile",
+    "previewExecute": "Rith (3)",
+    "tabsEyebrow": "Cúig Chluaisín Glanta",
+    "tabsTitle": "Gach aonán Telegram seolta chuig a ghníomh MTProto beacht.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Glan comhráite bota tréigthe ar an dá thaobh gan cliceáil trí gach comhrá."
+      },
+      "channel": {
+        "name": "Cainéal",
+        "summary": "Fág cainéil chraolta síntiúsaithe agus scipeáil go huathoibríoch na cainéil a chruthaigh tú."
+      },
+      "group": {
+        "name": "Grúpa",
+        "summary": "Fág sárghrúpaí, gigeaghrúpaí agus grúpaí bunúsacha oidhreachta as aon liosta aontaithe amháin."
+      },
+      "restricted": {
+        "name": "Srianta",
+        "summary": "Scar comhráite toirmiscthe nó srianta ar ardán agus scag de réir Toirmeasc Gach Ardáin nó Srianta ar iOS."
+      },
+      "contact": {
+        "name": "Teagmhálaí",
+        "summary": "Scrios teagmhálaithe sábháilte (Cuntais Scriosta san áireamh) agus glan stair chomhrá 1-le-1 ar an dá thaobh."
+      },
+      "productivity": {
+        "name": "Rialtáin Táirgiúlachta",
+        "summary": "Sórtáil de réir dáta ballraíochta, scagaire cuardaigh beo, roghnú raoin Shift+Click in aghaidh an chluaisín, agus rianú dul chun cinn beo.",
+        "cta": "Fiosraigh rialtáin →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Réamhshocruithe sábháilte",
+        "title": "Tógtha chun caillteanas sonraí trí thimpiste a sheachaint.",
+        "items": [
+          "Eisiatar cainéil agus sárghrúpaí atá agat féin (Creator == true) go huathoibríoch",
+          "Ní thaispeántar comhráite príobháideacha neamh-theagmhálaithe ná Saved Messages sna cluaisíní glanta riamh",
+          "Tugann an dialóg deimhnithe achoimre ar líon agus ar ghníomhartha beachta sula seoltar RPCanna",
+          "Glasálann rónna glanta láithreach ionas nach féidir míreanna a chur isteach faoi dhó"
+        ]
+      },
+      {
+        "label": "MTProto Díreach",
+        "title": "Gan freastalaithe seachfhreastalaí. Gan at Electron.",
+        "items": [
+          "Comhéadan deisce dúchasach i Go amháin trí MyGo — gan aon am rite Node ná Chromium san aip",
+          "Ceanglaíonn go díreach le Telegram thar MTProto ag úsáid gotd/td",
+          "Fanann dintiúir agus teletidy.session.json go docht ar do ríomhaire féin",
+          "Láimhseáil uathoibríoch FLOOD_WAIT (suas le 30s) agus cúltarraingt easpónantúil ar earráidí sealadacha"
+        ]
+      }
+    ],
+    "faqEyebrow": "Ceisteanna Coitianta",
+    "faqTitle": "Ceisteanna",
+    "faqs": [
+      {
+        "q": "Cá stóráiltear mo dhintiúir agus mo sheisiún Telegram?",
+        "a": "Fanann gach rud go háitiúil. Léann TeleTidy API_ID, API_HASH, agus PHONE roghnach ó athróga timpeallachta nó ó .env, agus stórálann sé an seisiún MTProto i teletidy.session.json laistigh de chomhadlann sonraí úsáideora do chórais oibriúcháin. Glaonn cliceáil ar Sínigh Amach ar auth.logOut agus scriosann sé an comhad seisiúin áitiúil."
+      },
+      {
+        "q": "An bhféadfadh TeleTidy cainéal nó grúpa atá agam féin a fhágáil trí thimpiste?",
+        "a": "Ní fhéadfadh. Le linn aicmithe dialóg, scipeálann TeleTidy gach cainéal nó sárghrúpa ina bhfuil Creator fíor, chomh maith le comhráite príobháideacha le húsáideoirí nach bhfuil i do theagmhálaithe."
+      },
+      {
+        "q": "Conas a oibríonn scagaire an chluaisín Srianta?",
+        "a": "Scrúdaíonn TeleTidy bratach Restricted agus RestrictionReasons Telegram, ansin taispeánann sé scagairí Gach Ceann, Toirmeasc Gach Ardáin, agus Srianta ar iOS. Baineann Roghnaigh Uile, líon, agus Rith go docht leis na míreanna scagtha atá infheicthe faoi láthair."
+      },
+      {
+        "q": "Conas a roghnaím mórán sean-chomhráite go tapa?",
+        "a": "Sórtáil aon chluaisín de réir Dáta Ballraíochta ↑ (Is Sine) nó Dáta Ballraíochta ↓ (Is Nuaí), cúngaigh leis an mbosca Scag i bhfíor-am, agus úsáid Shift+Click chun raonta leanúnacha a scoránú. Fanann staideanna seiceáilte slán nuair a athraítear modhanna sórtála."
+      }
+    ],
+    "bottomCtaTitle": "Glan do Telegram i dhá nóiméad.",
+    "bottomCtaDescription": "Lean an treoir thosaigh thapa nó léigh an tagairt MTProto roimh do chéad rith.",
+    "bottomCtaStart": "Tosaigh",
+    "footerDocs": "Doiciméid",
+    "footerInstallation": "Suiteáil",
+    "footerCleanupTabs": "Cluaisíní Glanta",
+    "footerTelegramApi": "Telegram API"
+  }
+}

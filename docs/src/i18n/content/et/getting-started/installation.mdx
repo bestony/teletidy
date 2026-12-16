@@ -1,0 +1,72 @@
+---
+title: "Paigaldamine ja kiirstart"
+description: "Paigalda eeldused, käivita TeleTidy lähtekoodist või ehita natiivne töölauarakenduse pakett MyGo abil."
+sidebar:
+  order: 1
+---
+
+TeleTidy on ehitatud täielikult Go keeles, kasutades teeke `github.com/egoist/mygo/ui` ja `github.com/gotd/td`. Saad selle käivitada otse käsuga `go run` või pakendada natiivseks töölauarakenduseks MyGo CLI abil.
+
+## Täpsem kasutus
+
+### Eeldused
+
+- **Go 1.27+** (vastavalt failile `go.mod`)
+- **Telegram API mandaadid** (`API_ID` ja `API_HASH`) aadressilt [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (valikuline, vajalik käskude `mygo dev`, `mygo build` ja `mygo vet` jaoks)
+
+### Käivitamine lähtekoodist
+
+<Steps>
+  <Step title="Klooni repositoorium ja liigu kataloogi">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Valikuline: loo .env fail">
+    Kopeeri `.env.example` failiks `.env`, kui soovid, et TeleTidy eeltäidaks käivitamisel sinu mandaadid:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Käivita rakendus">
+    Käivita otse Go abil:
+
+    ```bash
+    go run .
+    ```
+
+    Või käivita MyGo arendustööriistaga:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Töölauarakenduse paketi ehitamine
+
+TeleTidy pakendamiseks eraldiseisvaks töölauarakenduseks failis `mygo.json` määratud sätetega käivita:
+
+```bash
+mygo build
+```
+
+Ehituse väljund kirjutatakse kataloogi `build/` koos manustatud rakenduse ikooniga (`resources/icon.png`) ja rakenduse identifikaatoriga `com.teletidy.app`.
+
+### Ehituse kontrollimine
+
+Enne pakendamist või muudatuste salvestamist käivita kasutajaliidese staatiline kontroll ja Go ühiktestid:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

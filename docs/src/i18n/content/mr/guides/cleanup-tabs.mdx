@@ -1,0 +1,44 @@
+---
+title: स्वच्छता टॅब्स
+description: TeleTidy च्या पाच स्वच्छता टॅब्स, स्वयंचलित सुरक्षा वगळणी आणि प्रत्येक टॅबद्वारे चालवल्या जाणाऱ्या अचूक Telegram क्रियांचा आढावा.
+sidebar:
+  order: 1
+---
+
+TeleTidy तुमचे Telegram डायलॉग्स आणि कॉन्टॅक्ट्स पाच निश्चित टॅब्समध्ये वर्गीकृत करते. प्रत्येक टॅब थेट घटक संख्या दाखवतो आणि स्वतःची निवड व अंमलबजावणी प्रक्रिया चालवतो.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## टॅब आढावा
+
+| टॅब | आयकॉन | समाविष्ट घटक | Execute वर Telegram क्रिया |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | बॉट संवाद (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | सबस्क्राइब केलेले ब्रॉडकास्ट चॅनेल्स (नॉन-गिगाग्रुप, नॉन-प्रतिबंधित, तुम्ही तयार न केलेले) | `channels.leaveChannel` |
+| **Group** | 👥 | सुपरग्रुप्स, गिगाग्रुप्स आणि जुने बेसिक ग्रुप्स (नॉन-प्रतिबंधित, तुम्ही तयार न केलेले) | `channels.leaveChannel` किंवा `messages.deleteChatUser` |
+| **Restricted** | 🚫 | प्रतिबंधित किंवा बंदी घातलेले चॅनेल्स आणि ग्रुप्स (तुम्ही तयार न केलेले) | `channels.leaveChannel` |
+| **Contact** | 👤 | जतन केलेले Telegram कॉन्टॅक्ट्स (स्वतः आणि बॉट्स वगळून) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## स्वयंचलित सुरक्षा वगळणी
+
+तुमच्या मालकीचे चॅट्स किंवा कॉन्टॅक्ट यादीबाहेरील वैयक्तिक संवाद चुकून गमावू नयेत म्हणून, घटक UI मध्ये येण्यापूर्वीच `cleaner.ClassifyDialog` आणि `cleaner.ClassifyContact` खालील वगळणी लागू करतात:
+
+- **तुमच्या मालकीचे चॅनेल्स आणि सुपरग्रुप्स**: जिथे `Creator == true` आहे असा कोणताही चॅनेल किंवा सुपरग्रुप वगळला जातो.
+- **कॉन्टॅक्ट नसलेले खाजगी चॅट्स**: नॉन-बॉट वापरकर्त्यांसोबतचे थेट डायलॉग्स डायलॉग टॅब्समधून वगळले जातात. केवळ तुमच्या Telegram कॉन्टॅक्ट यादीतील वापरकर्तेच **Contact** टॅबमध्ये दिसतात.
+- **Saved Messages (`Self`) आणि कॉन्टॅक्ट्समधील बॉट्स**: **Contact** टॅबमध्ये वगळले जातात जेणेकरून Saved Messages कधीही हटवण्यासाठी दाखवले जात नाहीत.
+
+<Aside type="caution" title="Bot आणि Contact हटवण्याने दोन्ही बाजूंचा इतिहास पुसला जातो">
+  **Bot** किंवा **Contact** टॅबमध्ये स्वच्छता कार्यान्वित केल्याने `Revoke: true` आणि `JustClear: false` सह `messages.deleteHistory` कॉल होतो. **Contact** टॅबमध्ये, TeleTidy आधी कॉन्टॅक्ट हटवते आणि नंतर दोन्ही बाजूंचा 1-on-1 चॅट इतिहास पुसून टाकते.
+</Aside>
+
+## घटकांची नावे आणि टाइमस्टॅम्प्स
+
+प्रत्येक ओळीत श्रेणी आयकॉन, प्रदर्शनाचे नाव आणि पर्यायी UTC तारीख प्रत्यय (`YYYY-MM-DD`) असतो:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (सेट नसल्यास `@no_username` वापरते)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (हटवलेली खाती `Deleted Account (<ID>)` म्हणून दिसतात)
+
+TeleTidy टाइमस्टॅम्प्स कसे काढते आणि घटकांची क्रमवारी कशी लावते हे पाहण्यासाठी [उत्पादकता नियंत्रणे](/mr/guides/productivity-controls) पहा.

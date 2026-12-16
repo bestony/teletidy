@@ -1,0 +1,44 @@
+---
+title: Kartice za čišćenje
+description: Pregled pet kartica za čišćenje u aplikaciji TeleTidy, automatskih sigurnosnih izuzeća i točnih Telegram radnji koje svaka kartica izvršava.
+sidebar:
+  order: 1
+---
+
+TeleTidy razvrstava vaše Telegram dijaloge i kontakte u pet fiksnih kartica. Svaka kartica prikazuje broj stavki u stvarnom vremenu i ima vlastiti neovisni tijek odabira i izvršavanja.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Pregled kartica
+
+| Kartica | Ikona | Uključene stavke | Telegram radnja pri izvršavanju |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Razgovori s botovima (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Kanal (Channel)** | 📢 | Pretplaćeni kanali emitiranja (nisu gigagrupe, nisu ograničeni, niste ih izradili) | `channels.leaveChannel` |
+| **Grupa (Group)** | 👥 | Supergrupe, gigagrupe i starije osnovne grupe (nisu ograničene, niste ih izradili) | `channels.leaveChannel` ili `messages.deleteChatUser` |
+| **Ograničeno (Restricted)** | 🚫 | Ograničeni ili zabranjeni kanali i grupe (niste ih izradili) | `channels.leaveChannel` |
+| **Kontakt (Contact)** | 👤 | Spremljeni Telegram kontakti (isključujući vas i botove) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatska sigurnosna izuzeća
+
+Kako bi se spriječio slučajan gubitak razgovora u vašem vlasništvu ili osobnih razgovora izvan popisa kontakata, `cleaner.ClassifyDialog` i `cleaner.ClassifyContact` primjenjuju ova izuzeća prije nego što stavke uopće dođu do korisničkog sučelja:
+
+- **Kanali i supergrupe u vašem vlasništvu**: Svaki kanal ili supergrupa gdje je `Creator == true` preskače se.
+- **Privatni razgovori izvan kontakata**: Izravni dijalozi s korisnicima koji nisu botovi isključeni su iz kartica dijaloga. Samo korisnici s vašeg popisa Telegram kontakata pojavljuju se u kartici **Kontakt**.
+- **Spremljene poruke (`Self`) i botovi u kontaktima**: Preskaču se u kartici **Kontakt** kako se Spremljene poruke nikada ne bi ponudile za brisanje.
+
+<Aside type="caution" title="Brisanje botova i kontakata poništava povijest na objema stranama">
+  Izvršavanje čišćenja u kartici **Bot** ili **Kontakt** poziva `messages.deleteHistory` s parametrima `Revoke: true` i `JustClear: false`. U kartici **Kontakt**, TeleTidy prvo briše kontakt, a zatim briše 1-na-1 povijest razgovora na objema stranama.
+</Aside>
+
+## Imenovanje stavki i vremenske oznake
+
+Svaki redak sadrži ikonu kategorije, prikazni naziv i neobavezni UTC datumski sufiks (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (koristi `@no_username` kada korisničko ime nije postavljeno)
+- **Kanal**: `📢 <Title>  (YYYY-MM-DD)`
+- **Grupa**: `👥 <Title>  (YYYY-MM-DD)`
+- **Ograničeno**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Kontakt**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (izbrisani računi prikazuju se kao `Deleted Account (<ID>)`)
+
+Pogledajte [Kontrole produktivnosti](/hr/guides/productivity-controls) za detalje o tome kako TeleTidy dohvaća vremenske oznake i sortira stavke.

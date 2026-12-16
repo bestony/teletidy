@@ -1,0 +1,72 @@
+---
+title: "Installatie & Snelstart"
+description: "Installeer vereisten, voer TeleTidy uit vanuit broncode of bouw een native desktop-appbundel met MyGo."
+sidebar:
+  order: 1
+---
+
+TeleTidy is volledig geschreven in Go met behulp van `github.com/egoist/mygo/ui` en `github.com/gotd/td`. Je kunt de app rechtstreeks uitvoeren met `go run` of verpakken als een native desktopapplicatie met de MyGo CLI.
+
+## Geavanceerd gebruik
+
+### Vereisten
+
+- **Go 1.27+** (overeenkomend met `go.mod`)
+- **Telegram API-inloggegevens** (`API_ID` en `API_HASH`) van [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (optioneel, vereist voor `mygo dev`, `mygo build` en `mygo vet`)
+
+### Uitvoeren vanuit broncode
+
+<Steps>
+  <Step title="Kloon de repository en ga naar de map">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Optioneel: maak een .env-bestand aan">
+    Kopieer `.env.example` naar `.env` als je wilt dat TeleTidy je inloggegevens vooraf invult bij het opstarten:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Start de applicatie">
+    Voer rechtstreeks uit met Go:
+
+    ```bash
+    go run .
+    ```
+
+    Of voer uit met het MyGo-ontwikkelhulpmiddel:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Een desktop-appbundel bouwen
+
+Om TeleTidy te verpakken als een zelfstandige desktopapplicatie met de instellingen uit `mygo.json`:
+
+```bash
+mygo build
+```
+
+De build-uitvoer wordt opgeslagen in de map `build/` met het ingesloten app-icoon (`resources/icon.png`) en de applicatie-identifier `com.teletidy.app`.
+
+### De build verifiëren
+
+Voer vóór het verpakken of committen van wijzigingen de statische UI-controle en de Go-unittests uit:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

@@ -1,0 +1,50 @@
+---
+title: Autentifikavimas ir sesija
+description: "Kaip TeleTidy prisijungia prie Telegram, įkelia prisijungimo duomenis, išsaugo vietinę sesiją ir atsijungia."
+sidebar:
+  order: 2
+---
+
+TeleTidy autentifikuojasi tiesiogiai su Telegram per MTProto naudojant `github.com/gotd/td`. Jūsų prisijungimo duomenys ir sesijos failas lieka jūsų vietiniame kompiuteryje.
+
+## Prisijungimo eiga
+
+<Steps>
+  <Step title="Įveskite prisijungimo duomenis Connect ekrane">
+    Nurodykite savo `API_ID`, `API_HASH` ir `PHONE` (tarptautiniu formatu, pvz., `+1234567890`). Jei jau turite autorizuotą vietinį sesijos failą, TeleTidy praleidžia telefono kodo žingsnį ir iš karto įkelia jūsų dialogus.
+  </Step>
+  <Step title="Pateikite Telegram prisijungimo kodą">
+    Prisijungiant pirmą kartą, Telegram išsiunčia patvirtinimo kodą į jūsų aktyvią Telegram programą arba SMS žinute. Įveskite kodą patvirtinimo ekrane.
+  </Step>
+  <Step title="Įveskite 2FA debesies slaptažodį (jei įjungtas)">
+    Jei jūsų Telegram paskyroje naudojamas dviejų etapų patvirtinimas, TeleTidy prieš autorizuodama sesiją paprašys jūsų debesies slaptažodžio.
+  </Step>
+</Steps>
+
+## Prisijungimo duomenų paieškos tvarka
+
+Paleidus TeleTidy, `cleaner.LoadCredentialsFromEnv` nustato `API_ID`, `API_HASH` ir `PHONE` tokia tvarka (kiekvienam raktui naudojama pirmoji netuščia reikšmė):
+
+1. Proceso aplinkos kintamieji (`os.Getenv`)
+2. `.env` dabartiniame darbo kataloge
+3. `.env` OS naudotojo duomenų kataloge (`mygo.App.Path(mygo.PathUserData)`)
+
+Prisijungimo duomenis visada galite redaguoti arba įvesti tiesiogiai Connect ekrane, net jei `.env` failas neegzistuoja.
+
+## Sesijos saugojimas
+
+TeleTidy saugo jūsų MTProto sesiją lokaliai faile `teletidy.session.json`:
+
+- **Numatytoji vieta**: `<userDataDir>/teletidy.session.json`
+- **Atsarginė vieta**: `<cwd>/teletidy.session.json` (kai OS naudotojo duomenų katalogas nepasiekiamas)
+
+## Atsijungimas
+
+Paspaudus **Sign Out** pagrindinėje įrankių juostoje atliekami du veiksmai:
+
+1. Aktyvioje sesijoje iškviečiamas Telegram `auth.logOut` RPC.
+2. Uždaromas MTProto ryšys ir ištrinamas vietinis `teletidy.session.json` failas.
+
+<Aside type="caution" title="Saugokite savo sesijos failą">
+  `teletidy.session.json` suteikia prieigą prie jūsų Telegram paskyros. Niekada neįtraukite `.env` ar `*.session.json` failų į versijų valdymo sistemą — abu šablonai yra įrašyti į `.gitignore`.
+</Aside>

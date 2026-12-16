@@ -1,0 +1,72 @@
+---
+title: "Instalado kaj rapida komenco"
+description: "Instalu antaŭkondiĉojn, rulu TeleTidy el fontkodo, aŭ konstruu indiĝenan labortablan aplikaĵpakaĵon per MyGo."
+sidebar:
+  order: 1
+---
+
+TeleTidy estas konstruita tute en Go uzante `github.com/egoist/mygo/ui` kaj `github.com/gotd/td`. Vi povas ruli ĝin rekte per `go run` aŭ pakigi ĝin kiel indiĝenan labortablan aplikaĵon per la MyGo CLI.
+
+## Altnivela uzado
+
+### Antaŭkondiĉoj
+
+- **Go 1.27+** (kongrua kun `go.mod`)
+- **Telegram API-akreditaĵoj** (`API_ID` kaj `API_HASH`) el [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (nedeviga, bezonata por `mygo dev`, `mygo build` kaj `mygo vet`)
+
+### Ruli el fontkodo
+
+<Steps>
+  <Step title="Klonu la deponejon kaj eniru la dosierujon">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Nedeviga: kreu dosieron .env">
+    Kopiu `.env.example` al `.env` se vi volas ke TeleTidy antaŭplenigu viajn akreditaĵojn dum lanĉo:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Lanĉu la aplikaĵon">
+    Rulu rekte per Go:
+
+    ```bash
+    go run .
+    ```
+
+    Aŭ rulu per la disvolva ilo de MyGo:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Konstrui labortablan aplikaĵpakaĵon
+
+Por pakigi TeleTidy kiel memstaran labortablan aplikaĵon uzante la agordojn en `mygo.json`:
+
+```bash
+mygo build
+```
+
+La konstrua eligo estas skribita al la dosierujo `build/` kun la enigita aplikaĵa ikono (`resources/icon.png`) kaj aplikaĵa identigilo `com.teletidy.app`.
+
+### Kontroli la konstruon
+
+Antaŭ ol pakigi aŭ enmeti ŝanĝojn, rulu la statikan UI-kontrolilon kaj Go-unuotestojn:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

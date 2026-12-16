@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Uporządkuj Telegram w kilka sekund, nie godzin.",
+    "description": "Natywna aplikacja desktopowa w czystym Go zbudowana z MyGo i gotd/td do masowego czyszczenia botów, kanałów, grup, czatów z ograniczeniami i kontaktów na Telegramie.",
+    "homeLabel": "Strona główna",
+    "docsLabel": "Dokumentacja",
+    "skipToContent": "Przejdź do treści",
+    "languageLabel": "Język",
+    "searchLanguagePlaceholder": "Szukaj języka…",
+    "noLanguageMatch": "Brak pasujących języków",
+    "prevLabel": "Poprzednia",
+    "nextLabel": "Następna",
+    "feedbackLabel": "Kontakt i opinie",
+    "feedbackPrompt": "Masz pytanie, zgłoszenie błędu lub sugestię?",
+    "feedbackAction": "Wyślij opinię"
+  },
+  "sidebar": {
+    "gettingStarted": "Pierwsze kroki",
+    "guides": "Poradniki",
+    "reference": "Dokumentacja techniczna"
+  },
+  "landing": {
+    "badge": "Natywna aplikacja desktopowa w czystym Go · MyGo + gotd/td",
+    "heroLine1": "Uporządkuj Telegram",
+    "heroLine2": "w kilka sekund, nie godzin.",
+    "heroDescription": "TeleTidy to aplikacja desktopowa w czystym Go do masowego czyszczenia botów, kanałów, grup, czatów z ograniczeniami i kontaktów na Telegramie bezpośrednio przez MTProto — z bezpiecznymi ustawieniami domyślnymi i bez narzutu środowiska webowego.",
+    "ctaReadDocs": "Przeczytaj dokumentację",
+    "ctaQuickstart": "Szybki start",
+    "ctaApiRef": "Dokumentacja API Telegrama",
+    "runFromSourceTitle": "Uruchom ze źródeł",
+    "stageEyebrow": "Obszar roboczy",
+    "stageTitle": "Przeglądaj setki czatów w jednym natywnym oknie.",
+    "stageDescription": "Sortuj według daty dołączenia, filtruj po nazwie w czasie rzeczywistym, zawężaj czaty z ograniczeniami według platformy i zaznaczaj zakresy za pomocą Shift+Klik przed uruchomieniem potwierdzonego czyszczenia wsadowego.",
+    "previewHeader": "Wybierz czaty/boty do usunięcia",
+    "previewFilterPlaceholder": "Filtruj…",
+    "previewRefresh": "Odśwież",
+    "previewSignOut": "Wyloguj",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanał (128)",
+    "previewTabGroup": "Grupa (64)",
+    "previewTabRestricted": "Ograniczone (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filtr:",
+    "previewFilterAll": "Wszystkie (19)",
+    "previewFilterAllPlatform": "Blokada na wszystkich platformach (11)",
+    "previewFilterIos": "Ograniczone na iOS (8)",
+    "previewSortLabel": "Sortuj: Data dołączenia ↑ (Najstarsze)",
+    "previewFooterStatus": "Zaznaczono 3 z 19 widocznych · Shift+Klik dla zakresu",
+    "previewSelectAll": "Zaznacz wszystko",
+    "previewExecute": "Wykonaj (3)",
+    "tabsEyebrow": "Pięć kart czyszczenia",
+    "tabsTitle": "Każdy obiekt Telegrama kierowany do właściwej akcji MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Usuwaj porzucone konwersacje z botami po obu stronach bez klikania każdego czatu z osobna."
+      },
+      "channel": {
+        "name": "Kanał",
+        "summary": "Opuszczaj subskrybowane kanały nadawcze z automatycznym pomijaniem kanałów utworzonych przez Ciebie."
+      },
+      "group": {
+        "name": "Grupa",
+        "summary": "Opuszczaj supergrupy, gigagrupy i starsze grupy podstawowe z jednej ujednoliconej listy."
+      },
+      "restricted": {
+        "name": "Ograniczone",
+        "summary": "Wyodrębniaj zablokowane lub ograniczone platformowo czaty i filtruj według opcji Blokada na wszystkich platformach lub Ograniczone na iOS."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Usuwaj zapisane kontakty (w tym usunięte konta) i czyść historię czatu 1-na-1 po obu stronach."
+      },
+      "productivity": {
+        "name": "Narzędzia produktywności",
+        "summary": "Sortowanie według daty dołączenia, filtrowanie na żywo, zaznaczanie zakresu Shift+Klik dla każdej karty oraz śledzenie postępu na żywo.",
+        "cta": "Poznaj funkcje →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Bezpieczne ustawienia domyślne",
+        "title": "Zaprojektowane, aby uniknąć przypadkowej utraty danych.",
+        "items": [
+          "Własne kanały i supergrupy (Creator == true) są automatycznie wykluczane",
+          "Prywatne czaty z osobami spoza kontaktów oraz Zapisane wiadomości nigdy nie pojawiają się w kartach czyszczenia",
+          "Okno potwierdzenia podsumowuje liczbę elementów i dokładne akcje przed wysłaniem RPC",
+          "Wyczyszczone wiersze blokują się natychmiast, aby uniknąć ponownego wysłania"
+        ]
+      },
+      {
+        "label": "Bezpośrednie MTProto",
+        "title": "Bez serwerów proxy. Bez narzutu Electrona.",
+        "items": [
+          "Natywny interfejs desktopowy w czystym Go przez MyGo — brak środowiska Node lub Chromium w aplikacji",
+          "Łączy się bezpośrednio z Telegramem przez MTProto za pomocą gotd/td",
+          "Dane uwierzytelniające oraz teletidy.session.json pozostają wyłącznie na Twoim urządzeniu",
+          "Automatyczna obsługa FLOOD_WAIT (do 30 s) i wykładniczy backoff przy błędach przejściowych"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Pytania",
+    "faqs": [
+      {
+        "q": "Gdzie przechowywane są moje dane uwierzytelniające i sesja Telegrama?",
+        "a": "Wszystko pozostaje lokalnie. TeleTidy odczytuje opcjonalne zmienne API_ID, API_HASH i PHONE ze zmiennych środowiskowych lub pliku .env, a sesję MTProto zapisuje w pliku teletidy.session.json w katalogu danych użytkownika systemu operacyjnego. Kliknięcie Wyloguj wywołuje auth.logOut i usuwa lokalny plik sesji."
+      },
+      {
+        "q": "Czy TeleTidy może przypadkowo opuścić kanał lub grupę, których jestem właścicielem?",
+        "a": "Nie. Podczas klasyfikacji dialogów TeleTidy pomija każdy kanał i każdą supergrupę, dla których Creator ma wartość true, a także prywatne czaty z użytkownikami spoza Twoich kontaktów."
+      },
+      {
+        "q": "Jak działa filtr w karcie Ograniczone?",
+        "a": "TeleTidy sprawdza flagę Restricted oraz RestrictionReasons Telegrama, a następnie udostępnia filtry Wszystkie, Blokada na wszystkich platformach i Ograniczone na iOS. Zaznacz wszystko, liczniki oraz Wykonaj dotyczą wyłącznie aktualnie widocznych przefiltrowanych elementów."
+      },
+      {
+        "q": "Jak szybko zaznaczyć dziesiątki starych czatów?",
+        "a": "Posortuj dowolną kartę według Data dołączenia ↑ (Najstarsze) lub Data dołączenia ↓ (Najnowsze), zawęź listę polem Filtruj w czasie rzeczywistym i użyj Shift+Klik, aby zaznaczać ciągłe zakresy. Zaznaczenia pozostają zachowane przy zmianie trybu sortowania."
+      }
+    ],
+    "bottomCtaTitle": "Uporządkuj swój Telegram w dwie minuty.",
+    "bottomCtaDescription": "Skorzystaj z poradnika szybkiego startu lub przeczytaj dokumentację MTProto przed pierwszym uruchomieniem.",
+    "bottomCtaStart": "Rozpocznij",
+    "footerDocs": "Dokumentacja",
+    "footerInstallation": "Instalacja",
+    "footerCleanupTabs": "Karty czyszczenia",
+    "footerTelegramApi": "Telegram API"
+  }
+}

@@ -1,0 +1,46 @@
+---
+title: Eingeschränkte Chats
+description: Gesperrte oder plattformseitig eingeschränkte Telegram-Kanäle und -Gruppen erkennen, filtern und verlassen.
+sidebar:
+  order: 2
+---
+
+Kanäle und Gruppen, die von Telegram eingeschränkt oder gesperrt wurden, bleiben oft in Ihrer Dialogliste hängen. TeleTidy isoliert sie im Tab **Eingeschränkt**, damit Sie die Ursache prüfen und sie gebündelt verlassen können.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Wie eingeschränkte Chats erkannt werden
+
+Beim Laden der Dialoge prüft TeleTidy jeden nicht selbst erstellten Kanal und jede Supergruppe auf:
+
+- `Channel.Restricted == true`
+- Nicht-leere `Channel.RestrictionReasons`-Einträge (jeweils mit `Platform`, `Reason` und `Text`)
+
+Eingeschränkte Einträge werden vor der normalen Kanal-/Gruppenklassifizierung in den Tab **Eingeschränkt** (`CategoryRestricted`) eingeordnet, sodass sie in den Tabs **Kanal** oder **Gruppe** nicht doppelt erscheinen.
+
+## Plattform-Filter-Pills
+
+Wenn der Tab **Eingeschränkt** aktiv ist, erscheint unterhalb der Tab-Leiste eine Filterleiste mit Live-Zählern pro Filter:
+
+| Filter-Pill | Treffer |
+| --- | --- |
+| **Alle** | Jeder eingeschränkte Kanal oder jede eingeschränkte Gruppe im Tab |
+| **Plattformübergreifende Sperre** | Einträge, deren normalisierte Einschränkungsbereiche `all` enthalten (einschließlich Nutzungsbedingungen-Sperren) |
+| **iOS eingeschränkt** | Einträge, deren normalisierte Einschränkungsbereiche `ios` enthalten (normalisiert aus `ios` oder `appstore`) |
+
+<Aside type="important" title="Auswahl und Ausführung folgen dem aktiven Filter">
+  Im Tab **Eingeschränkt** gelten **Alle auswählen**, **Auswahl aufheben**, Auswahlzähler und **Ausführen** strikt für die aktuell sichtbaren gefilterten Einträge. Das Wechseln der Filter-Pills führt nicht dazu, dass ausgeblendete Einträge versehentlich verlassen werden.
+</Aside>
+
+## Bereichs-Tags
+
+Jede eingeschränkte Zeile zeigt in eckigen Klammern ein normalisiertes Tag an, das von `cleaner.ExtractRestrictionInfo` erzeugt wird:
+
+- `All-Platform · ToS` — Der Einschränkungsgrund ist `terms` oder der Hinweistext erwähnt `terms of service`.
+- `All-Platform` — Die Plattform ist `all` oder der Kanal ist ohne spezifische Plattformgründe als `Restricted` markiert.
+- `iOS` — Die Plattform ist `ios` oder `appstore`.
+- Weitere Plattformkennungen (wie `android`) werden alphabetisch sortiert und an die Tag-Liste angehängt.
+
+## Bereinigungsaktion
+
+Das Ausführen der Bereinigung für ausgewählte eingeschränkte Chats ruft `channels.leaveChannel` für jeden sichtbaren ausgewählten Eintrag auf.

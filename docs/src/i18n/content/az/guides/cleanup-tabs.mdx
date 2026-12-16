@@ -1,0 +1,44 @@
+---
+title: Təmizləmə nişanları
+description: "TeleTidy-nin beş təmizləmə nişanına, avtomatik təhlükəsizlik istisnalarına və hər nişanın icra etdiyi dəqiq Telegram əməliyyatlarına ümumi baxış."
+sidebar:
+  order: 1
+---
+
+TeleTidy Telegram dialoqlarınızı və kontaktlarınızı beş sabit nişana təsnif edir. Hər nişan canlı element sayını göstərir və öz əhatəli seçim və icra axınına malikdir.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Nişanlara ümumi baxış
+
+| Nişan | İkon | Daxil olan elementlər | İcra zamanı Telegram əməliyyatı |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Bot yazışmaları (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Abunə olunan yayım kanalları (giqaqrup olmayan, məhdudlaşdırılmamış, sizin yaratmadığınız) | `channels.leaveChannel` |
+| **Group** | 👥 | Superqruplar, giqaqruplar və köhnə əsas qruplar (məhdudlaşdırılmamış, sizin yaratmadığınız) | `channels.leaveChannel` və ya `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Məhdudlaşdırılmış və ya qadağan olunmuş kanal və qruplar (sizin yaratmadığınız) | `channels.leaveChannel` |
+| **Contact** | 👤 | Yadda saxlanmış Telegram kontaktları (özünüz və botlar istisna olmaqla) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Avtomatik təhlükəsizlik istisnaları
+
+Sahib olduğunuz söhbətlərin və ya kontakt siyahınızdan kənar şəxsi yazışmaların təsadüfən itirilməsinin qarşısını almaq üçün `cleaner.ClassifyDialog` və `cleaner.ClassifyContact` elementlər UI-yə çatmazdan əvvəl bu istisnaları tətbiq edir:
+
+- **Sahib olduğunuz kanallar və superqruplar**: `Creator == true` olan istənilən kanal və ya superqrup ötürülür.
+- **Kontakt olmayan şəxsi söhbətlər**: Bot olmayan istifadəçilərlə birbaşa dialoqlar dialoq nişanlarından çıxarılır. Yalnız Telegram kontakt siyahınızdakı istifadəçilər **Contact** nişanında görünür.
+- **Saxlanılmış Mesajlar (`Self`) və Kontaktlardakı botlar**: **Contact** nişanında ötürülür ki, Saxlanılmış Mesajlar heç vaxt silinməyə təklif edilməsin.
+
+<Aside type="caution" title="Bot və Kontakt silinmələri tarixçəni hər iki tərəfdən ləğv edir">
+  **Bot** və ya **Contact** nişanında təmizləmə icra etdikdə `messages.deleteHistory` metodu `Revoke: true` və `JustClear: false` parametrləri ilə çağırılır. **Contact** nişanında TeleTidy əvvəlcə kontaktı silir, sonra isə təkbətək söhbət tarixçəsini hər iki tərəfdən təmizləyir.
+</Aside>
+
+## Element adlandırması və vaxt damğaları
+
+Hər sətirdə kateqoriya ikonu, görünən ad və istəyə bağlı UTC tarix sonluğu (`YYYY-MM-DD`) yer alır:
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (təyin olunmadıqda `@no_username` göstərilir)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (silinmiş hesablar `Deleted Account (<ID>)` kimi görünür)
+
+TeleTidy-nin vaxt damğalarını necə çıxardığını və elementləri necə sıraladığını görmək üçün [Məhsuldarlıq idarəetməsi](/az/guides/productivity-controls) bölməsinə baxın.

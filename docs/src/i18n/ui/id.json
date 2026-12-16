@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Rapikan Telegram dalam hitungan detik, bukan jam.",
+    "description": "Aplikasi desktop native murni Go yang dibangun dengan MyGo dan gotd/td untuk membersihkan bot, channel, grup, obrolan terbatas, dan kontak Telegram secara massal.",
+    "homeLabel": "Beranda",
+    "docsLabel": "Dokumentasi",
+    "skipToContent": "Langsung ke konten",
+    "languageLabel": "Bahasa",
+    "searchLanguagePlaceholder": "Cari bahasa…",
+    "noLanguageMatch": "Tidak ada bahasa yang cocok",
+    "prevLabel": "Sebelumnya",
+    "nextLabel": "Berikutnya",
+    "feedbackLabel": "Kontak & Masukan",
+    "feedbackPrompt": "Punya pertanyaan, laporan bug, atau saran?",
+    "feedbackAction": "Kirim masukan"
+  },
+  "sidebar": {
+    "gettingStarted": "Memulai",
+    "guides": "Panduan",
+    "reference": "Referensi"
+  },
+  "landing": {
+    "badge": "Aplikasi Desktop Native Murni Go · MyGo + gotd/td",
+    "heroLine1": "Rapikan Telegram",
+    "heroLine2": "dalam detik, bukan jam.",
+    "heroDescription": "TeleTidy adalah aplikasi desktop murni Go untuk membersihkan bot, channel, grup, obrolan terbatas, dan kontak Telegram secara massal langsung melalui MTProto—dengan bawaan yang aman dan tanpa beban runtime web.",
+    "ctaReadDocs": "Baca dokumentasi",
+    "ctaQuickstart": "Mulai cepat",
+    "ctaApiRef": "Referensi Telegram API",
+    "runFromSourceTitle": "Jalankan dari kode sumber",
+    "stageEyebrow": "Ruang Kerja Desktop",
+    "stageTitle": "Pilah ratusan obrolan dalam satu jendela native.",
+    "stageDescription": "Urutkan berdasarkan tanggal bergabung, saring berdasarkan nama secara real-time, persempit obrolan terbatas menurut platform, dan pilih rentang dengan Shift+Click sebelum menjalankan pembersihan massal yang terkonfirmasi.",
+    "previewHeader": "Pilih obrolan/bot yang akan dihapus",
+    "previewFilterPlaceholder": "Saring…",
+    "previewRefresh": "Muat Ulang",
+    "previewSignOut": "Keluar",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Channel (128)",
+    "previewTabGroup": "Grup (64)",
+    "previewTabRestricted": "Terbatas (19)",
+    "previewTabContact": "Kontak (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "Semua (19)",
+    "previewFilterAllPlatform": "Blokir Semua Platform (11)",
+    "previewFilterIos": "Terbatas iOS (8)",
+    "previewSortLabel": "Urutan: Tanggal Gabung ↑ (Terlama)",
+    "previewFooterStatus": "3 dari 19 terlihat dipilih · Shift+Click untuk rentang",
+    "previewSelectAll": "Pilih Semua",
+    "previewExecute": "Jalankan (3)",
+    "tabsEyebrow": "Lima Tab Pembersihan",
+    "tabsTitle": "Setiap entitas Telegram diarahkan ke tindakan MTProto yang tepat.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Hapus percakapan bot yang terbengkalai di kedua sisi tanpa mengeklik satu per satu."
+      },
+      "channel": {
+        "name": "Channel",
+        "summary": "Keluar dari channel siaran yang diikuti sambil melewati channel yang Anda buat secara otomatis."
+      },
+      "group": {
+        "name": "Grup",
+        "summary": "Keluar dari supergroup, gigagroup, dan grup dasar lama dari satu daftar terpadu."
+      },
+      "restricted": {
+        "name": "Terbatas",
+        "summary": "Pisahkan obrolan yang diblokir atau dibatasi platform dan saring berdasarkan Blokir Semua Platform atau Terbatas iOS."
+      },
+      "contact": {
+        "name": "Kontak",
+        "summary": "Hapus kontak tersimpan (termasuk Akun Terhapus) dan bersihkan riwayat obrolan 1-lawan-1 di kedua sisi."
+      },
+      "productivity": {
+        "name": "Kontrol Produktivitas",
+        "summary": "Pengurutan tanggal bergabung, filter pencarian langsung, pemilihan rentang Shift+Click per tab, dan pelacakan progres langsung.",
+        "cta": "Jelajahi kontrol →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Bawaan aman",
+        "title": "Dirancang untuk mencegah kehilangan data yang tidak disengaja.",
+        "items": [
+          "Channel dan supergroup milik Anda (Creator == true) dikecualikan secara otomatis",
+          "Obrolan pribadi non-kontak dan Saved Messages tidak pernah muncul di tab pembersihan",
+          "Dialog konfirmasi merangkum jumlah dan tindakan tepat sebelum mengirim RPC",
+          "Baris yang sudah dibersihkan langsung dikunci agar item tidak terkirim dua kali"
+        ]
+      },
+      {
+        "label": "MTProto Langsung",
+        "title": "Tanpa server proxy. Tanpa beban Electron.",
+        "items": [
+          "UI desktop native murni Go melalui MyGo — tanpa runtime Node atau Chromium di dalam aplikasi",
+          "Terhubung langsung ke Telegram melalui MTProto menggunakan gotd/td",
+          "Kredensial dan teletidy.session.json tetap tersimpan sepenuhnya di mesin Anda",
+          "Penanganan FLOOD_WAIT otomatis (hingga 30 detik) dan exponential backoff pada error sementara"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Pertanyaan",
+    "faqs": [
+      {
+        "q": "Di mana kredensial dan sesi Telegram saya disimpan?",
+        "a": "Semuanya tetap lokal. TeleTidy membaca API_ID, API_HASH, dan PHONE opsional dari variabel lingkungan atau .env, serta menyimpan cache sesi MTProto di teletidy.session.json dalam direktori data pengguna OS Anda. Mengeklik Keluar akan memanggil auth.logOut dan menghapus file sesi lokal."
+      },
+      {
+        "q": "Apakah TeleTidy bisa tidak sengaja keluar dari channel atau grup milik saya?",
+        "a": "Tidak. Saat klasifikasi dialog, TeleTidy melewati setiap channel atau supergroup dengan Creator bernilai true, serta obrolan pribadi dengan pengguna yang tidak ada di daftar kontak Anda."
+      },
+      {
+        "q": "Bagaimana cara kerja filter pada tab Terbatas?",
+        "a": "TeleTidy memeriksa flag Restricted dan RestrictionReasons dari Telegram, lalu menampilkan tombol filter Semua, Blokir Semua Platform, dan Terbatas iOS. Pilih Semua, jumlah, dan Jalankan hanya berlaku untuk item yang saat ini terlihat setelah disaring."
+      },
+      {
+        "q": "Bagaimana cara memilih puluhan obrolan lama dengan cepat?",
+        "a": "Urutkan tab mana saja berdasarkan Tanggal Gabung ↑ (Terlama) atau Tanggal Gabung ↓ (Terbaru), persempit dengan kotak Filter real-time, lalu gunakan Shift+Click untuk memilih rentang berurutan. Status centang tetap terjaga saat mengganti mode urutan."
+      }
+    ],
+    "bottomCtaTitle": "Bersihkan Telegram Anda dalam dua menit.",
+    "bottomCtaDescription": "Ikuti panduan mulai cepat atau baca referensi MTProto sebelum penggunaan pertama Anda.",
+    "bottomCtaStart": "Mulai sekarang",
+    "footerDocs": "Dokumentasi",
+    "footerInstallation": "Instalasi",
+    "footerCleanupTabs": "Tab Pembersihan",
+    "footerTelegramApi": "Telegram API"
+  }
+}

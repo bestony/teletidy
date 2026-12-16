@@ -1,0 +1,72 @@
+---
+title: Instalacija i brzi početak
+description: Instalirajte preduslove, pokrenite TeleTidy iz izvornog koda ili napravite nativni desktop paket aplikacije uz MyGo.
+sidebar:
+  order: 1
+---
+
+TeleTidy je u potpunosti napisan u Go jeziku koristeći `github.com/egoist/mygo/ui` i `github.com/gotd/td`. Možete ga pokrenuti direktno pomoću `go run` ili zapakovati kao nativnu desktop aplikaciju pomoću MyGo CLI alata.
+
+## Napredna upotreba
+
+### Preduslovi
+
+- **Go 1.27+** (u skladu s `go.mod`)
+- **Telegram API akreditivi** (`API_ID` i `API_HASH`) sa [my.telegram.org](https://my.telegram.org)
+- **MyGo CLI** (opcionalno, potrebno za `mygo dev`, `mygo build` i `mygo vet`)
+
+### Pokretanje iz izvornog koda
+
+<Steps>
+  <Step title="Klonirajte repozitorij i uđite u direktorij">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="Opcionalno: kreirajte .env datoteku">
+    Kopirajte `.env.example` u `.env` ako želite da TeleTidy unaprijed popuni vaše akreditive pri pokretanju:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Pokrenite aplikaciju">
+    Pokrenite direktno pomoću Go:
+
+    ```bash
+    go run .
+    ```
+
+    Ili pokrenite pomoću MyGo razvojnog alata:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Izrada paketa desktop aplikacije
+
+Da zapakujete TeleTidy kao samostalnu desktop aplikaciju koristeći postavke iz `mygo.json`:
+
+```bash
+mygo build
+```
+
+Izlaz izrade zapisuje se u direktorij `build/` s ugrađenom ikonom aplikacije (`resources/icon.png`) i identifikatorom aplikacije `com.teletidy.app`.
+
+### Provjera izrade
+
+Prije pakovanja ili commitovanja izmjena, pokrenite statičku provjeru korisničkog interfejsa i Go jedinične testove:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

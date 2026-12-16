@@ -1,0 +1,44 @@
+---
+title: "Ryddefaner"
+description: "Oversikt over TeleTidys fem ryddefaner, automatiske sikkerhetsekskluderinger og de nøyaktige Telegram-handlingene hver fane utfører."
+sidebar:
+  order: 1
+---
+
+TeleTidy klassifiserer Telegram-dialogene og kontaktene dine i fem faste faner. Hver fane viser sanntidsantall og kjører sin egen avgrensede valg- og utførelsesflyt.
+
+<LocalizedScreenshot variant="cleanup-tabs" />
+
+## Faneoversikt
+
+| Fane | Ikon | Inkluderte elementer | Telegram-handling ved Execute |
+| --- | --- | --- | --- |
+| **Bot** | 🤖 | Botsamtaler (`User.Bot == true`) | `messages.deleteHistory` (`revoke=true`) |
+| **Channel** | 📢 | Abonnerte kringkastingskanaler (ikke gigagruppe, ikke begrenset, ikke opprettet av deg) | `channels.leaveChannel` |
+| **Group** | 👥 | Supergrupper, gigagrupper og eldre basisgrupper (ikke begrenset, ikke opprettet av deg) | `channels.leaveChannel` eller `messages.deleteChatUser` |
+| **Restricted** | 🚫 | Begrensede eller utestengte kanaler og grupper (ikke opprettet av deg) | `channels.leaveChannel` |
+| **Contact** | 👤 | Lagrede Telegram-kontakter (unntatt deg selv og boter) | `contacts.deleteContacts` + `messages.deleteHistory` (`revoke=true`) |
+
+## Automatiske sikkerhetsekskluderinger
+
+For å forhindre utilsiktet tap av chatter du eier eller personlige samtaler utenfor kontaktlisten din, håndhever `cleaner.ClassifyDialog` og `cleaner.ClassifyContact` disse ekskluderingene før elementer når brukergrensesnittet:
+
+- **Egne kanaler og supergrupper**: Enhver kanal eller supergruppe der `Creator == true` hoppes over.
+- **Private chatter med ikke-kontakter**: Direkte dialoger med brukere som ikke er boter ekskluderes fra dialogfanene. Kun brukere i Telegram-kontaktlisten din vises under fanen **Contact**.
+- **Saved Messages (`Self`) og boter i Kontakter**: Hoppes over i fanen **Contact** slik at Saved Messages aldri tilbys for sletting.
+
+<Aside type="caution" title="Sletting av Bot og Contact fjerner historikk på begge sider">
+  Utførelse av rydding i fanen **Bot** eller **Contact** kaller `messages.deleteHistory` med `Revoke: true` og `JustClear: false`. I fanen **Contact** sletter TeleTidy kontakten først og tømmer deretter 1-til-1-chathistorikken på begge sider.
+</Aside>
+
+## Navngiving av elementer og tidsstempler
+
+Hver rad inneholder et kategoriikon, visningsnavn og et valgfritt UTC-datosuffiks (`YYYY-MM-DD`):
+
+- **Bot**: `🤖 <FirstName> @<username>  (YYYY-MM-DD)` (faller tilbake på `@no_username` når det ikke er angitt)
+- **Channel**: `📢 <Title>  (YYYY-MM-DD)`
+- **Group**: `👥 <Title>  (YYYY-MM-DD)`
+- **Restricted**: `🚫 <Title> [<Tag>]  (YYYY-MM-DD)`
+- **Contact**: `👤 <FirstName LastName> @<username>  (YYYY-MM-DD)` (slettede kontoer vises som `Deleted Account (<ID>)`)
+
+Se [Produktivitetskontroller](/nb/guides/productivity-controls) for hvordan TeleTidy henter ut tidsstempler og sorterer elementer.

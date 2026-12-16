@@ -1,0 +1,50 @@
+---
+title: 身份认证与会话
+description: 了解 TeleTidy 如何登录 Telegram、加载凭据、缓存本地会话以及退出登录。
+sidebar:
+  order: 2
+---
+
+TeleTidy 通过 `github.com/gotd/td` 直接基于 MTProto 与 Telegram 进行身份认证。你的凭据和会话文件仅保存在本地设备上。
+
+## 登录流程
+
+<Steps>
+  <Step title="在连接界面输入手机号">
+    官方发行版已内置默认 Telegram API 凭据，只需输入你的 `PHONE`（国际格式，例如 `+1234567890`）即可连接。如果你是从源码自行编译，或希望使用自己的 API 凭据，请参阅 [自定义 API ID 和 API Hash](/zh-hans/guides/custom-api-credentials/)。如果本地已有已授权的会话文件，TeleTidy 会跳过验证码步骤，直接加载你的对话列表。
+  </Step>
+  <Step title="提交 Telegram 登录验证码">
+    首次登录时，Telegram 会向你已登录的 Telegram 客户端或手机短信发送验证码。在验证界面输入该验证码即可。
+  </Step>
+  <Step title="完成两步验证云密码（如已开启）">
+    如果你的 Telegram 账号开启了两步验证（Two-Step Verification），TeleTidy 会在授权会话前提示输入云密码。
+  </Step>
+</Steps>
+
+## 凭据查找顺序
+
+TeleTidy 启动时按以下优先级解析 API 凭据：
+
+1. **自定义设置**：保存在 **设置 → 高级设置（选填）** 中的值（`teletidy.settings.json`）
+2. **环境变量与 `.env` 文件**：进程环境变量（`os.Getenv`）、当前工作目录下的 `.env`、用户数据目录下的 `.env`
+3. **内置默认凭据**：官方发行版打包内置的默认凭据
+
+你可以随时在 **设置 → 高级设置（选填）** 中覆盖或清空自定义 API 凭据，详见 [自定义 API ID 和 API Hash](/zh-hans/guides/custom-api-credentials/)。
+
+## 会话存储
+
+TeleTidy 将 MTProto 会话保存在本地的 `teletidy.session.json` 文件中：
+
+- **默认路径**：`<userDataDir>/teletidy.session.json`
+- **回退路径**：`<cwd>/teletidy.session.json`（当操作系统用户数据目录不可用时）
+
+## 退出登录
+
+点击主工具栏中的 **Sign Out** 会执行以下两步操作：
+
+1. 对当前活动会话调用 Telegram 的 `auth.logOut` RPC。
+2. 关闭 MTProto 连接并删除本地的 `teletidy.session.json` 文件。
+
+<Aside type="caution" title="妥善保管会话文件">
+  `teletidy.session.json` 拥有访问你 Telegram 账号的权限。切勿将 `.env` 或 `*.session.json` 文件提交到版本控制中——这两个规则均已包含在 `.gitignore` 中。
+</Aside>

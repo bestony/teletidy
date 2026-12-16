@@ -1,0 +1,142 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Verify & Create Draft Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run vet and unit tests
+        run: |
+          go tool mygo vet .
+          CGO_ENABLED=0 go test -v ./...
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PRERELEASE_FLAG=""
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+              --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes $PRERELEASE_FLAG
+          fi
+
+  build:
+    needs: prepare
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-latest
+            platform: "darwin/arm64,darwin/amd64"
+          - name: Windows
+            os: ubuntu-latest
+            platform: "windows/amd64,windows/arm64"
+          - name: Linux
+            os: ubuntu-latest
+            platform: "linux/amd64,linux/arm64"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Install NSIS for Windows installers
+        if: matrix.name == 'Windows' && runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y nsis zip
+
+      - name: Install garble for literal obfuscation
+        run: go install mvdan.cc/garble@latest
+
+      - name: Inject built-in Telegram API credentials
+        env:
+          TELETIDY_API_ID: ${{ secrets.TELETIDY_API_ID }}
+          TELETIDY_API_HASH: ${{ secrets.TELETIDY_API_HASH }}
+        run: go run ./scripts/gen_builtin_creds.go -optional -out internal/cleaner/builtin_credentials_gen.go
+
+      - name: Build and upload signed release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          REAL_GO="$(command -v go)"
+          GARBLE_BIN="$(go env GOPATH)/bin/garble"
+          if [[ ! -x "$GARBLE_BIN" ]]; then
+            GARBLE_BIN="$(command -v garble)"
+          fi
+          WRAP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$WRAP_DIR" internal/cleaner/builtin_credentials_gen.go' EXIT
+          cat > "$WRAP_DIR/go" <<EOF
+          #!/usr/bin/env bash
+          if [[ "\${1:-}" == "build" && -z "\${TELETIDY_GARBLE_ACTIVE:-}" ]]; then
+            shift
+            export TELETIDY_GARBLE_ACTIVE=1
+            exec "${GARBLE_BIN}" -literals -seed=random build "\$@"
+          fi
+          exec "${REAL_GO}" "\$@"
+          EOF
+          chmod +x "$WRAP_DIR/go"
+          PATH="$WRAP_DIR:$PATH" "$REAL_GO" tool mygo build -platform "${{ matrix.platform }}" -version "${{ github.ref_name }}" -upload
+
+      - name: Package and upload Windows portable archives
+        if: matrix.name == 'Windows'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist-assets
+          for arch in amd64 arm64; do
+            dir="build/windows-${arch}"
+            if [[ -d "$dir" ]]; then
+              (cd "$dir" && zip -q -r "../../dist-assets/teletidy-${VERSION}-windows-${arch}.zip" . -x "*-setup-*.exe" -x "update-*.json" -x "*.tar.gz" -x "*.delta")
+            fi
+          done
+          ls -lh dist-assets/
+          gh release upload "$GITHUB_REF_NAME" dist-assets/* \
+            --repo "$GITHUB_REPOSITORY" --clobber
+
+  publish:
+    needs: build
+    name: Publish Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false

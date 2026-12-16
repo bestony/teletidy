@@ -1,0 +1,46 @@
+---
+title: Sembang Terhad
+description: "Kenal pasti, tapis dan tinggalkan saluran serta kumpulan Telegram yang disekat atau terhad mengikut platform."
+sidebar:
+  order: 2
+---
+
+Saluran dan kumpulan yang telah dihadkan atau disekat oleh Telegram sering kekal tersekat dalam senarai dialog anda. TeleTidy mengasingkannya ke dalam tab **Restricted** supaya anda boleh memeriksa sebab ia dihadkan dan meninggalkannya secara pukal.
+
+<LocalizedScreenshot variant="restricted-chats" />
+
+## Cara sembang terhad dikesan
+
+Semasa pemuatan dialog, TeleTidy menyemak setiap saluran atau kumpulan super bukan milik anda untuk:
+
+- `Channel.Restricted == true`
+- Entri `Channel.RestrictionReasons` tidak kosong (setiap satu membawa `Platform`, `Reason` dan `Text`)
+
+Item terhad dikelaskan ke dalam tab **Restricted** (`CategoryRestricted`) sebelum pengelasan saluran/kumpulan biasa, jadi ia tidak berulang dalam tab **Channel** atau **Group**.
+
+## Pil penapis platform
+
+Apabila tab **Restricted** aktif, jalur penapis muncul di bawah bar tab dengan bilangan langsung bagi setiap penapis:
+
+| Pil penapis | Padanan |
+| --- | --- |
+| **All** | Setiap saluran atau kumpulan terhad dalam tab |
+| **All-Platform Ban** | Item yang skop sekatan ternormalnya merangkumi `all` (termasuk sekatan Terma Perkhidmatan) |
+| **iOS Restricted** | Item yang skop sekatan ternormalnya merangkumi `ios` (dinormalkan daripada `ios` atau `appstore`) |
+
+<Aside type="important" title="Pemilihan dan pelaksanaan mengikut penapis aktif">
+  Dalam tab **Restricted**, **Select All**, **Unselect All**, bilangan terpilih dan **Execute** hanya terpakai kepada item ditapis yang sedang kelihatan. Menukar pil penapis tidak menyebabkan item tersembunyi ditinggalkan secara tidak sengaja.
+</Aside>
+
+## Tag skop
+
+Setiap baris terhad memaparkan tag ternormal dalam kurungan siku, yang dijana oleh `cleaner.ExtractRestrictionInfo`:
+
+- `All-Platform · ToS` — Sebab sekatan ialah `terms` atau teks sekatan menyebut `terms of service`.
+- `All-Platform` — Platform ialah `all`, atau saluran ditandakan `Restricted` tanpa sebab platform khusus.
+- `iOS` — Platform ialah `ios` atau `appstore`.
+- Pengecam platform lain (seperti `android`) diisih mengikut abjad dan ditambahkan pada senarai tag.
+
+## Tindakan pembersihan
+
+Melaksanakan pembersihan pada sembang terhad yang dipilih memanggil `channels.leaveChannel` bagi setiap item terpilih yang kelihatan.

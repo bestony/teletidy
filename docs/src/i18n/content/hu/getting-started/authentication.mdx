@@ -1,0 +1,50 @@
+---
+title: Hitelesítés és munkamenet
+description: "Hogyan jelentkezik be a TeleTidy a Telegramba, hogyan tölti be a hitelesítő adatokat, gyorsítótárazza a helyi munkamenetet és jelentkezik ki."
+sidebar:
+  order: 2
+---
+
+A TeleTidy közvetlenül a Telegram szervereivel hitelesít MTProto protokollon keresztül a `github.com/gotd/td` használatával. A hitelesítő adataid és a munkamenetfájl a helyi gépeden maradnak.
+
+## Bejelentkezési folyamat
+
+<Steps>
+  <Step title="Add meg a hitelesítő adatokat a Connect képernyőn">
+    Add meg az `API_ID`, `API_HASH` és `PHONE` (nemzetközi formátumban, például `+1234567890`) értékeket. Ha már rendelkezel hitelesített helyi munkamenetfájllal, a TeleTidy átugorja a telefonos kód lépést, és azonnal betölti a párbeszédeidet.
+  </Step>
+  <Step title="Add meg a Telegram bejelentkezési kódot">
+    Első bejelentkezéskor a Telegram egy ellenőrző kódot küld az aktív Telegram alkalmazásodba vagy SMS-ben. Írd be a kódot az ellenőrző képernyőn.
+  </Step>
+  <Step title="2FA felhőjelszó megadása (ha engedélyezve van)">
+    Ha a Telegram fiókod kétlépcsős azonosítást használ, a TeleTidy a munkamenet engedélyezése előtt bekéri a felhőjelszavadat.
+  </Step>
+</Steps>
+
+## Hitelesítő adatok keresési sorrendje
+
+Indításkor a `cleaner.LoadCredentialsFromEnv` az alábbi sorrendben oldja fel az `API_ID`, `API_HASH` és `PHONE` értékeket (kulcsonként az első nem üres érték érvényesül):
+
+1. Folyamat környezeti változói (`os.Getenv`)
+2. `.env` az aktuális munkakönyvtárban
+3. `.env` az operációs rendszer felhasználói adatkönyvtárában (`mygo.App.Path(mygo.PathUserData)`)
+
+A Connect képernyőn akkor is bármikor megadhatod vagy módosíthatod a hitelesítő adatokat, ha nem létezik `.env` fájl.
+
+## Munkamenet tárolása
+
+A TeleTidy helyben, a `teletidy.session.json` fájlban tárolja az MTProto munkamenetet:
+
+- **Alapértelmezett hely**: `<userDataDir>/teletidy.session.json`
+- **Tartalék hely**: `<cwd>/teletidy.session.json` (ha az operációs rendszer felhasználói adatkönyvtára nem elérhető)
+
+## Kijelentkezés
+
+A fő eszköztáron lévő **Sign Out** gombra kattintva két művelet történik:
+
+1. Meghívja a Telegram `auth.logOut` RPC műveletét az aktív munkameneten.
+2. Lezárja az MTProto kapcsolatot, és törli a helyi `teletidy.session.json` fájlt.
+
+<Aside type="caution" title="Védd meg a munkamenetfájlt">
+  A `teletidy.session.json` hozzáférést biztosít a Telegram fiókodhoz. Soha ne commitolj `.env` vagy `*.session.json` fájlokat verziókezelőbe — mindkét minta szerepel a `.gitignore` fájlban.
+</Aside>

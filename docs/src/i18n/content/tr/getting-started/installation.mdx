@@ -1,0 +1,72 @@
+---
+title: Kurulum ve Hızlı Başlangıç
+description: "Ön koşulları yükleyin, TeleTidy'yi kaynaktan çalıştırın veya MyGo ile yerel bir masaüstü uygulama paketi derleyin."
+sidebar:
+  order: 1
+---
+
+TeleTidy, `github.com/egoist/mygo/ui` ve `github.com/gotd/td` kullanılarak tamamen Go ile geliştirilmiştir. Doğrudan `go run` ile çalıştırabilir veya MyGo CLI ile yerel bir masaüstü uygulaması olarak paketleyebilirsiniz.
+
+## Gelişmiş kullanım
+
+### Ön koşullar
+
+- **Go 1.27+** (`go.mod` ile uyumlu)
+- [my.telegram.org](https://my.telegram.org) üzerinden **Telegram API kimlik bilgileri** (`API_ID` ve `API_HASH`)
+- **MyGo CLI** (isteğe bağlı; `mygo dev`, `mygo build` ve `mygo vet` için gereklidir)
+
+### Kaynaktan çalıştırın
+
+<Steps>
+  <Step title="Depoyu klonlayın ve dizine girin">
+    ```bash
+    cd teletidy
+    ```
+  </Step>
+  <Step title="İsteğe bağlı: bir .env dosyası oluşturun">
+    TeleTidy'nin başlangıçta kimlik bilgilerinizi önceden doldurmasını istiyorsanız `.env.example` dosyasını `.env` olarak kopyalayın:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    ```dotenv title=".env"
+    API_ID=your_api_id_here
+    API_HASH=your_api_hash_here
+    PHONE=+1234567890
+    LOG_LEVEL=INFO
+    ```
+  </Step>
+  <Step title="Uygulamayı başlatın">
+    Doğrudan Go ile çalıştırın:
+
+    ```bash
+    go run .
+    ```
+
+    Veya MyGo geliştirme aracıyla çalıştırın:
+
+    ```bash
+    mygo dev
+    ```
+  </Step>
+</Steps>
+
+### Masaüstü uygulama paketi derleyin
+
+TeleTidy'yi `mygo.json` içindeki ayarları kullanarak bağımsız bir masaüstü uygulaması olarak paketlemek için:
+
+```bash
+mygo build
+```
+
+Derleme çıktısı, gömülü uygulama simgesi (`resources/icon.png`) ve `com.teletidy.app` uygulama tanımlayıcısı ile `build/` dizinine yazılır.
+
+### Derlemeyi doğrulayın
+
+Paketlemeden veya değişiklikleri işlemeden önce arayüz statik denetleyicisini ve Go birim testlerini çalıştırın:
+
+```bash
+mygo vet .
+CGO_ENABLED=0 go test -v ./...
+```

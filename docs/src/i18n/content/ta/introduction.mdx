@@ -1,0 +1,48 @@
+---
+title: அறிமுகம்
+description: மணிநேரங்களில் அல்ல, சில நொடிகளில் Telegram-ஐ சுத்தம் செய்யுங்கள். Telegram பாட்கள், சேனல்கள், குழுக்கள், கட்டுப்படுத்தப்பட்ட அரட்டைகள் மற்றும் தொடர்புகளை மொத்தமாக சுத்தம் செய்யும் தூய Go டெஸ்க்டாப் செயலி.
+sidebar:
+  order: 0
+---
+
+**TeleTidy** என்பது Telegram பாட்கள், சேனல்கள், குழுக்கள், கட்டுப்படுத்தப்பட்ட அரட்டைகள் மற்றும் தொடர்புகளை மொத்தமாக சுத்தம் செய்யும் தூய Go டெஸ்க்டாப் செயலியாகும். இது தனது நேட்டிவ் டெஸ்க்டாப் UI-க்கு [MyGo](https://mygo.run/) மற்றும் நேரடி MTProto தொடர்புக்கு [gotd/td](https://github.com/gotd/td) ஆகியவற்றைப் பயன்படுத்துகிறது—வலை முகப்பு அல்லது உலாவி இயக்க நேரம் தேவையில்லை.
+
+<Aside type="note" title="வடிவமைப்பிலேயே பாதுகாப்பான இயல்புநிலைகள்">
+  நீங்கள் உருவாக்கிய சேனல்கள் மற்றும் சூப்பர் குழுக்களையும், உங்கள் தொடர்புப் பட்டியலில் இல்லாத பயனர்களுடனான தனிப்பட்ட அரட்டைகளையும் TeleTidy தானாகவே விலக்குகிறது. ஒவ்வொரு சுத்திகரிப்பு இயக்கமும் Telegram-க்கு கோரிக்கைகளை அனுப்புவதற்கு முன் உறுதிப்படுத்தலைக் கோருகிறது.
+</Aside>
+
+## நீங்கள் செய்யக்கூடியவை
+
+<CardGrid>
+  <Card title="ஐந்து சுத்திகரிப்புத் தாவல்கள்" href="/ta/guides/cleanup-tabs">
+    நேரடி எண்ணிக்கைகளுடன் கூடிய தனித்தனி தாவல்களில் பாட்கள், சேனல்கள், குழுக்கள், கட்டுப்படுத்தப்பட்ட அரட்டைகள் மற்றும் தொடர்புகளை நிர்வகிக்கவும்.
+  </Card>
+  <Card title="கட்டுப்படுத்தப்பட்ட அரட்டை வடிகட்டிகள்" href="/ta/guides/restricted-chats">
+    வெளியேறுவதற்கு முன் தடை செய்யப்பட்ட அல்லது கட்டுப்படுத்தப்பட்ட சேனல்கள் மற்றும் குழுக்களை அனைத்தும், அனைத்துத் தளத் தடை அல்லது iOS கட்டுப்படுத்தப்பட்டது என வடிகட்டவும்.
+  </Card>
+  <Card title="விரைவான மொத்தத் தேர்வு" href="/ta/guides/productivity-controls">
+    சேர்ந்த தேதிப்படி வரிசைப்படுத்தவும், நிகழ்நேரத்தில் பெயர் வாரியாக வடிகட்டவும், நீண்ட பட்டியல்களில் Shift+Click வரம்புத் தேர்வைப் பயன்படுத்தவும்.
+  </Card>
+  <Card title="நேரடி MTProto கிளையன்ட்">
+    தானியங்கி `FLOOD_WAIT` கையாளுதல் மற்றும் தற்காலிக RPC மறுமுயற்சிகளுடன் Telegram உடன் நேரடியாக இணையுங்கள்.
+  </Card>
+</CardGrid>
+
+## விரைவுத் தொடக்கம்
+
+<Steps>
+  <Step title="Download and install TeleTidy">
+    Download the installer for macOS (`.dmg`), Windows (`.exe` / `.zip`), or Linux (`.deb` / `.rpm` / `.tar.gz`) from [Installation & Quickstart](/ta/getting-started/installation) or [GitHub Releases](https://github.com/bestony/teletidy/releases), then open TeleTidy.
+  </Step>
+  <Step title="Sign in to Telegram">
+    Enter your phone number (and optionally your own `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)), then confirm the Telegram verification code and optional 2FA cloud password. TeleTidy loads your dialogs and contacts into five cleanup tabs.
+  </Step>
+  <Step title="Select items and run cleanup">
+    Switch between **Bot**, **Channel**, **Group**, **Restricted**, and **Contact**, filter or sort by join date, check the items you want to remove, and click **Execute** to confirm and clean them up in bulk.
+  </Step>
+</Steps>
+
+## அடுத்த படிகள்
+
+- டெஸ்க்டாப் தொகுப்பை இயக்க அல்லது உருவாக்க [நிறுவல் மற்றும் விரைவுத் தொடக்கம்](/ta/getting-started/installation) வழிகாட்டியைப் பின்பற்றவும்.
+- ஒவ்வொரு தாவலும் இயக்கும் சரியான Telegram செயலைப் பார்க்க [சுத்திகரிப்புத் தாவல்கள்](/ta/guides/cleanup-tabs) பகுதியைப் படிக்கவும்.

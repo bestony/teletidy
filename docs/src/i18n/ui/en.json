@@ -1,0 +1,134 @@
+{
+  "site": {
+    "title": "TeleTidy — Tidy up Telegram in seconds, not hours.",
+    "description": "A pure-Go native desktop app built with MyGo and gotd/td for bulk-cleaning Telegram bots, channels, groups, restricted chats, and contacts.",
+    "homeLabel": "Home",
+    "docsLabel": "Docs",
+    "skipToContent": "Skip to content",
+    "languageLabel": "Language",
+    "searchLanguagePlaceholder": "Search language…",
+    "noLanguageMatch": "No matching languages",
+    "prevLabel": "Previous",
+    "nextLabel": "Next",
+    "feedbackLabel": "Contact & Feedback",
+    "feedbackPrompt": "Have a question, bug report, or suggestion?",
+    "feedbackAction": "Send feedback"
+  },
+  "sidebar": {
+    "gettingStarted": "Getting Started",
+    "guides": "Guides",
+    "reference": "Reference"
+  },
+  "landing": {
+    "badge": "Pure-Go Native Desktop App · MyGo + gotd/td",
+    "heroLine1": "Tidy up Telegram",
+    "heroLine2": "in seconds, not hours.",
+    "heroDescription": "TeleTidy is a pure-Go desktop application for bulk-cleaning Telegram bots, channels, groups, restricted chats, and contacts directly over MTProto—with safe defaults and zero web runtime overhead.",
+    "ctaDownload": "Download",
+    "ctaDownloadForPrefix": "Download for",
+    "ctaOtherPlatforms": "Other platforms",
+    "ctaAllReleases": "All releases on GitHub",
+    "ctaReadDocs": "Read the docs",
+    "ctaQuickstart": "Quickstart",
+    "ctaApiRef": "Telegram API reference",
+    "runFromSourceTitle": "Quick install",
+    "stageEyebrow": "Desktop Workspace",
+    "stageTitle": "Triage hundreds of chats in one native window.",
+    "stageDescription": "Sort by join date, filter by name in real time, narrow restricted chats by platform, and Shift+Click ranges before running a confirmed batch cleanup.",
+    "previewHeader": "Select chats/bots to remove",
+    "previewFilterPlaceholder": "Filter…",
+    "previewRefresh": "Refresh",
+    "previewSignOut": "Sign Out",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Channel (128)",
+    "previewTabGroup": "Group (64)",
+    "previewTabRestricted": "Restricted (19)",
+    "previewTabContact": "Contact (31)",
+    "previewFilterLabel": "Filter:",
+    "previewFilterAll": "All (19)",
+    "previewFilterAllPlatform": "All-Platform Ban (11)",
+    "previewFilterIos": "iOS Restricted (8)",
+    "previewSortLabel": "Sort: Join Date ↑ (Oldest)",
+    "previewFooterStatus": "3 of 19 visible selected · Shift+Click for range",
+    "previewSelectAll": "Select All",
+    "previewExecute": "Execute (3)",
+    "tabsEyebrow": "Five Cleanup Tabs",
+    "tabsTitle": "Every Telegram entity routed to its exact MTProto action.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Wipe abandoned bot conversations on both sides without clicking through each chat."
+      },
+      "channel": {
+        "name": "Channel",
+        "summary": "Leave subscribed broadcast channels while automatically skipping channels you created."
+      },
+      "group": {
+        "name": "Group",
+        "summary": "Exit supergroups, gigagroups, and legacy basic groups from one unified list."
+      },
+      "restricted": {
+        "name": "Restricted",
+        "summary": "Isolate banned or platform-restricted chats and filter by All-Platform Ban or iOS Restricted."
+      },
+      "contact": {
+        "name": "Contact",
+        "summary": "Delete saved contacts (including Deleted Accounts) and clear 1-on-1 history on both sides."
+      },
+      "productivity": {
+        "name": "Productivity Controls",
+        "summary": "Join-date sorting, live search filter, per-tab Shift+Click range selection, and live progress tracking.",
+        "cta": "Explore controls →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Safe defaults",
+        "title": "Built to avoid accidental data loss.",
+        "items": [
+          "Owned channels and supergroups (Creator == true) are excluded automatically",
+          "Non-contact private chats and Saved Messages never appear in cleanup tabs",
+          "Confirmation dialog summarizes counts and exact actions before sending RPCs",
+          "Cleaned rows lock immediately so items cannot be submitted twice"
+        ]
+      },
+      {
+        "label": "Direct MTProto",
+        "title": "No proxy servers. No Electron bloat.",
+        "items": [
+          "Pure-Go native desktop UI via MyGo — zero Node or Chromium runtime in the app",
+          "Connects directly to Telegram over MTProto using gotd/td",
+          "Credentials and teletidy.session.json stay strictly on your machine",
+          "Automatic FLOOD_WAIT handling (up to 30s) and exponential backoff on transient errors"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Questions",
+    "faqs": [
+      {
+        "q": "Where are my Telegram credentials and session stored?",
+        "a": "Everything stays local. TeleTidy reads optional API_ID, API_HASH, and PHONE from environment variables or .env, and caches the MTProto session in teletidy.session.json inside your OS user data directory. Clicking Sign Out calls auth.logOut and deletes the local session file."
+      },
+      {
+        "q": "Can TeleTidy accidentally leave a channel or group I own?",
+        "a": "No. During dialog classification, TeleTidy skips every channel or supergroup where Creator is true, as well as private chats with users who are not in your contacts."
+      },
+      {
+        "q": "How does the Restricted tab filter work?",
+        "a": "TeleTidy inspects Telegram's Restricted flag and RestrictionReasons, then exposes All, All-Platform Ban, and iOS Restricted filter pills. Select All, counts, and Execute apply strictly to the currently visible filtered items."
+      },
+      {
+        "q": "How do I select dozens of old chats quickly?",
+        "a": "Sort any tab by Join Date ↑ (Oldest) or Join Date ↓ (Newest), narrow with the real-time Filter box, and use Shift+Click to toggle contiguous ranges. Checked states stay intact when switching sort modes."
+      }
+    ],
+    "bottomCtaTitle": "Clean up your Telegram in two minutes.",
+    "bottomCtaDescription": "Follow the quickstart guide or read the MTProto reference before your first run.",
+    "bottomCtaStart": "Get started",
+    "footerDocs": "Docs",
+    "footerInstallation": "Installation",
+    "footerCleanupTabs": "Cleanup Tabs",
+    "footerTelegramApi": "Telegram API"
+  }
+}

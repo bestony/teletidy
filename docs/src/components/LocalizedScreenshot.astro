@@ -1,0 +1,93 @@
+---
+import Logo from "./Logo.astro";
+import { DEFAULT_LOCALE, getLocaleInfo, stripLocaleFromPath } from "@/i18n/locales";
+import { getUiStrings } from "@/i18n/ui";
+
+interface Props {
+  /** Base image name under /images/<name>-<locale>.webp (default: "app-preview"). */
+  name?: string;
+  /** Preset variant selecting localized alt text and caption from UI strings. */
+  variant?: "default" | "cleanup-tabs" | "restricted-chats" | "productivity-controls";
+  /** Explicit locale override; defaults to the active route's locale. */
+  locale?: string;
+  /** Explicit alt text override. */
+  alt?: string;
+  /** Explicit caption override; pass "" to hide the caption. */
+  caption?: string;
+  /** Intrinsic image width (default: 1920). */
+  width?: number;
+  /** Intrinsic image height (default: 1112). */
+  height?: number;
+}
+
+const {
+  name = "app-preview",
+  variant = "default",
+  locale: localeOverride,
+  alt,
+  caption,
+  width = 1920,
+  height = 1112,
+} = Astro.props;
+
+const routeLocale = stripLocaleFromPath(Astro.url.pathname).locale;
+const localeInfo = getLocaleInfo(localeOverride ?? routeLocale);
+const ui = getUiStrings(localeInfo.code);
+
+const presets = {
+  default: {
+    alt: ui.landing.stageTitle,
+    caption: ui.landing.stageDescription,
+  },
+  "cleanup-tabs": {
+    alt: ui.landing.tabsEyebrow,
+    caption: ui.landing.tabsTitle,
+  },
+  "restricted-chats": {
+    alt: ui.landing.tabs.restricted.name,
+    caption: ui.landing.tabs.restricted.summary,
+  },
+  "productivity-controls": {
+    alt: ui.landing.tabs.productivity.name,
+    caption: ui.landing.tabs.productivity.summary,
+  },
+} as const;
+
+const preset = presets[variant];
+const resolvedAlt = alt ?? preset.alt;
+const resolvedCaption = caption ?? preset.caption;
+const src = `/images/${name}-${localeInfo.code}.webp`;
+const fallbackSrc = `/images/${name}-${DEFAULT_LOCALE}.webp`;
+---
+
+<figure class="not-prose my-6" data-locale-screenshot={localeInfo.code}>
+  <div class="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+    <div class="flex items-center justify-between border-b border-border bg-muted/50 px-3.5 py-2">
+      <div class="flex items-center gap-1.5" aria-hidden="true">
+        <span class="size-2.5 rounded-full bg-border-strong"></span>
+        <span class="size-2.5 rounded-full bg-border-strong"></span>
+        <span class="size-2.5 rounded-full bg-border-strong"></span>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        <Logo class="size-3.5" />
+        <span>TeleTidy</span>
+      </div>
+      <div class="w-10"></div>
+    </div>
+    <img
+      src={src}
+      alt={resolvedAlt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      class="block h-auto w-full"
+      onerror={src !== fallbackSrc ? `this.onerror=null;this.src='${fallbackSrc}';` : undefined}
+    />
+  </div>
+  {resolvedCaption && (
+    <figcaption class="mt-2.5 text-center text-xs leading-5 text-muted-foreground">
+      {resolvedCaption}
+    </figcaption>
+  )}
+</figure>

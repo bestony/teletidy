@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Pastro Telegram në sekonda, jo në orë.",
+    "description": "Një aplikacion nativ desktopi tërësisht në Go, i ndërtuar me MyGo dhe gotd/td për pastrimin masiv të botëve, kanaleve, grupeve, bisedave të kufizuara dhe kontakteve të Telegram.",
+    "homeLabel": "Kreu",
+    "docsLabel": "Dokumentacioni",
+    "skipToContent": "Kalo te përmbajtja",
+    "languageLabel": "Gjuha",
+    "searchLanguagePlaceholder": "Kërko gjuhën…",
+    "noLanguageMatch": "Asnjë gjuhë nuk përputhet",
+    "prevLabel": "E mëparshme",
+    "nextLabel": "Tjetra",
+    "feedbackLabel": "Kontakti dhe reagimet",
+    "feedbackPrompt": "Keni një pyetje, raport gabimi ose sugjerim?",
+    "feedbackAction": "Dërgo reagim"
+  },
+  "sidebar": {
+    "gettingStarted": "Fillimi",
+    "guides": "Udhëzues",
+    "reference": "Referenca"
+  },
+  "landing": {
+    "badge": "Aplikacion Nativ Desktopi Pure-Go · MyGo + gotd/td",
+    "heroLine1": "Pastro Telegram",
+    "heroLine2": "në sekonda, jo në orë.",
+    "heroDescription": "TeleTidy është një aplikacion desktopi tërësisht në Go për pastrimin masiv të botëve, kanaleve, grupeve, bisedave të kufizuara dhe kontakteve të Telegram drejtpërdrejt përmes MTProto—me parazgjedhje të sigurta dhe pa asnjë ngarkesë të runtime-it web.",
+    "ctaReadDocs": "Lexo dokumentacionin",
+    "ctaQuickstart": "Fillim i shpejtë",
+    "ctaApiRef": "Referenca e Telegram API",
+    "runFromSourceTitle": "Ekzekuto nga kodi burimor",
+    "stageEyebrow": "Hapësira e Desktopit",
+    "stageTitle": "Menaxho qindra biseda në një dritare native.",
+    "stageDescription": "Rendit sipas datës së anëtarësimit, filtro sipas emrit në kohë reale, ngushto bisedat e kufizuara sipas platformës dhe përdor zgjedhjen me Shift+Click përpara se të kryesh një pastrim masiv të konfirmuar.",
+    "previewHeader": "Zgjidh bisedat/botët për heqje",
+    "previewFilterPlaceholder": "Filtro…",
+    "previewRefresh": "Rifresko",
+    "previewSignOut": "Dil",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Grup (64)",
+    "previewTabRestricted": "Të kufizuara (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filtri:",
+    "previewFilterAll": "Të gjitha (19)",
+    "previewFilterAllPlatform": "Ndalim në të gjitha platformat (11)",
+    "previewFilterIos": "E kufizuar në iOS (8)",
+    "previewSortLabel": "Rendit: Data e anëtarësimit ↑ (Më të vjetrat)",
+    "previewFooterStatus": "3 nga 19 të dukshme të zgjedhura · Shift+Click për diapazon",
+    "previewSelectAll": "Zgjidh të gjitha",
+    "previewExecute": "Ekzekuto (3)",
+    "tabsEyebrow": "Pesë Skeda Pastrimi",
+    "tabsTitle": "Çdo entitet i Telegram drejtohet te veprimi i tij i saktë MTProto.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Fshi bisedat e braktisura me botë në të dyja palët pa klikuar në secilën bisedë."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Largohu nga kanalet e transmetimit ku je abonuar duke anashkaluar automatikisht kanalet që ke krijuar vetë."
+      },
+      "group": {
+        "name": "Grup",
+        "summary": "Dil nga supergrupet, gigagrupet dhe grupet bazë të vjetra nga një listë e unifikuar."
+      },
+      "restricted": {
+        "name": "Të kufizuara",
+        "summary": "Izolo bisedat e bllokuara ose të kufizuara sipas platformës dhe filtro sipas Ndalimit në të gjitha platformat ose Të kufizuar në iOS."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Fshi kontaktet e ruajtura (përfshirë Llogaritë e Fshira) dhe pastro historikun 1-me-1 në të dyja palët."
+      },
+      "productivity": {
+        "name": "Kontrollet e Produktivitetit",
+        "summary": "Renditje sipas datës së anëtarësimit, filtër kërkimi në kohë reale, zgjedhje diapazoni Shift+Click për skedë dhe gjurmim i drejtpërdrejtë i progresit.",
+        "cta": "Eksploro kontrollet →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Parazgjedhje të sigurta",
+        "title": "Ndërtuar për të shmangur humbjen aksidentale të të dhënave.",
+        "items": [
+          "Kanalet dhe supergrupet në pronësinë tuaj (Creator == true) përjashtohen automatikisht",
+          "Bisedat private me jo-kontakte dhe Mesazhet e Ruajtura nuk shfaqen kurrë në skedat e pastrimit",
+          "Dialogu i konfirmimit përmbledh numrat dhe veprimet e sakta përpara dërgimit të RPC-ve",
+          "Rreshtat e pastruar bllokohen menjëherë që elementet të mos mund të dërgohen dy herë"
+        ]
+      },
+      {
+        "label": "MTProto i drejtpërdrejtë",
+        "title": "Asnjë server proxy. Asnjë ngarkesë e Electron.",
+        "items": [
+          "Ndërfaqe native desktopi tërësisht në Go përmes MyGo — zero runtime Node ose Chromium në aplikacion",
+          "Lidhet drejtpërdrejt me Telegram përmes MTProto duke përdorur gotd/td",
+          "Kredencialet dhe teletidy.session.json qëndrojnë rreptësisht në kompjuterin tuaj",
+          "Trajtim automatik i FLOOD_WAIT (deri në 30s) dhe vonesë eksponenciale për gabimet e përkohshme"
+        ]
+      }
+    ],
+    "faqEyebrow": "Pyetje të shpeshta",
+    "faqTitle": "Pyetje",
+    "faqs": [
+      {
+        "q": "Ku ruhen kredencialet e mia të Telegram dhe sesioni?",
+        "a": "Gjithçka mbetet lokale. TeleTidy lexon opsionalisht API_ID, API_HASH dhe PHONE nga variablat e mjedisit ose .env, dhe e ruan sesionin MTProto në teletidy.session.json brenda direktorisë së të dhënave të përdoruesit të sistemit operativ. Klikimi i Dil thërret auth.logOut dhe fshin skedarin lokal të sesionit."
+      },
+      {
+        "q": "A mund të largohet TeleTidy aksidentalisht nga një kanal ose grup që unë zotëroj?",
+        "a": "Jo. Gjatë klasifikimit të dialogëve, TeleTidy anashkalon çdo kanal ose supergrup ku Creator është true, si dhe bisedat private me përdorues që nuk janë në kontaktet tuaja."
+      },
+      {
+        "q": "Si funksionon filtri i skedës Të kufizuara?",
+        "a": "TeleTidy inspekton flamurin Restricted dhe RestrictionReasons të Telegram, pastaj shfaq filtrat Të gjitha, Ndalim në të gjitha platformat dhe E kufizuar në iOS. Zgjidh të gjitha, numëruesit dhe Ekzekuto zbatohen rreptësisht për elementet e filtruara aktualisht të dukshme."
+      },
+      {
+        "q": "Si t'i zgjedh shpejt dhjetëra biseda të vjetra?",
+        "a": "Renditni çdo skedë sipas Data e anëtarësimit ↑ (Më të vjetrat) ose Data e anëtarësimit ↓ (Më të rejat), ngushtoni listën me kutinë e filtrit në kohë reale dhe përdorni Shift+Click për të zgjedhur diapazone të vazhdueshme. Gjendjet e zgjedhura ruhen kur ndërroni mënyrat e renditjes."
+      }
+    ],
+    "bottomCtaTitle": "Pastro Telegram-in tënd në dy minuta.",
+    "bottomCtaDescription": "Ndiq udhëzuesin e fillimit të shpejtë ose lexo referencën e MTProto përpara ekzekutimit të parë.",
+    "bottomCtaStart": "Fillo tani",
+    "footerDocs": "Dokumentacioni",
+    "footerInstallation": "Instalimi",
+    "footerCleanupTabs": "Skedat e Pastrimit",
+    "footerTelegramApi": "Telegram API"
+  }
+}

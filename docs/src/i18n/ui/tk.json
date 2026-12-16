@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Telegram-y sagatlaryň däl-de, sekuntlaryň içinde tertipleşdiriň.",
+    "description": "Telegram botlaryny, kanallaryny, toparlaryny, çäklendirilen söhbetlerini we kontaktlaryny köpçülikleýin arassalamak üçin MyGo we gotd/td bilen gurlan arassa Go ýerli iş stoly programmasy.",
+    "homeLabel": "Baş sahypa",
+    "docsLabel": "Resminamalar",
+    "skipToContent": "Mazmuna geç",
+    "languageLabel": "Dil",
+    "searchLanguagePlaceholder": "Dil gözle…",
+    "noLanguageMatch": "Gabat gelýän dil ýok",
+    "prevLabel": "Öňki",
+    "nextLabel": "Indiki",
+    "feedbackLabel": "Habarlaşmak we pikir-teklipler",
+    "feedbackPrompt": "Soragyňyz, ýalňyşlyk habaryňyz ýa-da teklibiňiz barmy?",
+    "feedbackAction": "Pikir ibermek"
+  },
+  "sidebar": {
+    "gettingStarted": "Başlamak",
+    "guides": "Gollanmalar",
+    "reference": "Salgylanma"
+  },
+  "landing": {
+    "badge": "Arassa Go Ýerli Iş Stoly Programmasy · MyGo + gotd/td",
+    "heroLine1": "Telegram-y tertipleşdiriň",
+    "heroLine2": "sagatlaryň däl-de, sekuntlaryň içinde.",
+    "heroDescription": "TeleTidy howpsuz başlangyç sazlamalary we web işleme gurşawynyň goşmaça ýüki bolmazdan, göni MTProto arkaly Telegram botlaryny, kanallaryny, toparlaryny, çäklendirilen söhbetlerini we kontaktlaryny köpçülikleýin arassalaýan arassa Go iş stoly programmasydyr.",
+    "ctaReadDocs": "Resminamalary oka",
+    "ctaQuickstart": "Çalt başlangyç",
+    "ctaApiRef": "Telegram API salgylanmasy",
+    "runFromSourceTitle": "Çeşme kodundan işlet",
+    "stageEyebrow": "Iş Stoly Giňişligi",
+    "stageTitle": "Ýüzlerçe söhbeti bir ýerli penjirede saýgaryň.",
+    "stageDescription": "Goşulan senesi boýunça tertipläň, hakyky wagtda ady boýunça süzüň, çäklendirilen söhbetleri platforma boýunça saýlaň we tassyklanan köpçülikleýin arassalaýyşy işletmezden öň Shift+Click bilen aralyk belläň.",
+    "previewHeader": "Pozmak üçin söhbetleri/botlary saýlaň",
+    "previewFilterPlaceholder": "Süzgüç…",
+    "previewRefresh": "Täzele",
+    "previewSignOut": "Çyk",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Topar (64)",
+    "previewTabRestricted": "Çäklendirilen (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Süzgüç:",
+    "previewFilterAll": "Ählisi (19)",
+    "previewFilterAllPlatform": "Ähli platformalarda gadagan (11)",
+    "previewFilterIos": "iOS çäklendirilen (8)",
+    "previewSortLabel": "Tertiple: Goşulan senesi ↑ (Iň köne)",
+    "previewFooterStatus": "Görünýän 19 elementden 3-si saýlandy · Aralyk üçin Shift+Click",
+    "previewSelectAll": "Ählisini saýla",
+    "previewExecute": "Ýerine ýetir (3)",
+    "tabsEyebrow": "Bäş Arassalaýyş Goýmasy",
+    "tabsTitle": "Her Telegram obýekti öz takyk MTProto hereketine gönükdirilýär.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Her söhbete aýratyn basmazdan taşlanan bot söhbetdeşliklerini iki tarapdan hem pozup aýyryň."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "Öz döreden kanallaryňyzy awtomatiki geçirip, ýazylan ýaýlym kanallaryňyzdan çykyň."
+      },
+      "group": {
+        "name": "Topar",
+        "summary": "Bir bitewi sanawdan supertoparlardan, gigatoparlardan we köne ýönekeý toparlardan çykyň."
+      },
+      "restricted": {
+        "name": "Çäklendirilen",
+        "summary": "Gadagan edilen ýa-da platforma boýunça çäklendirilen söhbetleri aýryp, Ähli platformalarda gadagan ýa-da iOS çäklendirilen boýunça süzüň."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Saklanan kontaktlary (Deleted Accounts bilen bilelikde) pozuň we 1-e-1 söhbet taryhyny iki tarapdan hem arassalaň."
+      },
+      "productivity": {
+        "name": "Öndürijilik Dolandyryşlary",
+        "summary": "Goşulan senesi boýunça tertipleme, janly gözleg süzgüji, goýma boýunça Shift+Click aralyk saýlawy we janly ösüş yzarlamasy.",
+        "cta": "Dolandyryşlary öwren →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Howpsuz başlangyç sazlamalar",
+        "title": "Tötänleýin maglumat ýitgisiniň öňüni almak üçin döredildi.",
+        "items": [
+          "Öz eýeçilik edýän kanallaryňyz we supertoparlaryňyz (Creator == true) awtomatiki aýrylýar",
+          "Kontakt sanawyňyzda bolmadyk şahsy söhbetler we Saved Messages arassalaýyş goýmalarynda hiç haçan görünmeýär",
+          "Tassyklama penjiresi RPC ibermäňkä sanlary we takyk hereketleri jemleýär",
+          "Arassalanan setirler elementleriň iki gezek iberilmezligi üçin derrew gulplanýar"
+        ]
+      },
+      {
+        "label": "Göni MTProto",
+        "title": "Proksi serwerleri ýok. Electron agramy ýok.",
+        "items": [
+          "MyGo arkaly arassa Go ýerli iş stoly interfeýsi — programmada Node ýa-da Chromium işleme gurşawy ýok",
+          "gotd/td ulanyp MTProto arkaly göni Telegram-a birikýär",
+          "Şahsy maglumatlar we teletidy.session.json diňe öz enjamyňyzda saklanýar",
+          "Awtomatiki FLOOD_WAIT dolandyryşy (30 sekunda çenli) we wagtlaýyn näsazlyklarda eksponensial gaýta synanyşyk"
+        ]
+      }
+    ],
+    "faqEyebrow": "Köp soralýan soraglar",
+    "faqTitle": "Soraglar",
+    "faqs": [
+      {
+        "q": "Telegram giriş maglumatlarym we sessiýam nirede saklanýar?",
+        "a": "Hemme zat ýerli enjamda saklanýar. TeleTidy hökmany däl API_ID, API_HASH we PHONE bahalaryny gurşaw üýtgeýänlerinden ýa-da .env faýlyndan okaýar we MTProto sessiýasyny operasion ulgamyňyzyň ulanyjy maglumatlar katalogyndaky teletidy.session.json faýlynda keşleýär. Sign Out düwmesine basmak auth.logOut çagyryşyny ýerine ýetirýär we ýerli sessiýa faýlyny pozýar."
+      },
+      {
+        "q": "TeleTidy tötänleýin meniň öz kanalymdan ýa-da toparymdan çykyp bilermi?",
+        "a": "Ýok. Dialoglary toparlara bölende TeleTidy Creator bahasy true bolan ähli kanallary we supertoparlary, şeýle hem kontaktlaryňyzda bolmadyk ulanyjylar bilen şahsy söhbetleri geçirýär."
+      },
+      {
+        "q": "Çäklendirilen (Restricted) goýmasynyň süzgüji nähili işleýär?",
+        "a": "TeleTidy Telegram-yň Restricted baýdagyny we RestrictionReasons maglumatlaryny barlaýar, soňra All, All-Platform Ban we iOS Restricted süzgüç düwmelerini görkezýär. Select All, sanlar we Execute diňe häzirki wagtda görünýän süzülen elementlere degişlidir."
+      },
+      {
+        "q": "Onlarça köne söhbeti çalt nädip saýlap bilerin?",
+        "a": "Islendik goýmany Join Date ↑ (Oldest) ýa-da Join Date ↓ (Newest) boýunça tertipläň, hakyky wagtly Filter gutusy bilen daraldyň we yzygiderli aralyklary bellemek üçin Shift+Click ulanyň. Tertipleme tertibini üýtgedeniňizde bellenen ýagdaýlar saklanýar."
+      }
+    ],
+    "bottomCtaTitle": "Telegram-yňyzy iki minutda arassalaň.",
+    "bottomCtaDescription": "Ilkinji işe girizmezden öň çalt başlangyç gollanmasyny ýerine ýetiriň ýa-da MTProto salgylanmasyny okaň.",
+    "bottomCtaStart": "Başlaň",
+    "footerDocs": "Resminamalar",
+    "footerInstallation": "Gurnama",
+    "footerCleanupTabs": "Arassalaýyş Goýmalary",
+    "footerTelegramApi": "Telegram API"
+  }
+}

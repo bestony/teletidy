@@ -1,0 +1,50 @@
+---
+title: Awtentikazzjoni u Sessjoni
+description: Kif TeleTidy tidħol f'Telegram, tgħabbi l-kredenzjali, iżżomm is-sessjoni lokali, u toħroġ.
+sidebar:
+  order: 2
+---
+
+TeleTidy tawtentika direttament ma' Telegram fuq MTProto permezz ta' `github.com/gotd/td`. Il-kredenzjali tiegħek u l-fajl tas-sessjoni jibqgħu fuq il-kompjuter lokali tiegħek.
+
+## Fluss tad-dħul
+
+<Steps>
+  <Step title="Daħħal il-kredenzjali fl-iskrin Connect">
+    Ipprovdi l-`API_ID`, l-`API_HASH`, u l-`PHONE` tiegħek (f'format internazzjonali, bħal `+1234567890`). Jekk diġà għandek fajl lokali ta' sessjoni awtorizzat, TeleTidy taqbeż il-pass tal-kodiċi tat-telefon u tgħabbi d-djalogi tiegħek mill-ewwel.
+  </Step>
+  <Step title="Ibgħat il-kodiċi tad-dħul ta' Telegram">
+    Fl-ewwel dħul, Telegram tibgħat kodiċi ta' verifika lill-app attiva tiegħek ta' Telegram jew b'SMS. Daħħal il-kodiċi fl-iskrin tal-verifika.
+  </Step>
+  <Step title="Imla l-password tal-cloud 2FA (jekk attivata)">
+    Jekk il-kont tiegħek ta' Telegram juża Two-Step Verification, TeleTidy titlob il-password tal-cloud tiegħek qabel ma tawtorizza s-sessjoni.
+  </Step>
+</Steps>
+
+## Ordni tat-tfittxija tal-kredenzjali
+
+Meta TeleTidy tibda, `cleaner.LoadCredentialsFromEnv` issib `API_ID`, `API_HASH`, u `PHONE` f'din l-ordni (l-ewwel valur mhux vojt jirbaħ għal kull ċavetta):
+
+1. Varjabbli tal-ambjent tal-proċess (`os.Getenv`)
+2. `.env` fid-direttorju tax-xogħol kurrenti
+3. `.env` fid-direttorju tad-dejta tal-utent tal-OS (`mygo.App.Path(mygo.PathUserData)`)
+
+Dejjem tista' teditja jew iddaħħal il-kredenzjali direttament fl-iskrin Connect anke jekk ma jeżisti l-ebda fajl `.env`.
+
+## Ħażna tas-sessjoni
+
+TeleTidy taħżen is-sessjoni MTProto tiegħek lokalment f'`teletidy.session.json`:
+
+- **Post default**: `<userDataDir>/teletidy.session.json`
+- **Post ta' riżerva**: `<cwd>/teletidy.session.json` (meta d-direttorju tad-dejta tal-utent tal-OS ma jkunx disponibbli)
+
+## Ħruġ mis-sessjoni
+
+Meta tikklikkja **Sign Out** fit-toolbar ewlenija jsiru żewġ azzjonijiet:
+
+1. Tissejjaħ l-RPC `auth.logOut` ta' Telegram fuq is-sessjoni attiva.
+2. Tingħalaq il-konnessjoni MTProto u jitħassar il-fajl lokali `teletidy.session.json`.
+
+<Aside type="caution" title="Ipproteġi l-fajl tas-sessjoni tiegħek">
+  `teletidy.session.json` jagħti aċċess għall-kont tiegħek ta' Telegram. Qatt tagħmel commit ta' fajls `.env` jew `*.session.json` fil-version control—iż-żewġ mudelli huma elenkati f'`.gitignore`.
+</Aside>

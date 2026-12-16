@@ -1,0 +1,60 @@
+---
+title: Kontrole produktivnosti
+description: Sortirajte prema datumu pridruživanja, filtrirajte u stvarnom vremenu, odaberite raspone pomoću Shift+Klik i pratite napredak skupnog čišćenja.
+sidebar:
+  order: 3
+---
+
+TeleTidy pruža desktop kontrole popisa kako biste mogli brzo razvrstati stotine Telegram dijaloga bez gubitka pregleda nad odabranim stavkama.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Sortiranje
+
+Upotrijebite segmentiranu kontrolu **Sortiranje (Sort)** na vrhu glavnog prikaza za prebacivanje između tri načina:
+
+- **Zadano (Default)**: Zadržava izvorni Telegramov redoslijed dijaloga/kontakata.
+- **Datum pridruživanja ↑ (Najstarije)**: Prikazuje najstarije stavke prve.
+- **Datum pridruživanja ↓ (Najnovije)**: Prikazuje najnovije stavke prve.
+
+Promjena načina sortiranja čuva označeno stanje svake stavke. Stavke bez dostupne vremenske oznake uvijek se smještaju na kraj popisa.
+
+### Izvor vremenske oznake prema vrsti stavke
+
+`cleaner.ExtractSortTimestamp` odabire najbolju dostupnu UTC vremensku oznaku za svaki entitet:
+
+| Vrsta entiteta | Izvor vremenske oznake |
+| --- | --- |
+| Kanal / Supergrupa / Ograničeno | `channel.Date` (datum pridruživanja koji javlja Telegram) |
+| Starija osnovna grupa (`Chat`) | `chat.Date` (datum izrade grupe) |
+| Bot (`User`) | `dialog.Date` (vremenska oznaka posljednje poruke) |
+| Kontakt | Vremenska oznaka posljednje poruke podudarnog 1-na-1 dijaloga, ako dijalog postoji |
+
+## Filtriranje po nazivu u stvarnom vremenu
+
+Upišite tekst u polje za pretraživanje **Filtriraj…** u zaglavlju kako biste suzili vidljive retke u aktivnoj kartici pomoću podudaranja podniza neosjetljivog na velika i mala slova u odnosu na prikazni naziv stavke.
+
+## Shift+Klik odabir raspona
+
+Kliknite potvrdni okvir bilo kojeg retka kako biste postavili sidro odabira, zatim pritisnite **Shift+Klik** na drugi redak u istoj kartici kako biste prebacili cijeli uzastopni raspon između sidra i ciljnog retka u ciljno stanje.
+
+- Svaka kartica održava vlastito neovisno sidro.
+- Onemogućeni retci (stavke već očišćene tijekom trenutačne sesije) automatski se preskaču.
+- Promjena načina sortiranja ili upita za pretraživanje poništava Shift+Klik sidra tako da odabiri raspona uvijek odgovaraju onome što vidite.
+
+## Radnje s ograničenim dosegom i potvrda
+
+Donja traka radnji djeluje isključivo na **trenutačno aktivnu karticu** (a u kartici **Ograničeno** i na trenutačno aktivni filtar platforme):
+
+- **Odaberi sve (Select All)**: Označava sve vidljive, aktivne stavke u trenutačnom prikazu.
+- **Poništi odabir (Unselect All)**: Poništava odabir svih vidljivih, aktivnih stavki u trenutačnom prikazu.
+- **Izvrši (Execute)**: Otvara dijalog potvrde koji sažima koliko će stavki biti uklonjeno i koja će se radnja izvršiti.
+
+## Napredak uživo i sažetak dovršetka
+
+Tijekom izvršavanja:
+
+- Kontrole u zaglavlju, traci za sortiranje i traci za filtriranje zaključavaju se kako bi se spriječile istodobne promjene stanja.
+- Traka napretka ažurira se stavku po stavku kako se dovršavaju Telegram RPC pozivi.
+- Uspješno očišćeni retci označavaju se kao onemogućeni kako se ne bi mogli slučajno ponovno poslati prije nego što kliknete **Osvježi**.
+- Ako pojedinačna stavka ne uspije, TeleTidy bilježi pogrešku i nastavlja obrađivati preostale odabrane stavke, a zatim prikazuje sažetak dovršetka s brojačima za svaku kategoriju i eventualnim neuspjesima.

@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "TeleTidy — Telegram’ni soatlab emas, soniyalar ichida tartibga keltiring.",
+    "description": "Telegram botlari, kanallari, guruhlari, cheklangan chatlari va kontaktlarini ommaviy tozalash uchun MyGo va gotd/td asosida sof Go’da yaratilgan nativ desktop ilova.",
+    "homeLabel": "Bosh sahifa",
+    "docsLabel": "Hujjatlar",
+    "skipToContent": "Asosiy kontentga o‘tish",
+    "languageLabel": "Til",
+    "searchLanguagePlaceholder": "Tilni qidirish…",
+    "noLanguageMatch": "Mos til topilmadi",
+    "prevLabel": "Oldingi",
+    "nextLabel": "Keyingi",
+    "feedbackLabel": "Aloqa va fikr-mulohaza",
+    "feedbackPrompt": "Savolingiz, xatolik haqida xabaringiz yoki taklifingiz bormi?",
+    "feedbackAction": "Fikr-mulohaza yuborish"
+  },
+  "sidebar": {
+    "gettingStarted": "Boshlash",
+    "guides": "Qo‘llanmalar",
+    "reference": "Ma’lumotnoma"
+  },
+  "landing": {
+    "badge": "Sof Go nativ desktop ilovasi · MyGo + gotd/td",
+    "heroLine1": "Telegram’ni tartibga keltiring",
+    "heroLine2": "soatlab emas, soniyalar ichida.",
+    "heroDescription": "TeleTidy — Telegram botlari, kanallari, guruhlari, cheklangan chatlari va kontaktlarini bevosita MTProto orqali ommaviy tozalash uchun sof Go desktop ilovasi — xavfsiz standart sozlamalar bilan va veb-muhit yuklamasisiz.",
+    "ctaReadDocs": "Hujjatlarni o‘qish",
+    "ctaQuickstart": "Tezkor start",
+    "ctaApiRef": "Telegram API ma’lumotnomasi",
+    "runFromSourceTitle": "Manba koddan ishga tushirish",
+    "stageEyebrow": "Desktop ish maydoni",
+    "stageTitle": "Yuzlab chatlarni bitta nativ oynada saralang.",
+    "stageDescription": "Qo‘shilgan sana bo‘yicha tartiblang, real vaqtda nomi bo‘yicha filtrlang, cheklangan chatlarni platforma bo‘yicha ajrating va tasdiqlangan ommaviy tozalashdan oldin Shift+Click bilan oraliq tanlang.",
+    "previewHeader": "O‘chirish uchun chat/botlarni tanlang",
+    "previewFilterPlaceholder": "Filtr…",
+    "previewRefresh": "Yangilash",
+    "previewSignOut": "Chiqish",
+    "previewTabBot": "Bot (42)",
+    "previewTabChannel": "Kanal (128)",
+    "previewTabGroup": "Guruh (64)",
+    "previewTabRestricted": "Cheklangan (19)",
+    "previewTabContact": "Kontakt (31)",
+    "previewFilterLabel": "Filtr:",
+    "previewFilterAll": "Barchasi (19)",
+    "previewFilterAllPlatform": "Barcha platformalarda bloklangan (11)",
+    "previewFilterIos": "iOS’da cheklangan (8)",
+    "previewSortLabel": "Saralash: Qo‘shilgan sana ↑ (Eng eski)",
+    "previewFooterStatus": "Ko‘rinayotgan 19 tadan 3 tasi tanlandi · Oraliq uchun Shift+Click",
+    "previewSelectAll": "Barchasini tanlash",
+    "previewExecute": "Bajarish (3)",
+    "tabsEyebrow": "Beshta tozalash yorlig‘i",
+    "tabsTitle": "Har bir Telegram obyekti o‘zining aniq MTProto amaliga yo‘naltiriladi.",
+    "tabs": {
+      "bot": {
+        "name": "Bot",
+        "summary": "Har bir chatga alohida kirmasdan tashlab ketilgan bot suhbatlarini ikki tomondan ham tozalang."
+      },
+      "channel": {
+        "name": "Kanal",
+        "summary": "O‘zingiz yaratgan kanallarni avtomatik o‘tkazib yuborgan holda obuna bo‘lingan translyatsiya kanallaridan chiqing."
+      },
+      "group": {
+        "name": "Guruh",
+        "summary": "Superguruhlar, gigaguruhlar va eski oddiy guruhlardan bitta umumiy ro‘yxat orqali chiqing."
+      },
+      "restricted": {
+        "name": "Cheklangan",
+        "summary": "Bloklangan yoki platformada cheklangan chatlarni ajratib oling va «Barcha platformalarda bloklangan» yoki «iOS’da cheklangan» bo‘yicha filtrlang."
+      },
+      "contact": {
+        "name": "Kontakt",
+        "summary": "Saqlangan kontaktlarni (jumladan o‘chirilgan akkauntlarni) o‘chiring va yakkama-yakka tarixni ikki tomondan tozalang."
+      },
+      "productivity": {
+        "name": "Samaradorlik vositalari",
+        "summary": "Qo‘shilgan sana bo‘yicha saralash, jonli qidiruv filtri, har bir yorliq uchun Shift+Click oraliq tanlash va real vaqtda jarayonni kuzatish.",
+        "cta": "Vositalarni ko‘rish →"
+      }
+    },
+    "workflows": [
+      {
+        "label": "Xavfsiz standartlar",
+        "title": "Tasodifiy ma’lumot yo‘qotishning oldini olish uchun yaratilgan.",
+        "items": [
+          "Sizga tegishli kanallar va superguruhlar (Creator == true) avtomatik ravishda chiqarib tashlanadi",
+          "Kontakt bo‘lmagan shaxsiy chatlar va Saved Messages hech qachon tozalash yorliqlarida ko‘rinmaydi",
+          "Tasdiqlash oynasi RPC yuborishdan oldin soni va aniq amallar xulosasini ko‘rsatadi",
+          "Tozalangan qatorlar darhol qulflanadi, shuning uchun elementlarni ikki marta yuborib bo‘lmaydi"
+        ]
+      },
+      {
+        "label": "Bevosita MTProto",
+        "title": "Proksi serverlarsiz. Electron og‘irligisiz.",
+        "items": [
+          "MyGo orqali sof Go nativ desktop interfeysi — ilovada Node yoki Chromium muhiti yo‘q",
+          "gotd/td yordamida MTProto orqali bevosita Telegram’ga ulanadi",
+          "Hisob ma’lumotlari va teletidy.session.json faqat sizning kompyuteringizda saqlanadi",
+          "Avtomatik FLOOD_WAIT qayta ishlash (30 soniyagacha) va vaqtinchalik xatolarda eksponensial kutish"
+        ]
+      }
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Ko‘p so‘raladigan savollar",
+    "faqs": [
+      {
+        "q": "Telegram hisob ma’lumotlarim va sessiyam qayerda saqlanadi?",
+        "a": "Hammasi lokal saqlanadi. TeleTidy ixtiyoriy API_ID, API_HASH va PHONE qiymatlarini muhit o‘zgaruvchilaridan yoki .env faylidan o‘qiydi va MTProto sessiyasini OT foydalanuvchi ma’lumotlari katalogidagi teletidy.session.json faylida keshlaydi. Sign Out tugmasini bosish auth.logOut chaqiradi va lokal sessiya faylini o‘chiradi."
+      },
+      {
+        "q": "TeleTidy tasodifan o‘zimning kanalim yoki guruhimdan chiqib ketishi mumkinmi?",
+        "a": "Yo‘q. Dialoglarni tasniflash vaqtida TeleTidy Creator qiymati true bo‘lgan har bir kanal yoki superguruhni, shuningdek kontaktlaringizda yo‘q foydalanuvchilar bilan shaxsiy chatlarni o‘tkazib yuboradi."
+      },
+      {
+        "q": "Restricted yorlig‘idagi filtr qanday ishlaydi?",
+        "a": "TeleTidy Telegram’ning Restricted bayrog‘i va RestrictionReasons maydonini tekshiradi, so‘ngra All, All-Platform Ban va iOS Restricted filtr tugmalarini ko‘rsatadi. Select All, sanagichlar va Execute faqat ayni paytda ko‘rinib turgan filtrlangan elementlarga tatbiq etiladi."
+      },
+      {
+        "q": "O‘nlab eski chatlarni qanday tez tanlash mumkin?",
+        "a": "Istalgan yorliqni Join Date ↑ (Oldest) yoki Join Date ↓ (Newest) bo‘yicha tartiblang, real vaqtdagi Filter maydoni bilan ro‘yxatni toraytiring va uzluksiz oraliqlarni belgilash uchun Shift+Click ishlating. Saralash rejimini almashtirganda belgilangan holatlar saqlanib qoladi."
+      }
+    ],
+    "bottomCtaTitle": "Telegram’ingizni ikki daqiqada tozalang.",
+    "bottomCtaDescription": "Birinchi ishga tushirishdan oldin tezkor start qo‘llanmasini bajaring yoki MTProto ma’lumotnomasini o‘qing.",
+    "bottomCtaStart": "Boshlash",
+    "footerDocs": "Hujjatlar",
+    "footerInstallation": "O‘rnatish",
+    "footerCleanupTabs": "Tozalash yorliqlari",
+    "footerTelegramApi": "Telegram API"
+  }
+}

@@ -1,0 +1,60 @@
+---
+title: Produktyvumo valdikliai
+description: "Rikiuokite pagal prisijungimo datą, filtruokite realiuoju laiku, pasirinkite intervalus su Shift+Click ir stebėkite masinio valymo eigą."
+sidebar:
+  order: 3
+---
+
+TeleTidy suteikia darbalaukio lygio sąrašo valdiklius, kad galėtumėte greitai surūšiuoti šimtus Telegram dialogų neprarasdami pasirinkimų.
+
+<LocalizedScreenshot variant="productivity-controls" />
+
+## Rikiavimas
+
+Naudokite segmentuotą valdiklį **Sort** pagrindinio rodinio viršuje, kad perjungtumėte tris režimus:
+
+- **Default**: Išsaugo pradinę Telegram dialogų/kontaktų tvarką.
+- **Join Date ↑ (Oldest)**: Pirmiausia rodo seniausius elementus.
+- **Join Date ↓ (Newest)**: Pirmiausia rodo naujausius elementus.
+
+Perjungiant rikiavimo režimus išsaugoma kiekvieno elemento pažymėjimo būsena. Elementai be pasiekiamos laiko žymės visada perkeliami į sąrašo pabaigą.
+
+### Laiko žymės šaltinis pagal elemento tipą
+
+`cleaner.ExtractSortTimestamp` parenka geriausią pasiekiamą UTC laiko žymę kiekvienam objektui:
+
+| Objekto tipas | Laiko žymės šaltinis |
+| --- | --- |
+| Kanalas / Supergrupė / Apribotas | `channel.Date` (Telegram nurodyta prisijungimo data) |
+| Senoji bazinė grupė (`Chat`) | `chat.Date` (grupės sukūrimo data) |
+| Botas (`User`) | `dialog.Date` (paskutinės žinutės laiko žymė) |
+| Kontaktas | Atitinkamo 1-su-1 dialogo paskutinės žinutės laiko žymė, jei dialogas egzistuoja |
+
+## Pavadinimo filtras realiuoju laiku
+
+Rašykite į paieškos lauką **Filter…** antraštėje, kad susiaurintumėte matomas eilutes aktyvioje kortelėje pagal didžiųjų ir mažųjų raidžių neskiriantį poeilutės atitikimą elemento rodomam pavadinimui.
+
+## Intervalo pasirinkimas su Shift+Click
+
+Spustelėkite bet kurios eilutės žymimąjį langelį, kad nustatytumėte pasirinkimo inkarą, tada su **Shift+Click** spustelėkite kitą eilutę toje pačioje kortelėje, kad perjungtumėte visą vientisą intervalą tarp inkaro ir tikslinės eilutės pagal tikslinę būseną.
+
+- Kiekviena kortelė išlaiko savo nepriklausomą inkarą.
+- Išjungtos eilutės (elementai, jau išvalyti dabartinės sesijos metu) praleidžiamos automatiškai.
+- Pakeitus rikiavimo režimą arba paieškos užklausą, Shift+Click inkarai atkuriami iš naujo, kad intervalų pasirinkimas visada atitiktų tai, ką matote.
+
+## Apriboti veiksmai ir patvirtinimas
+
+Apatinė veiksmų juosta veikia tik **šiuo metu aktyvioje kortelėje** (o kortelėje **Restricted** — tik šiuo metu aktyviame platformos filtre):
+
+- **Select All**: Pažymi visus matomus, neišjungtus elementus dabartiniame rodinyje.
+- **Unselect All**: Nuima žymėjimą nuo visų matomų, neišjungtų elementų dabartiniame rodinyje.
+- **Execute**: Atidaro patvirtinimo dialogą, kuriame apibendrinama, kiek elementų bus pašalinta ir koks veiksmas bus atliktas.
+
+## Tiesioginė eiga ir užbaigimo suvestinė
+
+Vykdymo metu:
+
+- Antraštės, rikiavimo juostos ir filtro juostos valdikliai užrakinami, kad būtų išvengta lygiagrečių būsenos pakeitimų.
+- Eigos juosta atnaujinama po kiekvieno elemento, kai baigiamos Telegram RPC užklausos.
+- Sėkmingai išvalytos eilutės pažymimos kaip išjungtos, kad jų nebūtų galima netyčia pateikti pakartotinai prieš paspaudžiant **Refresh**.
+- Jei atskiras elementas nepavyksta, TeleTidy įrašo klaidą į žurnalą ir toliau apdoroja likusius pasirinktus elementus, o tada parodo užbaigimo suvestinę su kiekiais kiekvienai kategorijai ir visomis klaidomis.

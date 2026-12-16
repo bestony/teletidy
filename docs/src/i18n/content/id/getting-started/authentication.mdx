@@ -1,0 +1,50 @@
+---
+title: Autentikasi & Sesi
+description: "Cara TeleTidy masuk ke Telegram, memuat kredensial, menyimpan cache sesi lokal, dan keluar."
+sidebar:
+  order: 2
+---
+
+TeleTidy mengautentikasi langsung dengan Telegram melalui MTProto menggunakan `github.com/gotd/td`. Kredensial dan file sesi Anda tetap berada di mesin lokal Anda.
+
+## Alur masuk
+
+<Steps>
+  <Step title="Masukkan kredensial di layar Connect">
+    Berikan `API_ID`, `API_HASH`, dan `PHONE` Anda (dalam format internasional, seperti `+1234567890`). Jika Anda sudah memiliki file sesi lokal yang terotorisasi, TeleTidy melewati langkah kode telepon dan langsung memuat dialog Anda.
+  </Step>
+  <Step title="Kirim kode masuk Telegram">
+    Pada saat pertama kali masuk, Telegram mengirimkan kode verifikasi ke aplikasi Telegram aktif atau SMS Anda. Masukkan kode tersebut di layar verifikasi.
+  </Step>
+  <Step title="Selesaikan kata sandi cloud 2FA (jika diaktifkan)">
+    Jika akun Telegram Anda menggunakan Verifikasi Dua Langkah, TeleTidy akan meminta kata sandi cloud Anda sebelum mengotorisasi sesi.
+  </Step>
+</Steps>
+
+## Urutan pencarian kredensial
+
+Saat TeleTidy dimulai, `cleaner.LoadCredentialsFromEnv` mencari `API_ID`, `API_HASH`, dan `PHONE` dalam urutan berikut (nilai pertama yang tidak kosong akan digunakan untuk setiap kunci):
+
+1. Variabel lingkungan proses (`os.Getenv`)
+2. `.env` di direktori kerja saat ini
+3. `.env` di direktori data pengguna OS (`mygo.App.Path(mygo.PathUserData)`)
+
+Anda selalu dapat mengubah atau memasukkan kredensial langsung di layar Connect meskipun tidak ada file `.env`.
+
+## Penyimpanan sesi
+
+TeleTidy menyimpan sesi MTProto Anda secara lokal di `teletidy.session.json`:
+
+- **Lokasi bawaan**: `<userDataDir>/teletidy.session.json`
+- **Lokasi cadangan**: `<cwd>/teletidy.session.json` (ketika direktori data pengguna OS tidak tersedia)
+
+## Keluar
+
+Mengeklik **Sign Out** di bilah alat utama akan menjalankan dua tindakan:
+
+1. Memanggil RPC `auth.logOut` Telegram pada sesi aktif.
+2. Menutup koneksi MTProto dan menghapus file lokal `teletidy.session.json`.
+
+<Aside type="caution" title="Lindungi file sesi Anda">
+  `teletidy.session.json` memberikan akses ke akun Telegram Anda. Jangan pernah melakukan commit file `.env` atau `*.session.json` ke kontrol versi—kedua pola tersebut sudah tercantum di `.gitignore`.
+</Aside>
