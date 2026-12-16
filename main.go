@@ -26,7 +26,7 @@ const (
 	appCopyright    = "© 2026 TeleTidy"
 )
 
-var appVersion = "1.0.0"
+var appVersion = "1.0.1"
 
 //go:embed resources/icon.png
 var appIconPNG []byte
