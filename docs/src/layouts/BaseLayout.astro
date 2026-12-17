@@ -155,7 +155,7 @@ const resolvedMarkdownUrl =
       socialImage={socialImage}
       socialImageSize={socialImageSize}
       socialImageAlt={socialImageAlt}
-      locale={locale}
+      locale={lang}
       lastUpdated={lastUpdated}
       head={pageHead}
       collection={collection}
@@ -163,6 +163,11 @@ const resolvedMarkdownUrl =
       apiVersion={apiVersion}
       coordinate={coordinate}
     />
+    {!noindex && !isHiddenVersion && <meta name="robots" content="index, follow" />}
+    <link rel="icon" href={withBase("/favicon.ico", baseUrl)} sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png", baseUrl)} />
+    <link rel="manifest" href={withBase("/site.webmanifest", baseUrl)} />
+    <meta name="theme-color" content="#0ea5e9" />
     <ClientRouter />
   </head>
   <body class="min-h-screen bg-background text-foreground antialiased">

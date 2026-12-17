@@ -17,6 +17,13 @@ import {
   localizePath,
 } from "@/i18n/locales";
 import { getUiStrings } from "@/i18n/ui";
+import {
+  buildFaqPageJsonLd,
+  buildSoftwareApplicationJsonLd,
+  buildStageImageAlt,
+  stripBrandPrefix,
+  toJsonLdHeadElement,
+} from "@/lib/seo";
 
 interface Props {
   locale?: string;
@@ -67,15 +74,49 @@ const tabs = [
 ];
 
 const previewImage = `/images/app-preview-${locale}.webp`;
+const pageTitle = stripBrandPrefix(ui.site.title);
+const stageImageAlt = buildStageImageAlt(t);
+
+const siteOrigin = Astro.site ?? new URL("https://www.teletidy.com");
+const pageUrl = new URL(l("/"), siteOrigin).href;
+const siteRootUrl = new URL("/", siteOrigin).href;
+const installUrl = new URL(l("/getting-started/installation/"), siteOrigin).href;
+const screenshotUrl = new URL(previewImage, siteOrigin).href;
+const ogImageUrl = new URL("/og.png", siteOrigin).href;
+
+const softwareJsonLd = buildSoftwareApplicationJsonLd({
+  description: ui.site.description,
+  pageUrl,
+  siteRootUrl,
+  installUrl,
+  screenshotUrl,
+  imageUrl: ogImageUrl,
+  inLanguage: localeInfo.htmlLang,
+  featureList: [
+    ...tabs.map((tab) => `${tab.name}: ${tab.summary}`),
+    `${t.tabs.productivity.name}: ${t.tabs.productivity.summary}`,
+  ],
+});
+
+const faqJsonLd = buildFaqPageJsonLd({
+  pageUrl,
+  inLanguage: localeInfo.htmlLang,
+  faqs: t.faqs,
+});
 
 const alternateHead = buildAlternateHeadLinks("/", Astro.site);
+const landingHead = [
+  ...alternateHead,
+  toJsonLdHeadElement(softwareJsonLd),
+  toJsonLdHeadElement(faqJsonLd),
+];
 ---
 
 <BaseLayout
-  title={ui.site.title}
+  title={pageTitle}
   description={ui.site.description}
   locale={locale}
-  head={alternateHead}
+  head={landingHead}
   markdownUrl={locale === DEFAULT_LOCALE ? "/index.md" : undefined}
   socialImage="/og.png"
   socialImageAlt={ui.site.title}
@@ -211,7 +252,7 @@ const alternateHead = buildAlternateHeadLinks("/", Astro.site);
 
           <img
             src={previewImage}
-            alt={t.stageTitle}
+            alt={stageImageAlt}
             width="1920"
             height="1112"
             class="block h-auto w-full"

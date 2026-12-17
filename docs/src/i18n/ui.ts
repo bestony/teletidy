@@ -1,7 +1,11 @@
 import en from "./ui/en.json";
 import { DEFAULT_LOCALE, getLocaleInfo } from "./locales";
 
-export type UiStrings = typeof en;
+export type UiStrings = Omit<typeof en, "landing"> & {
+  landing: Omit<typeof en.landing, "stageImageAlt"> & {
+    stageImageAlt?: string;
+  };
+};
 
 const modules = import.meta.glob<{ default: Partial<UiStrings> }>("./ui/*.json", {
   eager: true,
@@ -23,6 +27,7 @@ function mergeUiStrings(base: UiStrings, override: Partial<UiStrings>): UiString
     landing: {
       ...base.landing,
       ...(override.landing ?? {}),
+      stageImageAlt: override.landing?.stageImageAlt,
       tabs: {
         bot: { ...base.landing.tabs.bot, ...(override.landing?.tabs?.bot ?? {}) },
         channel: { ...base.landing.tabs.channel, ...(override.landing?.tabs?.channel ?? {}) },

@@ -35,6 +35,7 @@
     "stageEyebrow": "桌面工作區",
     "stageTitle": "在單一原生視窗中分類整理數百個聊天室。",
     "stageDescription": "依加入日期排序、即時依名稱篩選、依平台縮小受限聊天室範圍，並在執行確認後的批次清理前使用 Shift+點擊 選取連續區間。",
+    "stageImageAlt": "TeleTidy 桌面應用程式介面截圖：左側顯示機器人、頻道、群組、受限與聯絡人五大清理分頁，右側展示受限聊天室清單、依加入日期排序、封禁平台篩選、多選核取方塊與批次執行清理按鈕。",
     "previewHeader": "選擇要移除的聊天室/機器人",
     "previewFilterPlaceholder": "篩選…",
     "previewRefresh": "重新整理",

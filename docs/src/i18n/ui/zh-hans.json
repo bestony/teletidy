@@ -35,6 +35,7 @@
     "stageEyebrow": "桌面工作区",
     "stageTitle": "在一个原生窗口中高效整理数百个对话。",
     "stageDescription": "按加入时间排序、按名称实时筛选、按平台过滤受限对话，并在执行带确认的批量清理前通过 Shift+Click 范围选择。",
+    "stageImageAlt": "TeleTidy 桌面应用界面截图：左侧显示机器人、频道、群组、受限和联系人五大清理标签页，右侧展示受限对话列表、按加入时间排序、封禁平台筛选、多选勾选框及批量执行清理按钮。",
     "previewHeader": "选择要移除的对话/机器人",
     "previewFilterPlaceholder": "筛选…",
     "previewRefresh": "刷新",

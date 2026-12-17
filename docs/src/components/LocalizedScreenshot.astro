@@ -2,6 +2,7 @@
 import Logo from "./Logo.astro";
 import { DEFAULT_LOCALE, getLocaleInfo, stripLocaleFromPath } from "@/i18n/locales";
 import { getUiStrings } from "@/i18n/ui";
+import { buildStageImageAlt } from "@/lib/seo";
 
 interface Props {
   /** Base image name under /images/<name>-<locale>.webp (default: "app-preview"). */
@@ -36,19 +37,19 @@ const ui = getUiStrings(localeInfo.code);
 
 const presets = {
   default: {
-    alt: ui.landing.stageTitle,
+    alt: buildStageImageAlt(ui.landing),
     caption: ui.landing.stageDescription,
   },
   "cleanup-tabs": {
-    alt: ui.landing.tabsEyebrow,
+    alt: `TeleTidy — ${ui.landing.tabsEyebrow}: ${ui.landing.tabsTitle}`,
     caption: ui.landing.tabsTitle,
   },
   "restricted-chats": {
-    alt: ui.landing.tabs.restricted.name,
+    alt: `TeleTidy — ${ui.landing.tabs.restricted.name}: ${ui.landing.tabs.restricted.summary}`,
     caption: ui.landing.tabs.restricted.summary,
   },
   "productivity-controls": {
-    alt: ui.landing.tabs.productivity.name,
+    alt: `TeleTidy — ${ui.landing.tabs.productivity.name}: ${ui.landing.tabs.productivity.summary}`,
     caption: ui.landing.tabs.productivity.summary,
   },
 } as const;

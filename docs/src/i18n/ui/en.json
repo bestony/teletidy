@@ -35,6 +35,7 @@
     "stageEyebrow": "Desktop Workspace",
     "stageTitle": "Triage hundreds of chats in one native window.",
     "stageDescription": "Sort by join date, filter by name in real time, narrow restricted chats by platform, and Shift+Click ranges before running a confirmed batch cleanup.",
+    "stageImageAlt": "TeleTidy desktop app screenshot showing the Restricted chats tab with Bot, Channel, Group, Restricted, and Contact sidebar navigation, join-date sorting, platform ban filters, multi-select checkboxes, and Execute batch cleanup action.",
     "previewHeader": "Select chats/bots to remove",
     "previewFilterPlaceholder": "Filter…",
     "previewRefresh": "Refresh",

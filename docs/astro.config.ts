@@ -1,9 +1,18 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import nimbus, {
   defineConfig as defineNimbusConfig,
 } from "@cloudflare/nimbus-docs";
 import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
+import { createTeletidySitemapSerializer } from "./src/lib/sitemap.ts";
+
+const docsRoot = path.dirname(fileURLToPath(import.meta.url));
+const sitemapSerialize = createTeletidySitemapSerializer({
+  site: "https://www.teletidy.com",
+  projectRoot: docsRoot,
+});
 
 const nimbusConfig = defineNimbusConfig({
   site: "https://www.teletidy.com",
@@ -40,6 +49,9 @@ export default defineConfig({
   },
   integrations: [
     nimbus(nimbusConfig, {
+      sitemap: {
+        serialize: sitemapSerialize,
+      },
       // Authoring rules are opt-in by design — your repo, your taste. The
       // two below are the load-bearing pair: frontmatter has to validate
       // against the content schema for the page to render properly, and
