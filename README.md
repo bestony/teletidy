@@ -6,6 +6,8 @@
 
 TeleTidy is a native desktop application for macOS, Windows, and Linux that helps you clean up Telegram bots, channels, groups, restricted chats, and contacts in bulk. It runs directly on your computer using your own Telegram account, with no third-party servers in between.
 
+![TeleTidy Screenshot](docs/public/images/app-preview-en.png)
+
 ## Features
 
 - **Organized into Five Tabs**:
